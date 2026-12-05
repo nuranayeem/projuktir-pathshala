@@ -947,6 +947,23 @@ function courseCard(c, i = 0) {
     </article>`;
 }
 
+/* Real tool logos, saved in images/tools (Simple Icons & SVGL) */
+const TOOL_LOGOS = {
+    'Meta Ads Manager': 'meta', 'Google Ads': 'googleads', 'Google Analytics 4': 'googleanalytics', 'Search Console': 'searchconsole',
+    'Mailchimp': 'mailchimp', 'ChatGPT': 'chatgpt', 'Canva': 'canva', 'Photoshop': 'photoshop', 'Illustrator': 'illustrator',
+    'Figma': 'figma', 'Midjourney': 'midjourney', 'HTML5': 'html5', 'CSS3': 'css', 'JavaScript': 'javascript', 'React': 'react',
+    'Node.js': 'nodejs', 'MongoDB': 'mongodb', 'Git & GitHub': 'github', 'VS Code': 'vscode', 'Python': 'python', 'Django': 'django',
+    'SQLite': 'sqlite', 'Git': 'git', 'Jupyter': 'jupyter', 'Premiere Pro': 'premiere', 'After Effects': 'aftereffects',
+    'DaVinci Resolve': 'davinci', 'Audition': 'audition', 'Claude': 'claude', 'Gemini': 'gemini', 'n8n': 'n8n', 'Make': 'make',
+    'Zapier': 'zapier', 'MS Excel': 'excel', 'Google Sheets': 'googlesheets', 'Google Workspace': 'google', 'LinkedIn': 'linkedin',
+    'AWS': 'aws', 'Linux': 'linux', 'Kali Linux': 'kali', 'Burp Suite': 'burpsuite', 'Wireshark': 'wireshark', 'Metasploit': 'metasploit',
+    'Zoom': 'zoom', 'Google Meet': 'googlemeet', 'Grammarly': 'grammarly', 'Flutter': 'flutter', 'Dart': 'dart', 'Firebase': 'firebase',
+    'Android Studio': 'androidstudio', 'AutoCAD': 'autocad', 'AutoCAD 3D': 'autocad', 'SketchUp': 'sketchup', 'Blender': 'blender',
+};
+const toolChip = name => TOOL_LOGOS[name]
+    ? `<span><img src="images/tools/${TOOL_LOGOS[name]}.svg" alt="" loading="lazy">${name}</span>`
+    : `<span><i class="fa-solid fa-screwdriver-wrench"></i>${name}</span>`;
+
 /* =========================================================
    COURSE DETAILS PER CATEGORY
    (each course uses its category's outline; edit freely)
@@ -963,7 +980,7 @@ const CDETAIL = {
     design: {
         desc: { bn: 'ফটোশপ, ইলাস্ট্রেটর, ফিগমা আর AI ডিজাইন টুলস দিয়ে লোগো, ব্র্যান্ডিং, সোশ্যাল মিডিয়া পোস্ট ও UI ডিজাইন শিখুন। প্রতিটি মডিউলে বাস্তব প্রজেক্ট করে পোর্টফোলিও তৈরি হবে।', en: 'Learn logos, branding, social media posts and UI design with Photoshop, Illustrator, Figma and AI design tools. Every module includes a real project for your portfolio.' },
         learn: { bn: ['ডিজাইনের মূলনীতি, কালার ও টাইপোগ্রাফি', 'প্রফেশনাল লোগো ও ব্র্যান্ড আইডেন্টিটি', 'সোশ্যাল মিডিয়া ও অ্যাড ব্যানার ডিজাইন', 'ফটো এডিটিং ও ম্যানিপুলেশন', 'AI দিয়ে দ্রুত ডিজাইন আইডিয়া তৈরি', 'মার্কেটপ্লেসে ক্লায়েন্টের কাজ ডেলিভারি'], en: ['Design principles, colour and typography', 'Professional logos and brand identity', 'Social media and ad banner design', 'Photo editing and manipulation', 'Generate design ideas quickly with AI', 'Deliver client work on marketplaces'] },
-        tools: ['Photoshop', 'Illustrator', 'Figma', 'Canva', 'Midjourney', 'Adobe Firefly'],
+        tools: ['Photoshop', 'Illustrator', 'Figma', 'Canva', 'Midjourney'],
         modules: [['Design Fundamentals', ['Colour theory', 'Typography', 'Layout & grid']], ['Adobe Photoshop', ['Retouching', 'Manipulation', 'Social media posts']], ['Adobe Illustrator', ['Vector tools', 'Logo design', 'Brand identity']], ['Print & Packaging', ['Business card & flyer', 'Packaging mockups', 'Print-ready files']], ['UI Design with Figma', ['Wireframes', 'Components', 'Prototype']], ['AI Design & Freelancing', ['AI image tools', 'Portfolio on Behance', 'Client communication']]],
         roles: { bn: ['গ্রাফিক ডিজাইনার', 'ব্র্যান্ড ডিজাইনার', 'UI ডিজাইনার', 'সোশ্যাল মিডিয়া ডিজাইনার', 'ফ্রিল্যান্সার'], en: ['Graphic Designer', 'Brand Designer', 'UI Designer', 'Social Media Designer', 'Freelancer'] },
     },
@@ -984,7 +1001,7 @@ const CDETAIL = {
     video: {
         desc: { bn: 'ইউটিউব, ফেসবুক ও রিলসের জন্য প্রফেশনাল ভিডিও এডিটিং, কালার গ্রেডিং আর মোশন গ্রাফিক্স শিখুন। ক্লায়েন্টের রিয়েল ফুটেজ দিয়ে প্র্যাকটিস করবেন।', en: 'Learn professional video editing, colour grading and motion graphics for YouTube, Facebook and Reels — practising with real client footage.' },
         learn: { bn: ['ভিডিও এডিটিংয়ের পুরো ওয়ার্কফ্লো', 'কাট, ট্রানজিশন ও স্টোরিটেলিং', 'কালার কারেকশন ও গ্রেডিং', 'সাউন্ড ডিজাইন ও অডিও ক্লিনআপ', 'মোশন গ্রাফিক্স ও টাইটেল অ্যানিমেশন', 'রিলস/শর্টসের জন্য ভার্টিক্যাল ভিডিও'], en: ['The complete video editing workflow', 'Cuts, transitions and storytelling', 'Colour correction and grading', 'Sound design and audio clean-up', 'Motion graphics and title animation', 'Vertical videos for Reels and Shorts'] },
-        tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut', 'Audition'],
+        tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition'],
         modules: [['Editing Fundamentals', ['Interface & workflow', 'Cutting techniques', 'Storytelling']], ['Advanced Editing', ['Multicam', 'Transitions', 'Speed ramp']], ['Colour & Audio', ['Colour grading', 'LUTs', 'Audio mixing']], ['Motion Graphics', ['Keyframes', 'Text animation', 'Templates']], ['Social Media Video', ['Reels & Shorts', 'Subtitles', 'Thumbnails']], ['Client Projects & Freelancing', ['Client brief', 'Delivery formats', 'Pricing your work']]],
         roles: { bn: ['ভিডিও এডিটর', 'মোশন গ্রাফিক্স আর্টিস্ট', 'ইউটিউব কনটেন্ট এডিটর', 'ফ্রিল্যান্সার'], en: ['Video Editor', 'Motion Graphics Artist', 'YouTube Content Editor', 'Freelancer'] },
     },
@@ -1005,7 +1022,7 @@ const CDETAIL = {
     cyber: {
         desc: { bn: 'নেটওয়ার্ক, লিনাক্স আর ওয়েব সিকিউরিটির ভিত্তি থেকে শুরু করে পেনিট্রেশন টেস্টিং — নৈতিকভাবে সিস্টেমের দুর্বলতা খুঁজে বের করা ও সুরক্ষা দেওয়া শিখুন।', en: 'From networking, Linux and web security basics to penetration testing — learn to find and fix weaknesses in systems, ethically.' },
         learn: { bn: ['নেটওয়ার্কিং ও লিনাক্সের ভিত্তি', 'তথ্য সংগ্রহ ও স্ক্যানিং', 'ওয়েব অ্যাপ্লিকেশনের দুর্বলতা (OWASP)', 'পেনিট্রেশন টেস্টিংয়ের ধাপ', 'রিপোর্ট লেখা ও সুরক্ষার পরামর্শ', 'বাগ বাউন্টি প্রোগ্রামে অংশগ্রহণ'], en: ['Networking and Linux fundamentals', 'Reconnaissance and scanning', 'Web application vulnerabilities (OWASP)', 'Penetration testing steps', 'Writing reports and security advice', 'Taking part in bug bounty programmes'] },
-        tools: ['Kali Linux', 'Nmap', 'Burp Suite', 'Wireshark', 'Metasploit'],
+        tools: ['Kali Linux', 'Burp Suite', 'Wireshark', 'Metasploit'],
         modules: [['Networking & Linux', ['TCP/IP', 'Linux commands', 'Lab setup']], ['Reconnaissance', ['OSINT', 'Scanning', 'Enumeration']], ['Web Security', ['OWASP Top 10', 'Burp Suite', 'Hands-on labs']], ['System Security', ['Password attacks', 'Privilege escalation', 'Hardening']], ['Penetration Testing', ['Methodology', 'Exploitation', 'Reporting']], ['Career & Bug Bounty', ['Certifications', 'Bug bounty', 'Interview prep']]],
         roles: { bn: ['সাইবার সিকিউরিটি অ্যানালিস্ট', 'পেনিট্রেশন টেস্টার', 'SOC অ্যানালিস্ট', 'বাগ বাউন্টি হান্টার'], en: ['Cyber Security Analyst', 'Penetration Tester', 'SOC Analyst', 'Bug Bounty Hunter'] },
     },
@@ -1026,7 +1043,7 @@ const CDETAIL = {
     cad: {
         desc: { bn: 'ইঞ্জিনিয়ারিং ও আর্কিটেকচারাল ড্রয়িংয়ের জন্য AutoCAD-এর 2D ড্রাফটিং থেকে 3D মডেলিং পর্যন্ত হাতে-কলমে শিখুন।', en: 'Learn AutoCAD hands-on for engineering and architectural drawings — from 2D drafting to 3D modelling.' },
         learn: { bn: ['AutoCAD ইন্টারফেস ও ড্র টুলস', 'প্রফেশনাল 2D ড্রাফটিং', 'লেয়ার, ডাইমেনশন ও অ্যানোটেশন', 'আর্কিটেকচারাল ও মেকানিক্যাল ড্রয়িং', '3D মডেলিং ও রেন্ডারিং', 'প্রিন্ট ও প্লট সেটআপ'], en: ['AutoCAD interface and draw tools', 'Professional 2D drafting', 'Layers, dimensions and annotation', 'Architectural and mechanical drawings', '3D modelling and rendering', 'Print and plot setup'] },
-        tools: ['AutoCAD', 'AutoCAD 3D', 'SketchUp', 'Lumion'],
+        tools: ['AutoCAD', 'AutoCAD 3D', 'SketchUp', 'Blender'],
         modules: [['AutoCAD Basics', ['Interface', 'Draw tools', 'Modify tools']], ['2D Drafting', ['Precision drawing', 'Blocks', 'Hatching']], ['Layers & Annotation', ['Layers', 'Dimensions', 'Text & tables']], ['Engineering Drawings', ['Floor plans', 'Sections', 'Mechanical parts']], ['3D Modelling', ['Solids', 'Surfaces', 'Rendering']], ['Plotting & Projects', ['Layouts', 'Plotting', 'Final project']]],
         roles: { bn: ['CAD ড্রাফটসম্যান', 'ডিজাইন অ্যাসিস্ট্যান্ট', 'ফ্রিল্যান্স CAD ডিজাইনার'], en: ['CAD Draftsman', 'Design Assistant', 'Freelance CAD Designer'] },
     },
@@ -1179,7 +1196,7 @@ function initCoursePage() {
                         ${u.perks.map(([ic, b, s], i) => `<div class="inc-item"><span class="ico ${['ico-red', 'ico-blue', 'ico-sky', 'ico-dark', 'ico-blue', 'ico-red'][i]}"><i class="fa-solid ${ic}"></i></span><div><b>${b}</b><small>${s}</small></div></div>`).join('')}
                     </div>
                     <p class="tools-title">${u.tools}</p>
-                    <div class="tools">${det.tools.map(x => `<span><i class="fa-solid fa-screwdriver-wrench"></i>${x}</span>`).join('')}</div>
+                    <div class="tools">${det.tools.map(toolChip).join('')}</div>
                 </section>
 
                 <section class="cp-block" id="batches">

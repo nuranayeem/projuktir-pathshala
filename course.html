@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কোর্স বিস্তারিত | প্রযুক্তির পাঠশালা ইনস্টিটিউট</title>
+    <meta name="description" content="প্রযুক্তির পাঠশালা ইনস্টিটিউটের সকল অনলাইন, অফলাইন ও ভিডিও কোর্স এক জায়গায়।">
+    <link rel="icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="course">
+
+<!-- ============ TOP TICKER ============ -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span><i class="fa-solid fa-fire"></i> শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়</span>
+        <span><i class="fa-solid fa-gift"></i> একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স</span>
+        <span><i class="fa-solid fa-rocket"></i> আজই পছন্দের কোর্সে ভর্তি হোন</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন</span>
+        <span><i class="fa-solid fa-fire"></i> শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়</span>
+        <span><i class="fa-solid fa-gift"></i> একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স</span>
+        <span><i class="fa-solid fa-rocket"></i> আজই পছন্দের কোর্সে ভর্তি হোন</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন</span>
+    </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা ইনস্টিটিউট লোগো">
+            <span class="brand-text">
+                <strong>প্রযুক্তির <em>পাঠশালা</em></strong>
+                <small>ইনস্টিটিউট</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li class="has-drop active">
+                    <a href="courses.html">সকল কোর্স <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="courses.html"><i class="fa-solid fa-layer-group"></i> সকল কোর্স</a></li>
+                        <li><a href="courses.html?type=live">আইটি লাইভ কোর্স</a></li>
+                        <li><a href="courses.html?type=video">ভিডিও কোর্স</a></li>
+                        <li><a href="courses.html?type=free">ফ্রি কোর্স</a></li>
+                        <li><a href="#">ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#offer">অফার</a></li>
+                <li class="has-drop">
+                    <a href="#">আপকামিং <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="#">আপকামিং ব্যাচ</a></li>
+                        <li><a href="index.html#seminar">আপকামিং সেমিনার</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#blog">ব্লগ</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="hotline">
+                <a href="tel:+8801700000000"><i class="fa-solid fa-phone"></i> ০১৭০০-০০০০০০</a>
+                <a href="tel:+8801800000000"><i class="fa-brands fa-whatsapp"></i> ০১৮০০-০০০০০০</a>
+            </div>
+            <div class="lang" id="lang" data-no-i18n>
+                <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / ভাষা">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="langLabel">বাংলা</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <ul class="lang-menu" role="menu">
+                    <li><button data-lang="bn" role="menuitem"><span class="lang-code bn">বাং</span> বাংলা</button></li>
+                    <li><button data-lang="en" role="menuitem"><span class="lang-code en">EN</span> English</button></li>
+                </ul>
+            </div>
+            <a href="#" class="icon-btn" aria-label="কার্ট"><i class="fa-solid fa-cart-shopping"></i><span class="badge">0</span></a>
+            <a href="#" class="btn btn-primary btn-sm">সাইন ইন</a>
+            <button class="burger" id="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+
+<main id="coursePage" data-no-i18n>
+    <div class="cp-loading"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+        <div>
+            <a href="index.html" class="brand brand-footer">
+                <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা লোগো">
+                <span class="brand-text"><strong>প্রযুক্তির <em>পাঠশালা</em></strong><small>ইনস্টিটিউট</small></span>
+            </a>
+            <p class="f-about">ফ্রিল্যান্সিং ও আইটি বিষয়ে অনলাইন ও অফলাইন প্রশিক্ষণের একটি নির্ভরযোগ্য দক্ষতা উন্নয়ন প্রতিষ্ঠান।</p>
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4>ঠিকানা</h4>
+            <ul class="f-list">
+                <li><i class="fa-solid fa-location-dot"></i> আপনার প্রতিষ্ঠানের ঠিকানা, ঢাকা</li>
+                <li><i class="fa-regular fa-clock"></i> অফিস সময়: সকাল ৯:৩০ – রাত ৯:৩০, প্রতিদিন</li>
+            </ul>
+        </div>
+        <div>
+            <h4>যোগাযোগ</h4>
+            <ul class="f-list">
+                <li><i class="fa-solid fa-phone"></i> ০১৭০০-০০০০০০</li>
+                <li><i class="fa-brands fa-whatsapp"></i> ০১৮০০-০০০০০০</li>
+                <li><i class="fa-regular fa-envelope"></i> info@projuktirpathshala.com</li>
+            </ul>
+        </div>
+        <div>
+            <h4>কুইক লিংক</h4>
+            <ul class="f-links">
+                <li><a href="index.html#seminar">ফ্রি সেমিনার</a></li>
+                <li><a href="courses.html">কোর্সসমূহ</a></li>
+                <li><a href="#">আমাদের সম্পর্কে</a></li>
+                <li><a href="#">সাকসেস স্টোরি</a></li>
+                <li><a href="#">আমাদের মেন্টর</a></li>
+                <li><a href="index.html#blog">ব্লগ</a></li>
+                <li><a href="#">সার্টিফিকেট যাচাই</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrap copy">© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট। সর্বস্বত্ব সংরক্ষিত।</div>
+</footer>
+
+<a href="#" class="wa-float" aria-label="WhatsApp"><span class="wa-tip">সাহায্য লাগবে?<br><b>প্রশ্ন করুন</b></span><i class="fa-brands fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

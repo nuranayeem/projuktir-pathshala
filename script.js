@@ -1,0 +1,1406 @@
+// Projuktir Pathshala Institute — Main Script
+
+/* =========================================================
+   ENGLISH TRANSLATIONS
+   Key = exact Bangla text on the page, value = English text.
+   To add a new line of text to the site, add it here too.
+   ========================================================= */
+const EN = {
+    // Ticker
+    'শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়': 'Winter Offer is live — 30% off on online courses',
+    'একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স': 'Enrol in one course and get 3 courses free',
+    'আজই পছন্দের কোর্সে ভর্তি হোন': 'Enrol in your favourite course today',
+    'প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন': 'Free seminars every week — register now',
+
+    // Brand + header
+    'প্রযুক্তির': 'Projuktir',
+    'পাঠশালা': 'Pathshala',
+    'ইনস্টিটিউট': 'INSTITUTE',
+    'সকল কোর্স': 'All Courses',
+    'আইটি লাইভ কোর্স': 'IT Live Courses',
+    'ভিডিও কোর্স': 'Video Courses',
+    'ফ্রি কোর্স': 'Free Courses',
+    'ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট': 'Industrial Attachment',
+    'অফার': 'Offers',
+    'আপকামিং': 'Upcoming',
+    'আপকামিং ব্যাচ': 'Upcoming Batches',
+    'আপকামিং সেমিনার': 'Upcoming Seminars',
+    'ব্লগ': 'Blog',
+    'যোগাযোগ': 'Contact',
+    '০১৭০০-০০০০০০': '01700-000000',
+    '০১৮০০-০০০০০০': '01800-000000',
+    'সাইন ইন': 'Sign In',
+
+    // Hero
+    'ফ্রিল্যান্সিং এন্ড আইটি ট্রেইনিং ইনস্টিটিউট': 'Freelancing & IT Training Institute',
+    'ক্যারিয়ার যাত্রা শুরু করুন': 'Start Your Career Journey',
+    'এখনই': 'Today',
+    'সাথে আছে': 'Backed by',
+    '৪০টির বেশি ফ্রিল্যান্সিং ও প্রফেশনাল কোর্স — লাইভ ক্লাস, হাতে-কলমে প্রজেক্ট আর ক্যারিয়ার গাইডলাইনসহ।': '40+ freelancing and professional courses — with live classes, hands-on projects and career guidance.',
+    'খুঁজুন': 'Search',
+    'শিক্ষার্থী': 'Students',
+    'ইন্সট্রাক্টর': 'Instructors',
+    'কোর্স': 'Courses',
+    '২৪/৭': '24/7',
+    'লাইফটাইম সাপোর্ট': 'Lifetime Support',
+
+    // Offer
+    'প্রযুক্তির পাঠশালা প্রেজেন্টস · ডিসেম্বর ২০২৬': 'PROJUKTIR PATHSHALA PRESENTS · DECEMBER 2026',
+    'উইন্টার': 'Winter',
+    'মেগা অফার!': 'Mega Offer!',
+    'পুরো ডিসেম্বরজুড়ে বিশেষ সুযোগ! পছন্দের কোর্সে ভর্তি হয়ে পান ফ্ল্যাট ছাড় আর ৩টি ফ্রি গিফট কোর্স।': 'A special chance all December! Enrol in your favourite course and get a flat discount plus 3 free gift courses.',
+    'সবার জন্য · সীমিত সময়': 'For everyone · Limited time',
+    'BUY 1 GET 3 + ফ্ল্যাট ৩০% ছাড়': 'BUY 1 GET 3 + Flat 30% Off',
+    'যেকোনো একটি অনলাইন কোর্সে ভর্তি হলেই ৩টি ফ্রি গিফট কোর্স': 'Get 3 free gift courses with any one online course',
+    'অনলাইন কোর্সে রেগুলার ফি-এর ওপর ফ্ল্যাট ৩০% ছাড়': 'Flat 30% off the regular fee for online courses',
+    'অফলাইন কোর্সে রেগুলার ফি-এর ওপর ফ্ল্যাট ১০% ছাড়': 'Flat 10% off the regular fee for offline courses',
+    'অফারটি চলবে পুরো ডিসেম্বরজুড়ে': 'Offer runs throughout December',
+    '৩টি ফ্রি গিফট কোর্স': '3 Free Gift Courses',
+    'ভর্তির সঙ্গে থাকছে উপহার': 'Gifts with Every Enrolment',
+    'মূল কোর্সের পাশাপাশি বাড়তি দক্ষতা অর্জনের সুযোগ': 'Build extra skills alongside your main course',
+    '— ইংরেজিতে সাবলীলভাবে কথা বলার দক্ষতা': '— speak English fluently and confidently',
+    '— অফিসের কাজ দ্রুত করার টুলস': '— tools to get office work done faster',
+    '— সিভি ও ইন্টারভিউ প্রস্তুতি': '— CV and interview preparation',
+    'ফ্ল্যাট ৩০% ছাড় পেতে চেকআউটে কুপন কোড ব্যবহার করুন': 'Use this coupon code at checkout for a flat 30% off',
+    'অফারের বিস্তারিত দেখুন': 'See Offer Details',
+
+    // Why us
+    'কেন প্রযুক্তির পাঠশালা': 'Why Projuktir Pathshala',
+    'শুধু কোর্স নয়, পুরো ক্যারিয়ার প্রস্তুতি': 'Not Just a Course — Complete Career Preparation',
+    'শেখার শুরু থেকে কাজ পাওয়া পর্যন্ত প্রতিটি ধাপে আমরা পাশে থাকি — ক্লাস, অনুশীলন, মেন্টর সাপোর্ট আর জব প্রস্তুতি একসাথে।': 'We stay with you at every step, from your first class to your first job — classes, practice, mentor support and job preparation together.',
+    'AI-ইন্টিগ্রেটেড কারিকুলাম': 'AI-Integrated Curriculum',
+    'প্রতিটি কোর্সে AI টুলস দিয়ে কাজ দ্রুত ও স্মার্টভাবে করার কৌশল শেখানো হয়।': 'Every course teaches you to work faster and smarter with AI tools.',
+    'অনলাইন ও অফলাইন ক্লাস': 'Online & Offline Classes',
+    'নিজের সুবিধামতো মাধ্যম বেছে নিন — দুই জায়গাতেই একই কারিকুলাম।': 'Choose what suits you — the same curriculum in both.',
+    'বাস্তব প্রজেক্ট ও পোর্টফোলিও': 'Real Projects & Portfolio',
+    'প্র্যাকটিক্যাল প্রজেক্টে শেখা প্রয়োগ করে নিজের কাজের নমুনা তৈরি করুন।': 'Apply what you learn in practical projects and build your own portfolio.',
+    'ক্লাস রেকর্ডিং': 'Class Recordings',
+    'কোনো ক্লাস মিস হলে রেকর্ডিং দেখে সহজেই শেখা চালিয়ে যান।': 'Missed a class? Catch up easily with the recording.',
+    'মেন্টর সাপোর্ট': 'Mentor Support',
+    'যেকোনো প্রশ্ন ও সমস্যায় অভিজ্ঞ মেন্টরদের সরাসরি সহযোগিতা।': 'Direct help from experienced mentors with any question or problem.',
+    'সার্টিফিকেট ও ইন্টার্নশিপ': 'Certificate & Internship',
+    'কোর্স শেষে ভেরিফাইড সার্টিফিকেট এবং যোগ্যদের জন্য ইন্টার্নশিপ।': 'A verified certificate on completion and internships for eligible learners.',
+    'জব প্লেসমেন্ট সাপোর্ট': 'Job Placement Support',
+    'সিভি রাইটিং, প্রোপোজাল ও ইন্টারভিউ প্রস্তুতির আলাদা ক্লাস।': 'Dedicated classes on CV writing, proposals and interview preparation.',
+    'ফ্রি সেমিনার ও লাইভ ক্লাস': 'Free Seminars & Live Classes',
+    'ভর্তির আগেই কোর্স সম্পর্কে জানুন, ট্রেন্ডিং বিষয়ে নিয়মিত শিখুন।': 'Learn about a course before enrolling and keep up with trending topics.',
+
+    // Categories
+    'আপনার পছন্দের ক্যাটাগরি বেছে নিন': 'Choose Your Favourite Category',
+    'দক্ষতা ও ক্যারিয়ার লক্ষ্য অনুযায়ী সাজানো সব কোর্স এক জায়গায়। আগ্রহের ক্যাটাগরি থেকে খুঁজে নিন আপনার কোর্স।': 'All courses in one place, organised by skill and career goal. Find your course in the category you like.',
+    '১৩ কোর্স': '13 Courses',
+    '১০ কোর্স': '10 Courses',
+    '৮ কোর্স': '8 Courses',
+    '৭ কোর্স': '7 Courses',
+    '৫ কোর্স': '5 Courses',
+    '৩ কোর্স': '3 Courses',
+    '২ কোর্স': '2 Courses',
+    '১ কোর্স': '1 Course',
+    'ওয়েব ডেভেলপমেন্ট': 'Web Development',
+    'কোর্স দেখুন': 'Explore courses',
+    'গ্রাফিক ডিজাইন ও মাল্টিমিডিয়া': 'Graphic Design & Multimedia',
+    'ডিজিটাল মার্কেটিং': 'Digital Marketing',
+    'প্রোগ্রামিং ও সফটওয়্যার': 'Programming & Software',
+    'ভিডিও এডিটিং ও অ্যানিমেশন': 'Video Editing & Animation',
+    'এআই ও অটোমেশন': 'AI & Automation',
+    'আইটি সাপোর্ট ও ডেটা ম্যানেজমেন্ট': 'IT Support & Data Management',
+    'সাইবার সিকিউরিটি ও নেটওয়ার্কিং': 'Cyber Security & Networking',
+    'ইংরেজি ও যোগাযোগ দক্ষতা': 'English & Communication Skills',
+    'অ্যাপ ডেভেলপমেন্ট': 'App Development',
+    'ইঞ্জিনিয়ারিং ও সিএডি ডিজাইন': 'Engineering & CAD Design',
+
+    // New courses
+    'NEWLY LAUNCHED | ৯টি নতুন কোর্স': 'NEWLY LAUNCHED | 9 NEW COURSES',
+    'প্রযুক্তির সঙ্গে তাল মিলিয়ে আপডেট রাখুন নিজের দক্ষতা!': 'Keep Your Skills Up to Date with Technology!',
+    'AI ও আধুনিক প্রযুক্তির নতুন সম্ভাবনার সঙ্গে পরিচিত হতে প্রযুক্তির পাঠশালা নিয়ে এসেছে ৯টি নতুন কোর্স।': 'Projuktir Pathshala brings 9 new courses to help you explore the new possibilities of AI and modern technology.',
+    '৩০টি ক্লাস · ৪ মাস': '30 Classes · 4 Months',
+    '৪২টি ক্লাস · ৪ মাস': '42 Classes · 4 Months',
+    'এনরোল করুন': 'Enroll Now',
+
+    // Who can join
+    'কারা ভর্তি হতে পারবেন': 'Who Can Join',
+    'আগে অভিজ্ঞতা না থাকলেও শুরু করা যায়': 'You Can Start Without Any Prior Experience',
+    'কম্পিউটার ও ইন্টারনেটের প্রাথমিক ধারণা থাকলেই যথেষ্ট। বাকিটা ধাপে ধাপে ক্লাসেই শেখানো হয়।': 'Basic computer and internet knowledge is enough. Everything else is taught step by step in class.',
+    'শিক্ষার্থী ও নতুন গ্র্যাজুয়েট': 'Students & New Graduates',
+    'চাকরিপ্রার্থী': 'Job Seekers',
+    'চাকরিজীবী': 'Working Professionals',
+    'ফ্রিল্যান্সিংয়ে আগ্রহী': 'Aspiring Freelancers',
+    'উদ্যোক্তা ও ব্যবসায়ী': 'Entrepreneurs & Business Owners',
+    'কনটেন্ট ক্রিয়েটর': 'Content Creators',
+    'শুরু করতে যা প্রয়োজন': 'What You Need to Start',
+    'কম্পিউটার ও ইন্টারনেট ব্যবহারের প্রাথমিক ধারণা': 'Basic knowledge of using a computer and the internet',
+    'সাধারণ ইংরেজি পড়া ও বোঝার সক্ষমতা': 'Ability to read and understand simple English',
+    'নিয়মিত ক্লাস ও অনুশীলনের আগ্রহ': 'Willingness to attend classes and practise regularly',
+    'নিজের কম্পিউটার না থাকলে ক্যাম্পাস ল্যাব ব্যবহারের সুবিধা': 'No computer? Use our campus lab',
+    'ফ্রি কাউন্সেলিং: ০১৭০০-০০০০০০': 'Free Counselling: 01700-000000',
+
+    // Seminar
+    'ফ্রি সেমিনার': 'Free Seminar',
+    'ভর্তির আগেই জানুন, বুঝুন, তারপর সিদ্ধান্ত নিন': 'Learn, Understand, Then Decide — Before You Enrol',
+    'কারিকুলাম, ক্লাসের পদ্ধতি ও ক্যারিয়ার সম্ভাবনা নিয়ে মেন্টরের সঙ্গে সরাসরি প্রশ্নোত্তর।': 'A live Q&A with mentors on the curriculum, teaching method and career prospects.',
+    'তারিখ': 'Date',
+    'সময়': 'Time',
+    'ভেন্যু': 'Venue',
+    'রেজিস্ট্রেশন': 'Registration',
+    'গ্রাফিক ডিজাইন': 'Graphic Design',
+    'শনিবার, ১২ই ডিসেম্বর': 'Saturday, 12 December',
+    'বিকাল ৪:০০ টা': '4:00 PM',
+    'অফলাইন': 'Offline',
+    'রেজিস্ট্রেশন করুন': 'Register Now',
+    'সোমবার, ১৪ই ডিসেম্বর': 'Monday, 14 December',
+    'রাত ৮:০০ টা': '8:00 PM',
+    'অনলাইন': 'Online',
+    'বৃহস্পতিবার, ১৭ই ডিসেম্বর': 'Thursday, 17 December',
+    'রাত ৭:৩০ টা': '7:30 PM',
+    'সকল সেমিনার দেখুন': 'View All Seminars',
+    'আজকের লাইভ সেমিনারে জয়েন করুন': "Join Today's Live Seminar",
+
+    // Mentors
+    'মেন্টর': 'Mentors',
+    'আপনার শেখার যাত্রায় পাশে থাকবেন অভিজ্ঞ মেন্টররা': 'Experienced Mentors by Your Side',
+    'ইন্ডাস্ট্রিতে কাজ করা মেন্টরদের কাছ থেকে সরাসরি শিখুন, প্রয়োজনে সহযোগিতা নিন।': 'Learn directly from mentors working in the industry, and get help whenever you need it.',
+    'র': 'R', 'ন': 'N', 'ত': 'T', 'স': 'S', 'ম': 'M',
+    'রাকিব হাসান': 'Rakib Hasan',
+    'MERN Stack ও WordPress বিশেষজ্ঞ': 'MERN Stack & WordPress expert',
+    'প্রোফাইল দেখুন': 'View Profile',
+    'নুসরাত জাহান': 'Nusrat Jahan',
+    'ব্র্যান্ডিং ও UI/UX ডিজাইন': 'Branding & UI/UX design',
+    'তানভীর আহমেদ': 'Tanvir Ahmed',
+    'SEO ও গুগল অ্যাডস': 'SEO & Google Ads',
+    'সাবরিনা ইসলাম': 'Sabrina Islam',
+    'Premiere Pro ও মোশন গ্রাফিক্স': 'Premiere Pro & motion graphics',
+    'মাহমুদুল করিম': 'Mahmudul Karim',
+    'Python ও AI এজেন্ট': 'Python & AI agents',
+    'সকল ইন্সট্রাক্টর দেখুন': 'View All Instructors',
+
+    // Success stories
+    'সাকসেস স্টোরি': 'Success Stories',
+    'ছোট শুরু থেকে বড় স্বপ্নের গল্প': 'From Small Beginnings to Big Dreams',
+    'সবার গল্প আলাদা, কিন্তু সবার মাঝে একটা জিনিস এক — দৃঢ়তা আর নিজের ওপর বিশ্বাস।': 'Every story is different, but they all share one thing — determination and self-belief.',
+    'ওয়েব ডেভেলপমেন্ট শিখে পড়াশোনার পাশাপাশি চাকরি': 'Landed a job while still studying, thanks to web development',
+    '৩ মাসেই প্রথম ডলার ইনকাম': 'First dollar income in just 3 months',
+    'গ্রাফিক ডিজাইনে মাসে লাখ টাকার আয়': 'Earning a lakh taka a month from graphic design',
+    'মাত্র ৮ ক্লাসেই প্রথম বিদেশি ক্লায়েন্ট': 'First international client after only 8 classes',
+    'গৃহিণী থেকে সফল ফ্রিল্যান্সার': 'From homemaker to successful freelancer',
+    'ডিজিটাল মার্কেটিং দিয়ে নিজের এজেন্সি': 'Started her own agency with digital marketing',
+    'আরও গল্প দেখুন': 'See More Stories',
+
+    // Career
+    'ক্যারিয়ারের সুযোগ': 'Career Opportunities',
+    'শেখা দক্ষতা কাজে লাগাতে পারবেন তিনভাবে': 'Three Ways to Use Your New Skills',
+    'নিজের দক্ষতা, কাজের নমুনা ও অভিজ্ঞতা অনুযায়ী পছন্দের পথটি বেছে নিন।': 'Choose the path that fits your skills, portfolio and experience.',
+    '০১': '01', '০২': '02', '০৩': '03',
+    'ঘরে বসে ফ্রিল্যান্সিং': 'Freelance from Home',
+    'Fiverr, Upwork ও Freelancer.com-এ প্রোফাইল, গিগ ও প্রোপোজাল তৈরি করে আন্তর্জাতিক ক্লায়েন্টের কাজ শুরু করুন।': 'Build your profile, gigs and proposals on Fiverr, Upwork and Freelancer.com and start working with international clients.',
+    'চাকরির প্রস্তুতি': 'Get Job-Ready',
+    'আইটি কোম্পানিতে চাহিদা বাড়ছে। সিভি রাইটিং, ইন্টারভিউ প্রস্তুতি ও জব প্লেসমেন্ট টিমের সহযোগিতা পাবেন।': 'Demand at IT companies is growing. Get help with CV writing, interview preparation and from our job placement team.',
+    'নিজের ব্যবসা': 'Start Your Own Business',
+    'নিজের এজেন্সি বা আইটি প্রতিষ্ঠান শুরু করুন, কিংবা চলমান ব্যবসার অনলাইন প্রচার নিজেই চালান।': 'Launch your own agency or IT company, or run online marketing for your existing business yourself.',
+
+    // Bonus courses
+    'অতিরিক্ত শেখার সুবিধা': 'Extra Learning Benefits',
+    'ভর্তির সঙ্গে আরও কোর্স সম্পূর্ণ বিনামূল্যে': 'More Courses Completely Free with Enrolment',
+    'মূল কোর্সের পাশাপাশি কমিউনিকেশন ও কম্পিউটার স্কিল উন্নত করার সুযোগ।': 'Improve your communication and computer skills alongside your main course.',
+    'ইংরেজিতে কথা বলা ও প্রফেশনাল কমিউনিকেশনে আত্মবিশ্বাস তৈরি করুন।': 'Build confidence in spoken English and professional communication.',
+    'সুবিধা জানুন': 'Learn More',
+    'Docs, Sheets, Drive আর AI টুলস দিয়ে দৈনন্দিন কাজ দ্রুত সারতে শিখুন।': 'Learn to finish everyday work faster with Docs, Sheets, Drive and AI tools.',
+    'সিভি, প্রোপোজাল ও ইন্টারভিউ প্রস্তুতির ক্লাসে ক্যারিয়ারের ভিত গড়ুন।': 'Build a strong career foundation with classes on CVs, proposals and interviews.',
+    'ভর্তির সময় আমাদের প্রতিনিধি ফ্রি কোর্সগুলোর বিস্তারিত জানিয়ে দেবেন।': 'Our representative will share full details of the free courses when you enrol.',
+
+    // About
+    'প্রযুক্তির পাঠশালা সম্পর্কে': 'About Projuktir Pathshala',
+    'নতুন দক্ষতায় নিজেকে গড়ুন': 'Build Yourself with New Skills',
+    'বর্তমান চাকরির বাজারে দক্ষতা ছাড়া টিকে থাকা কঠিন। শুরুটা হোক আজই।': "It's hard to compete in today's job market without skills. Start today.",
+    '৪০+ কোর্সে ভর্তির সুযোগ': 'Choose from 40+ Courses',
+    'পড়াশোনা শেষ, কিন্তু ক্যারিয়ারে এগোতে পারছেন না? শুরু করুন পছন্দের কোর্স দিয়ে।': 'Finished your studies but stuck in your career? Start with a course you love.',
+    'চলে আসুন আমাদের ক্যাম্পাসে': 'Visit Our Campus',
+    'আধুনিক ক্লাসরুম আর ইন্টারেক্টিভ প্যানেল — শেখার গতি হবে আরও দ্রুত।': 'Modern classrooms and interactive panels — learn even faster.',
+    'চলমান অফার দেখুন': 'See Current Offers',
+
+    // Live class
+    'ফ্রি লাইভ ক্লাস': 'Free Live Class',
+    'প্রিয় মেন্টরদের লাইভ ক্লাস': 'Live Classes with Our Mentors',
+    'SEO, AI টুলস, ওয়েব ডিজাইন ও আধুনিক মার্কেটিংয়ের নতুন বিষয় নিয়ে নিয়মিত ফ্রি ক্লাস।': 'Regular free classes on SEO, AI tools, web design and modern marketing.',
+    'ডেইলি ফ্রি ক্লাস': 'Daily Free Classes',
+    'ফ্রি বেসিক কোর্স': 'Free Basic Courses',
+    'ফ্রি কনসালটেন্সি': 'Free Consultancy',
+    'লাইভ ক্লাসে রেজিস্ট্রেশন': 'Register for Live Class',
+
+    // FAQ
+    'সাধারণ জিজ্ঞাসা': 'FAQ',
+    'ভর্তির আগে যা জানতে চান': 'What You Want to Know Before Enrolling',
+    'কোর্স, ক্লাস, ফি ও সাপোর্ট সম্পর্কে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর উত্তর।': 'Answers to the most common questions about courses, classes, fees and support.',
+    'কোর্সগুলো অনলাইন না অফলাইন?': 'Are the courses online or offline?',
+    'দুই মাধ্যমেই কোর্স চলে। অনলাইনে লাইভ ক্লাস হয়, আর অফলাইনে আমাদের ক্যাম্পাসে। দুই জায়গাতেই কারিকুলাম ও সাপোর্ট একই।': 'Both. Online courses run as live classes, and offline courses run at our campus. The curriculum and support are the same.',
+    'আগে কোনো অভিজ্ঞতা না থাকলে চলবে?': 'Can I join without any prior experience?',
+    'হ্যাঁ। কম্পিউটার ও ইন্টারনেটের প্রাথমিক ধারণা থাকলেই যথেষ্ট। একদম শুরু থেকে ধাপে ধাপে শেখানো হয়।': 'Yes. Basic computer and internet knowledge is enough. We teach everything step by step from the very beginning.',
+    'ক্লাস মিস হলে কী হবে?': 'What if I miss a class?',
+    'প্রতিটি ক্লাসের রেকর্ডিং দেওয়া হয়। এছাড়া সাপোর্ট সেশনে মেন্টরের কাছ থেকে মিস হওয়া বিষয় বুঝে নিতে পারবেন।': 'Every class is recorded. You can also go over anything you missed with a mentor in a support session.',
+    'সার্টিফিকেট পাওয়া যাবে?': 'Will I get a certificate?',
+    'কোর্সের শর্ত পূরণ করলে অনলাইনে যাচাইযোগ্য সার্টিফিকেট দেওয়া হয়।': 'Yes. When you meet the course requirements you receive a certificate that can be verified online.',
+    'কোর্স শেষে চাকরি বা কাজ পেতে সহযোগিতা পাব?': 'Will I get help finding a job or work after the course?',
+    'হ্যাঁ। সিভি রাইটিং, মার্কেটপ্লেস প্রোফাইল ও ইন্টারভিউ প্রস্তুতিতে আমাদের জব প্লেসমেন্ট টিম সহযোগিতা করে।': 'Yes. Our job placement team helps with CV writing, marketplace profiles and interview preparation.',
+    'কিস্তিতে ফি দেওয়ার সুযোগ আছে?': 'Can I pay the fee in instalments?',
+    'বেশিরভাগ কোর্সে কিস্তিতে ফি পরিশোধের সুযোগ আছে। বিস্তারিত জানতে আমাদের হটলাইনে কল করুন।': 'Most courses can be paid in instalments. Call our hotline for details.',
+    'কীভাবে ভর্তি হব বা পরামর্শ নেব?': 'How do I enrol or get advice?',
+    'ওয়েবসাইট থেকে সরাসরি ভর্তি হতে পারেন, অথবা হটলাইনে কল করে বা ক্যাম্পাসে এসে ফ্রি কাউন্সেলিং নিতে পারেন।': 'Enrol directly on the website, or get free counselling by calling our hotline or visiting the campus.',
+
+    // CTA
+    'শুরু হোক আজ থেকেই': 'Start Today',
+    'আপনার দক্ষতা তৈরির যাত্রা শুরু করুন': 'Begin Your Skill-Building Journey',
+    'পছন্দের কোর্সটি বেছে নিন, ফ্রি সেমিনারে অংশ নিন, কিংবা কাউন্সেলরের সঙ্গে কথা বলে সিদ্ধান্ত নিন।': 'Pick your course, join a free seminar, or talk to a counsellor before you decide.',
+    'সকল কোর্স দেখুন': 'View All Courses',
+
+    // Blog
+    'সর্বশেষ লেখা': 'Latest Posts',
+    '০৩ ডিসেম্বর ২০২৬': '03 December 2026',
+    'AI প্রযুক্তির ভবিষ্যৎ: নতুন ট্রেন্ড ও সম্ভাবনা': 'The Future of AI: New Trends and Opportunities',
+    'কীভাবে AI আমাদের কাজ, শেখা আর যোগাযোগের ধরন বদলে দিচ্ছে, আর সামনে কী অপেক্ষা করছে।': 'How AI is changing the way we work, learn and communicate — and what lies ahead.',
+    '২৮ নভেম্বর ২০২৬': '28 November 2026',
+    'বাংলাদেশে রিমোট জব ও ফ্রিল্যান্সিং: শুরু করবেন যেভাবে': 'Remote Jobs and Freelancing in Bangladesh: How to Start',
+    'ঘরে বসে দেশি-বিদেশি প্রতিষ্ঠানে কাজ পাওয়ার ধাপগুলো সহজ ভাষায়।': 'Simple steps to working from home for local and international companies.',
+    '২০ নভেম্বর ২০২৬': '20 November 2026',
+    'SEO-তে ব্যাকলিংক অডিট কেন জরুরি?': 'Why Does a Backlink Audit Matter for SEO?',
+    'ক্ষতিকর ব্যাকলিংক চেনার উপায় এবং ওয়েবসাইটের র‍্যাংকিং ঠিক রাখার কৌশল।': 'How to spot harmful backlinks and protect your website ranking.',
+
+    // Footer
+    'ফ্রিল্যান্সিং ও আইটি বিষয়ে অনলাইন ও অফলাইন প্রশিক্ষণের একটি নির্ভরযোগ্য দক্ষতা উন্নয়ন প্রতিষ্ঠান।': 'A trusted skill development institute offering online and offline training in freelancing and IT.',
+    'ঠিকানা': 'Address',
+    'আপনার প্রতিষ্ঠানের ঠিকানা, ঢাকা': 'Your institute address, Dhaka',
+    'অফিস সময়: সকাল ৯:৩০ – রাত ৯:৩০, প্রতিদিন': 'Office Hours: 9:30 AM – 9:30 PM, Every day',
+    'কুইক লিংক': 'Quick Links',
+    'কোর্সসমূহ': 'Courses',
+    'আমাদের সম্পর্কে': 'About Us',
+    'আমাদের মেন্টর': 'Our Mentors',
+    'সার্টিফিকেট যাচাই': 'Verify Certificate',
+    '© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট। সর্বস্বত্ব সংরক্ষিত।': '© 2026 Projuktir Pathshala Institute. All rights reserved.',
+
+    // Floating / misc
+    'সাহায্য লাগবে?': 'Need help?',
+    'প্রশ্ন করুন': 'Ask us',
+    'কুপন কোড কপি হয়েছে!': 'Coupon code copied!',
+
+    // ---- All Courses page ----
+    'হোম': 'Home',
+    'আপনার স্বপ্নের ক্যারিয়ার শুরু হোক': 'Start Your Dream Career with',
+    'সঠিক কোর্সে': 'the Right Course',
+    'লাইভ, অফলাইন, ভিডিও আর ফ্রি — সব ধরনের কোর্স এক জায়গায়। ফিল্টার করে মুহূর্তেই খুঁজে নিন আপনার জন্য পারফেক্ট কোর্সটি।': 'Live, offline, video and free — every kind of course in one place. Filter and find your perfect course in seconds.',
+    'কোর্সের নাম লিখুন... যেমন: SEO, Python': 'Type a course name... e.g. SEO, Python',
+    'লাইভ ক্লাস': 'Live Classes',
+    'ভেরিফাইড সার্টিফিকেট': 'Verified Certificate',
+    'কিস্তিতে পেমেন্ট': 'Pay in Instalments',
+    '4.9 · ১৩,৬৬৯+': '4.9 · 13,669+',
+    '4.8 · ৯,৫৫৩+': '4.8 · 9,553+',
+    '4.9 · ৭,৪৭৩+': '4.9 · 7,473+',
+    '২৫,০০০+': '25,000+',
+    '৪০+': '40+',
+    'ফিল্টার': 'Filters',
+    'রিসেট': 'Reset',
+    'কোর্সের ধরন': 'Course Type',
+    'মূল্য': 'Price',
+    'সব': 'All',
+    'পেইড': 'Paid',
+    'ফ্রি': 'Free',
+    'রেটিং': 'Rating',
+    'সব রেটিং': 'All ratings',
+    '4.8 বা তার বেশি': '4.8 & above',
+    '4.5 বা তার বেশি': '4.5 & above',
+    'ক্যাটাগরি': 'Category',
+    'কোর্স বাছাইয়ে সাহায্য লাগবে?': 'Need help choosing a course?',
+    'ফিল্টার বন্ধ করুন': 'Close filters',
+    'ভিউ': 'View',
+    'গ্রিড ভিউ': 'Grid view',
+    'লিস্ট ভিউ': 'List view',
+    'কোনো কোর্স পাওয়া যায়নি': 'No courses found',
+    'অন্য কিছু লিখে খুঁজুন অথবা ফিল্টার রিসেট করুন।': 'Try a different search or reset the filters.',
+    'সব কোর্স দেখুন': 'Show all courses',
+    'আরও কোর্স দেখুন': 'Load more courses',
+    'কোন কোর্স বেছে নেবেন বুঝতে পারছেন না?': "Not sure which course to choose?",
+    'আমাদের অভিজ্ঞ কাউন্সেলরের সঙ্গে ফ্রি কথা বলুন — আপনার আগ্রহ আর লক্ষ্য অনুযায়ী সঠিক কোর্স বেছে দিতে সাহায্য করবেন।': 'Talk to our experienced counsellors for free — they will help you pick the right course for your interests and goals.',
+    'ফ্রি কাউন্সেলিং': 'Free Counselling',
+    'ফ্রি সেমিনারে যোগ দিন': 'Join a Free Seminar',
+
+    // Attributes
+    'প্রযুক্তির পাঠশালা ইনস্টিটিউট লোগো': 'Projuktir Pathshala Institute logo',
+    'প্রযুক্তির পাঠশালা লোগো': 'Projuktir Pathshala logo',
+    'কার্ট': 'Cart',
+    'মেনু': 'Menu',
+    'উপরে যান': 'Back to top',
+    'কোর্স খুঁজুন... যেমন: ওয়েব ডেভেলপমেন্ট': 'Search courses... e.g. Web Development',
+};
+
+const TYPED_WORDS = {
+    bn: ['দেশ সেরা মেন্টর', 'হাতে-কলমে প্রজেক্ট', 'লাইফটাইম সাপোর্ট', 'ক্যারিয়ার গাইডলাইন'],
+    en: ['Top Mentors', 'Hands-on Projects', 'Lifetime Support', 'Career Guidance'],
+};
+const TITLES = {
+    home: {
+        bn: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট | ফ্রিল্যান্সিং ও আইটি ট্রেইনিং',
+        en: 'Projuktir Pathshala Institute | Freelancing & IT Training',
+    },
+    courses: {
+        bn: 'সকল কোর্স | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'All Courses | Projuktir Pathshala Institute',
+    },
+};
+
+/* =========================================================
+   COURSE DATA (used by the All Courses page)
+   Images: Unsplash (free to use under the Unsplash License)
+   ========================================================= */
+const IMG = id => `https://images.unsplash.com/${id}?w=800&q=72&auto=format&fit=crop`;
+
+const CATEGORIES = [
+    { id: 'web',       icon: 'fa-code',              bn: 'ওয়েব ডেভেলপমেন্ট',            en: 'Web Development' },
+    { id: 'design',    icon: 'fa-pen-nib',           bn: 'গ্রাফিক ডিজাইন',              en: 'Graphic Design' },
+    { id: 'marketing', icon: 'fa-bullhorn',          bn: 'ডিজিটাল মার্কেটিং',            en: 'Digital Marketing' },
+    { id: 'program',   icon: 'fa-terminal',          bn: 'প্রোগ্রামিং',                  en: 'Programming' },
+    { id: 'video',     icon: 'fa-film',              bn: 'ভিডিও এডিটিং',                en: 'Video Editing' },
+    { id: 'ai',        icon: 'fa-microchip',         bn: 'এআই ও অটোমেশন',              en: 'AI & Automation' },
+    { id: 'it',        icon: 'fa-database',          bn: 'আইটি সাপোর্ট ও ডেটা',          en: 'IT Support & Data' },
+    { id: 'cyber',     icon: 'fa-shield-halved',     bn: 'সাইবার সিকিউরিটি',            en: 'Cyber Security' },
+    { id: 'english',   icon: 'fa-comments',          bn: 'ইংরেজি ও যোগাযোগ',            en: 'English & Communication' },
+    { id: 'app',       icon: 'fa-mobile-screen',     bn: 'অ্যাপ ডেভেলপমেন্ট',           en: 'App Development' },
+    { id: 'cad',       icon: 'fa-compass-drafting',  bn: 'ইঞ্জিনিয়ারিং ও সিএডি',         en: 'Engineering & CAD' },
+];
+
+const TYPES = [
+    { id: 'live',    icon: 'fa-tower-broadcast', color: '#e3242b', bn: 'অনলাইন লাইভ',  en: 'Online Live' },
+    { id: 'offline', icon: 'fa-school',          color: '#0f5fb4', bn: 'অফলাইন',       en: 'Offline' },
+    { id: 'video',   icon: 'fa-circle-play',     color: '#0b1424', bn: 'ভিডিও কোর্স',   en: 'Video Course' },
+    { id: 'free',    icon: 'fa-gift',            color: '#16a34a', bn: 'ফ্রি কোর্স',     en: 'Free Course' },
+];
+
+// flag: 'best' = bestseller, 'new' = new course
+const COURSES = [
+    { id: 1,  cat: 'marketing', type: 'live',    flag: 'best', img: 'photo-1460925895917-afdab827c52f', title: 'AI Integrated Complete Digital Marketing (SMM, SEO & Email)', mentor: { bn: 'তানভীর আহমেদ', en: 'Tanvir Ahmed' }, rating: 4.9, reviews: 233, students: 13669, classes: 48, months: 6, price: 4990, old: 5500, added: 20 },
+    { id: 2,  cat: 'design',    type: 'live',    flag: 'best', img: 'photo-1626785774573-4b799315345d', title: 'AI Integrated Graphic Design Masterclass', mentor: { bn: 'নুসরাত জাহান', en: 'Nusrat Jahan' }, rating: 4.8, reviews: 115, students: 9553, classes: 45, months: 6, price: 4990, old: 5500, added: 19 },
+    { id: 3,  cat: 'web',       type: 'live',    flag: 'best', img: 'photo-1467232004584-a241de8bcf5d', title: 'Full Stack Web Development with MERN Stack', mentor: { bn: 'রাকিব হাসান', en: 'Rakib Hasan' }, rating: 4.9, reviews: 98, students: 7473, classes: 60, months: 7, price: 5990, old: 7000, added: 18 },
+    { id: 4,  cat: 'marketing', type: 'live',    img: 'photo-1560472354-b33ff0c44a43', title: 'Advanced SEO & Google Ranking Strategy', mentor: { bn: 'তানভীর আহমেদ', en: 'Tanvir Ahmed' }, rating: 4.8, reviews: 57, students: 5287, classes: 36, months: 4, price: 3990, old: 4500, added: 15 },
+    { id: 5,  cat: 'cyber',     type: 'live',    img: 'photo-1519575706483-221027bfbb31', title: 'Ethical Hacking & Cyber Security Certification', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.7, reviews: 53, students: 5153, classes: 40, months: 5, price: 4990, old: 5500, added: 14 },
+    { id: 6,  cat: 'english',   type: 'live',    img: 'photo-1509062522246-3755977927d7', title: 'Spoken English: Speaking, Listening & Writing', mentor: { bn: 'সাবরিনা ইসলাম', en: 'Sabrina Islam' }, rating: 4.8, reviews: 21, students: 2947, classes: 30, months: 3, price: 2490, old: 2500, added: 10 },
+    { id: 7,  cat: 'marketing', type: 'free',    img: 'photo-1519389950473-47ba0277781c', title: 'Fundamentals of Digital Marketing', mentor: { bn: 'তানভীর আহমেদ', en: 'Tanvir Ahmed' }, rating: 4.7, reviews: 17, students: 2496, classes: 12, months: 1, price: 0, old: 0, added: 9 },
+    { id: 8,  cat: 'video',     type: 'live',    flag: 'best', img: 'photo-1574717024653-61fd2cf4d44d', title: 'Professional Video Editing for All Platforms', mentor: { bn: 'সাবরিনা ইসলাম', en: 'Sabrina Islam' }, rating: 4.9, reviews: 160, students: 1808, classes: 36, months: 4, price: 3990, old: 4500, added: 13 },
+    { id: 9,  cat: 'program',   type: 'live',    img: 'photo-1542831371-29b0f74f9713', title: 'Python Programming with Django Web Project', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.8, reviews: 34, students: 1660, classes: 42, months: 5, price: 4990, old: 5500, added: 12 },
+    { id: 10, cat: 'it',        type: 'offline', img: 'photo-1529078155058-5d716f45d604', title: 'Complete Data Entry, Excel & Research', mentor: { bn: 'রাকিব হাসান', en: 'Rakib Hasan' }, rating: 4.6, reviews: 42, students: 1617, classes: 30, months: 3, price: 2990, old: 3500, added: 8 },
+    { id: 11, cat: 'ai',        type: 'live',    flag: 'new', img: 'photo-1697577418970-95d99b5a55cf', title: 'AI Automation & Build AI Agents', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.9, reviews: 12, students: 640, classes: 30, months: 4, price: 5490, old: 6500, added: 30 },
+    { id: 12, cat: 'app',       type: 'live',    img: 'photo-1512941937669-90a1b58e7e9c', title: 'Flutter Mobile App Development', mentor: { bn: 'রাকিব হাসান', en: 'Rakib Hasan' }, rating: 4.7, reviews: 26, students: 1120, classes: 40, months: 5, price: 5490, old: 6000, added: 11 },
+    { id: 13, cat: 'design',    type: 'offline', img: 'photo-1587440871875-191322ee64b0', title: 'UI/UX Design with Figma', mentor: { bn: 'নুসরাত জাহান', en: 'Nusrat Jahan' }, rating: 4.8, reviews: 38, students: 1385, classes: 32, months: 4, price: 4490, old: 5000, added: 16 },
+    { id: 14, cat: 'it',        type: 'video',   img: 'photo-1558494949-ef010cbdcc31', title: 'Cloud Computing & DevOps Essentials', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.6, reviews: 19, students: 870, classes: 28, months: 3, price: 1990, old: 2990, added: 17 },
+    { id: 15, cat: 'ai',        type: 'offline', flag: 'new', img: 'photo-1553406830-ef2513450d76', title: 'Arduino-Based Robotics & Automation', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.8, reviews: 9, students: 410, classes: 30, months: 4, price: 5990, old: 6500, added: 29 },
+    { id: 16, cat: 'program',   type: 'live',    flag: 'new', img: 'photo-1536148935331-408321065b18', title: 'Programming for Kids (Scratch & Python)', mentor: { bn: 'রাকিব হাসান', en: 'Rakib Hasan' }, rating: 4.9, reviews: 14, students: 520, classes: 30, months: 4, price: 3490, old: 4000, added: 28 },
+    { id: 17, cat: 'cad',       type: 'offline', img: 'photo-1581092160562-40aa08e78837', title: 'AutoCAD 2D & 3D for Engineers', mentor: { bn: 'তানভীর আহমেদ', en: 'Tanvir Ahmed' }, rating: 4.7, reviews: 22, students: 760, classes: 32, months: 3, price: 4490, old: 5000, added: 7 },
+    { id: 18, cat: 'marketing', type: 'video',   img: 'photo-1724862936518-ae7fcfc052c1', title: 'Social Media Marketing & Meta Ads', mentor: { bn: 'তানভীর আহমেদ', en: 'Tanvir Ahmed' }, rating: 4.7, reviews: 44, students: 2210, classes: 24, months: 2, price: 1490, old: 2490, added: 6 },
+    { id: 19, cat: 'web',       type: 'video',   img: 'photo-1499951360447-b19be8fe80f5', title: 'WordPress Website Design without Coding', mentor: { bn: 'রাকিব হাসান', en: 'Rakib Hasan' }, rating: 4.8, reviews: 66, students: 3120, classes: 26, months: 2, price: 1490, old: 2490, added: 5 },
+    { id: 20, cat: 'ai',        type: 'free',    img: 'photo-1674027444485-cec3da58eef4', title: 'ChatGPT & AI Tools for Productivity', mentor: { bn: 'মাহমুদুল করিম', en: 'Mahmudul Karim' }, rating: 4.8, reviews: 31, students: 4380, classes: 10, months: 1, price: 0, old: 0, added: 27 },
+];
+
+const UI = {
+    bn: {
+        all: 'সব কোর্স', found: n => `<b>${n}</b>টি কোর্স পাওয়া গেছে`,
+        classes: 'ক্লাস', months: 'মাস', students: 'শিক্ষার্থী', reviews: 'রিভিউ',
+        details: 'বিস্তারিত', free: 'ফ্রি', best: 'বেস্টসেলার', new: 'নতুন', off: 'ছাড়',
+        clearAll: 'সব মুছুন', search: 'খোঁজ', paid: 'পেইড', ratingUp: r => `${r}+ রেটিং`,
+        wishAdd: 'উইশলিস্টে যোগ হয়েছে ❤', wishRemove: 'উইশলিস্ট থেকে সরানো হয়েছে',
+        sort: { popular: 'জনপ্রিয়', rating: 'সর্বোচ্চ রেটিং', newest: 'নতুন যোগ হয়েছে', low: 'দাম: কম থেকে বেশি', high: 'দাম: বেশি থেকে কম' },
+    },
+    en: {
+        all: 'All Courses', found: n => `<b>${n}</b> courses found`,
+        classes: 'Classes', months: 'Months', students: 'Students', reviews: 'reviews',
+        details: 'Details', free: 'FREE', best: 'Bestseller', new: 'New', off: 'OFF',
+        clearAll: 'Clear all', search: 'Search', paid: 'Paid', ratingUp: r => `${r}+ rating`,
+        wishAdd: 'Added to wishlist ❤', wishRemove: 'Removed from wishlist',
+        sort: { popular: 'Most Popular', rating: 'Highest Rated', newest: 'Newest', low: 'Price: Low to High', high: 'Price: High to Low' },
+    },
+};
+
+let currentLang = localStorage.getItem('pp-lang') || 'bn';
+
+/* Format a number with Bangla or English digits */
+const fmtNum = n => {
+    const s = n.toLocaleString('en-IN');
+    return currentLang === 'bn' ? s.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : s;
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    /* ---------- Sticky header shadow + back-to-top ---------- */
+    const header = document.getElementById('siteHeader');
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+        header.classList.toggle('scrolled', window.scrollY > 10);
+        toTop.classList.toggle('show', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ---------- Mobile menu ---------- */
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('mainNav');
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        nav.classList.toggle('open');
+    });
+    nav.querySelectorAll('.has-drop > a').forEach(a => {
+        a.addEventListener('click', e => {
+            if (window.innerWidth <= 1024) {
+                e.preventDefault();
+                a.parentElement.classList.toggle('open');
+            }
+        });
+    });
+    nav.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(a => {
+        a.addEventListener('click', () => {
+            burger.classList.remove('active');
+            nav.classList.remove('open');
+        });
+    });
+
+    /* ---------- Language switcher ---------- */
+    // Remember the original Bangla text of every text node and attribute once.
+    const textNodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => (n.parentElement.closest('script, [data-no-i18n], #typed, [data-count]') || !n.nodeValue.trim())
+            ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    let node;
+    while ((node = walker.nextNode())) textNodes.push({ node, bn: node.nodeValue });
+
+    const attrNodes = [];
+    document.querySelectorAll('[placeholder], [alt], [aria-label]').forEach(el => {
+        if (el.closest('[data-no-i18n]')) return;
+        ['placeholder', 'alt', 'aria-label'].forEach(attr => {
+            if (el.hasAttribute(attr)) attrNodes.push({ el, attr, bn: el.getAttribute(attr) });
+        });
+    });
+
+    const translate = (bnText, lang) => {
+        if (lang === 'bn') return bnText;
+        const key = bnText.replace(/\s+/g, ' ').trim();
+        if (!EN[key]) return bnText;
+        const lead = bnText.match(/^\s*/)[0];
+        const trail = bnText.match(/\s*$/)[0];
+        return lead + EN[key] + trail;
+    };
+
+    const langWrap = document.getElementById('lang');
+    const langBtn = document.getElementById('langBtn');
+    const langLabel = document.getElementById('langLabel');
+
+    function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('pp-lang', lang);
+        document.documentElement.lang = lang;
+        document.title = (TITLES[document.body.dataset.page] || TITLES.home)[lang];
+        textNodes.forEach(t => { t.node.nodeValue = translate(t.bn, lang); });
+        attrNodes.forEach(a => a.el.setAttribute(a.attr, translate(a.bn, lang)));
+        langLabel.textContent = lang === 'bn' ? 'বাংলা' : 'English';
+        langWrap.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        // Re-render finished counters in the right digits
+        document.querySelectorAll('[data-count].done').forEach(el => {
+            el.textContent = fmtNum(+el.dataset.count) + (el.dataset.suffix || '');
+        });
+        // Text length changes, so resize the open FAQ answer
+        document.querySelectorAll('.faq-item.open .faq-a').forEach(a => { a.style.maxHeight = a.scrollHeight + 'px'; });
+        restartTyping();
+        document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+    }
+
+    langBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = langWrap.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', open);
+    });
+    langWrap.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            applyLang(btn.dataset.lang);
+            langWrap.classList.remove('open');
+            langBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+    document.addEventListener('click', e => {
+        if (!langWrap.contains(e.target)) langWrap.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') langWrap.classList.remove('open');
+    });
+
+    /* ---------- Typing effect in hero ---------- */
+    const typedEl = document.getElementById('typed');
+    let typeTimer, w = 0, c = 0, deleting = false;
+    function type() {
+        const word = Array.from(TYPED_WORDS[currentLang][w]); // keeps Bangla characters intact
+        typedEl.textContent = word.slice(0, c).join('');
+        if (!deleting && c < word.length) { c++; typeTimer = setTimeout(type, 110); }
+        else if (!deleting) { deleting = true; typeTimer = setTimeout(type, 1600); }
+        else if (c > 0) { c--; typeTimer = setTimeout(type, 55); }
+        else { deleting = false; w = (w + 1) % TYPED_WORDS[currentLang].length; typeTimer = setTimeout(type, 300); }
+    }
+    function restartTyping() {
+        if (!typedEl) return;
+        clearTimeout(typeTimer);
+        w = 0; c = 0; deleting = false;
+        type();
+    }
+
+    /* ---------- Counter animation ---------- */
+    const countObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = +el.dataset.count;
+            const suffix = el.dataset.suffix || '';
+            const start = performance.now();
+            const dur = 1800;
+            (function tick(now) {
+                const p = Math.min((now - start) / dur, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmtNum(Math.floor(target * eased)) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+                else el.classList.add('done');
+            })(start);
+            countObs.unobserve(el);
+        });
+    }, { threshold: .5 });
+    document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+    /* ---------- Scroll reveal ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = (i % 4) * 80 + 'ms';
+        revealObs.observe(el);
+    });
+
+    /* ---------- FAQ accordion ---------- */
+    const items = document.querySelectorAll('.faq-item');
+    const setHeight = item => {
+        const a = item.querySelector('.faq-a');
+        a.style.maxHeight = item.classList.contains('open') ? a.scrollHeight + 'px' : '0';
+    };
+    items.forEach(item => {
+        setHeight(item);
+        item.querySelector('.faq-q').addEventListener('click', () => {
+            const wasOpen = item.classList.contains('open');
+            items.forEach(i => { i.classList.remove('open'); setHeight(i); });
+            if (!wasOpen) { item.classList.add('open'); setHeight(item); }
+        });
+    });
+
+    /* ---------- Copy coupon ---------- */
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    window.showToast = msg => {
+        if (msg) toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    };
+    const couponBtn = document.getElementById('couponBtn');
+    if (couponBtn) couponBtn.addEventListener('click', e => {
+        navigator.clipboard?.writeText(e.currentTarget.dataset.code).catch(() => {});
+        showToast(currentLang === 'en' ? EN['কুপন কোড কপি হয়েছে!'] : 'কুপন কোড কপি হয়েছে!');
+    });
+
+    /* ---------- All Courses page ---------- */
+    if (document.getElementById('courseGrid')) initCoursesPage();
+    if (document.getElementById('coursePage')) initCoursePage();
+
+    /* ---------- Start in the saved language ---------- */
+    applyLang(currentLang);
+});
+
+
+/* =========================================================
+   ALL COURSES PAGE — filters, search, sort, grid/list
+   ========================================================= */
+function initCoursesPage() {
+    const $ = id => document.getElementById(id);
+    const grid = $('courseGrid');
+    const PAGE = 9;
+
+    const params = new URLSearchParams(location.search);
+    const state = {
+        q: params.get('q') || '',
+        cats: new Set(params.get('cat') ? [params.get('cat')] : []),
+        types: new Set(),
+        price: 'all',
+        rating: 0,
+        sort: 'popular',
+        view: localStorage.getItem('pp-view') || 'grid',
+        shown: PAGE,
+    };
+    // ?type=free from the menu means "price: free"; other types become a type filter
+    const typeParam = params.get('type');
+    if (typeParam === 'free') state.price = 'free';
+    else if (typeParam) state.types.add(typeParam);
+
+    const wish = new Set(JSON.parse(localStorage.getItem('pp-wish') || '[]'));
+    const t = () => UI[currentLang];
+    const L = o => o[currentLang];
+    const catOf = id => CATEGORIES.find(c => c.id === id);
+    const typeOf = id => TYPES.find(x => x.id === id);
+    const money = n => '৳' + fmtNum(n);
+    const stars = r => {
+        let s = '';
+        for (let i = 1; i <= 5; i++) {
+            s += r >= i ? '<i class="fa-solid fa-star"></i>'
+               : r >= i - .5 ? '<i class="fa-solid fa-star-half-stroke"></i>'
+               : '<i class="fa-regular fa-star"></i>';
+        }
+        return s;
+    };
+    const isFree = c => c.price === 0;
+
+    $('courseSearch').value = state.q;
+
+    /* ----- Filtering & sorting ----- */
+    function filtered() {
+        const q = state.q.trim().toLowerCase();
+        let list = COURSES.filter(c => {
+            if (state.cats.size && !state.cats.has(c.cat)) return false;
+            if (state.types.size && !state.types.has(c.type)) return false;
+            if (state.price === 'free' && !isFree(c)) return false;
+            if (state.price === 'paid' && isFree(c)) return false;
+            if (c.rating < state.rating) return false;
+            if (q) {
+                const cat = catOf(c.cat);
+                const hay = [c.title, cat.bn, cat.en, c.mentor.bn, c.mentor.en, typeOf(c.type).bn, typeOf(c.type).en].join(' ').toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+        const by = {
+            popular: (a, b) => b.students - a.students,
+            rating:  (a, b) => b.rating - a.rating || b.reviews - a.reviews,
+            newest:  (a, b) => b.added - a.added,
+            low:     (a, b) => a.price - b.price,
+            high:    (a, b) => b.price - a.price,
+        };
+        return list.sort(by[state.sort]);
+    }
+
+    const card = courseCard;
+
+    /* ----- Sidebar + pills (rebuilt on language change) ----- */
+    function buildControls() {
+        // counts per category / type
+        const countCat = id => COURSES.filter(c => c.cat === id).length;
+        const countType = id => COURSES.filter(c => c.type === id).length;
+
+        $('catPills').innerHTML =
+            `<button class="cat-pill ${state.cats.size === 0 ? 'active' : ''}" data-cat="" title="${t().all}"><i class="fa-solid fa-layer-group"></i><span class="lbl">${t().all}</span><span class="n">${fmtNum(COURSES.length)}</span></button>` +
+            CATEGORIES.map(c => `<button class="cat-pill ${state.cats.size === 1 && state.cats.has(c.id) ? 'active' : ''}" data-cat="${c.id}" title="${L(c)}"><i class="fa-solid ${c.icon}"></i><span class="lbl">${L(c)}</span><span class="n">${fmtNum(countCat(c.id))}</span></button>`).join('');
+        layoutPills();
+
+        $('typeFilters').innerHTML = TYPES.filter(x => x.id !== 'free').map(x => `
+            <label class="check"><input type="checkbox" value="${x.id}" ${state.types.has(x.id) ? 'checked' : ''}><span></span>
+            <span class="dot" style="background:${x.color}"></span>${L(x)}<span class="cnt-s">${fmtNum(countType(x.id))}</span></label>`).join('');
+
+        $('catFilters').innerHTML = CATEGORIES.map(c => `
+            <label class="check"><input type="checkbox" value="${c.id}" ${state.cats.has(c.id) ? 'checked' : ''}><span></span>
+            ${L(c)}<span class="cnt-s">${fmtNum(countCat(c.id))}</span></label>`).join('');
+
+        $('sortSelect').innerHTML = Object.entries(t().sort).map(([k, v]) => `<option value="${k}" ${state.sort === k ? 'selected' : ''}>${v}</option>`).join('');
+
+        document.querySelectorAll('#priceFilter button').forEach(b => b.classList.toggle('active', b.dataset.price === state.price));
+        document.querySelectorAll('#ratingFilter input').forEach(r => { r.checked = +r.value === state.rating; });
+        document.querySelectorAll('.view-toggle button').forEach(b => b.classList.toggle('active', b.dataset.view === state.view));
+    }
+
+    /* ----- Active filter chips ----- */
+    function chips() {
+        const out = [];
+        if (state.q) out.push({ k: 'q', label: `${t().search}: “${state.q}”` });
+        state.cats.forEach(id => out.push({ k: 'cat', v: id, label: L(catOf(id)) }));
+        state.types.forEach(id => out.push({ k: 'type', v: id, label: L(typeOf(id)) }));
+        if (state.price !== 'all') out.push({ k: 'price', label: state.price === 'free' ? t().free : t().paid });
+        if (state.rating) out.push({ k: 'rating', label: t().ratingUp(state.rating) });
+        $('activeChips').innerHTML = out.map(c => `<span class="achip">${c.label}<button data-k="${c.k}" data-v="${c.v || ''}" aria-label="remove">✕</button></span>`).join('')
+            + (out.length > 1 ? `<span class="achip clear" id="clearAll">${t().clearAll}</span>` : '');
+    }
+
+    /* ----- Render results ----- */
+    function render() {
+        const list = filtered();
+        const visible = list.slice(0, state.shown);
+        grid.classList.toggle('list', state.view === 'list');
+        grid.innerHTML = visible.map(card).join('');
+        $('resultCount').innerHTML = t().found(fmtNum(list.length));
+        $('emptyState').hidden = list.length > 0;
+        $('loadMore').parentElement.hidden = list.length <= state.shown;
+        chips();
+        // pill highlight
+        document.querySelectorAll('.cat-pill').forEach(p => {
+            const id = p.dataset.cat;
+            p.classList.toggle('active', id === '' ? state.cats.size === 0 : (state.cats.size === 1 && state.cats.has(id)));
+        });
+    }
+
+    const update = () => { state.shown = PAGE; render(); };
+    function resetAll() {
+        state.q = ''; state.cats.clear(); state.types.clear(); state.price = 'all'; state.rating = 0;
+        $('courseSearch').value = '';
+        buildControls(); update();
+    }
+
+    /* ----- Events ----- */
+    let searchTimer;
+    $('courseSearch').addEventListener('input', e => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => { state.q = e.target.value; update(); }, 200);
+    });
+    $('courseSearchForm').addEventListener('submit', () => {
+        state.q = $('courseSearch').value; update();
+        document.querySelector('.course-browser').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    $('catPills').addEventListener('click', e => {
+        const p = e.target.closest('.cat-pill'); if (!p) return;
+        state.cats.clear();
+        if (p.dataset.cat) state.cats.add(p.dataset.cat);
+        document.querySelectorAll('#catFilters input').forEach(i => { i.checked = state.cats.has(i.value); });
+        update();
+    });
+
+    /* ----- Category strip: whole pills only, mouse-wheel slides left/right ----- */
+    const pills = $('catPills'), pillPrev = $('pillPrev'), pillNext = $('pillNext');
+    const PILL_MIN = 210;           // smallest width a pill may get
+    function layoutPills() {
+        const gap = 10;
+        const per = Math.max(1, Math.floor((pills.clientWidth + gap) / (PILL_MIN + gap)));
+        pills.style.setProperty('--per', per);
+        updatePillArrows();
+    }
+    const step = () => {
+        const first = pills.querySelector('.cat-pill');
+        return first ? first.getBoundingClientRect().width + 10 : 200;
+    };
+    function updatePillArrows() {
+        const max = pills.scrollWidth - pills.clientWidth - 2;
+        pillPrev.disabled = pills.scrollLeft <= 2;
+        pillNext.disabled = pills.scrollLeft >= max;
+    }
+    // Move by whole pills: work out the current pill index, then scroll to an exact pill edge
+    let pillTarget = 0, wheelLock = false;
+    function slidePills(by) {
+        const s = step();
+        const maxIdx = Math.round((pills.scrollWidth - pills.clientWidth) / s);
+        const from = wheelLock ? pillTarget : Math.round(pills.scrollLeft / s);
+        pillTarget = Math.min(maxIdx, Math.max(0, from + by));
+        animatePills(Math.min(pillTarget * s, pills.scrollWidth - pills.clientWidth));
+    }
+    // Own easing animation (snap is paused while moving so the two don't fight)
+    let pillAnim;
+    function animatePills(to) {
+        cancelAnimationFrame(pillAnim);
+        const from = pills.scrollLeft, dist = to - from, dur = 420, t0 = performance.now();
+        pills.style.scrollSnapType = 'none';
+        (function frame(now) {
+            const p = Math.min((now - t0) / dur, 1);
+            pills.scrollLeft = from + dist * (1 - Math.pow(1 - p, 3));
+            if (p < 1) pillAnim = requestAnimationFrame(frame);
+            else { pills.style.scrollSnapType = ''; updatePillArrows(); }
+        })(t0);
+    }
+    pills.addEventListener('wheel', e => {
+        // let a real horizontal trackpad swipe scroll natively
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (pills.scrollWidth <= pills.clientWidth) return;
+        e.preventDefault();
+        if (wheelLock) return;
+        slidePills(e.deltaY > 0 ? 1 : -1);
+        wheelLock = true;
+        setTimeout(() => { wheelLock = false; }, 450);
+    }, { passive: false });
+    pills.addEventListener('scroll', updatePillArrows, { passive: true });
+    const perNow = () => Math.max(1, +getComputedStyle(pills).getPropertyValue('--per') || 1);
+    pillPrev.addEventListener('click', () => slidePills(-perNow()));
+    pillNext.addEventListener('click', () => slidePills(perNow()));
+    window.addEventListener('resize', layoutPills);
+
+    $('catFilters').addEventListener('change', e => {
+        e.target.checked ? state.cats.add(e.target.value) : state.cats.delete(e.target.value); update();
+    });
+    $('typeFilters').addEventListener('change', e => {
+        e.target.checked ? state.types.add(e.target.value) : state.types.delete(e.target.value); update();
+    });
+    $('priceFilter').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        state.price = b.dataset.price;
+        document.querySelectorAll('#priceFilter button').forEach(x => x.classList.toggle('active', x === b));
+        update();
+    });
+    $('ratingFilter').addEventListener('change', e => { state.rating = +e.target.value; update(); });
+    $('sortSelect').addEventListener('change', e => { state.sort = e.target.value; update(); });
+    document.querySelectorAll('.view-toggle button').forEach(b => b.addEventListener('click', () => {
+        state.view = b.dataset.view; localStorage.setItem('pp-view', state.view);
+        document.querySelectorAll('.view-toggle button').forEach(x => x.classList.toggle('active', x === b));
+        render();
+    }));
+    $('loadMore').addEventListener('click', () => { state.shown += 6; render(); });
+    $('resetFilters').addEventListener('click', resetAll);
+    $('emptyReset').addEventListener('click', resetAll);
+
+    $('activeChips').addEventListener('click', e => {
+        if (e.target.id === 'clearAll') return resetAll();
+        const b = e.target.closest('button'); if (!b) return;
+        const { k, v } = b.dataset;
+        if (k === 'q') { state.q = ''; $('courseSearch').value = ''; }
+        if (k === 'cat') state.cats.delete(v);
+        if (k === 'type') state.types.delete(v);
+        if (k === 'price') state.price = 'all';
+        if (k === 'rating') state.rating = 0;
+        buildControls(); update();
+    });
+
+    grid.addEventListener('click', e => {
+        const w = e.target.closest('.wish'); if (!w) return;
+        e.preventDefault();
+        const id = +w.dataset.id;
+        const on = !wish.has(id);
+        on ? wish.add(id) : wish.delete(id);
+        localStorage.setItem('pp-wish', JSON.stringify([...wish]));
+        w.classList.toggle('on', on);
+        w.querySelector('i').className = (on ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+        window.showToast?.(on ? t().wishAdd : t().wishRemove);
+    });
+
+    // Mobile filter drawer
+    const filters = $('filters'), backdrop = $('filtersBackdrop');
+    const openF = o => { filters.classList.toggle('open', o); backdrop.classList.toggle('show', o); };
+    $('filterToggle').addEventListener('click', () => openF(true));
+    $('filtersClose').addEventListener('click', () => openF(false));
+    backdrop.addEventListener('click', () => openF(false));
+
+    // Language change → rebuild everything that is generated
+    document.addEventListener('langchange', () => { buildControls(); render(); });
+
+    buildControls();
+    render();
+}
+
+
+/* =========================================================
+   SHARED COURSE HELPERS (cards are used on several pages)
+   ========================================================= */
+const catOf = id => CATEGORIES.find(c => c.id === id);
+const typeOf = id => TYPES.find(x => x.id === id);
+const Lng = o => o[currentLang];
+const money = n => '৳' + fmtNum(n);
+const digits = s => currentLang === 'bn' ? String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : String(s);
+const starsHTML = r => {
+    let s = '';
+    for (let i = 1; i <= 5; i++) {
+        s += r >= i ? '<i class="fa-solid fa-star"></i>'
+           : r >= i - .5 ? '<i class="fa-solid fa-star-half-stroke"></i>'
+           : '<i class="fa-regular fa-star"></i>';
+    }
+    return s;
+};
+const wishSet = () => new Set(JSON.parse(localStorage.getItem('pp-wish') || '[]'));
+const discountOf = c => c.old > c.price && c.price > 0 ? Math.round((1 - c.price / c.old) * 100) : 0;
+
+function courseCard(c, i = 0) {
+    const t = UI[currentLang];
+    const cat = catOf(c.cat), type = typeOf(c.type);
+    const disc = discountOf(c);
+    const wished = wishSet().has(c.id);
+    const url = `course.html?id=${c.id}`;
+    const flag = c.flag ? `<span class="cflag ${c.flag}">${c.flag === 'new' ? '✦ ' + t.new : '★ ' + t.best}</span>` : '';
+    const price = c.price === 0
+        ? `<b class="free-txt">${t.free}</b>`
+        : `${c.old > c.price ? `<del>${money(c.old)}</del>` : ''}<b>${money(c.price)}</b>`;
+    return `
+    <article class="ccard" style="animation-delay:${(i % 9) * 50}ms">
+        <a href="${url}" class="ccard-media">
+            <img src="${IMG(c.img)}" alt="${c.title}" loading="lazy">
+            <span class="ctype ${c.type}">${c.type === 'live' ? '' : `<i class="fa-solid ${type.icon}"></i>`}${Lng(type)}</span>
+            ${flag}
+            ${disc ? `<span class="cdisc">${fmtNum(disc)}% ${t.off}</span>` : ''}
+        </a>
+        <button class="wish ${wished ? 'on' : ''}" data-id="${c.id}" aria-label="Wishlist">
+            <i class="${wished ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+        </button>
+        <div class="ccard-body">
+            <span class="ccat"><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>
+            <h3><a href="${url}">${c.title}</a></h3>
+            <div class="cmeta">
+                <span><i class="fa-solid fa-video"></i>${fmtNum(c.classes)} ${t.classes}</span>
+                <span><i class="fa-regular fa-calendar"></i>${fmtNum(c.months)} ${t.months}</span>
+                <span><i class="fa-solid fa-user-group"></i>${fmtNum(c.students)}</span>
+            </div>
+            <div class="crate"><b>${c.rating.toFixed(1)}</b><span class="stars">${starsHTML(c.rating)}</span><small>(${fmtNum(c.reviews)} ${t.reviews})</small></div>
+            <div class="cmentor"><span class="av">${Lng(c.mentor).charAt(0)}</span>${Lng(c.mentor)}</div>
+            <div class="cfoot">
+                <div class="cprice">${price}</div>
+                <a href="${url}" class="cbtn">${t.details} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </article>`;
+}
+
+/* =========================================================
+   COURSE DETAILS PER CATEGORY
+   (each course uses its category's outline; edit freely)
+   modules: [title, [topics...]]
+   ========================================================= */
+const CDETAIL = {
+    marketing: {
+        desc: { bn: 'AI টুলস ব্যবহার করে সোশ্যাল মিডিয়া, SEO, গুগল অ্যাডস আর ইমেইল মার্কেটিং হাতে-কলমে শিখুন। কোর্স শেষে নিজের ব্যবসা, চাকরি কিংবা ফ্রিল্যান্সিং — যেকোনো জায়গায় কাজ করার মতো দক্ষ হয়ে উঠবেন।', en: 'Learn social media, SEO, Google Ads and email marketing hands-on, powered by AI tools. By the end you will be ready to work for your own business, a company or freelance clients.' },
+        learn: { bn: ['ফেসবুক ও ইনস্টাগ্রামে সফল অ্যাড ক্যাম্পেইন চালানো', 'ওয়েবসাইটকে গুগলের প্রথম পাতায় আনার SEO কৌশল', 'গুগল অ্যাডস দিয়ে টার্গেটেড কাস্টমার আনা', 'ইমেইল মার্কেটিং অটোমেশন সেটআপ', 'AI টুলস দিয়ে কনটেন্ট ও ক্রিয়েটিভ তৈরি', 'Analytics দেখে রিপোর্ট বানানো ও সিদ্ধান্ত নেওয়া'], en: ['Run successful Facebook and Instagram ad campaigns', 'SEO strategies to reach Google’s first page', 'Bring targeted customers with Google Ads', 'Set up email marketing automation', 'Create content and creatives with AI tools', 'Read analytics, build reports and make decisions'] },
+        tools: ['Meta Ads Manager', 'Google Ads', 'Google Analytics 4', 'Search Console', 'Mailchimp', 'ChatGPT', 'Canva'],
+        modules: [['Digital Marketing Foundations', ['Marketing funnel', 'Buyer persona', 'Channel strategy']], ['Social Media Marketing', ['Page setup & content plan', 'Meta Ads campaigns', 'Retargeting & pixel']], ['Search Engine Optimization', ['Keyword research', 'On-page & technical SEO', 'Link building']], ['Google Ads & YouTube Ads', ['Search campaigns', 'Display & video ads', 'Conversion tracking']], ['Email Marketing & Automation', ['List building', 'Campaign design', 'Automation flows']], ['Analytics, AI & Freelancing', ['GA4 reports', 'AI content workflow', 'Marketplace profile & gigs']]],
+        roles: { bn: ['ডিজিটাল মার্কেটার', 'SEO স্পেশালিস্ট', 'সোশ্যাল মিডিয়া ম্যানেজার', 'পারফরম্যান্স মার্কেটার', 'ফ্রিল্যান্সার'], en: ['Digital Marketer', 'SEO Specialist', 'Social Media Manager', 'Performance Marketer', 'Freelancer'] },
+    },
+    design: {
+        desc: { bn: 'ফটোশপ, ইলাস্ট্রেটর, ফিগমা আর AI ডিজাইন টুলস দিয়ে লোগো, ব্র্যান্ডিং, সোশ্যাল মিডিয়া পোস্ট ও UI ডিজাইন শিখুন। প্রতিটি মডিউলে বাস্তব প্রজেক্ট করে পোর্টফোলিও তৈরি হবে।', en: 'Learn logos, branding, social media posts and UI design with Photoshop, Illustrator, Figma and AI design tools. Every module includes a real project for your portfolio.' },
+        learn: { bn: ['ডিজাইনের মূলনীতি, কালার ও টাইপোগ্রাফি', 'প্রফেশনাল লোগো ও ব্র্যান্ড আইডেন্টিটি', 'সোশ্যাল মিডিয়া ও অ্যাড ব্যানার ডিজাইন', 'ফটো এডিটিং ও ম্যানিপুলেশন', 'AI দিয়ে দ্রুত ডিজাইন আইডিয়া তৈরি', 'মার্কেটপ্লেসে ক্লায়েন্টের কাজ ডেলিভারি'], en: ['Design principles, colour and typography', 'Professional logos and brand identity', 'Social media and ad banner design', 'Photo editing and manipulation', 'Generate design ideas quickly with AI', 'Deliver client work on marketplaces'] },
+        tools: ['Photoshop', 'Illustrator', 'Figma', 'Canva', 'Midjourney', 'Adobe Firefly'],
+        modules: [['Design Fundamentals', ['Colour theory', 'Typography', 'Layout & grid']], ['Adobe Photoshop', ['Retouching', 'Manipulation', 'Social media posts']], ['Adobe Illustrator', ['Vector tools', 'Logo design', 'Brand identity']], ['Print & Packaging', ['Business card & flyer', 'Packaging mockups', 'Print-ready files']], ['UI Design with Figma', ['Wireframes', 'Components', 'Prototype']], ['AI Design & Freelancing', ['AI image tools', 'Portfolio on Behance', 'Client communication']]],
+        roles: { bn: ['গ্রাফিক ডিজাইনার', 'ব্র্যান্ড ডিজাইনার', 'UI ডিজাইনার', 'সোশ্যাল মিডিয়া ডিজাইনার', 'ফ্রিল্যান্সার'], en: ['Graphic Designer', 'Brand Designer', 'UI Designer', 'Social Media Designer', 'Freelancer'] },
+    },
+    web: {
+        desc: { bn: 'HTML, CSS, JavaScript থেকে শুরু করে React, Node.js আর ডাটাবেস — একটি পূর্ণাঙ্গ ওয়েবসাইট বা ওয়েব অ্যাপ নিজে বানানোর সব ধাপ শিখুন। কোর্সে একাধিক লাইভ প্রজেক্ট ডিপ্লয় করবেন।', en: 'From HTML, CSS and JavaScript to React, Node.js and databases — learn every step of building a complete website or web app yourself, and deploy several live projects.' },
+        learn: { bn: ['রেসপন্সিভ ওয়েবসাইট ডিজাইন ও ডেভেলপমেন্ট', 'আধুনিক JavaScript (ES6+) ভালোভাবে বোঝা', 'React দিয়ে ইন্টারেক্টিভ ফ্রন্টএন্ড', 'Node.js ও Express দিয়ে API তৈরি', 'MongoDB ডাটাবেস ও অথেনটিকেশন', 'Git, GitHub ও লাইভ সার্ভারে ডিপ্লয়'], en: ['Responsive website design and development', 'A solid grasp of modern JavaScript (ES6+)', 'Interactive front-ends with React', 'Build APIs with Node.js and Express', 'MongoDB databases and authentication', 'Git, GitHub and deploying to a live server'] },
+        tools: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js', 'MongoDB', 'Git & GitHub', 'VS Code'],
+        modules: [['HTML & CSS Mastery', ['Semantic HTML', 'Flexbox & Grid', 'Responsive design']], ['JavaScript Essentials', ['DOM & events', 'ES6+', 'Fetch & async']], ['React Front-end', ['Components & hooks', 'Routing', 'State management']], ['Back-end with Node & Express', ['REST API', 'Middleware', 'Authentication']], ['Database with MongoDB', ['Schema design', 'CRUD', 'Mongoose']], ['Projects & Deployment', ['Full stack project', 'Deploy to cloud', 'Portfolio & interview prep']]],
+        roles: { bn: ['ফ্রন্টএন্ড ডেভেলপার', 'ফুল স্ট্যাক ডেভেলপার', 'ওয়েব ডেভেলপার', 'ওয়ার্ডপ্রেস ডেভেলপার', 'ফ্রিল্যান্সার'], en: ['Front-end Developer', 'Full Stack Developer', 'Web Developer', 'WordPress Developer', 'Freelancer'] },
+    },
+    program: {
+        desc: { bn: 'প্রোগ্রামিংয়ের ভিত্তি থেকে শুরু করে বাস্তব প্রজেক্ট পর্যন্ত — সমস্যা সমাধানের চিন্তা আর পরিষ্কার কোড লেখার অভ্যাস তৈরি হবে ধাপে ধাপে।', en: 'From programming basics to real projects — build problem-solving skills and the habit of writing clean code, step by step.' },
+        learn: { bn: ['প্রোগ্রামিংয়ের মৌলিক ধারণা ও লজিক', 'ফাংশন, ডেটা স্ট্রাকচার ও OOP', 'ফাইল, API ও ডাটাবেস নিয়ে কাজ', 'Django দিয়ে ওয়েব অ্যাপ্লিকেশন', 'ডিবাগিং ও কোড অর্গানাইজেশন', 'পোর্টফোলিওর জন্য প্রজেক্ট তৈরি'], en: ['Programming basics and logic', 'Functions, data structures and OOP', 'Working with files, APIs and databases', 'Web applications with Django', 'Debugging and organising code', 'Projects for your portfolio'] },
+        tools: ['Python', 'VS Code', 'Django', 'SQLite', 'Git', 'Jupyter'],
+        modules: [['Programming Basics', ['Variables & types', 'Conditions & loops', 'Problem solving']], ['Functions & Data Structures', ['Lists & dicts', 'Functions', 'Modules']], ['Object-Oriented Programming', ['Classes', 'Inheritance', 'Design basics']], ['Files, APIs & Databases', ['File I/O', 'Requests & JSON', 'SQL basics']], ['Web with Django', ['Models & views', 'Templates', 'Admin & auth']], ['Final Project', ['Planning', 'Build & test', 'Deploy & present']]],
+        roles: { bn: ['জুনিয়র সফটওয়্যার ইঞ্জিনিয়ার', 'পাইথন ডেভেলপার', 'ব্যাকএন্ড ডেভেলপার', 'অটোমেশন ইঞ্জিনিয়ার'], en: ['Junior Software Engineer', 'Python Developer', 'Back-end Developer', 'Automation Engineer'] },
+    },
+    video: {
+        desc: { bn: 'ইউটিউব, ফেসবুক ও রিলসের জন্য প্রফেশনাল ভিডিও এডিটিং, কালার গ্রেডিং আর মোশন গ্রাফিক্স শিখুন। ক্লায়েন্টের রিয়েল ফুটেজ দিয়ে প্র্যাকটিস করবেন।', en: 'Learn professional video editing, colour grading and motion graphics for YouTube, Facebook and Reels — practising with real client footage.' },
+        learn: { bn: ['ভিডিও এডিটিংয়ের পুরো ওয়ার্কফ্লো', 'কাট, ট্রানজিশন ও স্টোরিটেলিং', 'কালার কারেকশন ও গ্রেডিং', 'সাউন্ড ডিজাইন ও অডিও ক্লিনআপ', 'মোশন গ্রাফিক্স ও টাইটেল অ্যানিমেশন', 'রিলস/শর্টসের জন্য ভার্টিক্যাল ভিডিও'], en: ['The complete video editing workflow', 'Cuts, transitions and storytelling', 'Colour correction and grading', 'Sound design and audio clean-up', 'Motion graphics and title animation', 'Vertical videos for Reels and Shorts'] },
+        tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut', 'Audition'],
+        modules: [['Editing Fundamentals', ['Interface & workflow', 'Cutting techniques', 'Storytelling']], ['Advanced Editing', ['Multicam', 'Transitions', 'Speed ramp']], ['Colour & Audio', ['Colour grading', 'LUTs', 'Audio mixing']], ['Motion Graphics', ['Keyframes', 'Text animation', 'Templates']], ['Social Media Video', ['Reels & Shorts', 'Subtitles', 'Thumbnails']], ['Client Projects & Freelancing', ['Client brief', 'Delivery formats', 'Pricing your work']]],
+        roles: { bn: ['ভিডিও এডিটর', 'মোশন গ্রাফিক্স আর্টিস্ট', 'ইউটিউব কনটেন্ট এডিটর', 'ফ্রিল্যান্সার'], en: ['Video Editor', 'Motion Graphics Artist', 'YouTube Content Editor', 'Freelancer'] },
+    },
+    ai: {
+        desc: { bn: 'AI টুলস আর অটোমেশন দিয়ে দৈনন্দিন কাজ কয়েকগুণ দ্রুত করার উপায় শিখুন — প্রম্পট ইঞ্জিনিয়ারিং থেকে শুরু করে নিজের AI এজেন্ট তৈরি পর্যন্ত।', en: 'Learn to do everyday work many times faster with AI tools and automation — from prompt engineering to building your own AI agents.' },
+        learn: { bn: ['কার্যকর প্রম্পট লেখার কৌশল', 'ChatGPT, Gemini ও Claude দিয়ে কাজ', 'No-code অটোমেশন ওয়ার্কফ্লো তৈরি', 'API দিয়ে AI অ্যাপের সাথে সংযোগ', 'নিজের AI এজেন্ট ও চ্যাটবট বানানো', 'ব্যবসা ও ক্লায়েন্টের জন্য AI সল্যুশন'], en: ['Write effective prompts', 'Work with ChatGPT, Gemini and Claude', 'Build no-code automation workflows', 'Connect AI apps through APIs', 'Build your own AI agents and chatbots', 'AI solutions for businesses and clients'] },
+        tools: ['ChatGPT', 'Claude', 'Gemini', 'n8n', 'Make', 'Zapier', 'Python'],
+        modules: [['AI Foundations', ['How LLMs work', 'Use cases', 'Responsible AI']], ['Prompt Engineering', ['Prompt patterns', 'Role & context', 'Evaluating output']], ['No-code Automation', ['n8n & Make', 'Triggers & actions', 'Real workflows']], ['APIs & Integrations', ['API basics', 'Webhooks', 'Google Sheets & CRM']], ['Building AI Agents', ['Tools & memory', 'Chatbots', 'Testing agents']], ['AI for Business', ['Client projects', 'Pricing', 'Portfolio']]],
+        roles: { bn: ['AI অটোমেশন স্পেশালিস্ট', 'প্রম্পট ইঞ্জিনিয়ার', 'নো-কোড ডেভেলপার', 'AI কনসালট্যান্ট'], en: ['AI Automation Specialist', 'Prompt Engineer', 'No-code Developer', 'AI Consultant'] },
+    },
+    it: {
+        desc: { bn: 'অফিস আর অনলাইন কাজের জন্য জরুরি আইটি দক্ষতা — ডেটা এন্ট্রি, এক্সেল, রিসার্চ থেকে ক্লাউড টুলস পর্যন্ত — হাতে-কলমে শিখুন।', en: 'Hands-on IT skills every office and online job needs — from data entry, Excel and research to cloud tools.' },
+        learn: { bn: ['দ্রুত ও নির্ভুল ডেটা এন্ট্রি', 'এক্সেলের ফর্মুলা, পিভট টেবিল ও চার্ট', 'ওয়েব রিসার্চ ও লিড জেনারেশন', 'গুগল ওয়ার্কস্পেস দিয়ে টিমওয়ার্ক', 'ক্লাউড স্টোরেজ ও সার্ভারের ধারণা', 'মার্কেটপ্লেসে ডেটা-সংক্রান্ত কাজ পাওয়া'], en: ['Fast and accurate data entry', 'Excel formulas, pivot tables and charts', 'Web research and lead generation', 'Teamwork with Google Workspace', 'Cloud storage and server basics', 'Find data jobs on marketplaces'] },
+        tools: ['MS Excel', 'Google Sheets', 'Google Workspace', 'LinkedIn', 'AWS', 'Linux'],
+        modules: [['Computer & Typing Skills', ['Typing speed', 'File management', 'Shortcuts']], ['Microsoft Excel', ['Formulas', 'Pivot tables', 'Charts']], ['Research & Lead Generation', ['Web research', 'LinkedIn leads', 'Data cleaning']], ['Google Workspace', ['Docs & Sheets', 'Drive', 'Collaboration']], ['Cloud Basics', ['Cloud concepts', 'Servers', 'Security basics']], ['Freelancing with Data', ['Gig setup', 'Client work', 'Quality checks']]],
+        roles: { bn: ['ডেটা এন্ট্রি অপারেটর', 'অফিস অ্যাসিস্ট্যান্ট', 'লিড জেনারেশন স্পেশালিস্ট', 'আইটি সাপোর্ট'], en: ['Data Entry Operator', 'Office Assistant', 'Lead Generation Specialist', 'IT Support'] },
+    },
+    cyber: {
+        desc: { bn: 'নেটওয়ার্ক, লিনাক্স আর ওয়েব সিকিউরিটির ভিত্তি থেকে শুরু করে পেনিট্রেশন টেস্টিং — নৈতিকভাবে সিস্টেমের দুর্বলতা খুঁজে বের করা ও সুরক্ষা দেওয়া শিখুন।', en: 'From networking, Linux and web security basics to penetration testing — learn to find and fix weaknesses in systems, ethically.' },
+        learn: { bn: ['নেটওয়ার্কিং ও লিনাক্সের ভিত্তি', 'তথ্য সংগ্রহ ও স্ক্যানিং', 'ওয়েব অ্যাপ্লিকেশনের দুর্বলতা (OWASP)', 'পেনিট্রেশন টেস্টিংয়ের ধাপ', 'রিপোর্ট লেখা ও সুরক্ষার পরামর্শ', 'বাগ বাউন্টি প্রোগ্রামে অংশগ্রহণ'], en: ['Networking and Linux fundamentals', 'Reconnaissance and scanning', 'Web application vulnerabilities (OWASP)', 'Penetration testing steps', 'Writing reports and security advice', 'Taking part in bug bounty programmes'] },
+        tools: ['Kali Linux', 'Nmap', 'Burp Suite', 'Wireshark', 'Metasploit'],
+        modules: [['Networking & Linux', ['TCP/IP', 'Linux commands', 'Lab setup']], ['Reconnaissance', ['OSINT', 'Scanning', 'Enumeration']], ['Web Security', ['OWASP Top 10', 'Burp Suite', 'Hands-on labs']], ['System Security', ['Password attacks', 'Privilege escalation', 'Hardening']], ['Penetration Testing', ['Methodology', 'Exploitation', 'Reporting']], ['Career & Bug Bounty', ['Certifications', 'Bug bounty', 'Interview prep']]],
+        roles: { bn: ['সাইবার সিকিউরিটি অ্যানালিস্ট', 'পেনিট্রেশন টেস্টার', 'SOC অ্যানালিস্ট', 'বাগ বাউন্টি হান্টার'], en: ['Cyber Security Analyst', 'Penetration Tester', 'SOC Analyst', 'Bug Bounty Hunter'] },
+    },
+    english: {
+        desc: { bn: 'দৈনন্দিন আর প্রফেশনাল জীবনে আত্মবিশ্বাসের সাথে ইংরেজিতে কথা বলা, শোনা ও লেখা শিখুন — প্রতিটি ক্লাসেই থাকছে স্পিকিং প্র্যাকটিস।', en: 'Speak, listen and write English with confidence in daily and professional life — every class includes speaking practice.' },
+        learn: { bn: ['ভয় কাটিয়ে সাবলীলভাবে কথা বলা', 'সঠিক উচ্চারণ ও শব্দভাণ্ডার', 'প্রয়োজনীয় গ্রামার সহজভাবে', 'প্রফেশনাল ইমেইল ও মেসেজ লেখা', 'ইন্টারভিউ ও মিটিংয়ে কথা বলা', 'ক্লায়েন্টের সাথে যোগাযোগ'], en: ['Speak fluently without fear', 'Correct pronunciation and vocabulary', 'Essential grammar made simple', 'Write professional emails and messages', 'Speak in interviews and meetings', 'Communicate with clients'] },
+        tools: ['Zoom', 'Google Meet', 'Grammarly', 'ChatGPT'],
+        modules: [['Speaking Confidence', ['Introductions', 'Daily conversation', 'Fluency drills']], ['Pronunciation & Vocabulary', ['Sounds', 'Word stress', 'Useful phrases']], ['Practical Grammar', ['Tenses', 'Questions', 'Common mistakes']], ['Listening Skills', ['Accents', 'Note taking', 'Podcasts']], ['Professional Writing', ['Emails', 'Proposals', 'Chat etiquette']], ['Interview & Client Talk', ['Mock interviews', 'Meetings', 'Presentations']]],
+        roles: { bn: ['কাস্টমার সাপোর্ট', 'কল সেন্টার এক্সিকিউটিভ', 'ভার্চুয়াল অ্যাসিস্ট্যান্ট', 'ফ্রিল্যান্সার'], en: ['Customer Support', 'Call Centre Executive', 'Virtual Assistant', 'Freelancer'] },
+    },
+    app: {
+        desc: { bn: 'Flutter দিয়ে একটি কোড থেকেই অ্যান্ড্রয়েড ও iOS অ্যাপ বানানো শিখুন — ডিজাইন থেকে শুরু করে প্লে স্টোরে পাবলিশ পর্যন্ত।', en: 'Build Android and iOS apps from a single codebase with Flutter — from design all the way to publishing on the Play Store.' },
+        learn: { bn: ['Dart প্রোগ্রামিং ভাষা', 'Flutter উইজেট ও সুন্দর UI', 'স্টেট ম্যানেজমেন্ট', 'API ও Firebase সংযোগ', 'লোকাল ডাটাবেস ও নোটিফিকেশন', 'প্লে স্টোরে অ্যাপ পাবলিশ'], en: ['The Dart programming language', 'Flutter widgets and beautiful UI', 'State management', 'Connecting APIs and Firebase', 'Local databases and notifications', 'Publishing to the Play Store'] },
+        tools: ['Flutter', 'Dart', 'Firebase', 'Android Studio', 'Figma', 'Git'],
+        modules: [['Dart Basics', ['Syntax', 'OOP', 'Async']], ['Flutter UI', ['Widgets', 'Layouts', 'Themes']], ['State Management', ['setState', 'Provider', 'Riverpod']], ['APIs & Firebase', ['REST APIs', 'Auth', 'Firestore']], ['Device Features', ['Storage', 'Notifications', 'Camera']], ['Publish & Portfolio', ['Build release', 'Play Store', 'Case study']]],
+        roles: { bn: ['ফ্লাটার ডেভেলপার', 'মোবাইল অ্যাপ ডেভেলপার', 'ফ্রিল্যান্সার'], en: ['Flutter Developer', 'Mobile App Developer', 'Freelancer'] },
+    },
+    cad: {
+        desc: { bn: 'ইঞ্জিনিয়ারিং ও আর্কিটেকচারাল ড্রয়িংয়ের জন্য AutoCAD-এর 2D ড্রাফটিং থেকে 3D মডেলিং পর্যন্ত হাতে-কলমে শিখুন।', en: 'Learn AutoCAD hands-on for engineering and architectural drawings — from 2D drafting to 3D modelling.' },
+        learn: { bn: ['AutoCAD ইন্টারফেস ও ড্র টুলস', 'প্রফেশনাল 2D ড্রাফটিং', 'লেয়ার, ডাইমেনশন ও অ্যানোটেশন', 'আর্কিটেকচারাল ও মেকানিক্যাল ড্রয়িং', '3D মডেলিং ও রেন্ডারিং', 'প্রিন্ট ও প্লট সেটআপ'], en: ['AutoCAD interface and draw tools', 'Professional 2D drafting', 'Layers, dimensions and annotation', 'Architectural and mechanical drawings', '3D modelling and rendering', 'Print and plot setup'] },
+        tools: ['AutoCAD', 'AutoCAD 3D', 'SketchUp', 'Lumion'],
+        modules: [['AutoCAD Basics', ['Interface', 'Draw tools', 'Modify tools']], ['2D Drafting', ['Precision drawing', 'Blocks', 'Hatching']], ['Layers & Annotation', ['Layers', 'Dimensions', 'Text & tables']], ['Engineering Drawings', ['Floor plans', 'Sections', 'Mechanical parts']], ['3D Modelling', ['Solids', 'Surfaces', 'Rendering']], ['Plotting & Projects', ['Layouts', 'Plotting', 'Final project']]],
+        roles: { bn: ['CAD ড্রাফটসম্যান', 'ডিজাইন অ্যাসিস্ট্যান্ট', 'ফ্রিল্যান্স CAD ডিজাইনার'], en: ['CAD Draftsman', 'Design Assistant', 'Freelance CAD Designer'] },
+    },
+};
+
+const CUI = {
+    bn: {
+        home: 'হোম', courses: 'সকল কোর্স', tabs: ['ওভারভিউ', 'ব্যাচ', 'কারিকুলাম', 'মেন্টর', 'রিভিউ', 'প্রশ্নোত্তর'],
+        students: 'শিক্ষার্থী', classes: 'টি ক্লাস', months: 'মাস', lang: 'বাংলা', updated: 'আপডেট: ডিসেম্বর ২০২৬', mentorBy: 'মেন্টর',
+        reviews: 'রিভিউ', ratings: 'রেটিং',
+        offerEnds: 'অফার শেষ হতে বাকি', d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', s: 'সেকেন্ড',
+        chooseBatch: 'ব্যাচ বেছে নিন', online: 'অনলাইন', offline: 'অফলাইন', liveClass: 'লাইভ ক্লাস', campus: 'ক্যাম্পাসে ক্লাস',
+        enroll: 'এখনই ভর্তি হোন', freeEnroll: 'ফ্রিতে শুরু করুন', wish: 'উইশলিস্ট', share: 'শেয়ার', save: 'সাশ্রয়',
+        includes: 'এই কোর্সে যা পাচ্ছেন', inc: ['টি লাইভ ক্লাস', ' মাসের কোর্স', 'সব ক্লাসের রেকর্ডিং', 'প্র্যাকটিক্যাল প্রজেক্ট', 'লাইফটাইম সাপোর্ট', 'ভেরিফাইড সার্টিফিকেট'],
+        callHelp: 'ভর্তি নিয়ে প্রশ্ন আছে?', learn: 'এই কোর্সে যা শিখবেন',
+        perks: [['fa-tower-broadcast', 'লাইভ ক্লাস', 'মেন্টরের সাথে সরাসরি'], ['fa-circle-play', 'রেকর্ডিং', 'মিস হলেও চিন্তা নেই'], ['fa-diagram-project', 'বাস্তব প্রজেক্ট', 'পোর্টফোলিওর জন্য'], ['fa-headset', 'সাপোর্ট সেশন', 'প্রতিদিন সাহায্য'], ['fa-certificate', 'সার্টিফিকেট', 'অনলাইনে যাচাইযোগ্য'], ['fa-briefcase', 'জব সাপোর্ট', 'সিভি ও ইন্টারভিউ']],
+        tools: 'যেসব টুলস শিখবেন', batchTitle: 'আপকামিং ব্যাচ', batchSub: 'আসন সীমিত — আগে ভর্তি হলে আগে আসন নিশ্চিত',
+        start: 'শুরু', seats: 'আসন বাকি', of: 'আসনের মধ্যে', bookSeat: 'আসন নিশ্চিত করুন',
+        onlineSched: 'শনি, সোম, বুধ · রাত ৮:৩০–১০:০০', offlineSched: 'শুক্র ও শনি · সকাল ১০:০০–১:০০',
+        onlineDate: '১৫ ডিসেম্বর ২০২৬', offlineDate: '২০ ডিসেম্বর ২০২৬',
+        selfPaced: 'নিজের সময়ে শিখুন', selfPacedTxt: 'ভর্তির সাথে সাথেই সব ভিডিও আনলক — যেকোনো সময়, যেকোনো ডিভাইসে।', anytime: 'এখনই শুরু', lifetime: 'লাইফটাইম অ্যাক্সেস', startNow: 'এখনই শুরু করুন',
+        curriculum: 'কোর্স কারিকুলাম', modules: 'টি মডিউল', expand: 'সব খুলুন', collapse: 'সব বন্ধ করুন', classShort: 'ক্লাস',
+        who: 'কাদের জন্য এই কোর্স', whoList: ['একদম নতুন যারা শুরু করতে চান', 'শিক্ষার্থী ও সদ্য গ্র্যাজুয়েট', 'চাকরির পাশাপাশি দক্ষতা বাড়াতে চান যারা', 'ফ্রিল্যান্সিং ক্যারিয়ার গড়তে আগ্রহী', 'নিজের ব্যবসা অনলাইনে বড় করতে চান যারা'],
+        req: 'শুরু করতে যা লাগবে', reqList: ['কম্পিউটার বা ল্যাপটপ (না থাকলে ক্যাম্পাস ল্যাব)', 'ইন্টারনেট সংযোগ', 'কম্পিউটারের প্রাথমিক ধারণা', 'প্রতিদিন ১–২ ঘণ্টা অনুশীলনের আগ্রহ'],
+        career: 'ক্যারিয়ার ও সার্টিফিকেট', careerSub: 'কোর্স শেষে যেসব পদে কাজ করতে পারবেন',
+        certTitle: 'ভেরিফাইড সার্টিফিকেট', certTxt: 'সব ক্লাস, অ্যাসাইনমেন্ট ও ফাইনাল প্রজেক্ট শেষ করলে পাবেন অনলাইনে যাচাইযোগ্য সার্টিফিকেট — সিভি আর লিংকডইনে যোগ করতে পারবেন।',
+        mentorTitle: 'আপনার মেন্টর', mentorBio: 'ইন্ডাস্ট্রিতে বহু বছরের অভিজ্ঞতাসম্পন্ন মেন্টর। দেশি-বিদেশি ক্লায়েন্টের সাথে কাজ করেছেন এবং হাজারো শিক্ষার্থীকে হাতে-কলমে শিখিয়েছেন।', yrs: '৮+ বছর অভিজ্ঞতা', taught: 'শিক্ষার্থী শিখিয়েছেন',
+        rvTitle: 'শিক্ষার্থীদের রিভিউ', rvBased: 'টি রিভিউয়ের ভিত্তিতে',
+        rv: [['সাদিয়া রহমান', '২ সপ্তাহ আগে', 'ক্লাসগুলো খুব গোছানো। মেন্টর প্রতিটা বিষয় হাতে-কলমে দেখিয়েছেন, আর সাপোর্ট সেশনে সব প্রশ্নের উত্তর পেয়েছি।'], ['আরিফ হোসেন', '১ মাস আগে', 'কোর্স শেষ হওয়ার আগেই প্রথম ক্লায়েন্ট পেয়েছি। প্রজেক্টগুলো পোর্টফোলিওতে অনেক কাজে লেগেছে।'], ['মিম আক্তার', '২ মাস আগে', 'একদম শূন্য থেকে শুরু করেছিলাম। রেকর্ডিং থাকায় মিস হওয়া ক্লাস পরে দেখে নিতে পেরেছি।']],
+        faq: 'কোর্স নিয়ে প্রশ্নোত্তর',
+        faqs: c => [['কোর্সটি কত দিনের?', `কোর্সটি ${digits(c.months)} মাসের, মোট ${digits(c.classes)}টি ক্লাস। প্রতি সপ্তাহে নিয়মিত ক্লাসের পাশাপাশি সাপোর্ট সেশন থাকে।`], ['আগে অভিজ্ঞতা না থাকলে পারব?', 'অবশ্যই। কোর্সটি একদম শুরু থেকে সাজানো, তাই নতুনরাও সহজে বুঝতে পারবেন।'], ['ক্লাস মিস হলে কী করব?', 'প্রতিটি ক্লাসের রেকর্ডিং কোর্স প্যানেলে পাবেন, আর সাপোর্ট সেশনে মেন্টরের কাছ থেকে বুঝে নিতে পারবেন।'], ['কিস্তিতে ফি দেওয়া যাবে?', 'হ্যাঁ, দুই কিস্তিতে ফি পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।'], ['সার্টিফিকেট কীভাবে পাব?', 'সব শর্ত পূরণ করলে অনলাইনে যাচাইযোগ্য সার্টিফিকেট দেওয়া হয়।']],
+        related: 'আরও কিছু কোর্স যা আপনার ভালো লাগবে', notFound: 'কোর্সটি পাওয়া যায়নি', back: 'সকল কোর্সে ফিরে যান',
+        enrollSoon: 'অনলাইন পেমেন্ট শীঘ্রই চালু হবে — এখন হটলাইনে কল করে ভর্তি হোন', linkCopied: 'কোর্সের লিংক কপি হয়েছে!',
+        wishAdd: 'উইশলিস্টে যোগ হয়েছে ❤', wishRemove: 'উইশলিস্ট থেকে সরানো হয়েছে', free: 'ফ্রি', off: 'ছাড়', best: 'বেস্টসেলার', new: 'নতুন',
+    },
+    en: {
+        home: 'Home', courses: 'All Courses', tabs: ['Overview', 'Batches', 'Curriculum', 'Mentor', 'Reviews', 'FAQ'],
+        students: 'students', classes: ' classes', months: 'months', lang: 'Bangla', updated: 'Updated: December 2026', mentorBy: 'Mentor',
+        reviews: 'reviews', ratings: 'rating',
+        offerEnds: 'Offer ends in', d: 'd', h: 'h', m: 'm', s: 's',
+        chooseBatch: 'Choose a batch', online: 'Online', offline: 'Offline', liveClass: 'Live classes', campus: 'Classes on campus',
+        enroll: 'Enroll Now', freeEnroll: 'Start for Free', wish: 'Wishlist', share: 'Share', save: 'Save',
+        includes: 'This course includes', inc: [' live classes', '-month course', 'Recordings of every class', 'Practical projects', 'Lifetime support', 'Verified certificate'],
+        callHelp: 'Questions about enrolling?', learn: 'What you will learn',
+        perks: [['fa-tower-broadcast', 'Live Classes', 'Directly with mentors'], ['fa-circle-play', 'Recordings', 'Never miss a class'], ['fa-diagram-project', 'Real Projects', 'For your portfolio'], ['fa-headset', 'Support Sessions', 'Help every day'], ['fa-certificate', 'Certificate', 'Verifiable online'], ['fa-briefcase', 'Job Support', 'CV and interviews']],
+        tools: 'Tools you will learn', batchTitle: 'Upcoming Batches', batchSub: 'Seats are limited — enrol early to secure yours',
+        start: 'Starts', seats: 'seats left', of: 'seats total', bookSeat: 'Book Your Seat',
+        onlineSched: 'Sat, Mon, Wed · 8:30–10:00 PM', offlineSched: 'Fri & Sat · 10:00 AM–1:00 PM',
+        onlineDate: '15 December 2026', offlineDate: '20 December 2026',
+        selfPaced: 'Learn at your own pace', selfPacedTxt: 'All videos unlock as soon as you enrol — any time, on any device.', anytime: 'Start now', lifetime: 'Lifetime access', startNow: 'Start Now',
+        curriculum: 'Course Curriculum', modules: ' modules', expand: 'Expand all', collapse: 'Collapse all', classShort: 'classes',
+        who: 'Who this course is for', whoList: ['Complete beginners who want to start', 'Students and recent graduates', 'Professionals building skills alongside work', 'Anyone aiming for a freelancing career', 'Business owners growing online'],
+        req: 'What you need to start', reqList: ['A computer or laptop (or use our campus lab)', 'An internet connection', 'Basic computer knowledge', 'Willingness to practise 1–2 hours a day'],
+        career: 'Career & Certificate', careerSub: 'Roles you can work in after this course',
+        certTitle: 'Verified Certificate', certTxt: 'Complete all classes, assignments and the final project to receive a certificate that can be verified online — add it to your CV and LinkedIn.',
+        mentorTitle: 'Your Mentor', mentorBio: 'A mentor with many years of industry experience who has worked with local and international clients and taught thousands of students hands-on.', yrs: '8+ years experience', taught: 'students taught',
+        rvTitle: 'Student Reviews', rvBased: ' reviews',
+        rv: [['Sadia Rahman', '2 weeks ago', 'The classes are very well organised. The mentor showed everything hands-on, and I got every question answered in support sessions.'], ['Arif Hossain', '1 month ago', 'I got my first client before the course even ended. The projects were a huge help for my portfolio.'], ['Mim Akter', '2 months ago', 'I started from zero. Thanks to the recordings I could catch up on the classes I missed.']],
+        faq: 'Course FAQ',
+        faqs: c => [['How long is the course?', `The course runs for ${c.months} months with ${c.classes} classes in total, plus regular support sessions every week.`], ['Can I join without experience?', 'Absolutely. The course starts from the very beginning, so newcomers can follow easily.'], ['What if I miss a class?', 'Every class recording is available in your course panel, and you can go over it with a mentor in a support session.'], ['Can I pay in instalments?', 'Yes, you can pay the fee in two instalments. Call our hotline for details.'], ['How do I get the certificate?', 'Meet all the requirements and you will receive a certificate that can be verified online.']],
+        related: 'More courses you may like', notFound: 'Course not found', back: 'Back to all courses',
+        enrollSoon: 'Online payment is coming soon — please call our hotline to enrol', linkCopied: 'Course link copied!',
+        wishAdd: 'Added to wishlist ❤', wishRemove: 'Removed from wishlist', free: 'FREE', off: 'OFF', best: 'Bestseller', new: 'New',
+    },
+};
+
+/* =========================================================
+   SINGLE COURSE PAGE
+   ========================================================= */
+function initCoursePage() {
+    const root = document.getElementById('coursePage');
+    const id = +new URLSearchParams(location.search).get('id') || COURSES[0].id;
+    const c = COURSES.find(x => x.id === id);
+    const OFFER_END = new Date('2026-12-31T23:59:59+06:00');
+    let batch = 'online', timer;
+
+    if (!c) {
+        const showMissing = () => {
+            const u = CUI[currentLang];
+            root.innerHTML = `<section class="sec"><div class="wrap"><div class="empty"><div class="empty-ico"><i class="fa-solid fa-circle-question"></i></div>
+                <h3>${u.notFound}</h3><p></p><a href="courses.html" class="btn btn-primary">${u.back}</a></div></div></section>`;
+        };
+        document.addEventListener('langchange', showMissing);
+        showMissing();
+        return;
+    }
+    const det = CDETAIL[c.cat];
+    const selfPaced = c.type === 'video' || c.type === 'free';
+    const isFree = c.price === 0;
+    // offline batch costs a little more (campus facilities)
+    const priceFor = b => b === 'offline' ? { price: c.price + 1000, old: c.old + 1000 } : { price: c.price, old: c.old };
+
+    function render() {
+        const u = CUI[currentLang];
+        const cat = catOf(c.cat), type = typeOf(c.type);
+        const p = priceFor(selfPaced ? 'online' : batch);
+        const disc = isFree ? 0 : Math.round((1 - p.price / p.old) * 100);
+        const mentor = Lng(c.mentor);
+        const per = Math.floor(c.classes / det.modules.length);
+        const wished = wishSet().has(c.id);
+        document.title = `${c.title} | ${currentLang === 'bn' ? 'প্রযুক্তির পাঠশালা' : 'Projuktir Pathshala'}`;
+
+        const priceBlock = isFree
+            ? `<b class="free-txt">${u.free}</b>`
+            : `<b>${money(p.price)}</b>${p.old > p.price ? `<del>${money(p.old)}</del><span class="ec-save">${u.save} ${money(p.old - p.price)}</span>` : ''}`;
+
+        // rating distribution derived from the average
+        const five = Math.min(95, Math.round((c.rating - 4) * 100 * .85));
+        const dist = [five, 100 - five - 6, 4, 1, 1].map(v => Math.max(0, v));
+
+        const related = COURSES.filter(x => x.id !== c.id && x.cat === c.cat)
+            .concat(COURSES.filter(x => x.id !== c.id && x.cat !== c.cat).sort((a, b) => b.students - a.students))
+            .slice(0, 3);
+
+        root.innerHTML = `
+        <section class="cp-hero">
+            <div class="wrap">
+                <div class="cp-hero-text">
+                    <nav class="crumbs"><a href="index.html"><i class="fa-solid fa-house"></i> ${u.home}</a><i class="fa-solid fa-chevron-right"></i><a href="courses.html">${u.courses}</a><i class="fa-solid fa-chevron-right"></i><span>${Lng(cat)}</span></nav>
+                    <div class="cp-tags">
+                        <span class="ctype ${c.type}">${c.type === 'live' ? '' : `<i class="fa-solid ${type.icon}"></i>`}${Lng(type)}</span>
+                        ${c.flag ? `<span class="cflag ${c.flag}">${c.flag === 'new' ? '✦ ' + u.new : '★ ' + u.best}</span>` : ''}
+                        <span><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>
+                    </div>
+                    <h1>${c.title}</h1>
+                    <p class="cp-lead">${Lng(det.desc)}</p>
+                    <div class="cp-stats">
+                        <span><b>${c.rating.toFixed(1)}</b><span class="stars">${starsHTML(c.rating)}</span>(${fmtNum(c.reviews)} ${u.reviews})</span>
+                        <span><i class="fa-solid fa-user-group"></i>${fmtNum(c.students)} ${u.students}</span>
+                        <span><i class="fa-solid fa-video"></i>${fmtNum(c.classes)}${u.classes}</span>
+                        <span><i class="fa-regular fa-calendar"></i>${fmtNum(c.months)} ${u.months}</span>
+                        <span><i class="fa-solid fa-language"></i>${u.lang}</span>
+                        <span><i class="fa-solid fa-rotate"></i>${u.updated}</span>
+                    </div>
+                    <div class="cp-mentor-mini"><span class="av">${mentor.charAt(0)}</span><div><small>${u.mentorBy}</small><b>${mentor}</b></div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap cp-layout">
+            <div class="cp-main">
+                <nav class="cp-tabs" id="cpTabs">
+                    ${['overview', 'batches', 'curriculum', 'mentor', 'reviews', 'faq'].map((k, i) => `<a href="#${k}" class="${i === 0 ? 'active' : ''}">${u.tabs[i]}</a>`).join('')}
+                </nav>
+
+                <section class="cp-block" id="overview">
+                    <h2><i class="fa-solid fa-lightbulb"></i>${u.learn}</h2>
+                    <ul class="learn-grid">${Lng(det.learn).map(x => `<li><i class="fa-solid fa-circle-check"></i>${x}</li>`).join('')}</ul>
+                    <div class="inc-grid">
+                        ${u.perks.map(([ic, b, s], i) => `<div class="inc-item"><span class="ico ${['ico-red', 'ico-blue', 'ico-sky', 'ico-dark', 'ico-blue', 'ico-red'][i]}"><i class="fa-solid ${ic}"></i></span><div><b>${b}</b><small>${s}</small></div></div>`).join('')}
+                    </div>
+                    <p class="tools-title">${u.tools}</p>
+                    <div class="tools">${det.tools.map(x => `<span><i class="fa-solid fa-screwdriver-wrench"></i>${x}</span>`).join('')}</div>
+                </section>
+
+                <section class="cp-block" id="batches">
+                    <h2><i class="fa-solid fa-calendar-check"></i>${u.batchTitle}</h2>
+                    <p class="cp-sub">${selfPaced ? u.selfPacedTxt : u.batchSub}</p>
+                    ${selfPaced ? `
+                    <div class="batch-grid"><div class="batch">
+                        <span class="ctype ${c.type}"><i class="fa-solid ${type.icon}"></i>${Lng(type)}</span>
+                        <h3>${u.selfPaced}</h3>
+                        <ul><li><i class="fa-solid fa-play"></i>${u.anytime}</li><li><i class="fa-solid fa-infinity"></i>${u.lifetime}</li><li><i class="fa-solid fa-tag"></i><b>${isFree ? u.free : money(c.price)}</b></li></ul>
+                        <button class="btn btn-accent js-enroll">${u.startNow}</button>
+                    </div></div>` : `
+                    <div class="batch-grid">
+                        ${[['online', 'live', u.onlineDate, u.onlineSched, 8, 40], ['offline', 'offline', u.offlineDate, u.offlineSched, 5, 25]].map(([k, ty, date, sched, left, total]) => `
+                        <div class="batch">
+                            <span class="ctype ${ty}">${ty === 'live' ? '' : '<i class="fa-solid fa-school"></i>'}${k === 'online' ? u.online : u.offline}</span>
+                            <h3>${k === 'online' ? u.liveClass : u.campus}</h3>
+                            <ul>
+                                <li><i class="fa-regular fa-calendar"></i>${u.start}: <b>${date}</b></li>
+                                <li><i class="fa-regular fa-clock"></i>${sched}</li>
+                                <li><i class="fa-solid fa-tag"></i><b>${money(priceFor(k).price)}</b></li>
+                            </ul>
+                            <div class="seats"><span><b>${fmtNum(left)}</b> ${u.seats}</span><span>${fmtNum(total)} ${u.of}</span></div>
+                            <div class="seat-bar"><span style="width:${100 - left / total * 100}%"></span></div>
+                            <button class="btn ${k === 'online' ? 'btn-accent' : 'btn-primary'} js-book" data-batch="${k}">${u.bookSeat}</button>
+                        </div>`).join('')}
+                    </div>`}
+                </section>
+
+                <section class="cp-block" id="curriculum">
+                    <h2><i class="fa-solid fa-list-ol"></i>${u.curriculum}</h2>
+                    <div class="cur-head"><span>${fmtNum(det.modules.length)}${u.modules} · ${fmtNum(c.classes)}${u.classes}</span><button class="link-btn" id="modToggle">${u.expand}</button></div>
+                    ${det.modules.map(([title, topics], i) => `
+                    <div class="module ${i === 0 ? 'open' : ''}">
+                        <button class="mod-q"><span class="mod-n">${digits(String(i + 1).padStart(2, '0'))}</span><span class="mod-t"><b>${title}</b><small>${fmtNum(i === det.modules.length - 1 ? c.classes - per * (det.modules.length - 1) : per)} ${u.classShort}</small></span><i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="mod-a"><ul>${topics.map(tp => `<li><i class="fa-solid fa-circle-play"></i>${tp}</li>`).join('')}</ul></div>
+                    </div>`).join('')}
+                </section>
+
+                <section class="cp-block">
+                    <div class="two-col">
+                        <div><h3><i class="fa-solid fa-users" style="color:var(--blue)"></i> ${u.who}</h3><ul class="dot-list">${u.whoList.map(x => `<li>${x}</li>`).join('')}</ul></div>
+                        <div><h3><i class="fa-solid fa-laptop" style="color:var(--red)"></i> ${u.req}</h3><ul class="dot-list">${u.reqList.map(x => `<li>${x}</li>`).join('')}</ul></div>
+                    </div>
+                </section>
+
+                <section class="cp-block">
+                    <h2><i class="fa-solid fa-briefcase"></i>${u.career}</h2>
+                    <p class="cp-sub">${u.careerSub}</p>
+                    <div class="roles">${Lng(det.roles).map(r => `<span><i class="fa-solid fa-user-tie"></i>${r}</span>`).join('')}</div>
+                    <div class="cert-box">
+                        <div class="cert-paper"><div><img src="images/logo.png" alt=""><b>CERTIFICATE</b><small>${c.title}</small></div></div>
+                        <div><h3>${u.certTitle}</h3><p>${u.certTxt}</p></div>
+                    </div>
+                </section>
+
+                <section class="cp-block" id="mentor">
+                    <h2><i class="fa-solid fa-chalkboard-user"></i>${u.mentorTitle}</h2>
+                    <div class="mentor-row">
+                        <div class="avatar a1">${mentor.charAt(0)}</div>
+                        <div>
+                            <h3>${mentor}</h3>
+                            <span class="role">${Lng(cat)}</span>
+                            <p>${u.mentorBio}</p>
+                            <div class="mentor-stats"><span><i class="fa-solid fa-star"></i>${c.rating.toFixed(1)} ${u.ratings}</span><span><i class="fa-solid fa-user-graduate" style="color:var(--blue)"></i>${fmtNum(c.students * 2)}+ ${u.taught}</span><span><i class="fa-solid fa-award" style="color:var(--red)"></i>${u.yrs}</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cp-block" id="reviews">
+                    <h2><i class="fa-solid fa-star"></i>${u.rvTitle}</h2>
+                    <div class="rv-summary">
+                        <div class="rv-score"><b>${c.rating.toFixed(1)}</b><span class="stars">${starsHTML(c.rating)}</span><small>${fmtNum(c.reviews)}${u.rvBased}</small></div>
+                        <ul class="rv-bars">${dist.map((v, i) => `<li><span>${digits(5 - i)} <i class="fa-solid fa-star"></i></span><span class="bar"><span style="width:${v}%"></span></span><span>${digits(v)}%</span></li>`).join('')}</ul>
+                    </div>
+                    <div class="rv-list">
+                        ${u.rv.map(([n, when, txt], i) => `<div class="rv"><div class="rv-top"><span class="av ${['a2', 'a1', 'a4'][i]}">${n.charAt(0)}</span><div><b>${n}</b><small>${when}</small></div></div><span class="stars">${starsHTML(5)}</span><p>${txt}</p></div>`).join('')}
+                    </div>
+                </section>
+
+                <section class="cp-block" id="faq">
+                    <h2><i class="fa-solid fa-circle-question"></i>${u.faq}</h2>
+                    <div class="faq">${u.faqs(c).map(([q, a], i) => `<div class="faq-item ${i === 0 ? 'open' : ''}"><button class="faq-q">${q}<i class="fa-solid fa-plus"></i></button><div class="faq-a"><p>${a}</p></div></div>`).join('')}</div>
+                </section>
+            </div>
+
+            <aside class="cp-aside">
+                <div class="enroll-card">
+                    <div class="ec-media">
+                        <img src="${IMG(c.img)}" alt="${c.title}">
+                        ${disc ? `<span class="cdisc">${fmtNum(disc)}% ${u.off}</span>` : ''}
+                    </div>
+                    <div class="ec-body">
+                        <div class="ec-price">${priceBlock}</div>
+                        ${isFree ? '' : `<div class="ec-timer"><i class="fa-solid fa-stopwatch"></i>${u.offerEnds}<div class="tm" id="ecTimer"></div></div>`}
+                        ${selfPaced ? '' : `
+                        <p class="ec-label">${u.chooseBatch}</p>
+                        <div class="batch-pick">
+                            <button data-batch="online" class="${batch === 'online' ? 'active' : ''}"><b>${u.online}</b><small>${u.onlineDate}</small></button>
+                            <button data-batch="offline" class="${batch === 'offline' ? 'active' : ''}"><b>${u.offline}</b><small>${u.offlineDate}</small></button>
+                        </div>`}
+                        <div class="ec-actions">
+                            <button class="btn btn-accent js-enroll"><i class="fa-solid fa-bolt"></i> ${isFree ? u.freeEnroll : u.enroll}</button>
+                            <div class="ec-row">
+                                <button class="btn btn-outline js-wish ${wished ? 'on' : ''}"><i class="${wished ? 'fa-solid' : 'fa-regular'} fa-heart"></i> ${u.wish}</button>
+                                <button class="btn btn-outline js-share"><i class="fa-solid fa-share-nodes"></i> ${u.share}</button>
+                            </div>
+                        </div>
+                        <div class="ec-includes">
+                            <p class="ec-label">${u.includes}</p>
+                            <ul>
+                                <li><i class="fa-solid fa-video"></i>${fmtNum(c.classes)}${u.inc[0]}</li>
+                                <li><i class="fa-regular fa-calendar"></i>${fmtNum(c.months)}${u.inc[1]}</li>
+                                ${u.inc.slice(2).map((x, i) => `<li><i class="fa-solid ${['fa-circle-play', 'fa-diagram-project', 'fa-headset', 'fa-certificate'][i]}"></i>${x}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="ec-call"><i class="fa-solid fa-phone"></i><div><small>${u.callHelp}</small><a href="tel:+8801700000000">${digits('01700-000000')}</a></div></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <section class="related">
+            <div class="wrap">
+                <h2>${u.related}</h2>
+                <div class="course-grid">${related.map(courseCard).join('')}</div>
+            </div>
+        </section>
+
+        <div class="m-enroll">
+            <div class="cprice">${isFree ? `<b class="free-txt">${u.free}</b>` : `${p.old > p.price ? `<del>${money(p.old)}</del>` : ''}<b>${money(p.price)}</b>`}</div>
+            <button class="btn btn-accent js-enroll">${isFree ? u.freeEnroll : u.enroll}</button>
+        </div>`;
+
+        wire();
+    }
+
+    /* ----- behaviour for the freshly rendered page ----- */
+    function wire() {
+        const u = CUI[currentLang];
+
+        // countdown to the end of the offer
+        clearInterval(timer);
+        const tm = document.getElementById('ecTimer');
+        const tick = () => {
+            if (!tm) return;
+            let diff = Math.max(0, OFFER_END - Date.now()) / 1000;
+            const d = Math.floor(diff / 86400); diff -= d * 86400;
+            const h = Math.floor(diff / 3600); diff -= h * 3600;
+            const m = Math.floor(diff / 60), s = Math.floor(diff - m * 60);
+            tm.innerHTML = [[d, u.d], [h, u.h], [m, u.m], [s, u.s]].map(([v, l]) => `<span title="${l}">${digits(String(v).padStart(2, '0'))}${currentLang === 'en' ? l : ''}</span>`).join('');
+        };
+        tick(); timer = setInterval(tick, 1000);
+
+        // batch choice changes the price
+        root.querySelectorAll('.batch-pick button').forEach(b => b.addEventListener('click', () => { batch = b.dataset.batch; keepScroll(render); }));
+        root.querySelectorAll('.js-book').forEach(b => b.addEventListener('click', () => {
+            batch = b.dataset.batch; keepScroll(render);
+            showToast(u.enrollSoon);
+        }));
+        root.querySelectorAll('.js-enroll').forEach(b => b.addEventListener('click', () => showToast(u.enrollSoon)));
+
+        // wishlist (enroll card + related cards) and share
+        const toggleWish = (cid, btn, withLabel) => {
+            const set = wishSet(); const on = !set.has(cid);
+            on ? set.add(cid) : set.delete(cid);
+            localStorage.setItem('pp-wish', JSON.stringify([...set]));
+            btn.classList.toggle('on', on);
+            btn.querySelector('i').className = (on ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+            showToast(on ? u.wishAdd : u.wishRemove);
+        };
+        const w = root.querySelector('.js-wish');
+        w.addEventListener('click', () => toggleWish(c.id, w));
+        root.querySelectorAll('.related .wish').forEach(btn => btn.addEventListener('click', () => toggleWish(+btn.dataset.id, btn)));
+        root.querySelector('.js-share').addEventListener('click', async () => {
+            if (navigator.share) { try { await navigator.share({ title: c.title, url: location.href }); return; } catch (e) { /* cancelled */ } }
+            navigator.clipboard?.writeText(location.href).catch(() => {});
+            showToast(u.linkCopied);
+        });
+
+        // curriculum accordion
+        const mods = [...root.querySelectorAll('.module')];
+        const setMod = m => { const a = m.querySelector('.mod-a'); a.style.maxHeight = m.classList.contains('open') ? a.scrollHeight + 'px' : '0'; };
+        mods.forEach(m => { setMod(m); m.querySelector('.mod-q').addEventListener('click', () => { m.classList.toggle('open'); setMod(m); }); });
+        const toggle = document.getElementById('modToggle');
+        toggle.addEventListener('click', () => {
+            const openAll = mods.some(m => !m.classList.contains('open'));
+            mods.forEach(m => { m.classList.toggle('open', openAll); setMod(m); });
+            toggle.textContent = openAll ? u.collapse : u.expand;
+        });
+
+        // FAQ accordion
+        const faqs = [...root.querySelectorAll('.faq-item')];
+        const setF = f => { const a = f.querySelector('.faq-a'); a.style.maxHeight = f.classList.contains('open') ? a.scrollHeight + 'px' : '0'; };
+        faqs.forEach(f => { setF(f); f.querySelector('.faq-q').addEventListener('click', () => {
+            const was = f.classList.contains('open');
+            faqs.forEach(x => { x.classList.remove('open'); setF(x); });
+            if (!was) { f.classList.add('open'); setF(f); }
+        }); });
+
+        // tabs: smooth scroll + highlight the section in view
+        const tabs = [...root.querySelectorAll('#cpTabs a')];
+        const secs = tabs.map(a => document.querySelector(a.getAttribute('href')));
+        tabs.forEach(a => a.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+        const spy = () => {
+            let idx = 0;
+            secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 180) idx = i; });
+            tabs.forEach((a, i) => a.classList.toggle('active', i === idx));
+        };
+        if (window.__cpSpy) window.removeEventListener('scroll', window.__cpSpy);
+        window.__cpSpy = spy;
+        window.addEventListener('scroll', spy, { passive: true });
+        spy();
+    }
+
+    // re-render without jumping the page
+    function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
+
+    document.addEventListener('langchange', () => keepScroll(render));
+    render();
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সকল কোর্স | প্রযুক্তির পাঠশালা ইনস্টিটিউট</title>
+    <meta name="description" content="প্রযুক্তির পাঠশালা ইনস্টিটিউটের সকল অনলাইন, অফলাইন ও ভিডিও কোর্স এক জায়গায়।">
+    <link rel="icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="courses">
+
+<!-- ============ TOP TICKER ============ -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span><i class="fa-solid fa-fire"></i> শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়</span>
+        <span><i class="fa-solid fa-gift"></i> একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স</span>
+        <span><i class="fa-solid fa-rocket"></i> আজই পছন্দের কোর্সে ভর্তি হোন</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন</span>
+        <span><i class="fa-solid fa-fire"></i> শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়</span>
+        <span><i class="fa-solid fa-gift"></i> একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স</span>
+        <span><i class="fa-solid fa-rocket"></i> আজই পছন্দের কোর্সে ভর্তি হোন</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন</span>
+    </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা ইনস্টিটিউট লোগো">
+            <span class="brand-text">
+                <strong>প্রযুক্তির <em>পাঠশালা</em></strong>
+                <small>ইনস্টিটিউট</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li class="has-drop active">
+                    <a href="courses.html">সকল কোর্স <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="courses.html" class="current"><i class="fa-solid fa-layer-group"></i> সকল কোর্স</a></li>
+                        <li><a href="courses.html?type=live">আইটি লাইভ কোর্স</a></li>
+                        <li><a href="courses.html?type=video">ভিডিও কোর্স</a></li>
+                        <li><a href="courses.html?type=free">ফ্রি কোর্স</a></li>
+                        <li><a href="#">ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#offer">অফার</a></li>
+                <li class="has-drop">
+                    <a href="#">আপকামিং <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="#">আপকামিং ব্যাচ</a></li>
+                        <li><a href="index.html#seminar">আপকামিং সেমিনার</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#blog">ব্লগ</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="hotline">
+                <a href="tel:+8801700000000"><i class="fa-solid fa-phone"></i> ০১৭০০-০০০০০০</a>
+                <a href="tel:+8801800000000"><i class="fa-brands fa-whatsapp"></i> ০১৮০০-০০০০০০</a>
+            </div>
+            <div class="lang" id="lang" data-no-i18n>
+                <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / ভাষা">
+                    <i class="fa-solid fa-globe"></i>
+                    <span id="langLabel">বাংলা</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <ul class="lang-menu" role="menu">
+                    <li><button data-lang="bn" role="menuitem"><span class="lang-code bn">বাং</span> বাংলা</button></li>
+                    <li><button data-lang="en" role="menuitem"><span class="lang-code en">EN</span> English</button></li>
+                </ul>
+            </div>
+            <a href="#" class="icon-btn" aria-label="কার্ট"><i class="fa-solid fa-cart-shopping"></i><span class="badge">0</span></a>
+            <a href="#" class="btn btn-primary btn-sm">সাইন ইন</a>
+            <button class="burger" id="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ============ PAGE HERO ============ -->
+<section class="page-hero">
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="wrap page-hero-inner">
+        <div class="ph-text">
+            <nav class="crumbs" aria-label="breadcrumb">
+                <a href="index.html"><i class="fa-solid fa-house"></i> হোম</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>সকল কোর্স</span>
+            </nav>
+            <h1>আপনার স্বপ্নের ক্যারিয়ার শুরু হোক <span class="hl">সঠিক কোর্সে</span></h1>
+            <p class="hero-sub">লাইভ, অফলাইন, ভিডিও আর ফ্রি — সব ধরনের কোর্স এক জায়গায়। ফিল্টার করে মুহূর্তেই খুঁজে নিন আপনার জন্য পারফেক্ট কোর্সটি।</p>
+
+            <form class="hero-search ph-search" id="courseSearchForm" onsubmit="return false;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="courseSearch" placeholder="কোর্সের নাম লিখুন... যেমন: SEO, Python">
+                <button class="btn btn-accent" type="submit">খুঁজুন</button>
+            </form>
+
+            <div class="ph-badges">
+                <span><i class="fa-solid fa-tower-broadcast"></i> লাইভ ক্লাস</span>
+                <span><i class="fa-solid fa-certificate"></i> ভেরিফাইড সার্টিফিকেট</span>
+                <span><i class="fa-solid fa-headset"></i> লাইফটাইম সাপোর্ট</span>
+                <span><i class="fa-solid fa-wallet"></i> কিস্তিতে পেমেন্ট</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ CATEGORY PILLS ============ -->
+<section class="cat-strip">
+    <div class="wrap">
+        <div class="pill-shell">
+            <button class="pill-arrow" id="pillPrev" aria-label="Previous categories"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="pill-scroller" id="catPills" data-no-i18n></div>
+            <button class="pill-arrow" id="pillNext" aria-label="Next categories"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ COURSE BROWSER ============ -->
+<section class="sec course-browser">
+    <div class="wrap browser-layout">
+
+        <!-- Filters -->
+        <aside class="filters" id="filters">
+            <div class="filters-head">
+                <h3><i class="fa-solid fa-sliders"></i> ফিল্টার</h3>
+                <button class="link-btn" id="resetFilters"><i class="fa-solid fa-rotate-left"></i> রিসেট</button>
+                <button class="filters-close" id="filtersClose" aria-label="ফিল্টার বন্ধ করুন"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="f-group">
+                <h4>কোর্সের ধরন</h4>
+                <div class="f-options" id="typeFilters" data-no-i18n></div>
+            </div>
+
+            <div class="f-group">
+                <h4>মূল্য</h4>
+                <div class="seg" id="priceFilter">
+                    <button data-price="all" class="active">সব</button>
+                    <button data-price="paid">পেইড</button>
+                    <button data-price="free">ফ্রি</button>
+                </div>
+            </div>
+
+            <div class="f-group">
+                <h4>রেটিং</h4>
+                <div class="f-options" id="ratingFilter">
+                    <label class="radio"><input type="radio" name="rating" value="0" checked><span></span> সব রেটিং</label>
+                    <label class="radio"><input type="radio" name="rating" value="4.8"><span></span> <i class="fa-solid fa-star"></i> 4.8 বা তার বেশি</label>
+                    <label class="radio"><input type="radio" name="rating" value="4.5"><span></span> <i class="fa-solid fa-star"></i> 4.5 বা তার বেশি</label>
+                </div>
+            </div>
+
+            <div class="f-group">
+                <h4>ক্যাটাগরি</h4>
+                <div class="f-options scroll" id="catFilters" data-no-i18n></div>
+            </div>
+
+            <div class="f-help">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <b>কোর্স বাছাইয়ে সাহায্য লাগবে?</b>
+                    <a href="tel:+8801700000000">০১৭০০-০০০০০০</a>
+                </div>
+            </div>
+        </aside>
+        <div class="filters-backdrop" id="filtersBackdrop"></div>
+
+        <!-- Results -->
+        <div class="results">
+            <div class="toolbar">
+                <button class="btn btn-outline btn-sm filter-toggle" id="filterToggle"><i class="fa-solid fa-sliders"></i> ফিল্টার</button>
+                <p class="result-count" id="resultCount" data-no-i18n></p>
+                <div class="toolbar-right">
+                    <label class="sort">
+                        <i class="fa-solid fa-arrow-down-wide-short"></i>
+                        <select id="sortSelect" data-no-i18n></select>
+                    </label>
+                    <div class="view-toggle" role="group" aria-label="ভিউ">
+                        <button class="active" data-view="grid" aria-label="গ্রিড ভিউ"><i class="fa-solid fa-grip"></i></button>
+                        <button data-view="list" aria-label="লিস্ট ভিউ"><i class="fa-solid fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="active-chips" id="activeChips" data-no-i18n></div>
+
+            <div class="course-grid" id="courseGrid" data-no-i18n></div>
+
+            <div class="empty" id="emptyState" hidden>
+                <div class="empty-ico"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>কোনো কোর্স পাওয়া যায়নি</h3>
+                <p>অন্য কিছু লিখে খুঁজুন অথবা ফিল্টার রিসেট করুন।</p>
+                <button class="btn btn-primary" id="emptyReset">সব কোর্স দেখুন</button>
+            </div>
+
+            <div class="load-more-wrap">
+                <button class="btn btn-outline" id="loadMore"><i class="fa-solid fa-plus"></i> আরও কোর্স দেখুন</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ HELP CTA ============ -->
+<section class="sec pt-0">
+    <div class="wrap">
+        <div class="help-cta reveal">
+            <div class="help-ico"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="help-text">
+                <h2>কোন কোর্স বেছে নেবেন বুঝতে পারছেন না?</h2>
+                <p>আমাদের অভিজ্ঞ কাউন্সেলরের সঙ্গে ফ্রি কথা বলুন — আপনার আগ্রহ আর লক্ষ্য অনুযায়ী সঠিক কোর্স বেছে দিতে সাহায্য করবেন।</p>
+            </div>
+            <div class="help-actions">
+                <a href="tel:+8801700000000" class="btn btn-white"><i class="fa-solid fa-phone"></i> ফ্রি কাউন্সেলিং</a>
+                <a href="index.html#seminar" class="btn btn-accent">ফ্রি সেমিনারে যোগ দিন</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+        <div>
+            <a href="index.html" class="brand brand-footer">
+                <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা লোগো">
+                <span class="brand-text"><strong>প্রযুক্তির <em>পাঠশালা</em></strong><small>ইনস্টিটিউট</small></span>
+            </a>
+            <p class="f-about">ফ্রিল্যান্সিং ও আইটি বিষয়ে অনলাইন ও অফলাইন প্রশিক্ষণের একটি নির্ভরযোগ্য দক্ষতা উন্নয়ন প্রতিষ্ঠান।</p>
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4>ঠিকানা</h4>
+            <ul class="f-list">
+                <li><i class="fa-solid fa-location-dot"></i> আপনার প্রতিষ্ঠানের ঠিকানা, ঢাকা</li>
+                <li><i class="fa-regular fa-clock"></i> অফিস সময়: সকাল ৯:৩০ – রাত ৯:৩০, প্রতিদিন</li>
+            </ul>
+        </div>
+        <div>
+            <h4>যোগাযোগ</h4>
+            <ul class="f-list">
+                <li><i class="fa-solid fa-phone"></i> ০১৭০০-০০০০০০</li>
+                <li><i class="fa-brands fa-whatsapp"></i> ০১৮০০-০০০০০০</li>
+                <li><i class="fa-regular fa-envelope"></i> info@projuktirpathshala.com</li>
+            </ul>
+        </div>
+        <div>
+            <h4>কুইক লিংক</h4>
+            <ul class="f-links">
+                <li><a href="index.html#seminar">ফ্রি সেমিনার</a></li>
+                <li><a href="courses.html">কোর্সসমূহ</a></li>
+                <li><a href="#">আমাদের সম্পর্কে</a></li>
+                <li><a href="#">সাকসেস স্টোরি</a></li>
+                <li><a href="#">আমাদের মেন্টর</a></li>
+                <li><a href="index.html#blog">ব্লগ</a></li>
+                <li><a href="#">সার্টিফিকেট যাচাই</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrap copy">© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট। সর্বস্বত্ব সংরক্ষিত।</div>
+</footer>
+
+<a href="#" class="wa-float" aria-label="WhatsApp"><span class="wa-tip">সাহায্য লাগবে?<br><b>প্রশ্ন করুন</b></span><i class="fa-brands fa-whatsapp"></i></a>
+<button class="to-top" id="toTop" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast">কুপন কোড কপি হয়েছে!</div>
+
+<script src="script.js"></script>
+</body>
+</html>

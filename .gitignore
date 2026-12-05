@@ -5,5 +5,8 @@
 Thumbs.db
 desktop.ini
 
+# Local preview settings
+.claude/
+
 # Vercel local settings
 .vercel

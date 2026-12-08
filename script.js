@@ -7,10 +7,10 @@
    ========================================================= */
 const EN = {
     // Ticker
-    'শীতকালীন অফার চলছে — অনলাইন কোর্সে ৩০% ছাড়': 'Winter Offer is live — 30% off on online courses',
-    'একটি কোর্সে ভর্তি হলেই পাচ্ছেন ৩টি ফ্রি কোর্স': 'Enrol in one course and get 3 courses free',
-    'আজই পছন্দের কোর্সে ভর্তি হোন': 'Enrol in your favourite course today',
-    'প্রতি সপ্তাহে ফ্রি সেমিনার — এখনই রেজিস্ট্রেশন করুন': 'Free seminars every week — register now',
+    'ভর্তি ও কোর্সের বিস্তারিত জানতে যোগাযোগ করুন': 'Contact Us for Admission & Course Details',
+    '১২.১২ — আসছে একটি বিশেষ ইভেন্ট!': '12.12 — A Special Event Is Coming!',
+    '১১টি প্রফেশনাল কোর্স': '11 Professional Courses',
+    'অফলাইন · অনলাইন · রেকর্ডেড': 'Offline · Online · Recorded',
 
     // Brand + header
     'প্রযুক্তির': 'Projuktir',
@@ -27,7 +27,7 @@ const EN = {
     'আপকামিং সেমিনার': 'Upcoming Seminars',
     'ব্লগ': 'Blog',
     'যোগাযোগ': 'Contact',
-    '০১৭০০-০০০০০০': '01700-000000',
+    '০১৭৩৩-৬৬২৪৩৫': '01733-662435',
     '০১৮০০-০০০০০০': '01800-000000',
     'সাইন ইন': 'Sign In',
 
@@ -43,6 +43,49 @@ const EN = {
     'কোর্স': 'Courses',
     '২৪/৭': '24/7',
     'লাইফটাইম সাপোর্ট': 'Lifetime Support',
+    'জনপ্রিয়:': 'Popular:',
+    // New courses
+    'NEWLY LAUNCHED | নতুন কোর্স': 'NEWLY LAUNCHED | New Courses',
+    'AI ও আধুনিক প্রযুক্তির নতুন সম্ভাবনার সঙ্গে পরিচিত হতে প্রযুক্তির পাঠশালায় সবশেষে যোগ হওয়া কোর্সগুলো দেখে নিন।': 'Explore the latest courses added at Projuktir Pathshala to get to know the new possibilities of AI and modern technology.',
+    'সকল কোর্স দেখুন': 'View All Courses',
+    // Payment methods
+    'সহজ পেমেন্ট মাধ্যম': 'Easy Payment Methods',
+    'কোর্স ফি পরিশোধ করুন আপনার সুবিধামতো যেকোনো মাধ্যমে — দ্রুত, নিরাপদ ও ঝামেলামুক্ত।': 'Pay your course fee any way you like — fast, secure and hassle-free.',
+    'কার্ড পেমেন্ট': 'Card Payment',
+    'মোবাইল ব্যাংকিং ও ওয়ালেট': 'Mobile Banking & Wallets',
+    'ব্যাংক': 'Banks',
+    // Sister concerns
+    'আমাদের পরিবার': 'Our Family',
+    'আমাদের সিস্টার কনসার্ন': 'Our Sister Concerns',
+    // Footer
+    'প্রযুক্তি ও হাতে-কলমে প্রশিক্ষণের মাধ্যমে শিক্ষার্থীদের দক্ষতা গড়ে তুলতে সাহায্য করি।': 'Helping students build skills through technology and practical training.',
+    'গুরুত্বপূর্ণ লিংক': 'Important Links',
+    'প্রাইভেসি পলিসি': 'Privacy Policy',
+    'জনপ্রিয় কোর্স': 'Popular Courses',
+    'কম্পিউটার ও অফিস অ্যাপ্লিকেশন': 'Computer & Office Application',
+    'অ্যাডভান্সড এক্সেল': 'Advanced Excel',
+    'গ্রাফিক্স ডিজাইন': 'Graphics Design',
+    'ফুল স্ট্যাক MERN': 'Full Stack MERN',
+    'UI/UX মাস্টারি': 'UI/UX Mastery',
+    'যোগাযোগ করুন': 'Contact Us',
+    '০১৭৬৮-৫২৭৫০৬': '01768-527506',
+    '০১৮৪১-৫১৬৩৫৩': '01841-516353',
+    'ফ্ল্যাট ৬/এ, লেভেল ৭, বাড়ি ১০, রোড ০২, সেক্টর ০৬, উত্তরা, ঢাকা ১২৩০': 'Flat 6/A, Level 7, House 10, Road 02, Sector 06, Uttara, Dhaka 1230',
+    '© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট —': '© 2026 Projuktir Pathshala Institute —',
+    'প্র্যাকটিক্যাল প্রজেক্ট, অভিজ্ঞ মেন্টর আর সুবিধামতো শেখার মোডসহ ১১টি প্রফেশনাল কোর্স।': '11 professional courses with practical projects, experienced mentors, and flexible learning modes.',
+    'ওয়ার্ডপ্রেস': 'WordPress',
+    'কম্পিউটার বেসিক': 'Computer Basic',
+    '১১টি কোর্স': '11 Courses',
+    'প্রফেশনাল কোর্স': 'Professional Courses',
+    '৩টি মোড': '3 Modes',
+    'প্র্যাকটিক্যাল': 'Practical',
+    'প্রজেক্ট ও অ্যাসাইনমেন্ট': 'Projects & Assignments',
+    'মেন্টর সাপোর্ট': 'Mentor Support',
+    'লার্নিং সাপোর্ট': 'Learning Support',
+    'ফ্রি রি-অ্যাটেনডেন্স': 'Free Re-Attendance',
+    'কোর্স রি-অ্যাটেনডেন্স': 'Course Re-Attendance',
+    'পেইড ইন্টার্নশিপ': 'Paid Internship',
+    'যোগ্যতা ও শর্ত প্রযোজ্য': 'Eligibility & conditions apply',
 
     // Offer
     'প্রযুক্তির পাঠশালা প্রেজেন্টস · ডিসেম্বর ২০২৬': 'PROJUKTIR PATHSHALA PRESENTS · DECEMBER 2026',
@@ -132,7 +175,7 @@ const EN = {
     'সাধারণ ইংরেজি পড়া ও বোঝার সক্ষমতা': 'Ability to read and understand simple English',
     'নিয়মিত ক্লাস ও অনুশীলনের আগ্রহ': 'Willingness to attend classes and practise regularly',
     'নিজের কম্পিউটার না থাকলে ক্যাম্পাস ল্যাব ব্যবহারের সুবিধা': 'No computer? Use our campus lab',
-    'ফ্রি কাউন্সেলিং: ০১৭০০-০০০০০০': 'Free Counselling: 01700-000000',
+    'ফ্রি কাউন্সেলিং: ০১৭৩৩-৬৬২৪৩৫': 'Free Counselling: 01733-662435',
 
     // Seminar
     'ফ্রি সেমিনার': 'Free Seminar',
@@ -165,6 +208,12 @@ const EN = {
     'প্রোফাইল দেখুন': 'View Profile',
     'নুসরাত জাহান': 'Nusrat Jahan',
     'ব্র্যান্ডিং ও UI/UX ডিজাইন': 'Branding & UI/UX design',
+    'হাসানুল ইসলাম খান': 'Hasanul Islam Khan',
+    'বেসিক কম্পিউটার': 'Basic Computer',
+    'নিপা মানদা': 'Nipa Manda',
+    'সোভন সিনহা': 'Shovon Sinha',
+    'ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন': 'WordPress website design',
+    'বেলাল হোসেন': 'Belal Hossain',
     'তানভীর আহমেদ': 'Tanvir Ahmed',
     'SEO ও গুগল অ্যাডস': 'SEO & Google Ads',
     'সাবরিনা ইসলাম': 'Sabrina Islam',
@@ -174,6 +223,8 @@ const EN = {
     'সকল ইন্সট্রাক্টর দেখুন': 'View All Instructors',
 
     // Success stories
+    'আগের গল্প': 'Previous story',
+    'পরের গল্প': 'Next story',
     'সাকসেস স্টোরি': 'Success Stories',
     'ছোট শুরু থেকে বড় স্বপ্নের গল্প': 'From Small Beginnings to Big Dreams',
     'সবার গল্প আলাদা, কিন্তু সবার মাঝে একটা জিনিস এক — দৃঢ়তা আর নিজের ওপর বিশ্বাস।': 'Every story is different, but they all share one thing — determination and self-belief.',
@@ -205,7 +256,6 @@ const EN = {
     'সুবিধা জানুন': 'Learn More',
     'Docs, Sheets, Drive আর AI টুলস দিয়ে দৈনন্দিন কাজ দ্রুত সারতে শিখুন।': 'Learn to finish everyday work faster with Docs, Sheets, Drive and AI tools.',
     'সিভি, প্রোপোজাল ও ইন্টারভিউ প্রস্তুতির ক্লাসে ক্যারিয়ারের ভিত গড়ুন।': 'Build a strong career foundation with classes on CVs, proposals and interviews.',
-    'ভর্তির সময় আমাদের প্রতিনিধি ফ্রি কোর্সগুলোর বিস্তারিত জানিয়ে দেবেন।': 'Our representative will share full details of the free courses when you enrol.',
 
     // About
     'প্রযুক্তির পাঠশালা সম্পর্কে': 'About Projuktir Pathshala',
@@ -231,7 +281,7 @@ const EN = {
     'ভর্তির আগে যা জানতে চান': 'What You Want to Know Before Enrolling',
     'কোর্স, ক্লাস, ফি ও সাপোর্ট সম্পর্কে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নগুলোর উত্তর।': 'Answers to the most common questions about courses, classes, fees and support.',
     'কোর্সগুলো অনলাইন না অফলাইন?': 'Are the courses online or offline?',
-    'দুই মাধ্যমেই কোর্স চলে। অনলাইনে লাইভ ক্লাস হয়, আর অফলাইনে আমাদের ক্যাম্পাসে। দুই জায়গাতেই কারিকুলাম ও সাপোর্ট একই।': 'Both. Online courses run as live classes, and offline courses run at our campus. The curriculum and support are the same.',
+    'তিনভাবেই কোর্স করা যায় — অফলাইনে আমাদের ক্যাম্পাসে, অনলাইনে লাইভ ক্লাসে, আর রেকর্ডেড ভিডিওতে। সব মোডেই কারিকুলাম ও সাপোর্ট একই।': 'All three ways — offline at our campus, online in live classes, and as recorded videos. The curriculum and support are the same in every mode.',
     'আগে কোনো অভিজ্ঞতা না থাকলে চলবে?': 'Can I join without any prior experience?',
     'হ্যাঁ। কম্পিউটার ও ইন্টারনেটের প্রাথমিক ধারণা থাকলেই যথেষ্ট। একদম শুরু থেকে ধাপে ধাপে শেখানো হয়।': 'Yes. Basic computer and internet knowledge is enough. We teach everything step by step from the very beginning.',
     'ক্লাস মিস হলে কী হবে?': 'What if I miss a class?',
@@ -244,6 +294,16 @@ const EN = {
     'বেশিরভাগ কোর্সে কিস্তিতে ফি পরিশোধের সুযোগ আছে। বিস্তারিত জানতে আমাদের হটলাইনে কল করুন।': 'Most courses can be paid in instalments. Call our hotline for details.',
     'কীভাবে ভর্তি হব বা পরামর্শ নেব?': 'How do I enrol or get advice?',
     'ওয়েবসাইট থেকে সরাসরি ভর্তি হতে পারেন, অথবা হটলাইনে কল করে বা ক্যাম্পাসে এসে ফ্রি কাউন্সেলিং নিতে পারেন।': 'Enrol directly on the website, or get free counselling by calling our hotline or visiting the campus.',
+    'রেকর্ডেড কোর্স কীভাবে কাজ করে?': 'How do recorded courses work?',
+    'রেকর্ডেড মোডে ভিডিও ক্লাস দেখে নিজের সুবিধামতো সময়ে শিখতে পারবেন। কোনো প্রশ্ন থাকলে মেন্টর সাপোর্ট পাবেন।': 'In recorded mode you learn from video classes at your own pace, with mentor support whenever you have a question.',
+    'ফ্রি রি-অ্যাটেনডেন্স কী?': 'What is free re-attendance?',
+    'কোনো বিষয় ভালোভাবে বুঝতে না পারলে বাড়তি ফি ছাড়াই একই কোর্সের ক্লাসে আবার অংশ নিতে পারবেন। বিস্তারিত নিয়ম জানতে হটলাইনে যোগাযোগ করুন।': 'If a topic did not click, you can attend the same course classes again at no extra fee. Call our hotline for the full rules.',
+    'পেইড ইন্টার্নশিপের সুযোগ কারা পাবে?': 'Who can get a paid internship?',
+    'যোগ্যতা ও শর্ত পূরণ সাপেক্ষে ভালো পারফরম্যান্স করা শিক্ষার্থীরা পেইড ইন্টার্নশিপের সুযোগ পান।': 'Students who perform well can get a paid internship, subject to eligibility and conditions.',
+    'ক্লাসে কি হাতে-কলমে প্রজেক্ট করানো হয়?': 'Do classes include hands-on projects?',
+    'হ্যাঁ। প্রতিটি কোর্সে প্র্যাকটিক্যাল প্রজেক্ট ও অ্যাসাইনমেন্ট আছে, যা দিয়ে আপনার নিজের পোর্টফোলিও তৈরি হবে।': 'Yes. Every course has practical projects and assignments that build your own portfolio.',
+    'কোর্স চলাকালীন প্রশ্ন থাকলে কোথায় জানাব?': 'Where can I ask questions during the course?',
+    'ক্লাসে সরাসরি প্রশ্ন করতে পারবেন। ক্লাসের বাইরেও সাপোর্ট সেশনে মেন্টর ও টেকনিক্যাল সাপোর্ট টিম আপনাকে সাহায্য করবে।': 'Ask directly in class. Outside class, mentors and the technical support team help you in support sessions.',
 
     // CTA
     'শুরু হোক আজ থেকেই': 'Start Today',
@@ -348,6 +408,10 @@ const TITLES = {
    COURSE DATA (used by the All Courses page)
    Images: Unsplash (free to use under the Unsplash License)
    ========================================================= */
+// Curriculum: how many lessons (from the start) are free to watch, and the sample clip they play
+// (CC0 clip from MDN — replace with the real class videos).
+const FREE_LESSONS = 2;
+const LESSON_VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 const IMG = id => `https://images.unsplash.com/${id}?w=800&q=72&auto=format&fit=crop`;
 
 const CATEGORIES = [
@@ -422,7 +486,29 @@ const fmtNum = n => {
     return currentLang === 'bn' ? s.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : s;
 };
 
+/* Ticker: fill the strip with enough copies that it never runs out, then scroll two
+   identical halves so the loop has no visible seam. Runs before the language
+   switcher collects text nodes, so every copy gets translated too. */
+function initTicker() {
+    const track = document.querySelector('.ticker-track');
+    if (!track) return;
+    const unit = [...track.children];
+    const unitWidth = track.scrollWidth || 1;
+    const need = Math.max(window.innerWidth, screen.width || 0) * 1.3;
+    const copies = Math.max(1, Math.ceil(need / unitWidth));
+    const half = document.createElement('div');
+    half.className = 'ticker-group';
+    for (let i = 0; i < copies; i++) unit.forEach(el => half.appendChild(el.cloneNode(true)));
+    track.replaceChildren(half, half.cloneNode(true));
+    track.lastChild.setAttribute('aria-hidden', 'true');
+    const setSpeed = () => { track.style.animationDuration = (half.offsetWidth / 35) + 's'; };
+    setSpeed();
+    document.addEventListener('langchange', setSpeed);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initTicker();
+    initReelsClones();
 
     /* ---------- Sticky header shadow + back-to-top ---------- */
     const header = document.getElementById('siteHeader');
@@ -612,6 +698,8 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------- All Courses page ---------- */
     if (document.getElementById('courseGrid')) initCoursesPage();
     if (document.getElementById('coursePage')) initCoursePage();
+    if (document.getElementById('newCourses')) initNewCourses();
+    if (document.getElementById('reels')) initReels();
 
     /* ---------- Start in the saved language ---------- */
     applyLang(currentLang);
@@ -1066,6 +1154,7 @@ const CUI = {
         onlineDate: '১৫ ডিসেম্বর ২০২৬', offlineDate: '২০ ডিসেম্বর ২০২৬',
         selfPaced: 'নিজের সময়ে শিখুন', selfPacedTxt: 'ভর্তির সাথে সাথেই সব ভিডিও আনলক — যেকোনো সময়, যেকোনো ডিভাইসে।', anytime: 'এখনই শুরু', lifetime: 'লাইফটাইম অ্যাক্সেস', startNow: 'এখনই শুরু করুন',
         curriculum: 'কোর্স কারিকুলাম', modules: 'টি মডিউল', expand: 'সব খুলুন', collapse: 'সব বন্ধ করুন', classShort: 'ক্লাস',
+        freePreview: 'ফ্রি প্রিভিউ', locked: 'লক করা', videoClass: 'ভিডিও ক্লাস', lockedTitle: 'এই ক্লাসটি লক করা আছে', lockedMsg: 'কোর্সে ভর্তি হলেই এই ক্লাসসহ সব ভিডিও আনলক হয়ে যাবে।', freeCount: 'টি ফ্রি ভিডিও',
         who: 'কাদের জন্য এই কোর্স', whoList: ['একদম নতুন যারা শুরু করতে চান', 'শিক্ষার্থী ও সদ্য গ্র্যাজুয়েট', 'চাকরির পাশাপাশি দক্ষতা বাড়াতে চান যারা', 'ফ্রিল্যান্সিং ক্যারিয়ার গড়তে আগ্রহী', 'নিজের ব্যবসা অনলাইনে বড় করতে চান যারা'],
         req: 'শুরু করতে যা লাগবে', reqList: ['কম্পিউটার বা ল্যাপটপ (না থাকলে ক্যাম্পাস ল্যাব)', 'ইন্টারনেট সংযোগ', 'কম্পিউটারের প্রাথমিক ধারণা', 'প্রতিদিন ১–২ ঘণ্টা অনুশীলনের আগ্রহ'],
         career: 'ক্যারিয়ার ও সার্টিফিকেট', careerSub: 'কোর্স শেষে যেসব পদে কাজ করতে পারবেন',
@@ -1095,6 +1184,7 @@ const CUI = {
         onlineDate: '15 December 2026', offlineDate: '20 December 2026',
         selfPaced: 'Learn at your own pace', selfPacedTxt: 'All videos unlock as soon as you enrol — any time, on any device.', anytime: 'Start now', lifetime: 'Lifetime access', startNow: 'Start Now',
         curriculum: 'Course Curriculum', modules: ' modules', expand: 'Expand all', collapse: 'Collapse all', classShort: 'classes',
+        freePreview: 'Free preview', locked: 'Locked', videoClass: 'Video class', lockedTitle: 'This class is locked', lockedMsg: 'Enrol in the course to unlock this class and every other video.', freeCount: ' free videos',
         who: 'Who this course is for', whoList: ['Complete beginners who want to start', 'Students and recent graduates', 'Professionals building skills alongside work', 'Anyone aiming for a freelancing career', 'Business owners growing online'],
         req: 'What you need to start', reqList: ['A computer or laptop (or use our campus lab)', 'An internet connection', 'Basic computer knowledge', 'Willingness to practise 1–2 hours a day'],
         career: 'Career & Certificate', careerSub: 'Roles you can work in after this course',
@@ -1113,6 +1203,125 @@ const CUI = {
 /* =========================================================
    SINGLE COURSE PAGE
    ========================================================= */
+/* =========================================================
+   HOME — newest courses (same photo cards as the courses page)
+   ========================================================= */
+/* =========================================================
+   HOME — success-story reels: endless carousel with arrows
+   ========================================================= */
+// Clones go in before the language switcher collects text, so they translate too.
+function initReelsClones() {
+    const track = document.querySelector('#reels .reels-track');
+    if (!track) return;
+    const real = [...track.children];
+    const mark = el => { el.classList.add('clone'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1; return el; };
+    real.slice().reverse().forEach(el => track.prepend(mark(el.cloneNode(true))));
+    real.forEach(el => track.append(mark(el.cloneNode(true))));
+    track.dataset.count = real.length;
+}
+
+function initReels() {
+    const root = document.getElementById('reels');
+    const track = root.querySelector('.reels-track');
+    const n = +track.dataset.count;
+    let index = n;            // first real card
+    let busy = false;
+
+    const step = () => {
+        const card = track.children[0];
+        return card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    };
+    const place = animate => {
+        track.classList.toggle('anim', animate);
+        track.style.transform = `translateX(${-index * step()}px)`;
+    };
+    const go = dir => {
+        if (busy) return;
+        busy = true;
+        index += dir;
+        place(true);
+    };
+    track.addEventListener('transitionend', e => {
+        if (e.target !== track) return;
+        // jumped into the clones: snap back to the matching real card without animation
+        if (index >= 2 * n) index -= n;
+        if (index < n) index += n;
+        place(false);
+        busy = false;
+    });
+
+    root.querySelector('.prev').addEventListener('click', () => { go(-1); restart(); });
+    root.querySelector('.next').addEventListener('click', () => { go(1); restart(); });
+
+    // swipe on touch screens
+    let x0 = null;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    track.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); restart(); }
+    });
+
+    // gentle autoplay, paused while the pointer or focus is inside
+    let timer = null, paused = false;
+    const restart = () => {
+        clearInterval(timer);
+        timer = setInterval(() => { if (!paused && !document.hidden) go(1); }, 4000);
+    };
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+
+    window.addEventListener('resize', () => place(false));
+    place(false);
+    restart();
+}
+
+function initNewCourses() {
+    const grid = document.getElementById('newCourses');
+    const byNewest = [...COURSES].sort((a, b) => b.added - a.added);
+    // "all" = the 9 newest; the other tabs show every course of that kind, newest first
+    const FILTERS = {
+        all: () => true,
+        it: c => c.cat === 'it',
+        marketing: c => c.cat === 'marketing',
+        design: c => c.cat === 'design',
+        wordpress: c => /wordpress/i.test(c.title),
+        ai: c => c.cat === 'ai',
+    };
+    let current = 'all';
+    const render = () => {
+        const list = byNewest.filter(FILTERS[current]);
+        grid.innerHTML = (current === 'all' ? list.slice(0, 9) : list).map(courseCard).join('');
+        grid.classList.remove('nc-fade'); void grid.offsetWidth; grid.classList.add('nc-fade');
+    };
+
+    const tabs = document.getElementById('ncTabs');
+    if (tabs) tabs.addEventListener('click', e => {
+        const b = e.target.closest('.nc-tab'); if (!b || b.dataset.f === current) return;
+        current = b.dataset.f;
+        tabs.querySelectorAll('.nc-tab').forEach(t => {
+            const on = t === b;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', on);
+        });
+        render();
+    });
+
+    grid.addEventListener('click', e => {
+        const btn = e.target.closest('.wish'); if (!btn) return;
+        const set = wishSet(), id = +btn.dataset.id;
+        set.has(id) ? set.delete(id) : set.add(id);
+        localStorage.setItem('pp-wish', JSON.stringify([...set]));
+        const on = set.has(id);
+        btn.classList.toggle('on', on);
+        btn.querySelector('i').className = (on ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+    });
+    document.addEventListener('langchange', render);
+    render();
+}
+
 function initCoursePage() {
     const root = document.getElementById('coursePage');
     const id = +new URLSearchParams(location.search).get('id') || COURSES[0].id;
@@ -1228,12 +1437,26 @@ function initCoursePage() {
 
                 <section class="cp-block" id="curriculum">
                     <h2><i class="fa-solid fa-list-ol"></i>${u.curriculum}</h2>
-                    <div class="cur-head"><span>${fmtNum(det.modules.length)}${u.modules} · ${fmtNum(c.classes)}${u.classes}</span><button class="link-btn" id="modToggle">${u.expand}</button></div>
-                    ${det.modules.map(([title, topics], i) => `
+                    <div class="cur-head"><span>${fmtNum(det.modules.length)}${u.modules} · ${fmtNum(c.classes)}${u.classes} · <b class="free-count"><i class="fa-solid fa-circle-play"></i> ${fmtNum(FREE_LESSONS)}${u.freeCount}</b></span><button class="link-btn" id="modToggle">${u.expand}</button></div>
+                    ${(() => { let k = 0; return det.modules.map(([title, topics], i) => `
                     <div class="module ${i === 0 ? 'open' : ''}">
                         <button class="mod-q"><span class="mod-n">${digits(String(i + 1).padStart(2, '0'))}</span><span class="mod-t"><b>${title}</b><small>${fmtNum(i === det.modules.length - 1 ? c.classes - per * (det.modules.length - 1) : per)} ${u.classShort}</small></span><i class="fa-solid fa-chevron-down"></i></button>
-                        <div class="mod-a"><ul>${topics.map(tp => `<li><i class="fa-solid fa-circle-play"></i>${tp}</li>`).join('')}</ul></div>
-                    </div>`).join('')}
+                        <div class="mod-a"><div class="lessons">${topics.map((tp, t) => {
+                            const free = k++ < FREE_LESSONS;
+                            return `
+                            <div class="lesson ${free ? 'free' : 'locked'}">
+                                <button class="lesson-q" aria-expanded="false">
+                                    <span class="lesson-ico"><i class="fa-solid ${free ? 'fa-play' : 'fa-lock'}"></i></span>
+                                    <span class="lesson-t"><b>${tp}</b><small>${u.classShort} ${digits(i + 1)}.${digits(t + 1)} · ${u.videoClass}</small></span>
+                                    ${free ? `<span class="lesson-tag">${u.freePreview}</span>` : `<span class="lesson-tag lock">${u.locked}</span>`}
+                                    <i class="fa-solid fa-chevron-down lesson-arrow"></i>
+                                </button>
+                                <div class="lesson-a">${free
+                                    ? `<div class="lesson-video"><video controls preload="none" playsinline poster="${IMG(c.img)}" src="${LESSON_VIDEO}"></video></div>`
+                                    : `<div class="lesson-lock"><i class="fa-solid fa-lock"></i><div><b>${u.lockedTitle}</b><p>${u.lockedMsg}</p></div><button class="btn btn-accent js-enroll">${u.enroll}</button></div>`}
+                                </div>
+                            </div>`; }).join('')}</div></div>
+                    </div>`).join(''); })()}
                 </section>
 
                 <section class="cp-block">
@@ -1313,7 +1536,7 @@ function initCoursePage() {
                                 ${u.inc.slice(2).map((x, i) => `<li><i class="fa-solid ${['fa-circle-play', 'fa-diagram-project', 'fa-headset', 'fa-certificate'][i]}"></i>${x}</li>`).join('')}
                             </ul>
                         </div>
-                        <div class="ec-call"><i class="fa-solid fa-phone"></i><div><small>${u.callHelp}</small><a href="tel:+8801700000000">${digits('01700-000000')}</a></div></div>
+                        <div class="ec-call"><i class="fa-solid fa-phone"></i><div><small>${u.callHelp}</small><a href="tel:+8801733662435">${digits('01733-662435')}</a></div></div>
                     </div>
                 </div>
             </aside>
@@ -1381,6 +1604,30 @@ function initCoursePage() {
         const mods = [...root.querySelectorAll('.module')];
         const setMod = m => { const a = m.querySelector('.mod-a'); a.style.maxHeight = m.classList.contains('open') ? a.scrollHeight + 'px' : '0'; };
         mods.forEach(m => { setMod(m); m.querySelector('.mod-q').addEventListener('click', () => { m.classList.toggle('open'); setMod(m); }); });
+
+        // lessons: open inside the module; free ones hold a video, locked ones an enrol prompt
+        // Only one lesson is open at a time: opening one closes (and pauses) the others.
+        const lessons = [...root.querySelectorAll('.lesson')];
+        const setLesson = (l, open) => {
+            const q = l.querySelector('.lesson-q'), a = l.querySelector('.lesson-a');
+            const modA = l.closest('.module').querySelector('.mod-a');
+            l.classList.toggle('open', open);
+            q.setAttribute('aria-expanded', open);
+            a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+            if (!open) { const v = a.querySelector('video'); if (v) v.pause(); }
+            // let the module grow while the lesson animates, then fit it exactly
+            modA.style.maxHeight = (modA.scrollHeight + (open ? a.scrollHeight : 0)) + 'px';
+            a.addEventListener('transitionend', () => setMod(l.closest('.module')), { once: true });
+        };
+        lessons.forEach(l => l.querySelector('.lesson-q').addEventListener('click', () => {
+            const open = !l.classList.contains('open');
+            if (open) lessons.forEach(x => { if (x !== l && x.classList.contains('open')) setLesson(x, false); });
+            setLesson(l, open);
+        }));
+        window.addEventListener('resize', () => {
+            root.querySelectorAll('.lesson.open .lesson-a').forEach(a => { a.style.maxHeight = a.scrollHeight + 'px'; });
+            mods.forEach(setMod);
+        });
         const toggle = document.getElementById('modToggle');
         toggle.addEventListener('click', () => {
             const openAll = mods.some(m => !m.classList.contains('open'));

@@ -71,13 +71,12 @@
             </div>
             <div class="lang" id="lang" data-no-i18n>
                 <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / ভাষা">
-                    <i class="fa-solid fa-globe"></i>
-                    <span id="langLabel">বাংলা</span>
+                    <img class="lang-flag" id="langFlag" src="images/flags/bd.svg" alt="বাংলা" width="30" height="20">
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <ul class="lang-menu" role="menu">
-                    <li><button data-lang="bn" role="menuitem"><span class="lang-code bn">বাং</span> বাংলা</button></li>
-                    <li><button data-lang="en" role="menuitem"><span class="lang-code en">EN</span> English</button></li>
+                    <li><button data-lang="bn" role="menuitem"><img class="lang-flag" src="images/flags/bd.svg" alt="" width="30" height="20"> বাংলা</button></li>
+                    <li><button data-lang="en" role="menuitem"><img class="lang-flag" src="images/flags/us.svg" alt="" width="30" height="20"> English</button></li>
                 </ul>
             </div>
             <a href="#" class="icon-btn" aria-label="কার্ট"><i class="fa-solid fa-cart-shopping"></i><span class="badge">0</span></a>
@@ -171,7 +170,7 @@
 <section class="sec light">
     <div class="wrap">
         <div class="sec-head">
-            <h2>শুধু কোর্স নয়, পুরো ক্যারিয়ার প্রস্তুতি</h2>
+            <h2>এক্সক্লুসিভ কোর্স ফিচার</h2>
             <p>শেখার শুরু থেকে কাজ পাওয়া পর্যন্ত প্রতিটি ধাপে আমরা পাশে থাকি — ক্লাস, অনুশীলন, মেন্টর সাপোর্ট আর জব প্রস্তুতি একসাথে।</p>
         </div>
         <div class="grid g4">
@@ -191,7 +190,7 @@
 <section class="sec">
     <div class="wrap">
         <div class="sec-head">
-            <h2>আপনার পছন্দের ক্যাটাগরি বেছে নিন</h2>
+            <h2>আমাদের প্রধান ক্যাটাগরি</h2>
             <p>দক্ষতা ও ক্যারিয়ার লক্ষ্য অনুযায়ী সাজানো সব কোর্স এক জায়গায়। আগ্রহের ক্যাটাগরি থেকে খুঁজে নিন আপনার কোর্স।</p>
         </div>
         <div class="grid g4">
@@ -233,8 +232,75 @@
     </div>
 </section>
 
+<!-- ============ COURSE VIDEOS ============ -->
+<section class="sec light" id="videos">
+    <div class="wrap">
+        <div class="sec-head">
+            <h2>কোর্সের ভিডিও প্রিভিউ</h2>
+            <p>আমাদের ক্লাসগুলো কেমন হয়, ভর্তির আগেই দেখে নিন। তালিকা থেকে যেকোনো ভিডিওতে ক্লিক করুন।</p>
+        </div>
+        <div class="cv reveal" id="courseVideos" data-no-i18n></div>
+    </div>
+</section>
+
+<!-- ============ STUDENT REVIEWS ============ -->
+<section class="sec" id="reviews">
+    <div class="wrap">
+        <div class="sec-head sr-head">
+            <span class="sr-eyebrow">শিক্ষার্থীদের রিভিউ</span>
+            <h2>যারা শিখেছেন, তারাই বলছেন</h2>
+            <p>প্রযুক্তির পাঠশালা থেকে কোর্স শেষ করে আজ যারা চাকরি, ফ্রিল্যান্সিং বা নিজের ব্যবসায় এগিয়ে যাচ্ছেন, শুনুন তাদের নিজের মুখে।</p>
+        </div>
+        <div class="sr-carousel reveal" id="srCarousel" data-no-i18n></div>
+    </div>
+</section>
+
+<!-- ============ SEMINAR ============ -->
+<section class="sec light" id="seminar">
+    <div class="wrap">
+        <div class="sec-head">
+            <h2>ভর্তির আগেই জানুন, বুঝুন, তারপর সিদ্ধান্ত নিন</h2>
+            <p>কারিকুলাম, ক্লাসের পদ্ধতি ও ক্যারিয়ার সম্ভাবনা নিয়ে মেন্টরের সঙ্গে সরাসরি প্রশ্নোত্তর।</p>
+        </div>
+        <div class="table-wrap reveal">
+            <table class="seminar-table">
+                <thead>
+                    <tr><th>কোর্স</th><th>তারিখ</th><th>সময়</th><th>ভেন্যু</th><th>রেজিস্ট্রেশন</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>গ্রাফিক ডিজাইন</b></td><td>শনিবার, ১২ই ডিসেম্বর</td><td>বিকাল ৪:০০ টা</td><td><span class="venue off">অফলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                    <tr><td><b>ওয়েব ডেভেলপমেন্ট</b></td><td>সোমবার, ১৪ই ডিসেম্বর</td><td>রাত ৮:০০ টা</td><td><span class="venue on">অনলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                    <tr><td><b>ডিজিটাল মার্কেটিং</b></td><td>বৃহস্পতিবার, ১৭ই ডিসেম্বর</td><td>রাত ৭:৩০ টা</td><td><span class="venue on">অনলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                    <tr><td><b>ভিডিও এডিটিং</b></td><td>শনিবার, ১৯শে ডিসেম্বর</td><td>বিকাল ৩:০০ টা</td><td><span class="venue off">অফলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                    <tr><td><b>এআই ও অটোমেশন</b></td><td>সোমবার, ২১শে ডিসেম্বর</td><td>রাত ৮:৩০ টা</td><td><span class="venue on">অনলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                    <tr><td><b>স্পোকেন ইংলিশ</b></td><td>বৃহস্পতিবার, ২৪শে ডিসেম্বর</td><td>সন্ধ্যা ৬:০০ টা</td><td><span class="venue off">অফলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="center-row">
+            <a href="#" class="btn btn-outline">সকল সেমিনার দেখুন</a>
+            <a href="#" class="btn btn-accent"><span class="live-dot"></span> আজকের লাইভ সেমিনারে জয়েন করুন</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FREE SEMINARS ============ -->
+<section class="sec" id="free-seminars">
+    <div class="wrap">
+        <div class="sec-head">
+            <h2>ফ্রি সেমিনারে জয়েন করুন</h2>
+            <p>কোর্সে ভর্তির আগে মেন্টরের সাথে সরাসরি কথা বলুন, প্রশ্ন করুন, আর বুঝে নিন কোন স্কিল আপনার জন্য সঠিক। সব সেমিনার সম্পূর্ণ ফ্রি।</p>
+        </div>
+        <div class="sm-tabs" id="smTabs" role="tablist">
+            <button type="button" class="sm-tab active" data-t="upcoming" role="tab" aria-selected="true"><span class="live-dot"></span> আপকামিং সেমিনার</button>
+            <button type="button" class="sm-tab" data-t="recorded" role="tab" aria-selected="false"><i class="fa-solid fa-circle-play"></i> রেকর্ডেড সেমিনার</button>
+        </div>
+        <div class="sm-grid" id="smGrid" data-no-i18n></div>
+    </div>
+</section>
+
 <!-- ============ WHO CAN JOIN ============ -->
-<section class="sec light">
+<section class="sec">
     <div class="wrap split">
         <div>
             <h2 class="h2-left">আগে অভিজ্ঞতা না থাকলেও শুরু করা যায়</h2>
@@ -257,32 +323,6 @@
                 <li>নিজের কম্পিউটার না থাকলে ক্যাম্পাস ল্যাব ব্যবহারের সুবিধা</li>
             </ul>
             <a href="tel:+8801733662435" class="btn btn-primary"><i class="fa-solid fa-phone"></i> ফ্রি কাউন্সেলিং: ০১৭৩৩-৬৬২৪৩৫</a>
-        </div>
-    </div>
-</section>
-
-<!-- ============ SEMINAR ============ -->
-<section class="sec" id="seminar">
-    <div class="wrap">
-        <div class="sec-head">
-            <h2>ভর্তির আগেই জানুন, বুঝুন, তারপর সিদ্ধান্ত নিন</h2>
-            <p>কারিকুলাম, ক্লাসের পদ্ধতি ও ক্যারিয়ার সম্ভাবনা নিয়ে মেন্টরের সঙ্গে সরাসরি প্রশ্নোত্তর।</p>
-        </div>
-        <div class="table-wrap reveal">
-            <table class="seminar-table">
-                <thead>
-                    <tr><th>কোর্স</th><th>তারিখ</th><th>সময়</th><th>ভেন্যু</th><th>রেজিস্ট্রেশন</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td><b>গ্রাফিক ডিজাইন</b></td><td>শনিবার, ১২ই ডিসেম্বর</td><td>বিকাল ৪:০০ টা</td><td><span class="venue off">অফলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
-                    <tr><td><b>ওয়েব ডেভেলপমেন্ট</b></td><td>সোমবার, ১৪ই ডিসেম্বর</td><td>রাত ৮:০০ টা</td><td><span class="venue on">অনলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
-                    <tr><td><b>ডিজিটাল মার্কেটিং</b></td><td>বৃহস্পতিবার, ১৭ই ডিসেম্বর</td><td>রাত ৭:৩০ টা</td><td><span class="venue on">অনলাইন</span></td><td><a href="#" class="btn btn-primary btn-sm">রেজিস্ট্রেশন করুন</a></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="center-row">
-            <a href="#" class="btn btn-outline">সকল সেমিনার দেখুন</a>
-            <a href="#" class="btn btn-accent"><span class="live-dot"></span> আজকের লাইভ সেমিনারে জয়েন করুন</a>
         </div>
     </div>
 </section>
@@ -521,39 +561,26 @@
             <h2>সহজ পেমেন্ট মাধ্যম</h2>
             <p>কোর্স ফি পরিশোধ করুন আপনার সুবিধামতো যেকোনো মাধ্যমে — দ্রুত, নিরাপদ ও ঝামেলামুক্ত।</p>
         </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-credit-card"></i> কার্ড পেমেন্ট</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="Mastercard"><img src="images/payment/mastercard.png" alt="Mastercard" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Visa"><img src="images/payment/visa.png" alt="Visa" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="American Express"><img src="images/payment/amex.png" alt="American Express" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="DBBL Nexus"><img src="images/payment/dbbl-nexus.png" alt="DBBL Nexus" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-mobile-screen-button"></i> মোবাইল ব্যাংকিং ও ওয়ালেট</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="bKash"><img src="images/payment/bkash.png" alt="bKash" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Rocket"><img src="images/payment/rocket.png" alt="Rocket" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Upay"><img src="images/payment/upay.png" alt="Upay" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Trust Axiata Pay (tap)"><img src="images/payment/tap.png" alt="Trust Axiata Pay (tap)" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="OK Wallet"><img src="images/payment/ok-wallet.png" alt="OK Wallet" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="MYCash"><img src="images/payment/mycash.png" alt="MYCash" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Meghna Pay"><img src="images/payment/meghna-pay.png" alt="Meghna Pay" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="ekPay"><img src="images/payment/ekpay.png" alt="ekPay" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-building-columns"></i> ব্যাংক</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="City Bank"><img src="images/payment/city-bank.png" alt="City Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Dutch-Bangla Bank"><img src="images/payment/dbbl.png" alt="Dutch-Bangla Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Islami Bank Bangladesh"><img src="images/payment/islami-bank.png" alt="Islami Bank Bangladesh" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Southeast Bank"><img src="images/payment/southeast-bank.png" alt="Southeast Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Meghna Bank"><img src="images/payment/meghna-bank.png" alt="Meghna Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Mutual Trust Bank"><img src="images/payment/mtb.png" alt="Mutual Trust Bank" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
+        <ul class="pay-grid">
+            <li class="pay-logo" title="Mastercard"><img src="images/payment/mastercard.png" alt="Mastercard" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Visa"><img src="images/payment/visa.png" alt="Visa" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="American Express"><img src="images/payment/amex.png" alt="American Express" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="DBBL Nexus"><img src="images/payment/dbbl-nexus.png" alt="DBBL Nexus" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="bKash"><img src="images/payment/bkash.png" alt="bKash" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Rocket"><img src="images/payment/rocket.png" alt="Rocket" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Upay"><img src="images/payment/upay.png" alt="Upay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Trust Axiata Pay (tap)"><img src="images/payment/tap.png" alt="Trust Axiata Pay (tap)" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="OK Wallet"><img src="images/payment/ok-wallet.png" alt="OK Wallet" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="MYCash"><img src="images/payment/mycash.png" alt="MYCash" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Meghna Pay"><img src="images/payment/meghna-pay.png" alt="Meghna Pay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="ekPay"><img src="images/payment/ekpay.png" alt="ekPay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="City Bank"><img src="images/payment/city-bank.png" alt="City Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Dutch-Bangla Bank"><img src="images/payment/dbbl.png" alt="Dutch-Bangla Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Islami Bank Bangladesh"><img src="images/payment/islami-bank.png" alt="Islami Bank Bangladesh" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Southeast Bank"><img src="images/payment/southeast-bank.png" alt="Southeast Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Meghna Bank"><img src="images/payment/meghna-bank.png" alt="Meghna Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Mutual Trust Bank"><img src="images/payment/mtb.png" alt="Mutual Trust Bank" loading="lazy" data-no-i18n></li>
+        </ul>
     </div>
 </section>
 
@@ -566,6 +593,7 @@
                 <span class="brand-text"><strong>প্রযুক্তির <em>পাঠশালা</em></strong><small>ইনস্টিটিউট</small></span>
             </a>
             <p class="f-about">প্রযুক্তি ও হাতে-কলমে প্রশিক্ষণের মাধ্যমে শিক্ষার্থীদের দক্ষতা গড়ে তুলতে সাহায্য করি।</p>
+            <p class="f-about f-about-more">অভিজ্ঞ মেন্টরদের লাইভ ক্লাস, রিয়েল প্রজেক্ট আর ক্যারিয়ার সাপোর্টের মাধ্যমে আমরা শিক্ষার্থীদের চাকরি, ফ্রিল্যান্সিং ও নিজের ব্যবসার পথে আত্মবিশ্বাসের সাথে এগিয়ে যেতে প্রস্তুত করি।</p>
             <div class="socials">
                 <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                 <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
@@ -607,6 +635,12 @@
                 <li><i class="fa-regular fa-envelope"></i> <a href="mailto:enroll@projuktirpathshalabd.com" data-no-i18n>enroll@projuktirpathshalabd.com</a></li>
             </ul>
         </div>
+    </div>
+    <div class="wrap f-legal" data-no-i18n>
+        <a href="https://www.digitalmarketingbd.com/terms-and-condition" target="_blank" rel="noopener">Terms And Condition</a>
+        <a href="https://www.digitalmarketingbd.com/privacy-and-cookies" target="_blank" rel="noopener">Privacy And Cookies</a>
+        <a href="https://www.digitalmarketingbd.com/refund-policy" target="_blank" rel="noopener">Refund Policy</a>
+        <a href="https://www.digitalmarketingbd.com/disclaimer" target="_blank" rel="noopener">Disclaimer</a>
     </div>
     <div class="wrap copy">© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট — <span data-no-i18n>Design &amp; Development By :- <a href="https://www.digitalmarketingbd.com/" target="_blank" rel="noopener">Digital Marketing Solution (Pvt.) Ltd.</a></span></div>
 </footer>

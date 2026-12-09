@@ -59,6 +59,7 @@ const EN = {
     'আমাদের সিস্টার কনসার্ন': 'Our Sister Concerns',
     // Footer
     'প্রযুক্তি ও হাতে-কলমে প্রশিক্ষণের মাধ্যমে শিক্ষার্থীদের দক্ষতা গড়ে তুলতে সাহায্য করি।': 'Helping students build skills through technology and practical training.',
+    'অভিজ্ঞ মেন্টরদের লাইভ ক্লাস, রিয়েল প্রজেক্ট আর ক্যারিয়ার সাপোর্টের মাধ্যমে আমরা শিক্ষার্থীদের চাকরি, ফ্রিল্যান্সিং ও নিজের ব্যবসার পথে আত্মবিশ্বাসের সাথে এগিয়ে যেতে প্রস্তুত করি।': 'With live classes from experienced mentors, real projects and career support, we prepare students to move confidently towards jobs, freelancing or a business of their own.',
     'গুরুত্বপূর্ণ লিংক': 'Important Links',
     'প্রাইভেসি পলিসি': 'Privacy Policy',
     'জনপ্রিয় কোর্স': 'Popular Courses',
@@ -109,7 +110,7 @@ const EN = {
 
     // Why us
     'কেন প্রযুক্তির পাঠশালা': 'Why Projuktir Pathshala',
-    'শুধু কোর্স নয়, পুরো ক্যারিয়ার প্রস্তুতি': 'Not Just a Course — Complete Career Preparation',
+    'এক্সক্লুসিভ কোর্স ফিচার': 'Exclusive Course Features',
     'শেখার শুরু থেকে কাজ পাওয়া পর্যন্ত প্রতিটি ধাপে আমরা পাশে থাকি — ক্লাস, অনুশীলন, মেন্টর সাপোর্ট আর জব প্রস্তুতি একসাথে।': 'We stay with you at every step, from your first class to your first job — classes, practice, mentor support and job preparation together.',
     'AI-ইন্টিগ্রেটেড কারিকুলাম': 'AI-Integrated Curriculum',
     'প্রতিটি কোর্সে AI টুলস দিয়ে কাজ দ্রুত ও স্মার্টভাবে করার কৌশল শেখানো হয়।': 'Every course teaches you to work faster and smarter with AI tools.',
@@ -129,7 +130,16 @@ const EN = {
     'ভর্তির আগেই কোর্স সম্পর্কে জানুন, ট্রেন্ডিং বিষয়ে নিয়মিত শিখুন।': 'Learn about a course before enrolling and keep up with trending topics.',
 
     // Categories
-    'আপনার পছন্দের ক্যাটাগরি বেছে নিন': 'Choose Your Favourite Category',
+    'আমাদের প্রধান ক্যাটাগরি': 'Our Major Categories',
+    'কোর্সের ভিডিও প্রিভিউ': 'Course Video Previews',
+    'ফ্রি সেমিনারে জয়েন করুন': 'Join a Free Seminar',
+    'কোর্সে ভর্তির আগে মেন্টরের সাথে সরাসরি কথা বলুন, প্রশ্ন করুন, আর বুঝে নিন কোন স্কিল আপনার জন্য সঠিক। সব সেমিনার সম্পূর্ণ ফ্রি।': 'Talk to a mentor before you enrol, ask your questions and find out which skill is right for you. Every seminar is completely free.',
+    'আপকামিং সেমিনার': 'Upcoming Seminars',
+    'রেকর্ডেড সেমিনার': 'Recorded Seminars',
+    'শিক্ষার্থীদের রিভিউ': 'Student Reviews',
+    'যারা শিখেছেন, তারাই বলছেন': 'Hear It from Those Who Learned',
+    'প্রযুক্তির পাঠশালা থেকে কোর্স শেষ করে আজ যারা চাকরি, ফ্রিল্যান্সিং বা নিজের ব্যবসায় এগিয়ে যাচ্ছেন, শুনুন তাদের নিজের মুখে।': 'Students who finished a course at Projuktir Pathshala and are now moving ahead in jobs, freelancing or their own business, in their own words.',
+    'আমাদের ক্লাসগুলো কেমন হয়, ভর্তির আগেই দেখে নিন। তালিকা থেকে যেকোনো ভিডিওতে ক্লিক করুন।': 'See what our classes are like before you enrol. Click any video in the list.',
     'দক্ষতা ও ক্যারিয়ার লক্ষ্য অনুযায়ী সাজানো সব কোর্স এক জায়গায়। আগ্রহের ক্যাটাগরি থেকে খুঁজে নিন আপনার কোর্স।': 'All courses in one place, organised by skill and career goal. Find your course in the category you like.',
     '১৩ কোর্স': '13 Courses',
     '১০ কোর্স': '10 Courses',
@@ -195,6 +205,14 @@ const EN = {
     'অনলাইন': 'Online',
     'বৃহস্পতিবার, ১৭ই ডিসেম্বর': 'Thursday, 17 December',
     'রাত ৭:৩০ টা': '7:30 PM',
+    'ভিডিও এডিটিং': 'Video Editing',
+    'শনিবার, ১৯শে ডিসেম্বর': 'Saturday, 19 December',
+    'বিকাল ৩:০০ টা': '3:00 PM',
+    'সোমবার, ২১শে ডিসেম্বর': 'Monday, 21 December',
+    'রাত ৮:৩০ টা': '8:30 PM',
+    'স্পোকেন ইংলিশ': 'Spoken English',
+    'বৃহস্পতিবার, ২৪শে ডিসেম্বর': 'Thursday, 24 December',
+    'সন্ধ্যা ৬:০০ টা': '6:00 PM',
     'সকল সেমিনার দেখুন': 'View All Seminars',
     'আজকের লাইভ সেমিনারে জয়েন করুন': "Join Today's Live Seminar",
 
@@ -572,7 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const langWrap = document.getElementById('lang');
     const langBtn = document.getElementById('langBtn');
-    const langLabel = document.getElementById('langLabel');
+    const langFlag = document.getElementById('langFlag');
 
     function applyLang(lang) {
         currentLang = lang;
@@ -581,7 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.title = (TITLES[document.body.dataset.page] || TITLES.home)[lang];
         textNodes.forEach(t => { t.node.nodeValue = translate(t.bn, lang); });
         attrNodes.forEach(a => a.el.setAttribute(a.attr, translate(a.bn, lang)));
-        langLabel.textContent = lang === 'bn' ? 'বাংলা' : 'English';
+        langFlag.src = 'images/flags/' + (lang === 'bn' ? 'bd' : 'us') + '.svg';
+        langFlag.alt = lang === 'bn' ? 'বাংলা' : 'English';
         langWrap.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
         // Re-render finished counters in the right digits
         document.querySelectorAll('[data-count].done').forEach(el => {
@@ -699,6 +718,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('courseGrid')) initCoursesPage();
     if (document.getElementById('coursePage')) initCoursePage();
     if (document.getElementById('newCourses')) initNewCourses();
+    if (document.getElementById('courseVideos')) initCourseVideos();
+    if (document.getElementById('srCarousel')) initReviews();
+    if (document.getElementById('smGrid')) initSeminars();
     if (document.getElementById('reels')) initReels();
 
     /* ---------- Start in the saved language ---------- */
@@ -1147,6 +1169,7 @@ const CUI = {
         enroll: 'এখনই ভর্তি হোন', freeEnroll: 'ফ্রিতে শুরু করুন', wish: 'উইশলিস্ট', share: 'শেয়ার', save: 'সাশ্রয়',
         includes: 'এই কোর্সে যা পাচ্ছেন', inc: ['টি লাইভ ক্লাস', ' মাসের কোর্স', 'সব ক্লাসের রেকর্ডিং', 'প্র্যাকটিক্যাল প্রজেক্ট', 'লাইফটাইম সাপোর্ট', 'ভেরিফাইড সার্টিফিকেট'],
         callHelp: 'ভর্তি নিয়ে প্রশ্ন আছে?', learn: 'এই কোর্সে যা শিখবেন',
+        ovTitle: 'কোর্স ওভারভিউ', ovTag: 'ভিডিও পরিচিতি', ovCap: 'ভর্তির আগে দেখে নিন পুরো কোর্সে কী কী থাকছে', ovLen: '৩:২৪ মিনিট',
         perks: [['fa-tower-broadcast', 'লাইভ ক্লাস', 'মেন্টরের সাথে সরাসরি'], ['fa-circle-play', 'রেকর্ডিং', 'মিস হলেও চিন্তা নেই'], ['fa-diagram-project', 'বাস্তব প্রজেক্ট', 'পোর্টফোলিওর জন্য'], ['fa-headset', 'সাপোর্ট সেশন', 'প্রতিদিন সাহায্য'], ['fa-certificate', 'সার্টিফিকেট', 'অনলাইনে যাচাইযোগ্য'], ['fa-briefcase', 'জব সাপোর্ট', 'সিভি ও ইন্টারভিউ']],
         tools: 'যেসব টুলস শিখবেন', batchTitle: 'আপকামিং ব্যাচ', batchSub: 'আসন সীমিত — আগে ভর্তি হলে আগে আসন নিশ্চিত',
         start: 'শুরু', seats: 'আসন বাকি', of: 'আসনের মধ্যে', bookSeat: 'আসন নিশ্চিত করুন',
@@ -1177,6 +1200,7 @@ const CUI = {
         enroll: 'Enroll Now', freeEnroll: 'Start for Free', wish: 'Wishlist', share: 'Share', save: 'Save',
         includes: 'This course includes', inc: [' live classes', '-month course', 'Recordings of every class', 'Practical projects', 'Lifetime support', 'Verified certificate'],
         callHelp: 'Questions about enrolling?', learn: 'What you will learn',
+        ovTitle: 'Course Overview', ovTag: 'Video intro', ovCap: 'See everything this course covers before you enrol', ovLen: '3:24 min',
         perks: [['fa-tower-broadcast', 'Live Classes', 'Directly with mentors'], ['fa-circle-play', 'Recordings', 'Never miss a class'], ['fa-diagram-project', 'Real Projects', 'For your portfolio'], ['fa-headset', 'Support Sessions', 'Help every day'], ['fa-certificate', 'Certificate', 'Verifiable online'], ['fa-briefcase', 'Job Support', 'CV and interviews']],
         tools: 'Tools you will learn', batchTitle: 'Upcoming Batches', batchSub: 'Seats are limited — enrol early to secure yours',
         start: 'Starts', seats: 'seats left', of: 'seats total', bookSeat: 'Book Your Seat',
@@ -1276,6 +1300,322 @@ function initReels() {
     window.addEventListener('resize', () => place(false));
     place(false);
     restart();
+}
+
+/* Course video previews: one big player and a playlist (sample clip until the real class videos are added) */
+const PREVIEW_VIDEOS = [
+    { course: 1,  bn: 'ফেসবুক অ্যাড ক্যাম্পেইন সেটআপ',      en: 'Setting Up a Facebook Ad Campaign' },
+    { course: 2,  bn: 'লোগো ডিজাইনের প্রথম ধাপ',            en: 'First Steps in Logo Design' },
+    { course: 3,  bn: 'React দিয়ে প্রথম কম্পোনেন্ট',          en: 'Your First React Component' },
+    { course: 8,  bn: 'Premiere Pro-তে ভিডিও কাটিং',        en: 'Cutting Video in Premiere Pro' },
+    { course: 11, bn: 'AI এজেন্ট কীভাবে কাজ করে',            en: 'How an AI Agent Works' },
+    { course: 13, bn: 'Figma-তে প্রথম ওয়্যারফ্রেম',           en: 'Your First Wireframe in Figma' },
+];
+
+function initCourseVideos() {
+    const root = document.getElementById('courseVideos');
+    const T = {
+        bn: { list: 'ভিডিও তালিকা', count: n => `${fmtNum(n)}টি ভিডিও`, tag: 'ফ্রি প্রিভিউ', now: 'চলছে', view: 'কোর্সটি দেখুন', by: 'মেন্টর' },
+        en: { list: 'Video List', count: n => `${n} videos`, tag: 'Free Preview', now: 'Now playing', view: 'View Course', by: 'Mentor' },
+    };
+    const items = PREVIEW_VIDEOS.map(v => ({ ...v, c: COURSES.find(c => c.id === v.course) })).filter(v => v.c);
+    let current = 0;
+
+    const render = () => {
+        const t = T[currentLang], v = items[current], c = v.c, cat = catOf(c.cat);
+        root.innerHTML = `
+        <div class="cv-main">
+            <div class="cv-player">
+                <video src="${LESSON_VIDEO}" poster="${IMG(c.img)}" controls playsinline preload="none"></video>
+                <button type="button" class="cv-cover" aria-label="${Lng(v)}">
+                    <img src="${IMG(c.img)}" alt="">
+                    <span class="cv-tag"><i class="fa-solid fa-circle-play"></i> ${t.tag}</span>
+                    <span class="cv-play"><i class="fa-solid fa-play"></i></span>
+                </button>
+            </div>
+            <div class="cv-info">
+                <div>
+                    <span class="ccat"><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>
+                    <h3>${Lng(v)}</h3>
+                    <p>${c.title} · ${t.by}: ${Lng(c.mentor)}</p>
+                </div>
+                <a href="course.html?id=${c.id}" class="btn btn-primary">${t.view} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="cv-list">
+            <div class="cv-list-head"><b>${t.list}</b><span>${t.count(items.length)}</span></div>
+            <div class="cv-items">
+                ${items.map((x, i) => `
+                <button type="button" class="cv-item ${i === current ? 'active' : ''}" data-i="${i}">
+                    <span class="cv-thumb"><img src="${IMG(x.c.img)}" alt="" loading="lazy"><i class="fa-solid fa-play"></i></span>
+                    <span><b>${Lng(x)}</b><small>${i === current ? `<span class="now">● ${t.now}</span> · ` : ''}${x.c.title}</small></span>
+                </button>`).join('')}
+            </div>
+        </div>`;
+        const player = root.querySelector('.cv-player'), video = player.querySelector('video');
+        root.querySelector('.cv-cover').addEventListener('click', () => video.play());
+        video.addEventListener('play', () => player.classList.add('playing'));
+    };
+
+    root.addEventListener('click', e => {
+        const b = e.target.closest('.cv-item'); if (!b) return;
+        const i = +b.dataset.i;
+        if (i === current) { root.querySelector('.cv-player video').play(); return; }
+        current = i;
+        render();
+        const video = root.querySelector('.cv-player video');
+        video.play().catch(() => {});
+        if (window.innerWidth <= 1024) root.querySelector('.cv-player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.addEventListener('langchange', render);
+    render();
+}
+
+/* Student reviews (sample text and photos: replace with real student reviews) */
+const RV_FACE = id => `https://images.unsplash.com/${id}?w=160&h=160&fit=crop&crop=faces&q=75&auto=format`;
+const REVIEWS = [
+    { course: 1,  img: 'photo-1690037901153-7fd75205941a', name: { bn: 'আরিফ হোসেন', en: 'Arif Hossain' },
+      bn: 'কোর্সের প্রতিটা ক্লাস ছিল একদম হাতে-কলমে। লাইভ ক্লাসে মেন্টর নিজে অ্যাড ক্যাম্পেইন চালিয়ে দেখিয়েছেন। কোর্স শেষে এখন একটা এজেন্সিতে ডিজিটাল মার্কেটার হিসেবে কাজ করছি।',
+      en: 'Every class was hands-on. In the live sessions the mentor ran real ad campaigns in front of us. After the course I now work as a digital marketer at an agency.',
+      result: { bn: 'এজেন্সিতে চাকরি', en: 'Hired at an agency' } },
+    { course: 2,  img: 'photo-1764740146693-4955d02c98f9', name: { bn: 'সুমাইয়া আক্তার', en: 'Sumaiya Akter' },
+      bn: 'ডিজাইনের কিছুই জানতাম না। ধাপে ধাপে শিখে এখন Fiverr-এ নিয়মিত লোগো আর ব্র্যান্ডিংয়ের কাজ পাচ্ছি। রেকর্ডেড ক্লাস থাকায় বাসা থেকেও সহজে রিভিশন দিতে পেরেছি।',
+      en: 'I knew nothing about design. I learned step by step and now get regular logo and branding orders on Fiverr. The recorded classes made revision at home easy.',
+      result: { bn: 'Fiverr-এ নিয়মিত অর্ডার', en: 'Regular Fiverr orders' } },
+    { course: 3,  img: 'photo-1694705157545-2890a070e859', name: { bn: 'তানভীর রহমান', en: 'Tanvir Rahman' },
+      bn: 'MERN স্ট্যাকের পুরো প্রজেক্ট নিজে বানিয়েছি, তাই ইন্টারভিউতে আত্মবিশ্বাস নিয়ে কথা বলতে পেরেছি। জব প্লেসমেন্ট টিমের সাহায্যে এখন একটা সফটওয়্যার কোম্পানিতে জুনিয়র ডেভেলপার।',
+      en: 'I built a full MERN project myself, so I could talk with confidence in interviews. With help from the placement team I am now a junior developer at a software company.',
+      result: { bn: 'জুনিয়র ডেভেলপার', en: 'Junior Developer' } },
+    { course: 8,  img: 'photo-1559629819-638a8f0a4303', name: { bn: 'রাফসান আহমেদ', en: 'Rafsan Ahmed' },
+      bn: 'ইউটিউব চ্যানেলের জন্য ভিডিও এডিটিং শিখতে এসেছিলাম। এখন নিজের চ্যানেলের পাশাপাশি বিদেশি ক্লায়েন্টের ভিডিও এডিট করি। কালার গ্রেডিংয়ের ক্লাসগুলো ছিল অসাধারণ।',
+      en: 'I came to learn editing for my YouTube channel. Now I edit for foreign clients as well as my own channel. The colour grading classes were amazing.',
+      result: { bn: 'বিদেশি ক্লায়েন্ট', en: 'Foreign clients' } },
+    { course: 13, img: 'photo-1706943262459-3ef6ce03305c', name: { bn: 'নাদিয়া ইসলাম', en: 'Nadia Islam' },
+      bn: 'Figma-র ক্লাসগুলো খুব গোছানো ছিল। প্রতিটা মডিউল শেষে রিয়েল প্রজেক্ট করতে হতো, সেগুলো দিয়েই পোর্টফোলিও বানিয়েছি। এখন রিমোট UI/UX ডিজাইনার হিসেবে কাজ করছি।',
+      en: 'The Figma classes were very well organised. Each module ended with a real project, and those became my portfolio. I now work remotely as a UI/UX designer.',
+      result: { bn: 'রিমোট UI/UX ডিজাইনার', en: 'Remote UI/UX Designer' } },
+    { course: 11, img: 'photo-1632736849027-25b799ad1527', name: { bn: 'মেহেদী হাসান', en: 'Mehedi Hasan' },
+      bn: 'AI এজেন্ট বানানো যে এত সহজভাবে শেখানো যায়, ভাবিনি। নিজের অফিসের রিপোর্টিংয়ের কাজ অটোমেট করে ফেলেছি, এতে প্রতিদিন কয়েক ঘণ্টা সময় বাঁচে।',
+      en: 'I never thought building AI agents could be taught so simply. I automated the reporting work at my office and now save hours every day.',
+      result: { bn: 'অফিসের কাজ অটোমেট', en: 'Automated office work' } },
+    { course: 6,  img: 'photo-1764740128390-4196892b3f61', name: { bn: 'ফারহানা ইয়াসমিন', en: 'Farhana Yasmin' },
+      bn: 'ইংরেজিতে কথা বলতে ভয় পেতাম। ছোট ব্যাচে প্রতিদিন প্র্যাকটিস করার সুযোগ পেয়েছি। এখন ক্লায়েন্ট মিটিংয়ে নিশ্চিন্তে ইংরেজিতে কথা বলতে পারি।',
+      en: 'I used to be afraid of speaking English. The small batch gave me daily practice. Now I speak English in client meetings without worry.',
+      result: { bn: 'আত্মবিশ্বাসী স্পিকার', en: 'Confident speaker' } },
+    { course: 9,  img: 'photo-1762709412743-3395ed866302', name: { bn: 'সাকিব মাহমুদ', en: 'Sakib Mahmud' },
+      bn: 'পাইথনের বেসিক থেকে Django দিয়ে পুরো ওয়েব অ্যাপ বানানো পর্যন্ত শিখেছি। মেন্টররা ক্লাসের বাইরেও সাপোর্ট দিয়েছেন। প্রথম ফ্রিল্যান্স প্রজেক্টটা কোর্স চলাকালীনই পেয়ে যাই।',
+      en: 'I went from Python basics to building a full web app with Django. The mentors supported me outside class too. I landed my first freelance project while the course was still running.',
+      result: { bn: 'প্রথম ফ্রিল্যান্স প্রজেক্ট', en: 'First freelance project' } },
+];
+
+function initReviews() {
+    const root = document.getElementById('srCarousel');
+    const T = {
+        bn: { prev: 'আগের রিভিউ', next: 'পরের রিভিউ' },
+        en: { prev: 'Previous review', next: 'Next review' },
+    };
+    const items = REVIEWS.map(r => ({ ...r, c: COURSES.find(c => c.id === r.course) })).filter(r => r.c);
+    const n = items.length;
+    const stars = '<i class="fa-solid fa-star"></i>'.repeat(5);
+
+    const card = (r, clone) => `
+        <article class="sr-card"${clone ? ' aria-hidden="true"' : ''}>
+            <div class="sr-card-top">
+                <span class="sr-quote"><i class="fa-solid fa-quote-left"></i></span>
+                <span class="stars" aria-label="5/5">${stars}</span>
+            </div>
+            <p class="sr-text">${Lng(r)}</p>
+            <div class="sr-person">
+                <span class="sr-avatar"><img src="${RV_FACE(r.img)}" alt="${Lng(r.name)}" loading="lazy"></span>
+                <div>
+                    <b>${Lng(r.name)}</b>
+                    <span class="sr-role">${Lng(r.result)}</span>
+                    <span class="sr-course">${r.c.title}</span>
+                </div>
+            </div>
+        </article>`;
+
+    let index = n, busy = false, track;
+    const step = () => {
+        const first = track.children[0];
+        return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    };
+    const place = animate => {
+        track.classList.toggle('anim', animate);
+        track.style.transform = `translateX(${-index * step()}px)`;
+    };
+    const go = to => { if (busy) return; busy = true; index = to; place(true); };
+
+    const render = () => {
+        const t = T[currentLang];
+        root.innerHTML = `
+            <button type="button" class="sr-arrow prev" aria-label="${t.prev}"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="sr-viewport"><div class="sr-track">
+                ${items.map(r => card(r, true)).join('')}${items.map(r => card(r, false)).join('')}${items.map(r => card(r, true)).join('')}
+            </div></div>
+            <button type="button" class="sr-arrow next" aria-label="${t.next}"><i class="fa-solid fa-arrow-right"></i></button>`;
+        track = root.querySelector('.sr-track');
+        busy = false;
+        track.addEventListener('transitionend', e => {
+            if (e.target !== track) return;
+            if (index >= 2 * n) index -= n;
+            if (index < n) index += n;
+            place(false);
+            busy = false;
+        });
+        place(false);
+    };
+
+    root.addEventListener('click', e => {
+        if (e.target.closest('.sr-arrow.prev')) { go(index - 1); restart(); }
+        else if (e.target.closest('.sr-arrow.next')) { go(index + 1); restart(); }
+    });
+
+    // swipe on touch screens
+    let x0 = null;
+    root.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target.closest('.sr-track')) x0 = e.clientX; });
+    root.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+    });
+
+    // autoplay, paused while the pointer or focus is inside
+    let timer = null, paused = false;
+    const restart = () => {
+        clearInterval(timer);
+        timer = setInterval(() => { if (!paused && !document.hidden) go(index + 1); }, 5000);
+    };
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+
+    window.addEventListener('resize', () => place(false));
+    document.addEventListener('langchange', render);
+    render();
+    restart();
+}
+
+/* Free seminars (sample schedule: replace with the real seminar dates) */
+const SEMINARS = [
+    { course: 2,  venue: 'off', at: '2026-12-12T16:00', seats: 40,  left: 8,
+      bn: 'গ্রাফিক ডিজাইনে ক্যারিয়ার: শুরু থেকে আয় পর্যন্ত', en: 'A Career in Graphic Design: From Start to Earning' },
+    { course: 3,  venue: 'on',  at: '2026-12-14T20:00', seats: 100, left: 23,
+      bn: 'ওয়েব ডেভেলপমেন্ট শুরু করবেন যেভাবে', en: 'How to Get Started with Web Development' },
+    { course: 1,  venue: 'on',  at: '2026-12-17T19:30', seats: 100, left: 41,
+      bn: 'ডিজিটাল মার্কেটিংয়ে আয়ের ৫টি পথ', en: '5 Ways to Earn with Digital Marketing' },
+    { course: 8,  venue: 'off', at: '2026-12-19T15:00', seats: 40,  left: 12,
+      bn: 'ভিডিও এডিটিং দিয়ে ফ্রিল্যান্সিং', en: 'Freelancing with Video Editing' },
+    { course: 11, venue: 'on',  at: '2026-12-21T20:30', seats: 100, left: 37,
+      bn: 'AI দিয়ে প্রতিদিনের কাজ অটোমেট করুন', en: 'Automate Everyday Work with AI' },
+    { course: 6,  venue: 'off', at: '2026-12-24T18:00', seats: 40,  left: 15,
+      bn: 'স্পোকেন ইংলিশ: জড়তা কাটানোর কৌশল', en: 'Spoken English: Beat the Hesitation' },
+];
+const SEMINARS_RECORDED = [
+    { course: 13, len: '58:20', bn: 'UI/UX ডিজাইনারের এক দিনের কাজ', en: 'A Day in the Life of a UI/UX Designer' },
+    { course: 9,  len: '1:04:10', bn: 'পাইথন দিয়ে প্রোগ্রামিং শুরু', en: 'Starting Programming with Python' },
+    { course: 5,  len: '49:45', bn: 'সাইবার সিকিউরিটিতে ক্যারিয়ার', en: 'A Career in Cyber Security' },
+];
+
+function initSeminars() {
+    const grid = document.getElementById('smGrid');
+    const tabs = document.getElementById('smTabs');
+    const T = {
+        bn: { free: 'ফ্রি', on: 'অনলাইন লাইভ', off: 'অফলাইন ক্যাম্পাস', mentor: 'মেন্টর', left: 'শুরু হতে বাকি',
+              d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', seatsLeft: n => `${fmtNum(n)}টি আসন বাকি`, of: n => `${fmtNum(n)} আসনের মধ্যে`,
+              reg: 'ফ্রি রেজিস্ট্রেশন করুন', watch: 'রেকর্ডিং দেখুন', started: 'সেমিনার চলছে / শেষ',
+              months: ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
+              days: ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'] },
+        en: { free: 'FREE', on: 'Online Live', off: 'Offline Campus', mentor: 'Mentor', left: 'Starts in',
+              d: 'Days', h: 'Hrs', m: 'Min', seatsLeft: n => `${n} seats left`, of: n => `of ${n} seats`,
+              reg: 'Register Free', watch: 'Watch Recording', started: 'Live now / ended',
+              months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+              days: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] },
+    };
+    const pad = n => digits(String(n).padStart(2, '0'));
+    const clock = d => {
+        let h = d.getHours(), m = d.getMinutes();
+        if (currentLang === 'en') return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+        const part = h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 17 ? 'বিকাল' : h < 19 ? 'সন্ধ্যা' : 'রাত';
+        return `${part} ${digits((h % 12) || 12)}:${pad(m)}`;
+    };
+    const timer = at => {
+        const t = T[currentLang], ms = new Date(at) - Date.now();
+        if (ms <= 0) return `<span class="sm-done">${t.started}</span>`;
+        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+        return `<span><b>${pad(d)}</b><small>${t.d}</small></span><span><b>${pad(h)}</b><small>${t.h}</small></span><span><b>${pad(m)}</b><small>${t.m}</small></span>`;
+    };
+    const head = c => {
+        const cat = catOf(c.cat);
+        return `<span class="ccat"><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>`;
+    };
+    const mentor = c => `<div class="sm-mentor"><span class="av">${Lng(c.mentor).charAt(0)}</span><span>${Lng(c.mentor)}<small>${T[currentLang].mentor}</small></span></div>`;
+
+    const upcoming = s => {
+        const t = T[currentLang], c = COURSES.find(x => x.id === s.course), d = new Date(s.at);
+        const taken = Math.round((1 - s.left / s.seats) * 100);
+        return `
+        <article class="sm-card">
+            <div class="sm-media">
+                <img src="${IMG(c.img)}" alt="" loading="lazy">
+                <span class="sm-free">${t.free}</span>
+                <span class="sm-venue ${s.venue}"><i class="fa-solid ${s.venue === 'on' ? 'fa-circle' : 'fa-location-dot'}"></i> ${t[s.venue]}</span>
+                <span class="sm-date"><b>${digits(d.getDate())}</b><small>${t.months[d.getMonth()]}</small></span>
+            </div>
+            <div class="sm-body">
+                ${head(c)}
+                <h3>${Lng(s)}</h3>
+                <div class="sm-meta">
+                    <span><i class="fa-regular fa-calendar"></i>${t.days[d.getDay()]}</span>
+                    <span><i class="fa-regular fa-clock"></i>${clock(d)}</span>
+                </div>
+                ${mentor(c)}
+                <div class="sm-count"><span><i class="fa-solid fa-stopwatch"></i>${t.left}</span><div class="sm-timer" data-at="${s.at}">${timer(s.at)}</div></div>
+                <div class="sm-seats">
+                    <div class="sm-seats-top"><b>${t.seatsLeft(s.left)}</b><span>${t.of(s.seats)}</span></div>
+                    <div class="sm-bar"><span style="width:${taken}%"></span></div>
+                </div>
+                <a href="#" class="btn btn-accent">${t.reg} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </article>`;
+    };
+    const recorded = s => {
+        const t = T[currentLang], c = COURSES.find(x => x.id === s.course);
+        return `
+        <article class="sm-card">
+            <a href="course.html?id=${c.id}" class="sm-media">
+                <img src="${IMG(c.img)}" alt="" loading="lazy">
+                <span class="sm-free">${t.free}</span>
+                <span class="sm-play"><i class="fa-solid fa-play"></i></span>
+                <span class="sm-len">${digits(s.len)}</span>
+            </a>
+            <div class="sm-body">
+                ${head(c)}
+                <h3>${Lng(s)}</h3>
+                ${mentor(c)}
+                <a href="course.html?id=${c.id}" class="btn btn-primary">${t.watch} <i class="fa-solid fa-circle-play"></i></a>
+            </div>
+        </article>`;
+    };
+
+    let current = 'upcoming';
+    const render = () => {
+        grid.innerHTML = current === 'upcoming'
+            ? SEMINARS.filter(s => COURSES.some(c => c.id === s.course)).map(upcoming).join('')
+            : SEMINARS_RECORDED.filter(s => COURSES.some(c => c.id === s.course)).map(recorded).join('');
+        grid.classList.remove('nc-fade'); void grid.offsetWidth; grid.classList.add('nc-fade');
+    };
+    tabs.addEventListener('click', e => {
+        const b = e.target.closest('.sm-tab'); if (!b || b.dataset.t === current) return;
+        current = b.dataset.t;
+        tabs.querySelectorAll('.sm-tab').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-selected', x === b); });
+        render();
+    });
+    // keep the countdowns ticking
+    setInterval(() => grid.querySelectorAll('.sm-timer').forEach(el => { el.innerHTML = timer(el.dataset.at); }), 30000);
+    document.addEventListener('langchange', render);
+    render();
 }
 
 function initNewCourses() {
@@ -1399,7 +1739,18 @@ function initCoursePage() {
                 </nav>
 
                 <section class="cp-block" id="overview">
-                    <h2><i class="fa-solid fa-lightbulb"></i>${u.learn}</h2>
+                    <h2><i class="fa-solid fa-circle-play"></i>${u.ovTitle}</h2>
+                    <div class="cv-player cp-ov-player">
+                        <video src="${LESSON_VIDEO}" poster="${IMG(c.img)}" controls playsinline preload="none"></video>
+                        <button type="button" class="cv-cover" aria-label="${u.ovTitle}">
+                            <img src="${IMG(c.img)}" alt="">
+                            <span class="cv-tag"><i class="fa-solid fa-circle-play"></i> ${u.ovTag}</span>
+                            <span class="cv-play"><i class="fa-solid fa-play"></i></span>
+                            <span class="cp-ov-cap"><b>${c.title}</b><small>${u.ovCap}</small></span>
+                            <span class="cp-ov-len"><i class="fa-regular fa-clock"></i> ${u.ovLen}</span>
+                        </button>
+                    </div>
+                    <h2 class="cp-learn-h"><i class="fa-solid fa-lightbulb"></i>${u.learn}</h2>
                     <ul class="learn-grid">${Lng(det.learn).map(x => `<li><i class="fa-solid fa-circle-check"></i>${x}</li>`).join('')}</ul>
                     <div class="inc-grid">
                         ${u.perks.map(([ic, b, s], i) => `<div class="inc-item"><span class="ico ${['ico-red', 'ico-blue', 'ico-sky', 'ico-dark', 'ico-blue', 'ico-red'][i]}"><i class="fa-solid ${ic}"></i></span><div><b>${b}</b><small>${s}</small></div></div>`).join('')}
@@ -1581,6 +1932,12 @@ function initCoursePage() {
             showToast(u.enrollSoon);
         }));
         root.querySelectorAll('.js-enroll').forEach(b => b.addEventListener('click', () => showToast(u.enrollSoon)));
+        const ovPlayer = root.querySelector('.cp-ov-player');
+        if (ovPlayer) {
+            const ovVideo = ovPlayer.querySelector('video');
+            ovPlayer.querySelector('.cv-cover').addEventListener('click', () => ovVideo.play());
+            ovVideo.addEventListener('play', () => ovPlayer.classList.add('playing'));
+        }
 
         // wishlist (enroll card + related cards) and share
         const toggleWish = (cid, btn, withLabel) => {

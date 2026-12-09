@@ -71,13 +71,12 @@
             </div>
             <div class="lang" id="lang" data-no-i18n>
                 <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / ভাষা">
-                    <i class="fa-solid fa-globe"></i>
-                    <span id="langLabel">বাংলা</span>
+                    <img class="lang-flag" id="langFlag" src="images/flags/bd.svg" alt="বাংলা" width="30" height="20">
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <ul class="lang-menu" role="menu">
-                    <li><button data-lang="bn" role="menuitem"><span class="lang-code bn">বাং</span> বাংলা</button></li>
-                    <li><button data-lang="en" role="menuitem"><span class="lang-code en">EN</span> English</button></li>
+                    <li><button data-lang="bn" role="menuitem"><img class="lang-flag" src="images/flags/bd.svg" alt="" width="30" height="20"> বাংলা</button></li>
+                    <li><button data-lang="en" role="menuitem"><img class="lang-flag" src="images/flags/us.svg" alt="" width="30" height="20"> English</button></li>
                 </ul>
             </div>
             <a href="#" class="icon-btn" aria-label="কার্ট"><i class="fa-solid fa-cart-shopping"></i><span class="badge">0</span></a>
@@ -118,39 +117,26 @@
             <h2>সহজ পেমেন্ট মাধ্যম</h2>
             <p>কোর্স ফি পরিশোধ করুন আপনার সুবিধামতো যেকোনো মাধ্যমে — দ্রুত, নিরাপদ ও ঝামেলামুক্ত।</p>
         </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-credit-card"></i> কার্ড পেমেন্ট</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="Mastercard"><img src="images/payment/mastercard.png" alt="Mastercard" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Visa"><img src="images/payment/visa.png" alt="Visa" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="American Express"><img src="images/payment/amex.png" alt="American Express" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="DBBL Nexus"><img src="images/payment/dbbl-nexus.png" alt="DBBL Nexus" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-mobile-screen-button"></i> মোবাইল ব্যাংকিং ও ওয়ালেট</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="bKash"><img src="images/payment/bkash.png" alt="bKash" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Rocket"><img src="images/payment/rocket.png" alt="Rocket" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Upay"><img src="images/payment/upay.png" alt="Upay" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Trust Axiata Pay (tap)"><img src="images/payment/tap.png" alt="Trust Axiata Pay (tap)" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="OK Wallet"><img src="images/payment/ok-wallet.png" alt="OK Wallet" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="MYCash"><img src="images/payment/mycash.png" alt="MYCash" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Meghna Pay"><img src="images/payment/meghna-pay.png" alt="Meghna Pay" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="ekPay"><img src="images/payment/ekpay.png" alt="ekPay" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
-        <div class="pay-group">
-            <h3><i class="fa-solid fa-building-columns"></i> ব্যাংক</h3>
-            <ul class="pay-grid">
-                <li class="pay-logo" title="City Bank"><img src="images/payment/city-bank.png" alt="City Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Dutch-Bangla Bank"><img src="images/payment/dbbl.png" alt="Dutch-Bangla Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Islami Bank Bangladesh"><img src="images/payment/islami-bank.png" alt="Islami Bank Bangladesh" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Southeast Bank"><img src="images/payment/southeast-bank.png" alt="Southeast Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Meghna Bank"><img src="images/payment/meghna-bank.png" alt="Meghna Bank" loading="lazy" data-no-i18n></li>
-                <li class="pay-logo" title="Mutual Trust Bank"><img src="images/payment/mtb.png" alt="Mutual Trust Bank" loading="lazy" data-no-i18n></li>
-            </ul>
-        </div>
+        <ul class="pay-grid">
+            <li class="pay-logo" title="Mastercard"><img src="images/payment/mastercard.png" alt="Mastercard" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Visa"><img src="images/payment/visa.png" alt="Visa" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="American Express"><img src="images/payment/amex.png" alt="American Express" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="DBBL Nexus"><img src="images/payment/dbbl-nexus.png" alt="DBBL Nexus" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="bKash"><img src="images/payment/bkash.png" alt="bKash" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Rocket"><img src="images/payment/rocket.png" alt="Rocket" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Upay"><img src="images/payment/upay.png" alt="Upay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Trust Axiata Pay (tap)"><img src="images/payment/tap.png" alt="Trust Axiata Pay (tap)" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="OK Wallet"><img src="images/payment/ok-wallet.png" alt="OK Wallet" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="MYCash"><img src="images/payment/mycash.png" alt="MYCash" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Meghna Pay"><img src="images/payment/meghna-pay.png" alt="Meghna Pay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="ekPay"><img src="images/payment/ekpay.png" alt="ekPay" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="City Bank"><img src="images/payment/city-bank.png" alt="City Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Dutch-Bangla Bank"><img src="images/payment/dbbl.png" alt="Dutch-Bangla Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Islami Bank Bangladesh"><img src="images/payment/islami-bank.png" alt="Islami Bank Bangladesh" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Southeast Bank"><img src="images/payment/southeast-bank.png" alt="Southeast Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Meghna Bank"><img src="images/payment/meghna-bank.png" alt="Meghna Bank" loading="lazy" data-no-i18n></li>
+            <li class="pay-logo" title="Mutual Trust Bank"><img src="images/payment/mtb.png" alt="Mutual Trust Bank" loading="lazy" data-no-i18n></li>
+        </ul>
     </div>
 </section>
 
@@ -163,6 +149,7 @@
                 <span class="brand-text"><strong>প্রযুক্তির <em>পাঠশালা</em></strong><small>ইনস্টিটিউট</small></span>
             </a>
             <p class="f-about">প্রযুক্তি ও হাতে-কলমে প্রশিক্ষণের মাধ্যমে শিক্ষার্থীদের দক্ষতা গড়ে তুলতে সাহায্য করি।</p>
+            <p class="f-about f-about-more">অভিজ্ঞ মেন্টরদের লাইভ ক্লাস, রিয়েল প্রজেক্ট আর ক্যারিয়ার সাপোর্টের মাধ্যমে আমরা শিক্ষার্থীদের চাকরি, ফ্রিল্যান্সিং ও নিজের ব্যবসার পথে আত্মবিশ্বাসের সাথে এগিয়ে যেতে প্রস্তুত করি।</p>
             <div class="socials">
                 <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                 <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
@@ -204,6 +191,12 @@
                 <li><i class="fa-regular fa-envelope"></i> <a href="mailto:enroll@projuktirpathshalabd.com" data-no-i18n>enroll@projuktirpathshalabd.com</a></li>
             </ul>
         </div>
+    </div>
+    <div class="wrap f-legal" data-no-i18n>
+        <a href="https://www.digitalmarketingbd.com/terms-and-condition" target="_blank" rel="noopener">Terms And Condition</a>
+        <a href="https://www.digitalmarketingbd.com/privacy-and-cookies" target="_blank" rel="noopener">Privacy And Cookies</a>
+        <a href="https://www.digitalmarketingbd.com/refund-policy" target="_blank" rel="noopener">Refund Policy</a>
+        <a href="https://www.digitalmarketingbd.com/disclaimer" target="_blank" rel="noopener">Disclaimer</a>
     </div>
     <div class="wrap copy">© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট — <span data-no-i18n>Design &amp; Development By :- <a href="https://www.digitalmarketingbd.com/" target="_blank" rel="noopener">Digital Marketing Solution (Pvt.) Ltd.</a></span></div>
 </footer>

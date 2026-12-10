@@ -290,6 +290,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     .hero-text > :first-child { margin-top: 0; }
     /* heading on one line, text block packed tight and centred against the cards */
     .hero h1 { font-size: clamp(30px, 3.3vw, 60px); white-space: nowrap; margin-bottom: 22px; }
+    html[lang="en"] .hero h1 { font-size: clamp(24px, 2.45vw, 44px); }   /* English line is wider: smaller so it stays on one line */
     .hero .hero-sub { margin: 28px 0 40px; font-size: 18.5px; line-height: 1.85; }
     .hero-tags { margin-top: 28px; }
     /* cards two per row (3 rows), stretched to the text column's height */

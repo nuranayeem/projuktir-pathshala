@@ -73,7 +73,7 @@ const EN = {
     '০১৮৪১-৫১৬৩৫৩': '01841-516353',
     'ফ্ল্যাট ৬/এ, লেভেল ৭, বাড়ি ১০, রোড ০২, সেক্টর ০৬, উত্তরা, ঢাকা ১২৩০': 'Flat 6/A, Level 7, House 10, Road 02, Sector 06, Uttara, Dhaka 1230',
     '© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট —': '© 2026 Projuktir Pathshala Institute —',
-    'প্র্যাকটিক্যাল প্রজেক্ট, অভিজ্ঞ মেন্টর আর সুবিধামতো শেখার মোডসহ ১১টি প্রফেশনাল কোর্স। অনলাইন, অফলাইন বা রেকর্ডেড — যেভাবে আপনার সুবিধা সেভাবেই শিখুন। লাইভ ক্লাস, প্রতিটি ক্লাসের রেকর্ডিং, নিয়মিত সাপোর্ট সেশন আর ক্যারিয়ার গাইডলাইনের মাধ্যমে একদম শূন্য থেকে দক্ষ হয়ে উঠুন, তারপর চাকরি, ফ্রিল্যান্সিং বা নিজের ব্যবসায় আত্মবিশ্বাসের সাথে এগিয়ে যান।': '11 professional courses with practical projects, experienced mentors, and flexible learning modes. Learn online, offline or from recordings, whichever suits you. With live classes, a recording of every class, regular support sessions and career guidance, go from zero to skilled, then move confidently into a job, freelancing or your own business.',
+    'প্র্যাকটিক্যাল প্রজেক্ট, অভিজ্ঞ মেন্টর আর সুবিধামতো শেখার মোডসহ ১১টি প্রফেশনাল কোর্স।': '11 professional courses with practical projects, experienced mentors, and flexible learning modes.',
     'ওয়ার্ডপ্রেস': 'WordPress',
     'কম্পিউটার বেসিক': 'Computer Basic',
     '১১টি কোর্স': '11 Courses',

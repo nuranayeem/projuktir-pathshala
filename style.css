@@ -289,25 +289,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     .hero-text > * { margin-top: 0; margin-bottom: 0; }
     .hero-text > :first-child { margin-top: 0; }
     /* heading on one line, text block packed tight and centred against the cards */
-    .hero h1 { font-size: clamp(30px, 3.3vw, 60px); white-space: nowrap; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(30px, 3.3vw, 60px); white-space: nowrap; margin-bottom: 18px; }
     html[lang="en"] .hero h1 { font-size: clamp(24px, 2.45vw, 44px); }   /* English line is wider: smaller so it stays on one line */
-    .hero .hero-sub { margin: 28px 0 40px; font-size: 18.5px; line-height: 1.85; }
-    .hero-tags { margin-top: 28px; }
+    .hero .hero-sub { margin: 24px 0 34px; font-size: 18.5px; line-height: 1.75; }
+    .hero-tags { margin-top: 24px; }
     /* cards two per row (3 rows), stretched to the text column's height */
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-content: stretch; gap: 18px; max-width: 760px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-content: stretch; gap: 14px; max-width: 680px; }
     .hero-text { width: 100%; max-width: 770px; justify-self: center; }
     .hero .hero-sub, .hero .hero-search { max-width: 100%; }
     .stat {
         display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-        gap: 4px; padding: 20px 24px; border-radius: 18px;
+        gap: 2px; padding: 12px 18px; border-radius: 16px;
     }
     .stat:hover { transform: translateY(-5px); }
-    .stat > i { width: 50px; height: 50px; border-radius: 14px; font-size: 20px; margin-bottom: 10px; }
+    .stat > i { width: 38px; height: 38px; border-radius: 11px; font-size: 16px; margin-bottom: 6px; }
     .stat:nth-child(even) > i { color: var(--sky); background: rgba(27,163,224,.16); }
     .stat:nth-child(4n+2) > i, .stat:nth-child(4n+3) > i { color: #ff6b70; background: rgba(227,36,43,.18); }
     .stat b, .stat span { align-self: flex-start; }
-    .stat b { font-size: clamp(19px, 1.45vw, 24px); line-height: 1.2; }
-    .stat span { font-size: 15px; }
+    .stat b { font-size: clamp(17px, 1.25vw, 21px); line-height: 1.2; }
+    .stat span { font-size: 14px; }
 }
 
 /* ---------- Sections ---------- */

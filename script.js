@@ -73,7 +73,7 @@ const EN = {
     '০১৮৪১-৫১৬৩৫৩': '01841-516353',
     'ফ্ল্যাট ৬/এ, লেভেল ৭, বাড়ি ১০, রোড ০২, সেক্টর ০৬, উত্তরা, ঢাকা ১২৩০': 'Flat 6/A, Level 7, House 10, Road 02, Sector 06, Uttara, Dhaka 1230',
     '© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট —': '© 2026 Projuktir Pathshala Institute —',
-    'প্র্যাকটিক্যাল প্রজেক্ট, অভিজ্ঞ মেন্টর আর সুবিধামতো শেখার মোডসহ ১১টি প্রফেশনাল কোর্স।': '11 professional courses with practical projects, experienced mentors, and flexible learning modes.',
+    'প্র্যাকটিক্যাল প্রজেক্ট, অভিজ্ঞ মেন্টর আর সুবিধামতো শেখার মোডসহ ১১টি প্রফেশনাল কোর্স। অনলাইন, অফলাইন বা রেকর্ডেড — যেভাবে আপনার সুবিধা সেভাবেই শিখুন। লাইভ ক্লাস, প্রতিটি ক্লাসের রেকর্ডিং, নিয়মিত সাপোর্ট সেশন আর ক্যারিয়ার গাইডলাইনের মাধ্যমে একদম শূন্য থেকে দক্ষ হয়ে উঠুন, তারপর চাকরি, ফ্রিল্যান্সিং বা নিজের ব্যবসায় আত্মবিশ্বাসের সাথে এগিয়ে যান।': '11 professional courses with practical projects, experienced mentors, and flexible learning modes. Learn online, offline or from recordings, whichever suits you. With live classes, a recording of every class, regular support sessions and career guidance, go from zero to skilled, then move confidently into a job, freelancing or your own business.',
     'ওয়ার্ডপ্রেস': 'WordPress',
     'কম্পিউটার বেসিক': 'Computer Basic',
     '১১টি কোর্স': '11 Courses',
@@ -132,6 +132,7 @@ const EN = {
     // Categories
     'আমাদের প্রধান ক্যাটাগরি': 'Our Major Categories',
     'কোর্সের ভিডিও প্রিভিউ': 'Course Video Previews',
+    'কোর্স সম্পর্কে আরও ভালোভাবে জানতে নিচের ভিডিওগুলো দেখুন। যেকোনো ভিডিওতে ক্লিক করলেই চালু হবে।': 'To learn more about our courses, watch the videos below. Click any video to play it.',
     'ফ্রি সেমিনারে জয়েন করুন': 'Join a Free Seminar',
     'কোর্সে ভর্তির আগে মেন্টরের সাথে সরাসরি কথা বলুন, প্রশ্ন করুন, আর বুঝে নিন কোন স্কিল আপনার জন্য সঠিক। সব সেমিনার সম্পূর্ণ ফ্রি।': 'Talk to a mentor before you enrol, ask your questions and find out which skill is right for you. Every seminar is completely free.',
     'আপকামিং সেমিনার': 'Upcoming Seminars',
@@ -139,7 +140,6 @@ const EN = {
     'শিক্ষার্থীদের রিভিউ': 'Student Reviews',
     'যারা শিখেছেন, তারাই বলছেন': 'Hear It from Those Who Learned',
     'প্রযুক্তির পাঠশালা থেকে কোর্স শেষ করে আজ যারা চাকরি, ফ্রিল্যান্সিং বা নিজের ব্যবসায় এগিয়ে যাচ্ছেন, শুনুন তাদের নিজের মুখে।': 'Students who finished a course at Projuktir Pathshala and are now moving ahead in jobs, freelancing or their own business, in their own words.',
-    'আমাদের ক্লাসগুলো কেমন হয়, ভর্তির আগেই দেখে নিন। তালিকা থেকে যেকোনো ভিডিওতে ক্লিক করুন।': 'See what our classes are like before you enrol. Click any video in the list.',
     'দক্ষতা ও ক্যারিয়ার লক্ষ্য অনুযায়ী সাজানো সব কোর্স এক জায়গায়। আগ্রহের ক্যাটাগরি থেকে খুঁজে নিন আপনার কোর্স।': 'All courses in one place, organised by skill and career goal. Find your course in the category you like.',
     '১৩ কোর্স': '13 Courses',
     '১০ কোর্স': '10 Courses',
@@ -1302,7 +1302,8 @@ function initReels() {
     restart();
 }
 
-/* Course video previews: one big player and a playlist (sample clip until the real class videos are added) */
+/* Course video previews: a grid of tinted video cards; a click opens the video in a popup player
+   (sample clip until the real class videos are added) */
 const PREVIEW_VIDEOS = [
     { course: 1,  bn: 'ফেসবুক অ্যাড ক্যাম্পেইন সেটআপ',      en: 'Setting Up a Facebook Ad Campaign' },
     { course: 2,  bn: 'লোগো ডিজাইনের প্রথম ধাপ',            en: 'First Steps in Logo Design' },
@@ -1310,64 +1311,74 @@ const PREVIEW_VIDEOS = [
     { course: 8,  bn: 'Premiere Pro-তে ভিডিও কাটিং',        en: 'Cutting Video in Premiere Pro' },
     { course: 11, bn: 'AI এজেন্ট কীভাবে কাজ করে',            en: 'How an AI Agent Works' },
     { course: 13, bn: 'Figma-তে প্রথম ওয়্যারফ্রেম',           en: 'Your First Wireframe in Figma' },
+    { course: 4,  bn: 'গুগলের প্রথম পাতায় আসার SEO কৌশল',     en: 'SEO Tactics to Reach Google’s First Page' },
+    { course: 5,  bn: 'সাইবার সিকিউরিটির মৌলিক ধারণা',        en: 'Cyber Security Fundamentals' },
 ];
 
 function initCourseVideos() {
     const root = document.getElementById('courseVideos');
     const T = {
-        bn: { list: 'ভিডিও তালিকা', count: n => `${fmtNum(n)}টি ভিডিও`, tag: 'ফ্রি প্রিভিউ', now: 'চলছে', view: 'কোর্সটি দেখুন', by: 'মেন্টর' },
-        en: { list: 'Video List', count: n => `${n} videos`, tag: 'Free Preview', now: 'Now playing', view: 'View Course', by: 'Mentor' },
+        bn: { tag: 'ফ্রি প্রিভিউ', mentor: 'মেন্টর', view: 'কোর্সটি দেখুন', close: 'বন্ধ করুন' },
+        en: { tag: 'Free Preview', mentor: 'Mentor', view: 'View Course', close: 'Close' },
     };
     const items = PREVIEW_VIDEOS.map(v => ({ ...v, c: COURSES.find(c => c.id === v.course) })).filter(v => v.c);
-    let current = 0;
+
+    // popup player, created once and shared by every card
+    const modal = document.createElement('div');
+    modal.className = 'vp-modal';
+    modal.setAttribute('data-no-i18n', '');
+    modal.innerHTML = `
+        <div class="vp-dialog" role="dialog" aria-modal="true">
+            <button type="button" class="vp-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="vp-frame"><video controls playsinline preload="none"></video></div>
+            <div class="vp-meta"><div><span class="ccat"></span><h3></h3><p></p></div><a class="btn btn-primary"></a></div>
+        </div>`;
+    document.body.appendChild(modal);
+    const mv = modal.querySelector('video');
+    const close = () => { modal.classList.remove('open'); mv.pause(); document.body.style.overflow = ''; };
+    modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.vp-close')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+
+    const open = i => {
+        const t = T[currentLang], v = items[i], c = v.c, cat = catOf(c.cat);
+        modal.querySelector('.vp-close').setAttribute('aria-label', t.close);
+        modal.querySelector('.ccat').innerHTML = `<i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}`;
+        modal.querySelector('h3').textContent = Lng(v);
+        modal.querySelector('p').textContent = `${c.title} · ${t.mentor}: ${Lng(c.mentor)}`;
+        const link = modal.querySelector('.vp-meta .btn');
+        link.href = `course.html?id=${c.id}`;
+        link.innerHTML = `${t.view} <i class="fa-solid fa-arrow-right"></i>`;
+        mv.poster = IMG(c.img);
+        mv.src = LESSON_VIDEO;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        mv.play().catch(() => {});
+    };
 
     const render = () => {
-        const t = T[currentLang], v = items[current], c = v.c, cat = catOf(c.cat);
-        root.innerHTML = `
-        <div class="cv-main">
-            <div class="cv-player">
-                <video src="${LESSON_VIDEO}" poster="${IMG(c.img)}" controls playsinline preload="none"></video>
-                <button type="button" class="cv-cover" aria-label="${Lng(v)}">
-                    <img src="${IMG(c.img)}" alt="">
-                    <span class="cv-tag"><i class="fa-solid fa-circle-play"></i> ${t.tag}</span>
-                    <span class="cv-play"><i class="fa-solid fa-play"></i></span>
-                </button>
-            </div>
-            <div class="cv-info">
-                <div>
-                    <span class="ccat"><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>
-                    <h3>${Lng(v)}</h3>
-                    <p>${c.title} · ${t.by}: ${Lng(c.mentor)}</p>
-                </div>
-                <a href="course.html?id=${c.id}" class="btn btn-primary">${t.view} <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-        </div>
-        <div class="cv-list">
-            <div class="cv-list-head"><b>${t.list}</b><span>${t.count(items.length)}</span></div>
-            <div class="cv-items">
-                ${items.map((x, i) => `
-                <button type="button" class="cv-item ${i === current ? 'active' : ''}" data-i="${i}">
-                    <span class="cv-thumb"><img src="${IMG(x.c.img)}" alt="" loading="lazy"><i class="fa-solid fa-play"></i></span>
-                    <span><b>${Lng(x)}</b><small>${i === current ? `<span class="now">● ${t.now}</span> · ` : ''}${x.c.title}</small></span>
-                </button>`).join('')}
-            </div>
-        </div>`;
-        const player = root.querySelector('.cv-player'), video = player.querySelector('video');
-        root.querySelector('.cv-cover').addEventListener('click', () => video.play());
-        video.addEventListener('play', () => player.classList.add('playing'));
+        const t = T[currentLang];
+        root.innerHTML = items.map((v, i) => {
+            const c = v.c, cat = catOf(c.cat), m = Lng(c.mentor);
+            return `
+            <button type="button" class="vp-card vt${i % 4}" data-i="${i}">
+                <span class="vp-thumb">
+                    <img src="${IMG(c.img)}" alt="" loading="lazy">
+                    <span class="vp-tag">${t.tag}</span>
+                    <span class="vp-play"><i class="fa-solid fa-play"></i></span>
+                </span>
+                <b class="vp-title">${Lng(v)}</b>
+                <span class="vp-person">
+                    <span class="vp-av">${m.charAt(0)}</span>
+                    <span><b>${m}</b><small>${Lng(cat)} ${t.mentor}</small></span>
+                </span>
+            </button>`;
+        }).join('');
     };
 
     root.addEventListener('click', e => {
-        const b = e.target.closest('.cv-item'); if (!b) return;
-        const i = +b.dataset.i;
-        if (i === current) { root.querySelector('.cv-player video').play(); return; }
-        current = i;
-        render();
-        const video = root.querySelector('.cv-player video');
-        video.play().catch(() => {});
-        if (window.innerWidth <= 1024) root.querySelector('.cv-player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const b = e.target.closest('.vp-card'); if (b) open(+b.dataset.i);
     });
-    document.addEventListener('langchange', render);
+    document.addEventListener('langchange', () => { render(); if (modal.classList.contains('open')) close(); });
     render();
 }
 

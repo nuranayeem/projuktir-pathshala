@@ -424,6 +424,43 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    'সারা বছর জুড়ে': 'Year-round',
+    'সিজনাল অফার': 'Seasonal Offers',
+    'ব্ল্যাক ফ্রাইডে, বিজয় দিবস, ক্রিসমাস, ঈদ, পহেলা বৈশাখ — প্রতিটি উৎসবে থাকছে বিশেষ ছাড়, ফ্রি গিফট কোর্স আর এক্সক্লুসিভ কুপন কোড।': 'Black Friday, Victory Day, Christmas, Eid, Pohela Boishakh — every festival brings special discounts, free gift courses and exclusive coupon codes.',
+    'সব সিজনাল অফার': 'All Seasonal Offers',
+    'চলমান অফারে এখনই ভর্তি হোন, আসন্ন অফারের রিমাইন্ডার নিন — কোনো সুযোগই যেন মিস না হয়।': 'Enroll in a live offer now, or set a reminder for the next one — never miss a chance.',
+    'সারা বছরের অফার ক্যালেন্ডার': 'Year-round Offer Calendar',
+    'কোন মাসে কোন অফার আসছে, আগেই জেনে রাখুন আর পরিকল্পনা করে ভর্তি হোন।': 'See which offer comes in which month and plan your enrollment ahead.',
+    'অফারে জনপ্রিয় কোর্সগুলো': 'Popular Courses in the Offer',
+    'চলমান অফারের কুপন কোড এই সব কোর্সেই কাজ করবে।': 'The live offer coupon code works on all of these courses.',
+    'যেভাবে অফার নেবেন': 'How to Claim an Offer',
+    'মাত্র চারটি ধাপে অফারের ছাড়ে ভর্তি সম্পন্ন করুন।': 'Enroll at the offer price in just four steps.',
+    'কোর্স বেছে নিন': 'Choose a course',
+    'সকল কোর্স পেজ থেকে আপনার পছন্দের কোর্সটি খুঁজে নিন।': 'Find the course you like on the All Courses page.',
+    'কুপন কোড কপি করুন': 'Copy the coupon code',
+    'চলমান অফারের কার্ড থেকে এক ক্লিকে কুপন কোড কপি করুন।': 'Copy the code from a live offer card in one click.',
+    'চেকআউটে কুপন দিন': 'Apply it at checkout',
+    'চেকআউটে কুপন বসালেই ছাড়সহ নতুন দাম দেখতে পাবেন।': 'Enter the coupon at checkout to see the discounted price.',
+    'পেমেন্ট করে শুরু করুন': 'Pay and start learning',
+    'বিকাশ, নগদ, কার্ড বা কিস্তিতে পেমেন্ট করে ক্লাস শুরু করুন।': 'Pay by bKash, Nagad, card or in instalments and start your classes.',
+    'অফার সংক্রান্ত প্রশ্ন ও শর্তাবলি': 'Offer Questions & Terms',
+    'অফার নেওয়ার আগে জেনে নিন গুরুত্বপূর্ণ কিছু তথ্য।': 'A few important things to know before you claim an offer.',
+    'একসাথে একাধিক কুপন ব্যবহার করা যাবে?': 'Can I use more than one coupon?',
+    'না, প্রতিটি ভর্তিতে একটি কুপন কোড ব্যবহার করা যাবে। যে অফারে বেশি ছাড়, সেটি বেছে নিন।': 'No, one coupon code per enrollment. Pick the offer with the bigger discount.',
+    'অফলাইন কোর্সেও কি অফার প্রযোজ্য?': 'Do offers apply to offline courses?',
+    'হ্যাঁ। প্রতিটি অফারের কার্ডে লেখা থাকে কোন ধরনের কোর্সে কত ছাড়। বেশিরভাগ অফার অনলাইন ও অফলাইন দুই ক্ষেত্রেই চলে।': 'Yes. Each offer card shows the discount for each course type. Most offers cover both online and offline courses.',
+    'অফারের দামে কিস্তিতে পেমেন্ট করা যাবে?': 'Can I pay the offer price in instalments?',
+    'হ্যাঁ, ছাড়ের পর যে দাম দাঁড়ায় সেটি কিস্তিতেও পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।': 'Yes, the discounted price can also be paid in instalments. Call our hotline for details.',
+    'অফার শেষ হয়ে গেলে কী করব?': 'What if the offer has ended?',
+    'নিচের ফর্মে আপনার ইমেইল দিন অথবা ক্যালেন্ডার দেখে রাখুন — পরের অফার শুরু হলেই আপনাকে জানানো হবে।': 'Leave your email in the form below or check the calendar — we will tell you when the next offer starts.',
+    'কুপন কোড কাজ না করলে কী করব?': 'What if the coupon code does not work?',
+    'কোডটি অফারের সময়ের মধ্যে ব্যবহার করছেন কি না দেখে নিন। তবুও সমস্যা হলে ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন।': 'Check that you are using it during the offer period. If it still fails, call 01733-662435.',
+    'ফ্রি গিফট কোর্স কবে পাব?': 'When do I get the free gift courses?',
+    'পেমেন্ট সম্পন্ন হওয়ার ২৪ ঘণ্টার মধ্যে গিফট কোর্সগুলো আপনার স্টুডেন্ট ড্যাশবোর্ডে যোগ হয়ে যাবে।': 'Gift courses are added to your student dashboard within 24 hours of payment.',
+    'কোনো অফার আর মিস করবেন না': 'Never Miss an Offer Again',
+    'নতুন অফার শুরু হলেই সবার আগে খবর পেতে আপনার ইমেইল দিন।': 'Leave your email to be the first to hear when a new offer starts.',
+    'আপনার ইমেইল ঠিকানা লিখুন': 'Enter your email address',
+    'রিমাইন্ডার নিন': 'Get a reminder',
 };
 
 const TYPED_WORDS = {
@@ -438,6 +475,10 @@ const TITLES = {
     courses: {
         bn: 'সকল কোর্স | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'All Courses | Projuktir Pathshala Institute',
+    },
+    offers: {
+        bn: 'সিজনাল অফার | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Seasonal Offers | Projuktir Pathshala Institute',
     },
 };
 
@@ -741,6 +782,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('srCarousel')) initReviews();
     if (document.getElementById('smGrid')) initSeminars();
     if (document.getElementById('reels')) initReels();
+    if (document.getElementById('ofGrid')) initOffersPage();
 
     /* ---------- Start in the saved language ---------- */
     applyLang(currentLang);
@@ -2101,5 +2143,328 @@ function initCoursePage() {
     function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
 
     document.addEventListener('langchange', () => keepScroll(render));
+    render();
+}
+/* =========================================================
+   OFFERS PAGE — seasonal offers
+   Every offer repeats each year: `when(year)` gives its start and end day
+   (Bangladesh time). Eid dates follow the moon, so they are listed per year.
+   An offer shows as running, coming (next date) or ended (for 45 days after).
+   ========================================================= */
+const pad2 = n => String(n).padStart(2, '0');
+const yearly = (from, to) => y => [`${y}-${from}`, `${to < from ? y + 1 : y}-${to}`];
+const perYear = map => y => map[y] || null;
+const blackFriday = y => {      // the day after the 4th Thursday of November, through Cyber Monday
+    const dow = new Date(Date.UTC(y, 10, 1)).getUTCDay();
+    const fri = 1 + ((4 - dow + 7) % 7) + 22;
+    const end = fri + 3;
+    return [`${y}-11-${pad2(fri)}`, end > 30 ? `${y}-12-${pad2(end - 30)}` : `${y}-11-${pad2(end)}`];
+};
+
+const OFFERS = [
+    { id: 'winter', icon: 'fa-snowflake', c1: '#0f5fb4', c2: '#1ba3e0', off: 30, code: 'PP26', when: yearly('12-01', '12-31'),
+      bn: { name: 'উইন্টার মেগা অফার', short: 'উইন্টার মেগা অফার', tag: 'পুরো ডিসেম্বরজুড়ে BUY 1 GET 3 — সাথে ফ্ল্যাট ৩০% ছাড়',
+            perks: ['অনলাইন কোর্সে ফ্ল্যাট ৩০%, অফলাইনে ১০% ছাড়', '৩টি ফ্রি গিফট কোর্স: Spoken English, Google Workspace ও CV Writing', 'সব লাইভ ও অফলাইন ব্যাচে প্রযোজ্য'] },
+      en: { name: 'Winter Mega Offer', short: 'Winter Mega Offer', tag: 'Buy 1 Get 3 all December, plus a flat 30% off',
+            perks: ['Flat 30% off online courses, 10% off offline', '3 free gift courses: Spoken English, Google Workspace & CV Writing', 'Valid on every live and offline batch'] } },
+    { id: 'victory', icon: 'fa-flag', c1: '#006a4e', c2: '#d62839', off: 50, upto: true, code: 'BIJOY16', when: yearly('12-10', '12-17'),
+      bn: { name: 'বিজয় দিবস অফার', short: 'বিজয় দিবস', tag: 'বিজয়ের মাসে দক্ষতার জয় — ১৬ ডিসেম্বর উপলক্ষে বিশেষ ছাড়',
+            perks: ['সব লাইভ কোর্সে ৫০% পর্যন্ত ছাড়', 'প্রথম ১৬ জনের জন্য ফ্রি মেন্টরশিপ সেশন', 'বিজয় দিবস স্পেশাল ই-সার্টিফিকেট'] },
+      en: { name: 'Victory Day Offer', short: 'Victory Day', tag: 'Celebrate 16 December with a special discount on skills',
+            perks: ['Up to 50% off every live course', 'Free mentorship session for the first 16 students', 'Victory Day special e-certificate'] } },
+    { id: 'christmas', icon: 'fa-tree', c1: '#c8102e', c2: '#0b6e3a', off: 35, code: 'XMAS35', when: yearly('12-20', '12-26'),
+      bn: { name: 'ক্রিসমাস অফার', short: 'ক্রিসমাস', tag: 'বড়দিনের উপহার — পছন্দের কোর্সে ৩৫% ছাড় আর সারপ্রাইজ গিফট',
+            perks: ['সব কোর্সে ফ্ল্যাট ৩৫% ছাড়', 'বন্ধুকে সাথে নিলে দুজনেই পাবেন অতিরিক্ত ৫%', 'ভর্তির সাথে সারপ্রাইজ গিফট বক্স'] },
+      en: { name: 'Christmas Offer', short: 'Christmas', tag: 'A Christmas gift: 35% off your favourite course and a surprise',
+            perks: ['Flat 35% off every course', 'Bring a friend and you both get an extra 5%', 'Surprise gift box with admission'] } },
+    { id: 'newyear', icon: 'fa-champagne-glasses', c1: '#5b3fc4', c2: '#c13fb3', off: 40, upto: true, code: 'NEWYEAR', when: yearly('12-28', '01-05'),
+      bn: { name: 'নিউ ইয়ার অফার', short: 'নিউ ইয়ার', tag: 'নতুন বছর, নতুন দক্ষতা — বছরের শুরুতেই ক্যারিয়ার গড়ার সুযোগ',
+            perks: ['সব কোর্সে ৪০% পর্যন্ত ছাড়', '২টি কোর্স একসাথে নিলে তৃতীয়টি ফ্রি', 'বছরজুড়ে ফ্রি ক্যারিয়ার কাউন্সেলিং'] },
+      en: { name: 'New Year Offer', short: 'New Year', tag: 'New year, new skills: start your career on day one',
+            perks: ['Up to 40% off every course', 'Take 2 courses, get the third free', 'Free career counselling all year'] } },
+    { id: 'falgun', icon: 'fa-heart', c1: '#e8456f', c2: '#f2a20c', off: 25, code: 'FALGUN', when: yearly('02-13', '02-15'),
+      bn: { name: 'ফাল্গুন ও ভালোবাসা দিবস অফার', short: 'ফাল্গুন ও ভালোবাসা দিবস', tag: 'বসন্তের রঙে শেখার আনন্দ — প্রিয়জনের সাথে ভর্তি হলে ডাবল সুবিধা',
+            perks: ['সব কোর্সে ২৫% ছাড়', 'বন্ধু বা প্রিয়জনের সাথে ভর্তিতে দ্বিতীয়জনের অতিরিক্ত ১০% ছাড়', 'ডিজাইন কোর্সে ফ্রি প্রিমিয়াম রিসোর্স প্যাক'] },
+      en: { name: 'Spring & Valentine’s Offer', short: 'Spring & Valentine’s', tag: 'Spring colours, joyful learning: double benefits when you join together',
+            perks: ['25% off every course', 'Join with a friend and the second person gets an extra 10%', 'Free premium resource pack with design courses'] } },
+    { id: 'ekushe', icon: 'fa-language', c1: '#13223b', c2: '#b8161c', off: 21, code: 'EKUSHE21', when: yearly('02-19', '02-22'),
+      bn: { name: 'অমর একুশে অফার', short: 'অমর একুশে', tag: 'মাতৃভাষা দিবসে বাংলায় প্রযুক্তি শেখার বিশেষ সুযোগ',
+            perks: ['সব কোর্সে ২১% ছাড়', 'Spoken English কোর্সে ফ্রি ভর্তি', 'বাংলা কনটেন্ট রাইটিং মাস্টারক্লাস ফ্রি'] },
+      en: { name: 'Ekushey February Offer', short: 'Ekushey February', tag: 'Learn technology in Bangla on International Mother Language Day',
+            perks: ['21% off every course', 'Free admission to Spoken English', 'Free Bangla content writing masterclass'] } },
+    { id: 'eidfitr', icon: 'fa-moon', c1: '#0e7c86', c2: '#c9a227', off: 40, upto: true, code: 'EIDMUBARAK',
+      when: perYear({ 2026: ['2026-03-12', '2026-03-25'], 2027: ['2027-03-01', '2027-03-14'], 2028: ['2028-02-18', '2028-03-02'], 2029: ['2029-02-06', '2029-02-19'] }),
+      bn: { name: 'ঈদুল ফিতর অফার', short: 'ঈদুল ফিতর', tag: 'ঈদের খুশিতে দক্ষতার উপহার — সালামির টাকায় ক্যারিয়ার গড়ুন',
+            perks: ['সব কোর্সে ৪০% পর্যন্ত ছাড়', 'ঈদ সালামি ক্যাশব্যাক ৳৫০০ পর্যন্ত', 'ঈদের পর নতুন ব্যাচে সিট নিশ্চিত'] },
+      en: { name: 'Eid-ul-Fitr Offer', short: 'Eid-ul-Fitr', tag: 'A gift of skills for Eid: build a career with your Eid money',
+            perks: ['Up to 40% off every course', 'Eid cashback up to ৳500', 'Guaranteed seat in the batch after Eid'] } },
+    { id: 'independence', icon: 'fa-dove', c1: '#0a7d4f', c2: '#e3242b', off: 26, code: 'SHADHINOTA', when: yearly('03-24', '03-27'),
+      bn: { name: 'স্বাধীনতা দিবস অফার', short: 'স্বাধীনতা দিবস', tag: '২৬ মার্চ — স্বাধীনভাবে আয় করার দক্ষতা গড়ুন',
+            perks: ['ফ্রিল্যান্সিং কোর্সে ২৬% ছাড়', 'ফ্রি মার্কেটপ্লেস প্রোফাইল রিভিউ', 'লাইভ Q&A: প্রথম ক্লায়েন্ট পাওয়ার কৌশল'] },
+      en: { name: 'Independence Day Offer', short: 'Independence Day', tag: '26 March: build the skills to earn independently',
+            perks: ['26% off freelancing courses', 'Free marketplace profile review', 'Live Q&A: how to land your first client'] } },
+    { id: 'boishakh', icon: 'fa-sun', c1: '#d62839', c2: '#f08a24', off: 30, code: 'BOISHAKH', when: yearly('04-12', '04-16'),
+      bn: { name: 'পহেলা বৈশাখ অফার', short: 'পহেলা বৈশাখ', tag: 'শুভ নববর্ষ — নতুন বছরে নতুন করে শুরু',
+            perks: ['সব কোর্সে ৩০% ছাড়', 'বৈশাখী কিস্তি: ৩ ভাগে পেমেন্ট, কোনো চার্জ নেই', 'ভর্তির সাথে বৈশাখী গিফট'] },
+      en: { name: 'Pohela Boishakh Offer', short: 'Pohela Boishakh', tag: 'Happy Bangla New Year: a fresh start',
+            perks: ['30% off every course', 'Pay in 3 instalments with no charge', 'Boishakh gift with admission'] } },
+    { id: 'eidadha', icon: 'fa-star-and-crescent', c1: '#14915f', c2: '#b8902a', off: 35, code: 'EIDADHA',
+      when: perYear({ 2026: ['2026-05-20', '2026-05-31'], 2027: ['2027-05-10', '2027-05-21'], 2028: ['2028-04-28', '2028-05-09'], 2029: ['2029-04-17', '2029-04-28'] }),
+      bn: { name: 'ঈদুল আজহা অফার', short: 'ঈদুল আজহা', tag: 'কোরবানির ঈদে ক্যারিয়ারের জন্য সেরা বিনিয়োগ',
+            perks: ['সব কোর্সে ৩৫% ছাড়', 'ভিডিও কোর্স কিনলে আরেকটি ফ্রি', 'ঈদের ছুটিতে স্পেশাল বুটক্যাম্প'] },
+      en: { name: 'Eid-ul-Adha Offer', short: 'Eid-ul-Adha', tag: 'The best Eid investment: your career',
+            perks: ['35% off every course', 'Buy a video course, get another free', 'Special holiday bootcamp'] } },
+    { id: 'youth', icon: 'fa-graduation-cap', c1: '#1ba3e0', c2: '#5b3fc4', off: 25, code: 'YOUTH25', when: yearly('08-10', '08-14'),
+      bn: { name: 'আন্তর্জাতিক যুব দিবস অফার', short: 'যুব দিবস', tag: 'শিক্ষার্থীদের জন্য — স্টুডেন্ট আইডি দেখালেই অতিরিক্ত ছাড়',
+            perks: ['শিক্ষার্থীদের জন্য ২৫% ছাড়', 'স্টুডেন্ট আইডিতে অতিরিক্ত ৫%', 'ফ্রি ইন্টার্নশিপ গাইডলাইন সেশন'] },
+      en: { name: 'International Youth Day Offer', short: 'Youth Day', tag: 'For students: show your student ID for an extra discount',
+            perks: ['25% off for students', 'Extra 5% with a student ID', 'Free internship guidance session'] } },
+    { id: 'd1111', icon: 'fa-bolt', c1: '#ee6a2c', c2: '#f2a20c', off: 45, upto: true, code: 'PP1111', when: yearly('11-11', '11-11'),
+      bn: { name: '১১.১১ ফ্ল্যাশ সেল', short: '১১.১১ ফ্ল্যাশ সেল', tag: 'মাত্র ২৪ ঘণ্টার মেগা ফ্ল্যাশ সেল',
+            perks: ['সব কোর্সে ৪৫% পর্যন্ত ছাড়', 'প্রথম ১১১ জনের জন্য অতিরিক্ত গিফট', 'রাত ১২টা থেকে রাত ১২টা পর্যন্ত'] },
+      en: { name: '11.11 Flash Sale', short: '11.11 Flash Sale', tag: 'A 24-hour mega flash sale',
+            perks: ['Up to 45% off every course', 'Extra gift for the first 111 students', 'Midnight to midnight only'] } },
+    { id: 'blackfriday', icon: 'fa-tags', c1: '#0b1424', c2: '#3b4252', off: 60, upto: true, code: 'BLACKFRIDAY', when: blackFriday,
+      bn: { name: 'ব্ল্যাক ফ্রাইডে মেগা সেল', short: 'ব্ল্যাক ফ্রাইডে', tag: 'বছরের সবচেয়ে বড় ছাড় — চলবে সাইবার মানডে পর্যন্ত',
+            perks: ['সব কোর্সে ৬০% পর্যন্ত ছাড়', 'ভিডিও কোর্স মাত্র ৳৯৯৯ থেকে', 'যেকোনো ২টি কোর্সে লাইফটাইম অ্যাক্সেস'] },
+      en: { name: 'Black Friday Mega Sale', short: 'Black Friday', tag: 'The biggest discount of the year, through Cyber Monday',
+            perks: ['Up to 60% off every course', 'Video courses from just ৳999', 'Lifetime access on any 2 courses'] } },
+    { id: 'd1212', icon: 'fa-bolt', c1: '#c13fb3', c2: '#5b3fc4', off: 50, upto: true, code: 'PP1212', when: yearly('12-12', '12-12'),
+      bn: { name: '১২.১২ ফ্ল্যাশ সেল', short: '১২.১২ ফ্ল্যাশ সেল', tag: 'বছরের শেষ মেগা ফ্ল্যাশ সেল — শুধু একদিন',
+            perks: ['সব কোর্সে ৫০% পর্যন্ত ছাড়', '১২টি কোর্সে স্পেশাল বান্ডেল প্রাইস', 'প্রতি ঘণ্টায় লাকি ড্র'] },
+      en: { name: '12.12 Flash Sale', short: '12.12 Flash Sale', tag: 'The last mega flash sale of the year, one day only',
+            perks: ['Up to 50% off every course', 'Special bundle price on 12 courses', 'Lucky draw every hour'] } },
+];
+
+const OFT = {
+    bn: {
+        live: 'এখন চলছে', soon: 'আসন্ন', ended: 'শেষ হয়েছে', all: 'সব অফার',
+        off: 'ছাড়', upto: 'পর্যন্ত ছাড়', endsIn: 'অফার শেষ হতে বাকি', startsIn: 'অফার শুরু হতে বাকি',
+        d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', s: 'সেকেন্ড', copy: 'কপি করুন',
+        grab: 'অফারে ভর্তি হোন', remind: 'রিমাইন্ডার নিন', endedNote: 'কুপনের মেয়াদ শেষ', nextYear: 'আবার আসবে',
+        statLive: 'চলমান অফার', statSoon: 'আসন্ন অফার', statMax: 'সর্বোচ্চ ছাড়',
+        copied: c => `কুপন কোড ${c} কপি হয়েছে!`, empty: 'এই মুহূর্তে এখানে কোনো অফার নেই।',
+        noMonth: 'কোনো অফার নেই', spotNext: 'পরবর্তী অফার', codeSoon: 'কুপন খুলবে প্রথম দিন',
+        months: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
+        okAlert: 'ধন্যবাদ! নতুন অফার শুরু হলেই আপনাকে জানানো হবে।', badMail: 'সঠিক ইমেইল ঠিকানা লিখুন',
+    },
+    en: {
+        live: 'Live now', soon: 'Coming soon', ended: 'Ended', all: 'All offers',
+        off: 'OFF', upto: 'off, up to', endsIn: 'Offer ends in', startsIn: 'Offer starts in',
+        d: 'Days', h: 'Hours', m: 'Mins', s: 'Secs', copy: 'Copy',
+        grab: 'Enroll with offer', remind: 'Get a reminder', endedNote: 'Coupon expired', nextYear: 'Back next year',
+        statLive: 'Offers live', statSoon: 'Coming offers', statMax: 'Biggest discount',
+        copied: c => `Coupon code ${c} copied!`, empty: 'No offers here right now.',
+        noMonth: 'No offers', spotNext: 'Next offer', codeSoon: 'Coupon opens on day one',
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        okAlert: 'Thank you! We will let you know as soon as a new offer starts.', badMail: 'Please enter a valid email address',
+    },
+};
+
+// Bangladesh-time parts of a date
+const bdParts = d => { const x = new Date(d.getTime() + 6 * 36e5); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate() }; };
+
+/* The occurrence of an offer that matters now: running, else just ended, else the next one */
+function offerState(o, now = new Date()) {
+    const y = bdParts(now).y, occ = [];
+    for (let yr = y - 1; yr <= y + 1; yr++) {
+        const w = o.when(yr);
+        if (w) occ.push({ s: new Date(w[0] + 'T00:00:00+06:00'), e: new Date(w[1] + 'T23:59:59+06:00') });
+    }
+    const run = occ.find(x => x.s <= now && now <= x.e);
+    if (run) return { ...run, st: 'live' };
+    const past = occ.filter(x => x.e < now).sort((a, b) => b.e - a.e)[0];
+    if (past && now - past.e < 45 * 864e5) return { ...past, st: 'ended' };
+    const next = occ.filter(x => x.s > now).sort((a, b) => a.s - b.s)[0];
+    return next ? { ...next, st: 'soon' } : null;
+}
+
+function initOffersPage() {
+    const $ = id => document.getElementById(id);
+    const T = () => OFT[currentLang];
+    let filter = 'all';
+
+    const range = (s, e) => {
+        const a = bdParts(s), b = bdParts(e), M = T().months;
+        if (a.y === b.y && a.m === b.m && a.d === b.d) return `${digits(a.d)} ${M[a.m]} ${digits(a.y)}`;
+        if (a.y === b.y && a.m === b.m) return `${digits(a.d)} – ${digits(b.d)} ${M[a.m]} ${digits(a.y)}`;
+        if (a.y === b.y) return `${digits(a.d)} ${M[a.m]} – ${digits(b.d)} ${M[b.m]} ${digits(a.y)}`;
+        return `${digits(a.d)} ${M[a.m]} ${digits(a.y)} – ${digits(b.d)} ${M[b.m]} ${digits(b.y)}`;
+    };
+    const parts = at => {
+        let diff = Math.max(0, at - Date.now()) / 1000;
+        const d = Math.floor(diff / 86400); diff -= d * 86400;
+        const h = Math.floor(diff / 3600); diff -= h * 3600;
+        const m = Math.floor(diff / 60), s = Math.floor(diff - m * 60);
+        return [d, h, m, s];
+    };
+    const cdSmall = at => { const t = T(), p = parts(at); return [[p[0], t.d], [p[1], t.h], [p[2], t.m], [p[3], t.s]].map(([v, l]) => `<span><b>${digits(pad2(v))}</b>${l}</span>`).join(''); };
+    const cdBig = at => { const t = T(), p = parts(at); return [[p[0], t.d], [p[1], t.h], [p[2], t.m], [p[3], t.s]].map(([v, l]) => `<span><b>${digits(pad2(v))}</b><small>${l}</small></span>`).join(''); };
+    const offTxt = o => `${digits(o.off)}<sup>%</sup>`;
+    const vars = o => `--c1:${o.c1};--c2:${o.c2}`;
+    const codeBtn = o => `<button class="of-code js-code" data-code="${o.code}" title="${T().copy}">${o.code} <i class="fa-regular fa-copy"></i></button>`;
+
+    const list = () => {
+        const now = new Date();
+        const rank = { live: 0, soon: 1, ended: 2 };
+        return OFFERS.map(o => ({ o, x: offerState(o, now) })).filter(r => r.x)
+            .sort((a, b) => rank[a.x.st] - rank[b.x.st] || (a.x.st === 'ended' ? b.x.e - a.x.e : a.x.st === 'live' ? a.x.e - b.x.e : a.x.s - b.x.s));
+    };
+
+    function card({ o, x }, i) {
+        const t = T(), L = o[currentLang];
+        const at = x.st === 'live' ? x.e : x.s;
+        const cd = x.st === 'ended' ? '' : `<div class="of-cd"><span class="lbl">${x.st === 'live' ? t.endsIn : t.startsIn}</span><span class="of-cd-v" data-at="${+at}" style="display:contents">${cdSmall(at)}</span></div>`;
+        const foot = x.st === 'live'
+            ? `${codeBtn(o)}<a href="courses.html" class="btn btn-accent">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>`
+            : x.st === 'soon'
+                ? `<span class="of-note"><i class="fa-solid fa-lock"></i> ${t.codeSoon}</span><a href="#ofAlert" class="btn btn-soft"><i class="fa-regular fa-bell"></i> ${t.remind}</a>`
+                : `<span class="of-note"><i class="fa-solid fa-ban"></i> ${t.endedNote}</span><span class="of-note" style="margin-left:auto"><i class="fa-solid fa-rotate"></i> ${t.nextYear}</span>`;
+        return `
+        <article class="of-card ${x.st}" id="of-${o.id}" style="${vars(o)};animation-delay:${(i % 6) * 60}ms">
+            <div class="of-banner">
+                <i class="fa-solid ${o.icon} of-banner-ico"></i>
+                <div class="of-banner-top">
+                    <span class="of-st ${x.st}">${t[x.st]}</span>
+                    <div class="of-off"><b>${offTxt(o)}</b><small>${o.upto ? t.upto : t.off}</small></div>
+                </div>
+                <span class="of-date"><i class="fa-regular fa-calendar"></i> ${range(x.s, x.e)}</span>
+            </div>
+            <div class="of-body">
+                <h3>${L.name}</h3>
+                <p class="of-tagline">${L.tag}</p>
+                <ul class="tick-list">${L.perks.map(p => `<li>${p}</li>`).join('')}</ul>
+                ${cd}
+                <div class="of-foot">${foot}</div>
+            </div>
+        </article>`;
+    }
+
+    function renderSpot(rows) {
+        const t = T();
+        const r = rows.find(r => r.x.st === 'live') || rows.find(r => r.x.st === 'soon');
+        if (!r) { $('ofSpot').innerHTML = ''; return; }
+        const { o, x } = r, L = o[currentLang], live = x.st === 'live', at = live ? x.e : x.s;
+        $('ofSpot').innerHTML = `
+        <div class="of-spot" style="${vars(o)}">
+            <i class="fa-solid ${o.icon} of-spot-bg"></i>
+            <div>
+                <div class="of-spot-kicker"><span class="of-st ${x.st}">${live ? t.live : t.spotNext}</span><span><i class="fa-regular fa-calendar"></i> ${range(x.s, x.e)}</span></div>
+                <h2>${L.name}</h2>
+                <p class="of-tagline">${L.tag}</p>
+                <ul class="tick-list">${L.perks.map(p => `<li>${p}</li>`).join('')}</ul>
+                <div class="of-actions">
+                    ${live ? `${codeBtn(o)}<a href="courses.html" class="btn btn-white">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>` : `<a href="#ofAlert" class="btn btn-white"><i class="fa-regular fa-bell"></i> ${t.remind}</a>`}
+                </div>
+            </div>
+            <div class="of-spot-side">
+                <div><div class="of-big">${offTxt(o)}</div><div class="of-big-label">${o.upto ? t.upto : t.off}</div></div>
+                <div class="of-cd-title">${live ? t.endsIn : t.startsIn}</div>
+                <div class="of-cd-big of-cd-v" data-at="${+at}" data-big>${cdBig(at)}</div>
+            </div>
+        </div>`;
+    }
+
+    function renderStats(rows) {
+        const t = T();
+        const live = rows.filter(r => r.x.st === 'live').length, soon = rows.filter(r => r.x.st === 'soon').length;
+        const max = Math.max(...OFFERS.map(o => o.off));
+        $('ofStats').innerHTML = `
+            <div class="of-stat"><i class="fa-solid fa-fire"></i><span><b>${digits(live)}</b><small>${t.statLive}</small></span></div>
+            <div class="of-stat"><i class="fa-regular fa-calendar-check"></i><span><b>${digits(soon)}</b><small>${t.statSoon}</small></span></div>
+            <div class="of-stat"><i class="fa-solid fa-percent"></i><span><b>${digits(max)}%</b><small>${t.statMax}</small></span></div>`;
+    }
+
+    function renderTabs(rows) {
+        const t = T();
+        const n = st => st === 'all' ? rows.length : rows.filter(r => r.x.st === st).length;
+        $('ofTabs').innerHTML = [['all', 'fa-layer-group', t.all], ['live', 'fa-fire', t.live], ['soon', 'fa-hourglass-half', t.soon], ['ended', 'fa-clock-rotate-left', t.ended]]
+            .map(([k, ic, l]) => `<button role="tab" data-f="${k}" class="${filter === k ? 'active' : ''}" aria-selected="${filter === k}"><i class="fa-solid ${ic}"></i> ${l} <span>${digits(n(k))}</span></button>`).join('');
+    }
+
+    function renderGrid(rows) {
+        const shown = filter === 'all' ? rows : rows.filter(r => r.x.st === filter);
+        $('ofGrid').innerHTML = shown.length ? shown.map(card).join('') : `<p class="of-empty">${T().empty}</p>`;
+    }
+
+    function renderCal(rows) {
+        const t = T(), now = bdParts(new Date());
+        let html = '';
+        for (let k = 0; k < 12; k++) {
+            const m = (now.m + k) % 12, y = now.y + Math.floor((now.m + k) / 12);
+            const items = rows.filter(r => { const s = bdParts(r.x.s); return s.m === m && s.y === y; })
+                .sort((a, b) => a.x.s - b.x.s);
+            html += `
+            <div class="of-month ${k === 0 ? 'now' : ''}">
+                <div class="of-month-head"><b>${t.months[m]}</b><small>${digits(y)}</small></div>
+                ${items.length ? items.map(({ o, x }) => `<button class="of-chip ${x.st}" data-go="${o.id}" style="${vars(o)}"><i class="fa-solid ${o.icon}"></i><span><b>${o[currentLang].short}</b><small>${range(x.s, x.e)}</small></span></button>`).join('')
+                    : `<span class="of-month-empty">${t.noMonth}</span>`}
+            </div>`;
+        }
+        $('ofCal').innerHTML = html;
+    }
+
+    function renderCourses() {
+        const picks = COURSES.filter(c => c.price > 0).sort((a, b) => b.students - a.students).slice(0, 8);
+        $('ofCourses').innerHTML = picks.map(courseCard).join('');
+    }
+
+    function render() {
+        const rows = list();
+        renderStats(rows); renderSpot(rows); renderTabs(rows); renderGrid(rows); renderCal(rows); renderCourses();
+    }
+
+    // live countdowns
+    setInterval(() => {
+        document.querySelectorAll('.of-cd-v').forEach(el => {
+            const at = +el.dataset.at;
+            if (at - Date.now() <= 0) { render(); return; }
+            el.innerHTML = el.hasAttribute('data-big') ? cdBig(at) : cdSmall(at);
+        });
+    }, 1000);
+
+    // one listener for every dynamic button on the page
+    document.addEventListener('click', e => {
+        const code = e.target.closest('.js-code');
+        if (code) {
+            navigator.clipboard?.writeText(code.dataset.code).catch(() => {});
+            showToast(T().copied(code.dataset.code));
+            return;
+        }
+        const tab = e.target.closest('#ofTabs button');
+        if (tab) { filter = tab.dataset.f; const rows = list(); renderTabs(rows); renderGrid(rows); return; }
+        const chip = e.target.closest('.of-chip');
+        if (chip) {
+            if (filter !== 'all') { filter = 'all'; const rows = list(); renderTabs(rows); renderGrid(rows); }
+            const el = document.getElementById('of-' + chip.dataset.go);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+            }
+            return;
+        }
+        const wish = e.target.closest('#ofCourses .wish');
+        if (wish) {
+            const id = +wish.dataset.id, set = wishSet(), on = !set.has(id);
+            on ? set.add(id) : set.delete(id);
+            localStorage.setItem('pp-wish', JSON.stringify([...set]));
+            wish.classList.toggle('on', on);
+            wish.querySelector('i').className = (on ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+            showToast(on ? UI[currentLang].wishAdd : UI[currentLang].wishRemove);
+        }
+    });
+
+    // reminder form (no data is sent anywhere yet)
+    const form = $('ofAlertForm'), mail = $('ofAlertEmail');
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim());
+        form.classList.toggle('err', !ok);
+        showToast(ok ? T().okAlert : T().badMail);
+        if (ok) mail.value = '';
+    });
+    mail.addEventListener('input', () => form.classList.remove('err'));
+
+    document.addEventListener('langchange', render);
     render();
 }

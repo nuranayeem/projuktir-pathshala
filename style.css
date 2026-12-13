@@ -1756,7 +1756,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 
 
 /* ---------- Learning app preview ---------- */
-.app-sec { background: linear-gradient(115deg, #f7f2ea 0%, #f4f1ec 45%, #eaf2fa 100%); overflow: hidden; }
+.app-sec { overflow: hidden; }
 .app-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 40px; }
 .app-eyebrow, .partners-eyebrow {
     display: inline-block; font-size: 13.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
@@ -1768,7 +1768,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .app-feats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 640px; }
 .app-feats li {
     display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-weight: 600; color: var(--ink);
-    background: rgba(255,255,255,.65); border: 1px solid var(--line); border-radius: 14px;
+    background: var(--light); border: 1px solid var(--line); border-radius: 14px;
     transition: transform .25s, border-color .25s, background .25s;
 }
 .app-feats li:hover { transform: translateY(-3px); border-color: rgba(15,95,180,.35); background: #fff; }
@@ -1787,14 +1787,15 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .store-btn small { font-size: 10.5px; font-weight: 500; letter-spacing: .02em; }
 .app-note { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
 
-.app-visual { position: relative; display: flex; justify-content: center; align-items: center; padding: 7px 0; }
+/* two phones side by side, tilted towards each other; the front one overlaps the back one */
+.app-visual { position: relative; display: flex; justify-content: center; align-items: center; padding: 12px 0 38px; }
 .app-visual::before {
     content: ""; position: absolute; width: 470px; height: 470px; border-radius: 50%;
     background: radial-gradient(circle, rgba(15,95,180,.20), rgba(27,163,224,.08) 45%, transparent 70%);
 }
 /* phone frame: titanium rim, black bezel, dynamic island; sized in em so it scales from one font-size */
 .app-phone {
-    position: relative; font-size: 10px; width: 31em; padding: 1.15em; border-radius: 5.4em; background: #050505;
+    position: relative; flex-shrink: 0; font-size: 8.6px; width: 31em; padding: 1.15em; border-radius: 5.4em; background: #050505;
     box-shadow: 0 0 0 .25em #2b2830, 0 0 0 .55em #a89fb3, 0 0 0 .65em #6f667a, 0 4em 8em rgba(11,20,36,.32);
 }
 .app-phone .pb {
@@ -1821,6 +1822,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
     border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a5f94, #111a33 55%, #05070d);
 }
 .app-screen img { display: block; width: 100%; height: auto; }
+.app-phone-back  { transform: rotate(-8deg) translateY(22px); margin-right: -20px; }
+.app-phone-front { transform: rotate(6deg); z-index: 1; }
 
 
 @media (max-width: 1024px) {
@@ -1828,13 +1831,13 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 }
 @media (max-width: 560px) {
     .app-feats { grid-template-columns: 1fr; }
-    .app-phone { font-size: 8.4px; }
+    .app-phone { font-size: 5px; }
+    .app-phone-back { margin-right: -14px; transform: rotate(-8deg) translateY(14px); }
+    .app-visual { padding: 10px 0 23px; }
     .app-visual::before { width: 340px; height: 340px; }
 }
 
 /* ---------- B2B partners marquee ---------- */
-main:has(> .partners-sec:last-child) + .sister { padding-top: 0; }   /* both white: share one gap */
-.sec.app-sec:not(.light) + .sec.partners-sec:not(.light):not(.sister) { padding-top: var(--sec-y); }   /* the app band has its own background */
 .partners-head { max-width: 900px; margin-bottom: 50px; }
 .partners-eyebrow { display: block; color: var(--red); margin-bottom: 10px; }
 .partners-head p { color: var(--muted); font-size: 17px; margin-top: 14px; }

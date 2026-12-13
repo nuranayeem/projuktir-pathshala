@@ -405,6 +405,7 @@ const EN = {
     'মেনু': 'Menu',
     'উপরে যান': 'Back to top',
     'কোর্স খুঁজুন... যেমন: ওয়েব ডেভেলপমেন্ট': 'Search courses... e.g. Web Development',
+    'মোবাইলে সকল কোর্সের পেজ': 'All courses page on mobile',
     'মোবাইলে প্রযুক্তির পাঠশালার ওয়েবসাইট': 'Projuktir Pathshala website on mobile',
     'লার্নিং অ্যাপ · শীঘ্রই আসছে': 'Learning App · Coming Soon',
     'আপনার কোর্স, এখন': 'Your Courses,',

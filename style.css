@@ -1968,25 +1968,23 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 .of-card.flash { animation: ofFlash 1.6s; }
 @keyframes ofFlash { 0%, 60% { box-shadow: 0 0 0 4px var(--c1), var(--shadow-lg); } 100% { box-shadow: none; } }
 .of-banner {
-    position: relative; overflow: hidden; color: #fff; padding: 22px 24px 24px; min-height: 168px;
+    position: relative; overflow: hidden; isolation: isolate; color: #fff; padding: 22px 24px 24px; min-height: 250px;
     display: flex; flex-direction: column; justify-content: space-between;
-    background: radial-gradient(260px 160px at 100% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(130deg, var(--c1), var(--c2));
+    background: linear-gradient(130deg, var(--c1), var(--c2));   /* shows only while the photo loads */
 }
-.of-banner::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.3px); background-size: 16px 16px;
-    mask-image: linear-gradient(110deg, transparent 40%, #000);
-}
-.of-banner > :not(.of-banner-ico) { position: relative; }
-.of-banner-ico { position: absolute; right: 18px; bottom: -18px; font-size: 110px; opacity: .16; transform: rotate(-10deg); transition: transform .5s; }
-.of-card:hover .of-banner-ico { transform: rotate(0) scale(1.08); }
+/* clean photo, nothing on top of it */
+.of-banner-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.of-card:hover .of-banner-img { transform: scale(1.07); }
+#of-eidfitr .of-banner-img { object-position: center 16%; }   /* keeps the moon in view */
+.of-banner-top, .of-date { position: relative; }
 .of-banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .of-banner .of-st.soon { background: rgba(255,255,255,.92); }
 .of-off { text-align: right; line-height: 1; font-family: 'Poppins', sans-serif; }
+.of-off { background: rgba(11,20,36,.55); backdrop-filter: blur(6px); border-radius: 14px; padding: 8px 12px 7px; }
 .of-off b { font-size: 46px; font-weight: 700; letter-spacing: -1.5px; }
 .of-off b sup { font-size: 20px; top: -.9em; margin-left: 2px; }
 .of-off small { display: block; font-family: 'Hind Siliguri', sans-serif; font-size: 13px; font-weight: 600; opacity: .9; margin-top: 4px; }
-.of-date { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; background: rgba(0,0,0,.18); padding: 5px 12px; border-radius: 50px; align-self: flex-start; margin-top: 18px; }
+.of-date { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; background: rgba(11,20,36,.55); backdrop-filter: blur(6px); padding: 5px 12px; border-radius: 50px; align-self: flex-start; margin-top: 18px; }
 .of-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 .of-body h3 { font-size: 21px; line-height: 1.35; color: var(--ink); }
 .of-body .of-tagline { color: var(--muted); font-size: 15px; margin: 6px 0 14px; }

@@ -2124,6 +2124,7 @@ function initCoursePage() {
    OFFERS PAGE — seasonal offers
    Every offer repeats each year: `when(year)` gives its start and end day
    (Bangladesh time). Eid dates follow the moon, so they are listed per year.
+   Card photos: images/offers/<id>.jpg (free photos from Unsplash, Unsplash License).
    An offer shows as running, coming (next date) or ended (for 45 days after).
    ========================================================= */
 const pad2 = n => String(n).padStart(2, '0');
@@ -2297,7 +2298,7 @@ function initOffersPage() {
         return `
         <article class="of-card ${x.st}" id="of-${o.id}" style="${vars(o)};animation-delay:${(i % 6) * 60}ms">
             <div class="of-banner">
-                <i class="fa-solid ${o.icon} of-banner-ico"></i>
+                <img class="of-banner-img" src="images/offers/${o.id}.jpg" alt="" loading="lazy">
                 <div class="of-banner-top">
                     <span class="of-st ${x.st}">${t[x.st]}</span>
                     <div class="of-off"><b>${offTxt(o)}</b><small>${o.upto ? t.upto : t.off}</small></div>

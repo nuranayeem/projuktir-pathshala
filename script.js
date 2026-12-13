@@ -436,6 +436,64 @@ const EN = {
     'অফারে জনপ্রিয় কোর্সগুলো': 'Popular Courses in the Offer',
     'চলমান অফারের কুপন কোড এই সব কোর্সেই কাজ করবে।': 'The live offer coupon code works on all of these courses.',
     'চেকআউটে কুপন বসালেই ছাড়সহ নতুন দাম দেখতে পাবেন।': 'Enter the coupon at checkout to see the discounted price.',
+    'শিখুন, জানুন,': 'Learn, explore,',
+    'এগিয়ে থাকুন': 'stay ahead',
+    'ফ্রিল্যান্সিং, ডিজিটাল মার্কেটিং, ডিজাইন, ওয়েব ডেভেলপমেন্ট আর AI নিয়ে আমাদের অভিজ্ঞ মেন্টরদের লেখা টিপস, গাইড ও ক্যারিয়ার পরামর্শ।': 'Tips, guides and career advice on freelancing, digital marketing, design, web development and AI, written by our experienced mentors.',
+    'লেখা খুঁজুন... যেমন: SEO, ফাইভার, এক্সেল': 'Search posts... e.g. SEO, Fiverr, Excel',
+    'অভিজ্ঞ মেন্টরদের লেখা': 'Written by expert mentors',
+    '৬টি বিষয়': '6 topics',
+    'প্রতি সপ্তাহে নতুন লেখা': 'New posts every week',
+    'এই নামে কোনো লেখা পাওয়া যায়নি।': 'No posts match your search.',
+    'সব লেখা দেখুন': 'Show all posts',
+    'নতুন লেখা সবার আগে পেতে সাবস্ক্রাইব করুন': 'Subscribe to get new posts first',
+    'প্রতি সপ্তাহে ক্যারিয়ার টিপস, ফ্রি রিসোর্স আর অফারের খবর সরাসরি আপনার ইনবক্সে।': 'Career tips, free resources and offer news in your inbox every week.',
+    'আপনার ইমেইল লিখুন': 'Enter your email',
+    'ইমেইল': 'Email',
+    'সাবস্ক্রাইব': 'Subscribe',
+    'সব লেখা পড়ুন': 'Read all posts',
+    'আমাদের সাথে': 'Get in',
+    'কথা বলুন': 'touch',
+    'কোর্স, ভর্তি, পেমেন্ট বা ফ্রি সেমিনার — যেকোনো প্রশ্নে আমাদের টিম আপনাকে সাহায্য করতে প্রস্তুত। কল করুন, মেসেজ দিন অথবা সরাসরি ক্যাম্পাসে চলে আসুন।': 'Courses, admission, payment or a free seminar — our team is ready to help with any question. Call, send a message or visit our campus.',
+    '৩০ মিনিটের মধ্যে উত্তর': 'Reply within 30 minutes',
+    'ফ্রি ক্যারিয়ার কাউন্সেলিং': 'Free career counselling',
+    'উত্তরা, ঢাকা': 'Uttara, Dhaka',
+    'কল করুন': 'Call us',
+    'সকাল ১০টা থেকে রাত ৮টা': '10 AM to 8 PM',
+    'এখনই কল করুন': 'Call now',
+    'হোয়াটসঅ্যাপ': 'WhatsApp',
+    'মেসেজ দিন, দ্রুত উত্তর পাবেন': 'Message us for a quick reply',
+    'চ্যাট শুরু করুন': 'Start a chat',
+    'ইমেইল করুন': 'Email us',
+    '২৪ ঘণ্টার মধ্যে উত্তর দেওয়া হয়': 'We reply within 24 hours',
+    'ইমেইল পাঠান': 'Send an email',
+    'ক্যাম্পাসে আসুন': 'Visit our campus',
+    'ম্যাপে দেখুন': 'View on map',
+    'মেসেজ পাঠান': 'Send a message',
+    'আপনার প্রশ্নটি লিখে পাঠান': 'Write to us with your question',
+    'নিচের ফর্মটি পূরণ করুন, আমাদের একজন কাউন্সেলর শীঘ্রই আপনাকে কল করবেন।': 'Fill in the form below and one of our counsellors will call you soon.',
+    'আপনার নাম': 'Your name',
+    'পূর্ণ নাম লিখুন': 'Enter your full name',
+    'মোবাইল নম্বর': 'Mobile number',
+    '০১XXXXXXXXX': '01XXXXXXXXX',
+    'বিষয়': 'Subject',
+    'আপনার মেসেজ': 'Your message',
+    'কোন কোর্স বা বিষয়ে জানতে চান, লিখুন...': 'Tell us which course or topic you want to know about...',
+    'আপনার তথ্য সম্পূর্ণ গোপন রাখা হবে।': 'Your information is kept completely private.',
+    'প্রযুক্তির পাঠশালার সাপোর্ট টিম': 'Projuktir Pathshala support team',
+    'সাপোর্ট টিম': 'Support team',
+    'সবসময় আপনার পাশে': 'Always by your side',
+    'অফিস সময়': 'Office hours',
+    'শনিবার – বৃহস্পতিবার': 'Saturday – Thursday',
+    'সকাল ১০টা – রাত ৮টা': '10 AM – 8 PM',
+    'শুক্রবার': 'Friday',
+    'বন্ধ': 'Closed',
+    'অনলাইন সাপোর্ট': 'Online support',
+    'প্রতিদিন': 'Every day',
+    'সোশ্যাল মিডিয়ায় আমরা': 'Find us on social media',
+    'আমাদের ক্যাম্পাস': 'Our campus',
+    'উত্তরা সেক্টর ০৬-এ আমাদের আধুনিক ক্লাসরুম ও কম্পিউটার ল্যাব। আসার আগে কল করে নিলে কাউন্সেলর আপনার জন্য অপেক্ষা করবেন।': 'Our modern classrooms and computer lab are in Uttara Sector 06. Call before you come and a counsellor will be waiting for you.',
+    'প্রযুক্তির পাঠশালা ইনস্টিটিউট': 'Projuktir Pathshala Institute',
+    'দিকনির্দেশনা নিন': 'Get directions',
 };
 
 const TYPED_WORDS = {
@@ -450,6 +508,18 @@ const TITLES = {
     courses: {
         bn: 'সকল কোর্স | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'All Courses | Projuktir Pathshala Institute',
+    },
+    blog: {
+        bn: 'ব্লগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Blog | Projuktir Pathshala Institute',
+    },
+    post: {
+        bn: 'ব্লগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Blog | Projuktir Pathshala Institute',
+    },
+    contact: {
+        bn: 'যোগাযোগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Contact Us | Projuktir Pathshala Institute',
     },
     offers: {
         bn: 'সিজনাল অফার | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
@@ -758,6 +828,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('smGrid')) initSeminars();
     if (document.getElementById('reels')) initReels();
     if (document.getElementById('ofGrid')) initOffersPage();
+    if (document.getElementById('blogGrid')) initBlogPage();
+    if (document.getElementById('postPage')) initPostPage();
+    if (document.getElementById('contactForm')) initContactPage();
+    if (document.getElementById('newsForm')) initNewsletter();
 
     /* ---------- Start in the saved language ---------- */
     applyLang(currentLang);
@@ -2412,4 +2486,506 @@ function initOffersPage() {
 
     document.addEventListener('langchange', render);
     render();
+}
+
+
+/* =========================================================
+   BLOG — posts, authors and categories (blog.html + post.html)
+   Photos: images/blog (free photos from Unsplash, Unsplash License)
+   ========================================================= */
+const BLOG_CATS = [
+    { id: 'ai',        icon: 'fa-microchip',      bn: 'এআই ও প্রযুক্তি',      en: 'AI & Technology' },
+    { id: 'freelance', icon: 'fa-laptop-house',   bn: 'ফ্রিল্যান্সিং',         en: 'Freelancing' },
+    { id: 'marketing', icon: 'fa-bullhorn',       bn: 'ডিজিটাল মার্কেটিং',      en: 'Digital Marketing' },
+    { id: 'design',    icon: 'fa-pen-nib',        bn: 'ডিজাইন',               en: 'Design' },
+    { id: 'web',       icon: 'fa-code',           bn: 'ওয়েব ডেভেলপমেন্ট',      en: 'Web Development' },
+    { id: 'career',    icon: 'fa-graduation-cap', bn: 'ক্যারিয়ার ও পড়াশোনা',   en: 'Career & Study' },
+];
+
+const BLOG_AUTHORS = {
+    hasan:  { img: 'images/mentors/hasanul-islam-khan.webp', bn: { name: 'হাসানুল ইসলাম খান', role: 'কম্পিউটার বেসিক ইন্সট্রাক্টর', bio: 'নতুনদের কম্পিউটার, অফিস অ্যাপ্লিকেশন আর প্রোডাক্টিভিটি শেখান। জটিল বিষয় সহজ ভাষায় বোঝাতে ভালোবাসেন।' }, en: { name: 'Hasanul Islam Khan', role: 'Computer Basic Instructor', bio: 'Teaches beginners computers, office applications and productivity, and loves explaining hard things in simple words.' } },
+    nipa:   { img: 'images/mentors/nipa-manda.png', bn: { name: 'নিপা মানদা', role: 'সিনিয়র গ্রাফিক ডিজাইন ইন্সট্রাক্টর', bio: 'ব্র্যান্ডিং ও UI/UX ডিজাইনে দীর্ঘ অভিজ্ঞতা। দেশি-বিদেশি ক্লায়েন্টের সাথে কাজ করেছেন, শিক্ষার্থীদের পোর্টফোলিও গড়তে সাহায্য করেন।' }, en: { name: 'Nipa Manda', role: 'Sr. Graphic Design Instructor', bio: 'Long experience in branding and UI/UX. Has worked with local and overseas clients and helps students build portfolios.' } },
+    shovon: { img: 'images/mentors/shovon-sinha.webp', bn: { name: 'সোভন সিনহা', role: 'ওয়ার্ডপ্রেস ইন্সট্রাক্টর', bio: 'শতাধিক ওয়ার্ডপ্রেস ওয়েবসাইট তৈরি করেছেন। কোডিং ছাড়াই প্রফেশনাল সাইট বানানো শেখান।' }, en: { name: 'Shovon Sinha', role: 'WordPress Instructor', bio: 'Has built over a hundred WordPress websites and teaches how to make professional sites without coding.' } },
+    belal:  { img: 'images/mentors/belal-hossain.webp', bn: { name: 'বেলাল হোসেন', role: 'ডিজিটাল মার্কেটিং ইন্সট্রাক্টর', bio: 'SEO, সোশ্যাল মিডিয়া আর পেইড অ্যাডে হাতে-কলমে কাজ করেন। ছোট ব্যবসাকে অনলাইনে বড় করার কৌশল শেখান।' }, en: { name: 'Belal Hossain', role: 'Digital Marketing Instructor', bio: 'Works hands-on with SEO, social media and paid ads, and teaches small businesses how to grow online.' } },
+};
+
+const BLOG_POSTS = [
+    { id: 'wordpress-site', cat: 'web', author: 'shovon', date: '2026-12-10', mins: 7, course: 19,
+      bn: { title: 'কোডিং ছাড়াই ওয়ার্ডপ্রেসে প্রথম ওয়েবসাইট বানানোর সহজ গাইড',
+            excerpt: 'ডোমেইন কেনা থেকে থিম বসানো পর্যন্ত — এক দিনেই নিজের প্রফেশনাল ওয়েবসাইট দাঁড় করানোর ধাপগুলো।',
+            intro: 'নিজের ব্যবসা, পোর্টফোলিও বা ব্লগের জন্য ওয়েবসাইট বানাতে এখন প্রোগ্রামার হওয়া লাগে না। ওয়ার্ডপ্রেস দিয়ে কয়েক ঘণ্টাতেই একটি সুন্দর, মোবাইল-ফ্রেন্ডলি সাইট তৈরি করা যায়।',
+            sections: [['ডোমেইন ও হোস্টিং বেছে নিন', 'ছোট ও মনে রাখার মতো একটি ডোমেইন নাম নিন। হোস্টিং কেনার সময় দেখুন সেখানে এক ক্লিকে ওয়ার্ডপ্রেস ইনস্টলের সুবিধা আর ফ্রি SSL আছে কি না।'],
+                       ['সঠিক থিম বসান', 'হালকা ও দ্রুত লোড হয় এমন থিম বেছে নিন। Astra বা Kadence-এর মতো থিমে রেডিমেড ডিজাইন থাকে, শুধু লেখা আর ছবি বদলালেই চলে।'],
+                       ['জরুরি প্লাগইনগুলো যোগ করুন', 'নিরাপত্তা, ব্যাকআপ, SEO আর কন্টাক্ট ফর্মের জন্য একটি করে ভালো প্লাগইন যথেষ্ট। অপ্রয়োজনীয় প্লাগইন সাইটকে ধীর করে দেয়।']],
+            tips: ['প্রতি সপ্তাহে সাইটের ব্যাকআপ রাখুন', 'ছবি আপলোডের আগে সাইজ কমিয়ে নিন', 'থিম ও প্লাগইন নিয়মিত আপডেট করুন', 'মোবাইলে সাইট কেমন দেখায় তা অবশ্যই যাচাই করুন'],
+            quote: 'ভালো ওয়েবসাইট মানে জটিল ডিজাইন নয় — দ্রুত, পরিষ্কার আর সহজে ব্যবহারযোগ্য সাইট।',
+            outro: 'প্রথম সাইটটি নিখুঁত হবে না, আর সেটাই স্বাভাবিক। বানাতে বানাতেই আপনি শিখবেন, আর কয়েকটি প্রজেক্টের পর ক্লায়েন্টের জন্যও কাজ করতে পারবেন।',
+            tags: ['ওয়ার্ডপ্রেস', 'ওয়েবসাইট', 'নো-কোড', 'থিম'] },
+      en: { title: 'A Simple Guide to Building Your First WordPress Website Without Coding',
+            excerpt: 'From buying a domain to installing a theme — the steps to launch a professional website in a single day.',
+            intro: 'You no longer need to be a programmer to build a website for your business, portfolio or blog. With WordPress you can make a clean, mobile-friendly site in a few hours.',
+            sections: [['Choose a domain and hosting', 'Pick a short, memorable domain name. When buying hosting, check for one-click WordPress install and free SSL.'],
+                       ['Install the right theme', 'Choose a light, fast-loading theme. Themes like Astra or Kadence come with ready-made designs — just change the text and images.'],
+                       ['Add the essential plugins', 'One good plugin each for security, backups, SEO and contact forms is enough. Unneeded plugins slow your site down.']],
+            tips: ['Back up your site every week', 'Shrink images before uploading', 'Keep themes and plugins updated', 'Always check how the site looks on mobile'],
+            quote: 'A good website is not a complicated design — it is a fast, clean and easy-to-use site.',
+            outro: 'Your first site will not be perfect, and that is normal. You learn by building, and after a few projects you can start working for clients.',
+            tags: ['WordPress', 'Website', 'No-code', 'Themes'] } },
+
+    { id: 'design-portfolio', cat: 'design', author: 'nipa', date: '2026-12-08', mins: 6, course: 2,
+      bn: { title: 'নতুনদের জন্য গ্রাফিক ডিজাইন পোর্টফোলিও তৈরির টিপস',
+            excerpt: 'ক্লায়েন্ট আগে আপনার কাজ দেখে, তারপর সিদ্ধান্ত নেয়। কীভাবে অল্প কাজ দিয়েও শক্তিশালী পোর্টফোলিও বানাবেন।',
+            intro: 'ডিজাইনারের সবচেয়ে বড় পরিচয় তার পোর্টফোলিও। সার্টিফিকেটের চেয়েও ক্লায়েন্ট বেশি গুরুত্ব দেয় আপনি আগে কী ধরনের কাজ করেছেন তার ওপর।',
+            sections: [['পরিমাণ নয়, মান দেখান', 'বিশটি সাধারণ কাজের চেয়ে ছয়টি দারুণ কাজ অনেক বেশি কার্যকর। যে কাজগুলো নিয়ে আপনি সবচেয়ে বেশি গর্বিত, শুধু সেগুলোই রাখুন।'],
+                       ['প্রতিটি কাজের গল্প বলুন', 'শুধু ছবি নয় — সমস্যা কী ছিল, আপনি কীভাবে ভেবেছেন আর ফলাফল কী হলো তা দুই-তিন লাইনে লিখুন। এতে আপনার চিন্তার ধরন বোঝা যায়।'],
+                       ['নিজেই প্রজেক্ট তৈরি করুন', 'ক্লায়েন্ট না থাকলেও কাল্পনিক ব্র্যান্ডের লোগো, পোস্টার বা সোশ্যাল মিডিয়া ডিজাইন করুন। এগুলোও পোর্টফোলিওতে রাখা যায়।']],
+            tips: ['Behance ও Dribbble-এ প্রোফাইল খুলুন', 'মকআপ ব্যবহার করে কাজ বাস্তব করে দেখান', 'একই স্টাইলের কাজ পাশাপাশি সাজান', 'প্রতি তিন মাসে পোর্টফোলিও আপডেট করুন'],
+            quote: 'আপনার পোর্টফোলিও এমন হোক, যেটা দেখে ক্লায়েন্ট বলে — ঠিক এমনটাই আমার দরকার।',
+            outro: 'পোর্টফোলিও কখনো শেষ হয় না, এটা আপনার দক্ষতার সাথে সাথে বড় হয়। আজই একটি নতুন প্রজেক্ট শুরু করুন।',
+            tags: ['গ্রাফিক ডিজাইন', 'পোর্টফোলিও', 'Behance', 'ক্লায়েন্ট'] },
+      en: { title: 'Tips for Building a Graphic Design Portfolio as a Beginner',
+            excerpt: 'Clients look at your work before they decide. How to build a strong portfolio even with only a few projects.',
+            intro: 'A designer’s biggest introduction is the portfolio. Clients care more about what you have made than about your certificates.',
+            sections: [['Show quality, not quantity', 'Six great pieces beat twenty ordinary ones. Keep only the work you are most proud of.'],
+                       ['Tell the story of each piece', 'Not just images — write two or three lines on the problem, how you thought about it and the result. It shows how you think.'],
+                       ['Create your own projects', 'Even without clients, design logos, posters or social media posts for an imaginary brand. These belong in a portfolio too.']],
+            tips: ['Open Behance and Dribbble profiles', 'Use mockups to show work in real life', 'Group work with the same style together', 'Update your portfolio every three months'],
+            quote: 'Make a portfolio that makes a client say — this is exactly what I need.',
+            outro: 'A portfolio is never finished; it grows with your skills. Start a new project today.',
+            tags: ['Graphic Design', 'Portfolio', 'Behance', 'Clients'] } },
+
+    { id: 'ai-future', cat: 'ai', author: 'hasan', date: '2026-12-03', mins: 8, course: 11, featured: true,
+      bn: { title: 'AI প্রযুক্তির ভবিষ্যৎ: নতুন ট্রেন্ড ও সম্ভাবনা',
+            excerpt: 'কীভাবে AI আমাদের কাজ, শেখা আর যোগাযোগের ধরন বদলে দিচ্ছে, আর সামনে কী অপেক্ষা করছে।',
+            intro: 'কয়েক বছর আগেও AI ছিল শুধু গবেষণাগারের বিষয়। আজ মোবাইলের কিবোর্ড থেকে অফিসের রিপোর্ট পর্যন্ত সবখানে AI কাজ করছে, আর এই পরিবর্তন সবে শুরু।',
+            sections: [['কাজের ধরন বদলে দিচ্ছে AI', 'লেখা, ডিজাইন, কোডিং আর ডেটা বিশ্লেষণের মতো কাজে AI এখন সহকারীর ভূমিকা নিচ্ছে। যারা AI টুলস ব্যবহার জানেন, তারা একই কাজ কয়েক গুণ দ্রুত শেষ করতে পারছেন।'],
+                       ['নতুন যে পেশাগুলো তৈরি হচ্ছে', 'AI অটোমেশন স্পেশালিস্ট, প্রম্পট রাইটার আর AI কনটেন্ট এডিটরের মতো পদ এখন চাকরির বিজ্ঞাপনে নিয়মিত দেখা যায়। এগুলোর বেশিরভাগই কয়েক বছর আগে ছিল না।'],
+                       ['বাংলাদেশের তরুণদের জন্য সুযোগ', 'ফ্রিল্যান্সিং মার্কেটপ্লেসে AI-সংক্রান্ত কাজের চাহিদা দ্রুত বাড়ছে। সঠিক দক্ষতা থাকলে ঘরে বসেই বিদেশি ক্লায়েন্টের সাথে এই কাজগুলো করা সম্ভব।']],
+            tips: ['প্রতিদিন অন্তত একটি AI টুল ব্যবহারের অভ্যাস গড়ুন', 'AI-এর উত্তর সবসময় নিজে যাচাই করে নিন', 'নিজের পেশার কাজে AI কীভাবে লাগে তা আগে শিখুন', 'অটোমেশনের মৌলিক ধারণা রাখুন'],
+            quote: 'AI আপনার চাকরি নেবে না, কিন্তু যিনি AI ব্যবহার জানেন তিনি হয়তো নেবেন।',
+            outro: 'তাই এখনই সময় AI-কে ভয় না পেয়ে কাজের সঙ্গী বানানোর। ছোট ছোট টুল দিয়ে শুরু করুন, ধীরে ধীরে বড় অটোমেশনের দিকে এগোন।',
+            tags: ['AI', 'ChatGPT', 'অটোমেশন', 'ভবিষ্যৎ'] },
+      en: { title: 'The Future of AI: New Trends and Opportunities',
+            excerpt: 'How AI is changing the way we work, learn and communicate — and what lies ahead.',
+            intro: 'A few years ago AI was a research-lab topic. Today it works everywhere, from your phone keyboard to office reports, and the change has only just begun.',
+            sections: [['AI is changing how we work', 'In writing, design, coding and data analysis, AI now acts as an assistant. People who know AI tools finish the same work several times faster.'],
+                       ['New jobs are appearing', 'Roles like AI automation specialist, prompt writer and AI content editor now appear in job ads regularly. Most of them did not exist a few years ago.'],
+                       ['Opportunities for young people in Bangladesh', 'Demand for AI work on freelancing marketplaces is rising fast. With the right skills you can do this work for overseas clients from home.']],
+            tips: ['Build a habit of using at least one AI tool every day', 'Always check AI answers yourself', 'Learn how AI helps in your own field first', 'Understand the basics of automation'],
+            quote: 'AI will not take your job, but someone who knows how to use AI might.',
+            outro: 'So now is the time to make AI a work partner instead of fearing it. Start with small tools and move step by step towards bigger automation.',
+            tags: ['AI', 'ChatGPT', 'Automation', 'Future'] } },
+
+    { id: 'facebook-ads', cat: 'marketing', author: 'belal', date: '2026-12-01', mins: 7, course: 18,
+      bn: { title: 'ফেসবুক অ্যাডে কম খরচে বেশি সেল: বিগিনারদের গাইড',
+            excerpt: 'অডিয়েন্স বাছাই, ক্রিয়েটিভ আর বাজেট — ছোট ব্যবসার জন্য ফেসবুক বিজ্ঞাপনের কার্যকর কৌশল।',
+            intro: 'বাংলাদেশে অনলাইন ব্যবসার বড় অংশই চলে ফেসবুকে। কিন্তু অনেকেই বুস্ট বাটনে টাকা খরচ করে আশানুরূপ ফল পান না। সঠিক পরিকল্পনা থাকলে অল্প বাজেটেও ভালো সেল সম্ভব।',
+            sections: [['বুস্ট নয়, Ads Manager ব্যবহার করুন', 'Ads Manager-এ আপনি লক্ষ্য, অডিয়েন্স আর বাজেট নিজের মতো ঠিক করতে পারেন। এতে খরচের প্রতিটি টাকার হিসাব পরিষ্কার থাকে।'],
+                       ['সঠিক অডিয়েন্স বাছাই করুন', 'বয়স, এলাকা আর আগ্রহ মিলিয়ে ছোট কিন্তু নির্দিষ্ট অডিয়েন্স তৈরি করুন। যারা আগে আপনার পেজে এসেছে, তাদের আবার দেখানো (রিটার্গেটিং) সবচেয়ে লাভজনক।'],
+                       ['ক্রিয়েটিভ পরীক্ষা করুন', 'একই পণ্যের দুই-তিনটি ভিন্ন ছবি বা ভিডিও দিয়ে বিজ্ঞাপন চালান। কয়েক দিন পর যেটি ভালো ফল দেয়, বাজেট সেখানে বাড়ান।']],
+            tips: ['প্রথম সপ্তাহে ছোট বাজেটে পরীক্ষা করুন', 'Meta Pixel বসিয়ে সেল ট্র্যাক করুন', 'ভিডিও অ্যাড সাধারণত বেশি সাড়া পায়', 'প্রতিটি বিজ্ঞাপনে স্পষ্ট কল-টু-অ্যাকশন দিন'],
+            quote: 'বেশি টাকা খরচ করলেই বেশি সেল হয় না — সঠিক মানুষের কাছে সঠিক বার্তা পৌঁছানোই আসল।',
+            outro: 'বিজ্ঞাপন চালানো একটি চলমান পরীক্ষা। ডেটা দেখুন, শিখুন আর প্রতি সপ্তাহে একটু একটু করে উন্নত করুন।',
+            tags: ['ফেসবুক অ্যাড', 'Meta Ads', 'সোশ্যাল মিডিয়া', 'সেল'] },
+      en: { title: 'More Sales for Less with Facebook Ads: A Beginner’s Guide',
+            excerpt: 'Audience, creative and budget — practical Facebook ad tactics for small businesses.',
+            intro: 'A large share of online business in Bangladesh runs on Facebook. Yet many people spend money on the Boost button without good results. With the right plan, even a small budget can sell well.',
+            sections: [['Use Ads Manager, not Boost', 'Ads Manager lets you set the goal, audience and budget yourself, so every taka you spend is clearly tracked.'],
+                       ['Choose the right audience', 'Combine age, location and interests into a small but specific audience. Showing ads again to people who already visited your page (retargeting) pays best.'],
+                       ['Test your creatives', 'Run ads with two or three different images or videos of the same product. After a few days, move budget to the one that performs best.']],
+            tips: ['Test with a small budget in the first week', 'Install the Meta Pixel to track sales', 'Video ads usually get more response', 'Give every ad a clear call to action'],
+            quote: 'Spending more does not mean selling more — reaching the right people with the right message is what counts.',
+            outro: 'Advertising is an ongoing experiment. Watch the data, learn and improve a little every week.',
+            tags: ['Facebook Ads', 'Meta Ads', 'Social Media', 'Sales'] } },
+
+    { id: 'remote-job', cat: 'freelance', author: 'belal', date: '2026-11-28', mins: 6, course: 1,
+      bn: { title: 'বাংলাদেশে রিমোট জব ও ফ্রিল্যান্সিং: শুরু করবেন যেভাবে',
+            excerpt: 'ঘরে বসে দেশি-বিদেশি প্রতিষ্ঠানে কাজ পাওয়ার ধাপগুলো সহজ ভাষায়।',
+            intro: 'ইন্টারনেটের কল্যাণে এখন ঢাকার বাইরে থেকেও বিদেশি কোম্পানিতে কাজ করা যায়। তবে শুরুটা সঠিকভাবে করতে পারলে পথটা অনেক সহজ হয়।',
+            sections: [['একটি দক্ষতায় ভালো হোন', 'সবকিছু একসাথে না শিখে একটি চাহিদাসম্পন্ন দক্ষতা বেছে নিন — যেমন ডিজিটাল মার্কেটিং, ডিজাইন বা ওয়েব ডেভেলপমেন্ট। গভীরভাবে শিখলে কাজ পাওয়া সহজ হয়।'],
+                       ['প্রোফাইল ও পোর্টফোলিও গুছিয়ে নিন', 'LinkedIn, Upwork বা Fiverr-এ পরিষ্কার ছবি, স্পষ্ট বিবরণ আর কাজের নমুনা দিয়ে প্রোফাইল সাজান। প্রথম ইমপ্রেশনই অনেক সময় কাজ এনে দেয়।'],
+                       ['যোগাযোগে পেশাদার হোন', 'সময়মতো উত্তর দেওয়া, ডেডলাইন মেনে কাজ জমা দেওয়া আর ভদ্র ইংরেজিতে কথা বলা — এগুলোই দীর্ঘমেয়াদি ক্লায়েন্ট তৈরি করে।']],
+            tips: ['প্রতিদিন নির্দিষ্ট সময় কাজের জন্য রাখুন', 'পেমেন্ট মাধ্যম (Payoneer, ব্যাংক) আগেই ঠিক করুন', 'ছোট কাজ দিয়ে শুরু করে রিভিউ জমান', 'ইংরেজি যোগাযোগ দক্ষতা বাড়ান'],
+            quote: 'রিমোট কাজে আপনার ঠিকানা নয়, আপনার দক্ষতা আর বিশ্বস্ততাই আসল পরিচয়।',
+            outro: 'ধৈর্য ধরে লেগে থাকলে প্রথম কাজটি আসবেই। তারপর একটির পর একটি কাজই আপনার ক্যারিয়ার গড়ে দেবে।',
+            tags: ['রিমোট জব', 'ফ্রিল্যান্সিং', 'Upwork', 'ক্যারিয়ার'] },
+      en: { title: 'Remote Jobs and Freelancing in Bangladesh: How to Start',
+            excerpt: 'The steps to land work with local and overseas companies from home, in plain words.',
+            intro: 'Thanks to the internet, you can now work for overseas companies even from outside Dhaka. Starting the right way makes the path much easier.',
+            sections: [['Get good at one skill', 'Instead of learning everything at once, pick one in-demand skill — digital marketing, design or web development. Learning it deeply makes work easier to find.'],
+                       ['Polish your profile and portfolio', 'Set up LinkedIn, Upwork or Fiverr with a clear photo, a clear description and work samples. A first impression often brings the work.'],
+                       ['Communicate professionally', 'Replying on time, meeting deadlines and writing polite English — these build long-term clients.']],
+            tips: ['Set fixed working hours every day', 'Set up payment methods (Payoneer, bank) early', 'Start with small jobs to collect reviews', 'Improve your English communication'],
+            quote: 'In remote work, your skills and reliability matter, not your address.',
+            outro: 'Stay patient and consistent and the first job will come. After that, one job leads to the next and builds your career.',
+            tags: ['Remote Jobs', 'Freelancing', 'Upwork', 'Career'] } },
+
+    { id: 'first-order', cat: 'freelance', author: 'nipa', date: '2026-11-25', mins: 5, course: 2,
+      bn: { title: 'ফাইভারে প্রথম অর্ডার পাওয়ার কার্যকর কৌশল',
+            excerpt: 'নতুন অ্যাকাউন্টে রিভিউ ছাড়া অর্ডার পাওয়া কঠিন মনে হয়? এই কৌশলগুলো প্রথম অর্ডারের পথ খুলে দেবে।',
+            intro: 'ফাইভারে হাজারো বিক্রেতার ভিড়ে নতুন অ্যাকাউন্টের গিগ চোখে পড়ানো সত্যিই চ্যালেঞ্জ। কিন্তু সঠিকভাবে গিগ সাজালে প্রথম অর্ডার খুব দূরে নয়।',
+            sections: [['নির্দিষ্ট সার্ভিস নিয়ে গিগ বানান', '"আমি সব ডিজাইন করি" না লিখে "রেস্টুরেন্টের জন্য মিনিমাল লোগো"-এর মতো নির্দিষ্ট সার্ভিস দিন। নির্দিষ্ট গিগ সার্চে সহজে আসে।'],
+                       ['টাইটেল ও ট্যাগে সঠিক কিওয়ার্ড দিন', 'ক্রেতারা কী লিখে খোঁজে তা ভাবুন এবং সেই শব্দগুলো টাইটেল, ট্যাগ আর বিবরণে ব্যবহার করুন।'],
+                       ['আকর্ষণীয় গিগ ইমেজ ও ভিডিও দিন', 'গিগের প্রথম ছবিই ক্রেতাকে ক্লিক করায়। পরিষ্কার, পেশাদার ছবি আর ছোট একটি ভিডিও অর্ডারের সম্ভাবনা বাড়ায়।']],
+            tips: ['প্রতিদিন নির্দিষ্ট সময় অনলাইনে থাকুন', 'ক্রেতাদের ব্রিফে নিয়মিত অফার পাঠান', 'মেসেজের উত্তর এক ঘণ্টার মধ্যে দিন', 'শুরুতে দাম একটু কম রেখে রিভিউ জমান'],
+            quote: 'প্রথম অর্ডারটাই সবচেয়ে কঠিন — এরপর আপনার কাজই আপনার বিজ্ঞাপন।',
+            outro: 'হতাশ হবেন না, গিগ নিয়মিত উন্নত করুন আর শিখতে থাকুন। প্রথম অর্ডার এলে সেটি এমনভাবে করুন যেন ক্লায়েন্ট আবার ফিরে আসে।',
+            tags: ['Fiverr', 'প্রথম অর্ডার', 'গিগ', 'ফ্রিল্যান্সিং'] },
+      en: { title: 'Proven Ways to Get Your First Order on Fiverr',
+            excerpt: 'Finding it hard to get orders on a new account with no reviews? These tactics open the way to your first order.',
+            intro: 'Getting a new account’s gig noticed among thousands of sellers is a real challenge. But with a well-built gig, the first order is not far away.',
+            sections: [['Build a gig around a specific service', 'Instead of “I design everything”, offer something specific like “minimal logos for restaurants”. Specific gigs show up in search more easily.'],
+                       ['Use the right keywords in title and tags', 'Think about what buyers type when they search, and use those words in your title, tags and description.'],
+                       ['Add an attractive gig image and video', 'The first gig image is what makes a buyer click. A clean, professional image and a short video raise your chances of an order.']],
+            tips: ['Stay online at fixed times every day', 'Send offers to buyer briefs regularly', 'Reply to messages within an hour', 'Start a little cheaper to collect reviews'],
+            quote: 'The first order is the hardest — after that, your work becomes your advertisement.',
+            outro: 'Do not lose heart; keep improving your gig and keep learning. When the first order comes, do it so well that the client comes back.',
+            tags: ['Fiverr', 'First Order', 'Gig', 'Freelancing'] } },
+
+    { id: 'seo-backlink', cat: 'marketing', author: 'belal', date: '2026-11-20', mins: 6, course: 4,
+      bn: { title: 'SEO-তে ব্যাকলিংক অডিট কেন জরুরি?',
+            excerpt: 'ক্ষতিকর ব্যাকলিংক চেনার উপায় এবং ওয়েবসাইটের র‍্যাংকিং ঠিক রাখার কৌশল।',
+            intro: 'ব্যাকলিংক এখনো গুগলের র‍্যাংকিংয়ের অন্যতম গুরুত্বপূর্ণ বিষয়। কিন্তু সব লিংক ভালো নয় — কিছু লিংক উল্টো আপনার সাইটের ক্ষতি করতে পারে।',
+            sections: [['ব্যাকলিংক অডিট কী', 'আপনার সাইটে কোন কোন ওয়েবসাইট লিংক দিয়েছে এবং সেগুলোর মান কেমন, তা পরীক্ষা করাকেই ব্যাকলিংক অডিট বলে। এতে ভালো ও খারাপ লিংক আলাদা করা যায়।'],
+                       ['ক্ষতিকর লিংক চেনার উপায়', 'অপ্রাসঙ্গিক বিষয়ের সাইট, স্প্যামে ভরা পেজ বা হঠাৎ করে আসা শত শত লিংক সাধারণত বিপদের সংকেত। এ ধরনের লিংক গুগলের পেনাল্টির কারণ হতে পারে।'],
+                       ['কীভাবে সমাধান করবেন', 'প্রথমে সাইটের মালিককে লিংক সরাতে অনুরোধ করুন। কাজ না হলে Google Search Console-এর Disavow টুল ব্যবহার করে লিংকগুলো অগ্রাহ্য করতে বলুন।']],
+            tips: ['প্রতি তিন মাসে একবার অডিট করুন', 'Ahrefs বা Semrush দিয়ে লিংক তালিকা নিন', 'প্রাসঙ্গিক ও মানসম্মত সাইট থেকে লিংক নিন', 'লিংক কেনা থেকে বিরত থাকুন'],
+            quote: 'একটি ভালো সাইটের লিংক একশোটি স্প্যাম লিংকের চেয়ে বেশি মূল্যবান।',
+            outro: 'নিয়মিত অডিট আপনার সাইটকে নিরাপদ রাখে আর র‍্যাংকিং ধরে রাখতে সাহায্য করে। SEO-তে ধারাবাহিকতাই সাফল্যের চাবি।',
+            tags: ['SEO', 'ব্যাকলিংক', 'গুগল র‍্যাংকিং', 'অডিট'] },
+      en: { title: 'Why a Backlink Audit Matters in SEO',
+            excerpt: 'How to spot harmful backlinks and keep your website’s ranking healthy.',
+            intro: 'Backlinks are still one of Google’s most important ranking factors. But not every link is good — some can actually hurt your site.',
+            sections: [['What a backlink audit is', 'A backlink audit checks which websites link to yours and how good those links are, so you can separate good links from bad ones.'],
+                       ['How to spot harmful links', 'Unrelated sites, spam-filled pages or hundreds of links appearing suddenly are usually warning signs. Such links can lead to a Google penalty.'],
+                       ['How to fix it', 'First ask the site owner to remove the link. If that fails, use the Disavow tool in Google Search Console to ask Google to ignore those links.']],
+            tips: ['Run an audit every three months', 'Pull your link list with Ahrefs or Semrush', 'Earn links from relevant, quality sites', 'Avoid buying links'],
+            quote: 'One link from a good site is worth more than a hundred spam links.',
+            outro: 'Regular audits keep your site safe and help you hold your ranking. In SEO, consistency is the key to success.',
+            tags: ['SEO', 'Backlinks', 'Google Ranking', 'Audit'] } },
+
+    { id: 'excel-formulas', cat: 'career', author: 'hasan', date: '2026-11-15', mins: 6, course: 10,
+      bn: { title: 'চাকরির বাজারে এক্সেলের জরুরি ফর্মুলাগুলো',
+            excerpt: 'অফিসের প্রায় সব কাজেই এক্সেল লাগে। যে ফর্মুলাগুলো জানলে কাজ অর্ধেক সময়ে শেষ হবে।',
+            intro: 'অফিস, ব্যাংক বা এনজিও — প্রায় সব প্রতিষ্ঠানেই এক্সেল জানা কর্মীর চাহিদা বেশি। কয়েকটি ফর্মুলা ভালোভাবে জানলেই আপনি সহকর্মীদের থেকে এগিয়ে থাকবেন।',
+            sections: [['হিসাবের মৌলিক ফর্মুলা', 'SUM, AVERAGE, COUNT আর ROUND দিয়ে দৈনন্দিন হিসাবের বেশিরভাগ কাজ হয়ে যায়। এগুলো দিয়েই শুরু করুন।'],
+                       ['শর্তভিত্তিক ফর্মুলা', 'IF, SUMIF আর COUNTIF দিয়ে শর্ত অনুযায়ী হিসাব করা যায় — যেমন কোন বিভাগের বিক্রি কত বা কতজন টার্গেট পূরণ করেছে।'],
+                       ['ডেটা খোঁজার ফর্মুলা', 'XLOOKUP বা VLOOKUP দিয়ে বড় তালিকা থেকে মুহূর্তেই তথ্য খুঁজে আনা যায়। রিপোর্ট বানানোর কাজে এগুলো সবচেয়ে বেশি লাগে।']],
+            tips: ['কিবোর্ড শর্টকাট শিখে সময় বাঁচান', 'Pivot Table দিয়ে দ্রুত রিপোর্ট বানান', 'ডেটা সবসময় টেবিল আকারে রাখুন', 'নিজের কাজের ডেটা দিয়ে অনুশীলন করুন'],
+            quote: 'এক্সেল জানা মানে শুধু হিসাব নয় — দ্রুত ও নির্ভুলভাবে সিদ্ধান্ত নেওয়ার ক্ষমতা।',
+            outro: 'প্রতিদিন আধা ঘণ্টা অনুশীলন করলে এক মাসেই এক্সেলে আত্মবিশ্বাসী হয়ে উঠবেন। ইন্টারভিউতেও এটি আপনাকে আলাদা করে তুলবে।',
+            tags: ['এক্সেল', 'অফিস', 'ফর্মুলা', 'চাকরি'] },
+      en: { title: 'Essential Excel Formulas for the Job Market',
+            excerpt: 'Almost every office task needs Excel. The formulas that will get your work done in half the time.',
+            intro: 'Offices, banks and NGOs all want staff who know Excel. Master a few formulas and you will be ahead of your colleagues.',
+            sections: [['Basic calculation formulas', 'SUM, AVERAGE, COUNT and ROUND cover most everyday calculations. Start with these.'],
+                       ['Conditional formulas', 'IF, SUMIF and COUNTIF calculate by condition — such as sales per department or how many people met a target.'],
+                       ['Lookup formulas', 'XLOOKUP or VLOOKUP pull information from a large list in an instant. They are used most when building reports.']],
+            tips: ['Save time by learning keyboard shortcuts', 'Build quick reports with Pivot Tables', 'Always keep data in table form', 'Practise with data from your own work'],
+            quote: 'Knowing Excel is not just calculation — it is the power to decide quickly and accurately.',
+            outro: 'Practise half an hour a day and you will feel confident in Excel within a month. It will set you apart in interviews too.',
+            tags: ['Excel', 'Office', 'Formulas', 'Jobs'] } },
+
+    { id: 'study-hacks', cat: 'career', author: 'hasan', date: '2026-11-10', mins: 5, course: 20,
+      bn: { title: 'অনলাইনে শেখার সময় মনোযোগ ধরে রাখার কৌশল',
+            excerpt: 'ভিডিও ক্লাসে মন বসে না? কয়েকটি সহজ অভ্যাসে অনলাইন শেখা হবে আরও কার্যকর।',
+            intro: 'অনলাইনে শেখার সবচেয়ে বড় সুবিধা হলো স্বাধীনতা, আর সবচেয়ে বড় চ্যালেঞ্জও সেটাই। নিজে নিজে মনোযোগ ধরে রাখতে কিছু নিয়ম মেনে চলা দরকার।',
+            sections: [['শেখার জন্য নির্দিষ্ট জায়গা ও সময় রাখুন', 'প্রতিদিন একই সময়ে, একই জায়গায় বসে পড়লে মস্তিষ্ক দ্রুত শেখার মুডে চলে আসে। বিছানায় শুয়ে ক্লাস করা এড়িয়ে চলুন।'],
+                       ['ছোট ছোট সেশনে ভাগ করুন', '২৫ মিনিট মনোযোগ দিয়ে পড়ে ৫ মিনিট বিরতি নিন (পোমোডোরো পদ্ধতি)। এতে ক্লান্তি কম হয় আর মনে থাকে বেশি।'],
+                       ['শিখে সাথে সাথে প্রয়োগ করুন', 'শুধু ভিডিও দেখলে শেখা অসম্পূর্ণ থাকে। প্রতিটি ক্লাসের পর ছোট একটি অনুশীলন বা প্রজেক্ট করুন।']],
+            tips: ['পড়ার সময় ফোনের নোটিফিকেশন বন্ধ রাখুন', 'হাতে লিখে নোট নিন', 'সপ্তাহে একবার আগের পড়া রিভিশন দিন', 'স্টাডি গ্রুপে প্রশ্ন করুন ও উত্তর দিন'],
+            quote: 'যা শিখলেন তা কাউকে বুঝিয়ে বলতে পারলেই বুঝবেন সত্যিই শিখেছেন।',
+            outro: 'অভ্যাস একদিনে তৈরি হয় না। আজ থেকে একটি কৌশল দিয়ে শুরু করুন, দুই সপ্তাহ পর পার্থক্যটা নিজেই টের পাবেন।',
+            tags: ['অনলাইন শিক্ষা', 'পড়াশোনা', 'প্রোডাক্টিভিটি', 'অভ্যাস'] },
+      en: { title: 'How to Stay Focused While Learning Online',
+            excerpt: 'Hard to concentrate in video classes? A few simple habits make online learning far more effective.',
+            intro: 'Freedom is the biggest advantage of learning online, and also its biggest challenge. Staying focused on your own takes a few rules.',
+            sections: [['Keep a set place and time to learn', 'Studying at the same time and place every day puts your brain into learning mode faster. Avoid taking classes lying in bed.'],
+                       ['Split learning into short sessions', 'Study for 25 focused minutes, then take a 5-minute break (the Pomodoro method). You get less tired and remember more.'],
+                       ['Apply what you learn right away', 'Only watching videos leaves learning incomplete. After every class, do a small exercise or project.']],
+            tips: ['Turn off phone notifications while studying', 'Take notes by hand', 'Revise earlier lessons once a week', 'Ask and answer questions in a study group'],
+            quote: 'If you can explain it to someone else, you have truly learned it.',
+            outro: 'Habits are not built in a day. Start with one tip today and you will feel the difference in two weeks.',
+            tags: ['Online Learning', 'Study', 'Productivity', 'Habits'] } },
+];
+
+const BT = {
+    bn: { all: 'সব লেখা', min: 'মিনিট পড়া', read: 'পুরোটা পড়ুন', featured: 'ফিচারড', found: n => `<b>${n}</b>টি লেখা পাওয়া গেছে`,
+          empty: 'এই নামে কোনো লেখা পাওয়া যায়নি।', cats: 'ক্যাটাগরি', popular: 'জনপ্রিয় লেখা', tags: 'জনপ্রিয় ট্যাগ',
+          promoKick: 'ফ্রি সেমিনার', promoTitle: 'শেখা শুরু করুন আজই', promoText: 'অভিজ্ঞ মেন্টরের সাথে লাইভ ক্লাসে হাতে-কলমে শিখুন।', promoBtn: 'কোর্স দেখুন',
+          home: 'হোম', blog: 'ব্লগ', toc: 'এই লেখায় যা আছে', keyPoints: 'মনে রাখার মতো কথা', share: 'শেয়ার করুন', copyLink: 'লিংক কপি করুন', linkCopied: 'লিংক কপি হয়েছে!',
+          writtenBy: 'লেখক', prev: 'আগের লেখা', next: 'পরের লেখা', related: 'আরও পড়ুন', relCourse: 'এই বিষয়ে কোর্স', enroll: 'বিস্তারিত দেখুন', back: 'ব্লগে ফিরে যান',
+          site: 'প্রযুক্তির পাঠশালা', months: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'] },
+    en: { all: 'All posts', min: 'min read', read: 'Read more', featured: 'Featured', found: n => `<b>${n}</b> posts found`,
+          empty: 'No posts match your search.', cats: 'Categories', popular: 'Popular posts', tags: 'Popular tags',
+          promoKick: 'Free seminar', promoTitle: 'Start learning today', promoText: 'Learn hands-on in live classes with experienced mentors.', promoBtn: 'View courses',
+          home: 'Home', blog: 'Blog', toc: 'In this article', keyPoints: 'Key points to remember', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied!',
+          writtenBy: 'Written by', prev: 'Previous post', next: 'Next post', related: 'Read more', relCourse: 'Course on this topic', enroll: 'View details', back: 'Back to blog',
+          site: 'Projuktir Pathshala', months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
+};
+
+const blogCat = id => BLOG_CATS.find(c => c.id === id);
+const blogDate = s => { const [y, m, d] = s.split('-').map(Number); return `${digits(d)} ${BT[currentLang].months[m - 1]} ${digits(y)}`; };
+const blogUrl = p => `post.html?id=${p.id}`;
+const blogSorted = () => [...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date));
+const BLOG_POPULAR = ['ai-future', 'remote-job', 'facebook-ads', 'excel-formulas', 'design-portfolio'];
+
+function blogCard(p, i = 0) {
+    const t = BT[currentLang], L = p[currentLang], c = blogCat(p.cat), a = BLOG_AUTHORS[p.author];
+    return `
+    <article class="bpost" style="animation-delay:${(i % 6) * 60}ms">
+        <a href="${blogUrl(p)}" class="bpost-media"><img src="images/blog/${p.id}.jpg" alt="${L.title}" loading="lazy"><span class="bcat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</span></a>
+        <div class="bpost-body">
+            <div class="bmeta"><span><i class="fa-regular fa-calendar"></i> ${blogDate(p.date)}</span><span><i class="fa-regular fa-clock"></i> ${digits(p.mins)} ${t.min}</span></div>
+            <h3><a href="${blogUrl(p)}">${L.title}</a></h3>
+            <p>${L.excerpt}</p>
+            <div class="bpost-foot">
+                <span class="bauthor"><img src="${a.img}" alt="" loading="lazy">${a[currentLang].name}</span>
+                <a href="${blogUrl(p)}" class="bread">${t.read} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </article>`;
+}
+
+function blogSideHTML(opts = {}) {
+    const t = BT[currentLang];
+    const count = id => BLOG_POSTS.filter(p => p.cat === id).length;
+    const cats = `<div class="bside-card"><h4><i class="fa-solid fa-layer-group"></i> ${t.cats}</h4><ul class="bside-cats">${BLOG_CATS.map(c => `<li><a href="blog.html?cat=${c.id}" data-cat="${c.id}" class="${opts.cat === c.id ? 'active' : ''}"><i class="fa-solid ${c.icon}"></i>${c[currentLang]}<span>${digits(count(c.id))}</span></a></li>`).join('')}</ul></div>`;
+    const pop = `<div class="bside-card"><h4><i class="fa-solid fa-fire"></i> ${t.popular}</h4><ul class="bside-pop">${BLOG_POPULAR.filter(id => id !== opts.skip).slice(0, 4).map(id => { const p = BLOG_POSTS.find(x => x.id === id); return `<li><a href="${blogUrl(p)}"><img src="images/blog/${p.id}.jpg" alt="" loading="lazy"><span><b>${p[currentLang].title}</b><small><i class="fa-regular fa-calendar"></i> ${blogDate(p.date)}</small></span></a></li>`; }).join('')}</ul></div>`;
+    const promo = `<div class="bside-promo"><span class="bp-kick"><i class="fa-solid fa-chalkboard-user"></i> ${t.promoKick}</span><h4>${t.promoTitle}</h4><p>${t.promoText}</p><a href="courses.html" class="btn btn-accent">${t.promoBtn} <i class="fa-solid fa-arrow-right"></i></a></div>`;
+    const tagSet = [...new Set(BLOG_POSTS.flatMap(p => p[currentLang].tags))].slice(0, 14);
+    const tags = `<div class="bside-card"><h4><i class="fa-solid fa-hashtag"></i> ${t.tags}</h4><div class="btags">${tagSet.map(g => `<a href="blog.html?q=${encodeURIComponent(g)}">#${g}</a>`).join('')}</div></div>`;
+    return (opts.noCats ? '' : cats) + pop + promo + tags;
+}
+
+/* ---------- Blog list page ---------- */
+function initBlogPage() {
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const state = { cat: params.get('cat') || '', q: (params.get('q') || '').toLowerCase() };
+    if (state.q) $('blogSearch').value = params.get('q');
+
+    const match = p => {
+        if (state.cat && p.cat !== state.cat) return false;
+        if (!state.q) return true;
+        return [p.bn.title, p.en.title, p.bn.excerpt, p.en.excerpt, ...p.bn.tags, ...p.en.tags, blogCat(p.cat).bn, blogCat(p.cat).en].join(' ').toLowerCase().includes(state.q);
+    };
+
+    function render() {
+        const t = BT[currentLang];
+        const count = id => BLOG_POSTS.filter(p => p.cat === id).length;
+        $('blogPills').innerHTML = `<button class="cat-pill ${!state.cat ? 'active' : ''}" data-cat=""><i class="fa-solid fa-layer-group"></i><span class="lbl">${t.all}</span><span class="n">${digits(BLOG_POSTS.length)}</span></button>` +
+            BLOG_CATS.map(c => `<button class="cat-pill ${state.cat === c.id ? 'active' : ''}" data-cat="${c.id}"><i class="fa-solid ${c.icon}"></i><span class="lbl">${c[currentLang]}</span><span class="n">${digits(count(c.id))}</span></button>`).join('');
+
+        const list = blogSorted().filter(match);
+        const filtered = state.cat || state.q;
+        const feat = !filtered && BLOG_POSTS.find(p => p.featured);
+        if (feat) {
+            const L = feat[currentLang], c = blogCat(feat.cat), a = BLOG_AUTHORS[feat.author];
+            $('blogFeatured').innerHTML = `
+            <article class="bfeat">
+                <a href="${blogUrl(feat)}" class="bfeat-media"><img src="images/blog/${feat.id}.jpg" alt="${L.title}"><span class="bfeat-badge"><i class="fa-solid fa-star"></i> ${t.featured}</span></a>
+                <div class="bfeat-body">
+                    <span class="bcat-l"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</span>
+                    <h2><a href="${blogUrl(feat)}">${L.title}</a></h2>
+                    <p>${L.excerpt}</p>
+                    <div class="bmeta"><span><i class="fa-regular fa-calendar"></i> ${blogDate(feat.date)}</span><span><i class="fa-regular fa-clock"></i> ${digits(feat.mins)} ${t.min}</span></div>
+                    <div class="bfeat-foot"><span class="bauthor"><img src="${a.img}" alt=""><span>${a[currentLang].name}<small>${a[currentLang].role}</small></span></span><a href="${blogUrl(feat)}" class="btn btn-primary">${t.read} <i class="fa-solid fa-arrow-right"></i></a></div>
+                </div>
+            </article>`;
+        } else $('blogFeatured').innerHTML = '';
+        const rest = feat ? list.filter(p => p !== feat) : list;
+        $('blogCount').innerHTML = t.found(digits(list.length));
+        $('blogGrid').innerHTML = rest.map(blogCard).join('');
+        $('blogEmpty').hidden = list.length > 0;
+        $('blogSide').innerHTML = blogSideHTML({ cat: state.cat });
+    }
+
+    const go = () => $('blogMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const setCat = cat => {
+        state.cat = cat; render();
+        const u = new URL(location.href); cat ? u.searchParams.set('cat', cat) : u.searchParams.delete('cat'); history.replaceState(null, '', u);
+    };
+    document.addEventListener('click', e => {
+        const pill = e.target.closest('#blogPills .cat-pill');
+        if (pill) { setCat(pill.dataset.cat); return; }
+        const side = e.target.closest('#blogSide [data-cat]');
+        if (side) { e.preventDefault(); setCat(state.cat === side.dataset.cat ? '' : side.dataset.cat); go(); return; }
+        const tag = e.target.closest('#blogSide .btags a');
+        if (tag) { e.preventDefault(); const q = tag.textContent.slice(1); $('blogSearch').value = q; state.q = q.toLowerCase(); state.cat = ''; render(); go(); return; }
+        if (e.target.closest('#blogReset')) { state.cat = ''; state.q = ''; $('blogSearch').value = ''; render(); }
+    });
+    $('blogSearch').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+    $('blogSearchForm').addEventListener('submit', () => { state.q = $('blogSearch').value.trim().toLowerCase(); render(); go(); });
+
+    document.addEventListener('langchange', render);
+    render();
+}
+
+/* ---------- Single post page ---------- */
+function initPostPage() {
+    const root = document.getElementById('postPage');
+    const id = new URLSearchParams(location.search).get('id');
+    const post = BLOG_POSTS.find(p => p.id === id) || blogSorted()[0];
+
+    function render() {
+        const t = BT[currentLang], L = post[currentLang], c = blogCat(post.cat), a = BLOG_AUTHORS[post.author];
+        const order = blogSorted(), idx = order.indexOf(post);
+        const prev = order[idx + 1], next = order[idx - 1];
+        const related = order.filter(p => p !== post && p.cat === post.cat).concat(order.filter(p => p !== post && p.cat !== post.cat)).slice(0, 3);
+        const course = COURSES.find(x => x.id === post.course);
+        document.title = `${L.title} | ${t.site}`;
+        const url = encodeURIComponent(location.href), title = encodeURIComponent(L.title);
+
+        const body = L.sections.map(([h, p], i) => `
+            <h2 id="sec-${i + 1}">${h}</h2><p>${p}</p>
+            ${i === 1 ? `<div class="pkey"><h4><i class="fa-solid fa-lightbulb"></i> ${t.keyPoints}</h4><ul class="tick-list dark">${L.tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}`).join('');
+
+        root.innerHTML = `
+        <section class="page-hero post-hero">
+            <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+            <div class="wrap page-hero-inner">
+                <div class="ph-text">
+                    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html"><i class="fa-solid fa-house"></i> ${t.home}</a><i class="fa-solid fa-chevron-right"></i><a href="blog.html">${t.blog}</a><i class="fa-solid fa-chevron-right"></i><span>${c[currentLang]}</span></nav>
+                    <h1>${L.title}</h1>
+                    <div class="post-meta">
+                        <span class="bauthor"><img src="${a.img}" alt="">${a[currentLang].name}</span>
+                        <span><i class="fa-regular fa-calendar"></i> ${blogDate(post.date)}</span>
+                        <span><i class="fa-regular fa-clock"></i> ${digits(post.mins)} ${t.min}</span>
+                        <a href="blog.html?cat=${c.id}" class="post-cat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec post-sec">
+            <div class="wrap post-layout">
+                <article class="post-main">
+                    <figure class="post-cover"><img src="images/blog/${post.id}.jpg" alt="${L.title}"></figure>
+                    <div class="post-content">
+                        <p class="lead">${L.intro}</p>
+                        ${body}
+                        <blockquote><i class="fa-solid fa-quote-left"></i>${L.quote}</blockquote>
+                        <p>${L.outro}</p>
+                    </div>
+                    <div class="post-tags-share">
+                        <div class="btags">${L.tags.map(g => `<a href="blog.html?q=${encodeURIComponent(g)}">#${g}</a>`).join('')}</div>
+                        <div class="pshare"><span>${t.share}:</span>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener" class="ps-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}" target="_blank" rel="noopener" class="ps-in" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://wa.me/?text=${title}%20${url}" target="_blank" rel="noopener" class="ps-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <button class="ps-copy js-copy-link" aria-label="${t.copyLink}" title="${t.copyLink}"><i class="fa-solid fa-link"></i></button>
+                        </div>
+                    </div>
+                    <div class="pauthor">
+                        <img src="${a.img}" alt="${a[currentLang].name}">
+                        <div><small>${t.writtenBy}</small><h4>${a[currentLang].name}</h4><span class="role">${a[currentLang].role}</span><p>${a[currentLang].bio}</p></div>
+                    </div>
+                    <nav class="pnav">
+                        ${prev ? `<a href="${blogUrl(prev)}" class="pnav-prev"><small><i class="fa-solid fa-arrow-left"></i> ${t.prev}</small><b>${prev[currentLang].title}</b></a>` : '<span></span>'}
+                        ${next ? `<a href="${blogUrl(next)}" class="pnav-next"><small>${t.next} <i class="fa-solid fa-arrow-right"></i></small><b>${next[currentLang].title}</b></a>` : '<span></span>'}
+                    </nav>
+                </article>
+                <aside class="post-side">
+                    <div class="bside-card ptoc"><h4><i class="fa-solid fa-list-ul"></i> ${t.toc}</h4><ol>${L.sections.map(([h], i) => `<li><a href="#sec-${i + 1}">${h}</a></li>`).join('')}</ol></div>
+                    ${course ? `<div class="bside-card pcourse"><h4><i class="fa-solid fa-graduation-cap"></i> ${t.relCourse}</h4><a href="course.html?id=${course.id}" class="pcourse-link"><img src="${IMG(course.img)}" alt="" loading="lazy"><b>${course.title}</b><span class="pcourse-price">${course.price ? money(course.price) : UI[currentLang].free}${course.old > course.price ? ` <del>${money(course.old)}</del>` : ''}</span></a><a href="course.html?id=${course.id}" class="btn btn-primary">${t.enroll} <i class="fa-solid fa-arrow-right"></i></a></div>` : ''}
+                    ${blogSideHTML({ skip: post.id, noCats: true })}
+                </aside>
+            </div>
+        </section>
+
+        <section class="sec light post-related">
+            <div class="wrap">
+                <div class="sec-head"><h2>${t.related}</h2></div>
+                <div class="bgrid bgrid-3">${related.map(blogCard).join('')}</div>
+                <div class="center-row"><a href="blog.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> ${t.back}</a></div>
+            </div>
+        </section>`;
+
+        // table of contents: smooth scroll + highlight the section in view
+        const links = [...root.querySelectorAll('.ptoc a')];
+        const heads = links.map(l => root.querySelector(l.getAttribute('href')));
+        links.forEach(l => l.addEventListener('click', e => { e.preventDefault(); root.querySelector(l.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+        const spy = () => { let k = 0; heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 160) k = i; }); links.forEach((l, i) => l.classList.toggle('active', i === k)); };
+        if (window.__ppToc) window.removeEventListener('scroll', window.__ppToc);
+        window.__ppToc = spy; window.addEventListener('scroll', spy, { passive: true }); spy();
+    }
+
+    document.addEventListener('click', e => {
+        if (e.target.closest('.js-copy-link')) { navigator.clipboard?.writeText(location.href).catch(() => {}); showToast(BT[currentLang].linkCopied); }
+    });
+    // reading progress bar under the header
+    const bar = document.getElementById('readBar');
+    const prog = () => {
+        const art = root.querySelector('.post-main'); if (!art) return;
+        const r = art.getBoundingClientRect(), total = Math.max(1, r.height - innerHeight * .6);
+        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / total))})`;
+    };
+    window.addEventListener('scroll', prog, { passive: true });
+    document.addEventListener('langchange', () => { const y = scrollY; render(); scrollTo(0, y); });
+    render(); prog();
+}
+
+/* ---------- Contact page ---------- */
+const CT = {
+    bn: { pick: 'বিষয় বেছে নিন', subjects: ['কোর্স সম্পর্কে জানতে চাই', 'ভর্তি ও পেমেন্ট', 'ফ্রি সেমিনার', 'কর্পোরেট ট্রেনিং', 'অন্যান্য'],
+          need: 'এই ঘরটি পূরণ করুন', badPhone: 'সঠিক মোবাইল নম্বর লিখুন', badMail: 'সঠিক ইমেইল লিখুন',
+          sent: 'ধন্যবাদ! আপনার বার্তা পেয়েছি, শীঘ্রই যোগাযোগ করা হবে।', fix: 'লাল চিহ্নিত ঘরগুলো ঠিক করুন',
+          open: 'এখন খোলা আছে', closed: 'এখন বন্ধ', opensAt: 'খুলবে সকাল ১০টায়' },
+    en: { pick: 'Choose a subject', subjects: ['About a course', 'Admission & payment', 'Free seminar', 'Corporate training', 'Other'],
+          need: 'Please fill in this field', badPhone: 'Enter a valid mobile number', badMail: 'Enter a valid email',
+          sent: 'Thank you! We got your message and will contact you soon.', fix: 'Please fix the fields marked in red',
+          open: 'Open now', closed: 'Closed now', opensAt: 'Opens at 10 AM' },
+};
+function initContactPage() {
+    const $ = id => document.getElementById(id);
+    const form = $('contactForm');
+    const refresh = () => {
+        const t = CT[currentLang];
+        const sub = $('cfSubject'), v = sub.value;
+        sub.innerHTML = `<option value="">${t.pick}</option>` + t.subjects.map((s, i) => `<option value="${i}">${s}</option>`).join('');
+        sub.value = v;
+        // open / closed badge: Saturday–Thursday 10:00–20:00, Bangladesh time
+        const now = new Date(Date.now() + 6 * 36e5), day = now.getUTCDay(), h = now.getUTCHours();
+        const open = day !== 5 && h >= 10 && h < 20;
+        $('ctStatus').className = 'ct-status ' + (open ? 'open' : 'closed');
+        $('ctStatus').innerHTML = `<i class="fa-solid fa-circle"></i> ${open ? t.open : `${t.closed} · ${t.opensAt}`}`;
+    };
+    const toLatin = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+    const rules = {
+        cfName: v => v.trim().length >= 2 || 'need',
+        cfPhone: v => /^(?:\+?88)?01[3-9]\d{8}$/.test(toLatin(v).replace(/[\s-]/g, '')) || 'badPhone',
+        cfEmail: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'badMail',
+        cfSubject: v => v !== '' || 'need',
+        cfMsg: v => v.trim().length >= 5 || 'need',
+    };
+    const check = id => {
+        const el = $(id), r = rules[id](el.value), box = el.closest('.cf-field');
+        box.classList.toggle('err', r !== true);
+        box.querySelector('.cf-err').textContent = r === true ? '' : CT[currentLang][r];
+        return r === true;
+    };
+    Object.keys(rules).forEach(id => $(id).addEventListener(id === 'cfSubject' ? 'change' : 'input', () => { if ($(id).closest('.cf-field').classList.contains('err')) check(id); }));
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const ok = Object.keys(rules).map(check).every(Boolean);
+        if (!ok) { showToast(CT[currentLang].fix); form.querySelector('.cf-field.err input, .cf-field.err select, .cf-field.err textarea')?.focus(); return; }
+        showToast(CT[currentLang].sent);
+        form.reset();
+    });
+    document.addEventListener('langchange', () => { refresh(); form.querySelectorAll('.cf-field.err').forEach(f => check(f.querySelector('input,select,textarea').id)); });
+    refresh();
+}
+
+/* ---------- Newsletter box (blog + post pages) ---------- */
+function initNewsletter() {
+    const form = document.getElementById('newsForm');
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('newsEmail'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(inp.value.trim());
+        inp.classList.toggle('err', !ok);
+        showToast(ok ? (currentLang === 'en' ? 'Subscribed! New posts will reach your inbox.' : 'সাবস্ক্রাইব হয়েছে! নতুন লেখা আপনার ইনবক্সে পৌঁছে যাবে।')
+                     : (currentLang === 'en' ? 'Enter a valid email' : 'সঠিক ইমেইল লিখুন'));
+        if (ok) form.reset();
+    });
 }

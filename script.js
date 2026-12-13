@@ -1180,7 +1180,7 @@ const CDETAIL = {
 
 const CUI = {
     bn: {
-        home: 'হোম', courses: 'সকল কোর্স', tabs: ['ওভারভিউ', 'ব্যাচ', 'কারিকুলাম', 'মেন্টর', 'রিভিউ', 'প্রশ্নোত্তর'],
+        home: 'হোম', courses: 'সকল কোর্স', tabs: ['ওভারভিউ', 'কারিকুলাম', 'ব্যাচ', 'মেন্টর', 'রিভিউ', 'প্রশ্নোত্তর'],
         students: 'শিক্ষার্থী', classes: 'টি ক্লাস', months: 'মাস', lang: 'বাংলা', updated: 'আপডেট: ডিসেম্বর ২০২৬', mentorBy: 'মেন্টর',
         reviews: 'রিভিউ', ratings: 'রেটিং',
         offerEnds: 'অফার শেষ হতে বাকি', d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', s: 'সেকেন্ড',
@@ -1206,12 +1206,14 @@ const CUI = {
         rv: [['সাদিয়া রহমান', '২ সপ্তাহ আগে', 'ক্লাসগুলো খুব গোছানো। মেন্টর প্রতিটা বিষয় হাতে-কলমে দেখিয়েছেন, আর সাপোর্ট সেশনে সব প্রশ্নের উত্তর পেয়েছি।'], ['আরিফ হোসেন', '১ মাস আগে', 'কোর্স শেষ হওয়ার আগেই প্রথম ক্লায়েন্ট পেয়েছি। প্রজেক্টগুলো পোর্টফোলিওতে অনেক কাজে লেগেছে।'], ['মিম আক্তার', '২ মাস আগে', 'একদম শূন্য থেকে শুরু করেছিলাম। রেকর্ডিং থাকায় মিস হওয়া ক্লাস পরে দেখে নিতে পেরেছি।']],
         faq: 'কোর্স নিয়ে প্রশ্নোত্তর',
         faqs: c => [['কোর্সটি কত দিনের?', `কোর্সটি ${digits(c.months)} মাসের, মোট ${digits(c.classes)}টি ক্লাস। প্রতি সপ্তাহে নিয়মিত ক্লাসের পাশাপাশি সাপোর্ট সেশন থাকে।`], ['আগে অভিজ্ঞতা না থাকলে পারব?', 'অবশ্যই। কোর্সটি একদম শুরু থেকে সাজানো, তাই নতুনরাও সহজে বুঝতে পারবেন।'], ['ক্লাস মিস হলে কী করব?', 'প্রতিটি ক্লাসের রেকর্ডিং কোর্স প্যানেলে পাবেন, আর সাপোর্ট সেশনে মেন্টরের কাছ থেকে বুঝে নিতে পারবেন।'], ['কিস্তিতে ফি দেওয়া যাবে?', 'হ্যাঁ, দুই কিস্তিতে ফি পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।'], ['সার্টিফিকেট কীভাবে পাব?', 'সব শর্ত পূরণ করলে অনলাইনে যাচাইযোগ্য সার্টিফিকেট দেওয়া হয়।']],
+        semTitle: 'এই কোর্সের ফ্রি সেমিনার', semName: 'ফ্রি সেমিনার: কোর্সটি কেমন, কাদের জন্য',
+        vidTitle: 'কোর্সের ভিডিও', vids: [['ক্লাসের এক ঝলক', '২:১৫'], ['শিক্ষার্থীর অভিজ্ঞতা', '৩:৪০'], ['প্রজেক্ট ডেমো', '৪:০৫']],
         related: 'আরও কিছু কোর্স যা আপনার ভালো লাগবে', notFound: 'কোর্সটি পাওয়া যায়নি', back: 'সকল কোর্সে ফিরে যান',
         enrollSoon: 'অনলাইন পেমেন্ট শীঘ্রই চালু হবে — এখন হটলাইনে কল করে ভর্তি হোন', linkCopied: 'কোর্সের লিংক কপি হয়েছে!',
         wishAdd: 'উইশলিস্টে যোগ হয়েছে ❤', wishRemove: 'উইশলিস্ট থেকে সরানো হয়েছে', free: 'ফ্রি', off: 'ছাড়', best: 'বেস্টসেলার', new: 'নতুন',
     },
     en: {
-        home: 'Home', courses: 'All Courses', tabs: ['Overview', 'Batches', 'Curriculum', 'Mentor', 'Reviews', 'FAQ'],
+        home: 'Home', courses: 'All Courses', tabs: ['Overview', 'Curriculum', 'Batches', 'Mentor', 'Reviews', 'FAQ'],
         students: 'students', classes: ' classes', months: 'months', lang: 'Bangla', updated: 'Updated: December 2026', mentorBy: 'Mentor',
         reviews: 'reviews', ratings: 'rating',
         offerEnds: 'Offer ends in', d: 'd', h: 'h', m: 'm', s: 's',
@@ -1237,6 +1239,8 @@ const CUI = {
         rv: [['Sadia Rahman', '2 weeks ago', 'The classes are very well organised. The mentor showed everything hands-on, and I got every question answered in support sessions.'], ['Arif Hossain', '1 month ago', 'I got my first client before the course even ended. The projects were a huge help for my portfolio.'], ['Mim Akter', '2 months ago', 'I started from zero. Thanks to the recordings I could catch up on the classes I missed.']],
         faq: 'Course FAQ',
         faqs: c => [['How long is the course?', `The course runs for ${c.months} months with ${c.classes} classes in total, plus regular support sessions every week.`], ['Can I join without experience?', 'Absolutely. The course starts from the very beginning, so newcomers can follow easily.'], ['What if I miss a class?', 'Every class recording is available in your course panel, and you can go over it with a mentor in a support session.'], ['Can I pay in instalments?', 'Yes, you can pay the fee in two instalments. Call our hotline for details.'], ['How do I get the certificate?', 'Meet all the requirements and you will receive a certificate that can be verified online.']],
+        semTitle: 'Free seminar for this course', semName: 'Free Seminar: What This Course Is and Who It Is For',
+        vidTitle: 'Course videos', vids: [['A glimpse of a class', '2:15'], ['A student\'s experience', '3:40'], ['Project demo', '4:05']],
         related: 'More courses you may like', notFound: 'Course not found', back: 'Back to all courses',
         enrollSoon: 'Online payment is coming soon — please call our hotline to enrol', linkCopied: 'Course link copied!',
         wishAdd: 'Added to wishlist ❤', wishRemove: 'Removed from wishlist', free: 'FREE', off: 'OFF', best: 'Bestseller', new: 'New',
@@ -1548,9 +1552,8 @@ const SEMINARS_RECORDED = [
     { course: 5,  len: '49:45', bn: 'সাইবার সিকিউরিটিতে ক্যারিয়ার', en: 'A Career in Cyber Security' },
 ];
 
-function initSeminars() {
-    const grid = document.getElementById('smGrid');
-    const tabs = document.getElementById('smTabs');
+/* seminar card (home page list and the course page sidebar) */
+const SM = (() => {
     const T = {
         bn: { free: 'ফ্রি', on: 'অনলাইন লাইভ', off: 'অফলাইন ক্যাম্পাস', mentor: 'মেন্টর', left: 'শুরু হতে বাকি',
               d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', seatsLeft: n => `${fmtNum(n)}টি আসন বাকি`, of: n => `${fmtNum(n)} আসনের মধ্যে`,
@@ -1581,7 +1584,7 @@ function initSeminars() {
         return `<span class="ccat"><i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}</span>`;
     };
     const mentor = c => `<div class="sm-mentor"><span class="av">${Lng(c.mentor).charAt(0)}</span><span>${Lng(c.mentor)}<small>${T[currentLang].mentor}</small></span></div>`;
-
+    
     const upcoming = s => {
         const t = T[currentLang], c = COURSES.find(x => x.id === s.course), d = new Date(s.at);
         const taken = Math.round((1 - s.left / s.seats) * 100);
@@ -1610,6 +1613,24 @@ function initSeminars() {
             </div>
         </article>`;
     };
+    return { T, pad, clock, timer, head, mentor, upcoming };
+})();
+
+/* this course's next free seminar; a course with none on the list gets a sample one */
+function courseSeminar(c) {
+    const s = SEMINARS.find(x => x.course === c.id);
+    if (s && new Date(s.at) > Date.now()) return s;
+    const d = new Date(); d.setDate(d.getDate() + 3 + c.id % 5); d.setHours(19, 0, 0, 0);
+    const pad2 = n => String(n).padStart(2, '0');
+    return { course: c.id, venue: c.id % 2 ? 'on' : 'off', seats: 100, left: 20 + c.id % 30,
+             at: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T19:00`,
+             bn: CUI.bn.semName, en: CUI.en.semName };
+}
+
+function initSeminars() {
+    const { T, timer, head, mentor, upcoming } = SM;
+    const grid = document.getElementById('smGrid');
+    const tabs = document.getElementById('smTabs');
     const recorded = s => {
         const t = T[currentLang], c = COURSES.find(x => x.id === s.course);
         return `
@@ -1765,7 +1786,7 @@ function initCoursePage() {
         <div class="wrap cp-layout">
             <div class="cp-main">
                 <nav class="cp-tabs" id="cpTabs">
-                    ${['overview', 'batches', 'curriculum', 'mentor', 'reviews', 'faq'].map((k, i) => `<a href="#${k}" class="${i === 0 ? 'active' : ''}">${u.tabs[i]}</a>`).join('')}
+                    ${['overview', 'curriculum', 'batches', 'mentor', 'reviews', 'faq'].map((k, i) => `<a href="#${k}" class="${i === 0 ? 'active' : ''}">${u.tabs[i]}</a>`).join('')}
                 </nav>
 
                 <section class="cp-block" id="overview">
@@ -1787,6 +1808,30 @@ function initCoursePage() {
                     </div>
                     <p class="tools-title">${u.tools}</p>
                     <div class="tools">${det.tools.map(toolChip).join('')}</div>
+                </section>
+
+                <section class="cp-block" id="curriculum">
+                    <h2><i class="fa-solid fa-list-ol"></i>${u.curriculum}</h2>
+                    <div class="cur-head"><span>${fmtNum(det.modules.length)}${u.modules} · ${fmtNum(c.classes)}${u.classes} · <b class="free-count"><i class="fa-solid fa-circle-play"></i> ${fmtNum(FREE_LESSONS)}${u.freeCount}</b></span><button class="link-btn" id="modToggle">${u.expand}</button></div>
+                    ${(() => { let k = 0; return det.modules.map(([title, topics], i) => `
+                    <div class="module ${i === 0 ? 'open' : ''}">
+                        <button class="mod-q"><span class="mod-n">${digits(String(i + 1).padStart(2, '0'))}</span><span class="mod-t"><b>${title}</b><small>${fmtNum(i === det.modules.length - 1 ? c.classes - per * (det.modules.length - 1) : per)} ${u.classShort}</small></span><i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="mod-a"><div class="lessons">${topics.map((tp, t) => {
+                            const free = k++ < FREE_LESSONS;
+                            return `
+                            <div class="lesson ${free ? 'free' : 'locked'}">
+                                <button class="lesson-q" aria-expanded="false">
+                                    <span class="lesson-ico"><i class="fa-solid ${free ? 'fa-play' : 'fa-lock'}"></i></span>
+                                    <span class="lesson-t"><b>${tp}</b><small>${u.classShort} ${digits(i + 1)}.${digits(t + 1)} · ${u.videoClass}</small></span>
+                                    ${free ? `<span class="lesson-tag">${u.freePreview}</span>` : `<span class="lesson-tag lock">${u.locked}</span>`}
+                                    <i class="fa-solid fa-chevron-down lesson-arrow"></i>
+                                </button>
+                                <div class="lesson-a">${free
+                                    ? `<div class="lesson-video"><video controls preload="none" playsinline poster="${IMG(c.img)}" src="${LESSON_VIDEO}"></video></div>`
+                                    : `<div class="lesson-lock"><i class="fa-solid fa-lock"></i><div><b>${u.lockedTitle}</b><p>${u.lockedMsg}</p></div><button class="btn btn-accent js-enroll">${u.enroll}</button></div>`}
+                                </div>
+                            </div>`; }).join('')}</div></div>
+                    </div>`).join(''); })()}
                 </section>
 
                 <section class="cp-block" id="batches">
@@ -1816,44 +1861,10 @@ function initCoursePage() {
                     </div>`}
                 </section>
 
-                <section class="cp-block" id="curriculum">
-                    <h2><i class="fa-solid fa-list-ol"></i>${u.curriculum}</h2>
-                    <div class="cur-head"><span>${fmtNum(det.modules.length)}${u.modules} · ${fmtNum(c.classes)}${u.classes} · <b class="free-count"><i class="fa-solid fa-circle-play"></i> ${fmtNum(FREE_LESSONS)}${u.freeCount}</b></span><button class="link-btn" id="modToggle">${u.expand}</button></div>
-                    ${(() => { let k = 0; return det.modules.map(([title, topics], i) => `
-                    <div class="module ${i === 0 ? 'open' : ''}">
-                        <button class="mod-q"><span class="mod-n">${digits(String(i + 1).padStart(2, '0'))}</span><span class="mod-t"><b>${title}</b><small>${fmtNum(i === det.modules.length - 1 ? c.classes - per * (det.modules.length - 1) : per)} ${u.classShort}</small></span><i class="fa-solid fa-chevron-down"></i></button>
-                        <div class="mod-a"><div class="lessons">${topics.map((tp, t) => {
-                            const free = k++ < FREE_LESSONS;
-                            return `
-                            <div class="lesson ${free ? 'free' : 'locked'}">
-                                <button class="lesson-q" aria-expanded="false">
-                                    <span class="lesson-ico"><i class="fa-solid ${free ? 'fa-play' : 'fa-lock'}"></i></span>
-                                    <span class="lesson-t"><b>${tp}</b><small>${u.classShort} ${digits(i + 1)}.${digits(t + 1)} · ${u.videoClass}</small></span>
-                                    ${free ? `<span class="lesson-tag">${u.freePreview}</span>` : `<span class="lesson-tag lock">${u.locked}</span>`}
-                                    <i class="fa-solid fa-chevron-down lesson-arrow"></i>
-                                </button>
-                                <div class="lesson-a">${free
-                                    ? `<div class="lesson-video"><video controls preload="none" playsinline poster="${IMG(c.img)}" src="${LESSON_VIDEO}"></video></div>`
-                                    : `<div class="lesson-lock"><i class="fa-solid fa-lock"></i><div><b>${u.lockedTitle}</b><p>${u.lockedMsg}</p></div><button class="btn btn-accent js-enroll">${u.enroll}</button></div>`}
-                                </div>
-                            </div>`; }).join('')}</div></div>
-                    </div>`).join(''); })()}
-                </section>
-
                 <section class="cp-block">
                     <div class="two-col">
                         <div><h3><i class="fa-solid fa-users" style="color:var(--blue)"></i> ${u.who}</h3><ul class="dot-list">${u.whoList.map(x => `<li>${x}</li>`).join('')}</ul></div>
                         <div><h3><i class="fa-solid fa-laptop" style="color:var(--red)"></i> ${u.req}</h3><ul class="dot-list">${u.reqList.map(x => `<li>${x}</li>`).join('')}</ul></div>
-                    </div>
-                </section>
-
-                <section class="cp-block">
-                    <h2><i class="fa-solid fa-briefcase"></i>${u.career}</h2>
-                    <p class="cp-sub">${u.careerSub}</p>
-                    <div class="roles">${Lng(det.roles).map(r => `<span><i class="fa-solid fa-user-tie"></i>${r}</span>`).join('')}</div>
-                    <div class="cert-box">
-                        <div class="cert-paper"><div><img src="images/logo.png" alt=""><b>CERTIFICATE</b><small>${c.title}</small></div></div>
-                        <div><h3>${u.certTitle}</h3><p>${u.certTxt}</p></div>
                     </div>
                 </section>
 
@@ -1867,6 +1878,16 @@ function initCoursePage() {
                             <p>${u.mentorBio}</p>
                             <div class="mentor-stats"><span><i class="fa-solid fa-star"></i>${c.rating.toFixed(1)} ${u.ratings}</span><span><i class="fa-solid fa-user-graduate" style="color:var(--blue)"></i>${fmtNum(c.students * 2)}+ ${u.taught}</span><span><i class="fa-solid fa-award" style="color:var(--red)"></i>${u.yrs}</span></div>
                         </div>
+                    </div>
+                </section>
+
+                <section class="cp-block">
+                    <h2><i class="fa-solid fa-briefcase"></i>${u.career}</h2>
+                    <p class="cp-sub">${u.careerSub}</p>
+                    <div class="roles">${Lng(det.roles).map(r => `<span><i class="fa-solid fa-user-tie"></i>${r}</span>`).join('')}</div>
+                    <div class="cert-box">
+                        <div class="cert-paper"><div><img src="images/logo.png" alt=""><b>CERTIFICATE</b><small>${c.title}</small></div></div>
+                        <div><h3>${u.certTitle}</h3><p>${u.certTxt}</p></div>
                     </div>
                 </section>
 
@@ -1888,6 +1909,7 @@ function initCoursePage() {
             </div>
 
             <aside class="cp-aside">
+                <div class="cp-side-a">
                 <div class="enroll-card">
                     <div class="ec-media">
                         <img src="${IMG(c.img)}" alt="${c.title}">
@@ -1919,6 +1941,21 @@ function initCoursePage() {
                         </div>
                         <div class="ec-call"><i class="fa-solid fa-phone"></i><div><small>${u.callHelp}</small><a href="tel:+8801733662435">${digits('01733-662435')}</a></div></div>
                     </div>
+                </div>
+                </div>
+                <div class="cp-side-b">
+                    <p class="side-label"><i class="fa-solid fa-chalkboard-user"></i>${u.semTitle}</p>
+                    ${SM.upcoming(courseSeminar(c))}
+                    <p class="side-label"><i class="fa-solid fa-film"></i>${u.vidTitle}</p>
+                    <div class="side-vids">${[IMG(c.img), 'images/stories/foreign-client.jpg', 'images/stories/marketing-agency.jpg'].map((img, i) => `
+                        <div class="cv-player side-vid">
+                            <video src="${LESSON_VIDEO}" poster="${img}" controls playsinline preload="none"></video>
+                            <button type="button" class="cv-cover" aria-label="${u.vids[i][0]}">
+                                <img src="${img}" alt="" loading="lazy">
+                                <span class="cv-play"><i class="fa-solid fa-play"></i></span>
+                                <span class="side-vid-cap"><b>${u.vids[i][0]}</b><small><i class="fa-regular fa-clock"></i> ${u.vids[i][1]}</small></span>
+                            </button>
+                        </div>`).join('')}</div>
                 </div>
             </aside>
         </div>
@@ -1953,7 +1990,9 @@ function initCoursePage() {
             const m = Math.floor(diff / 60), s = Math.floor(diff - m * 60);
             tm.innerHTML = [[d, u.d], [h, u.h], [m, u.m], [s, u.s]].map(([v, l]) => `<span title="${l}">${digits(String(v).padStart(2, '0'))}${currentLang === 'en' ? l : ''}</span>`).join('');
         };
-        tick(); timer = setInterval(tick, 1000);
+        const smT = root.querySelector('.cp-side-b .sm-timer');
+        const smTick = () => { if (smT) smT.innerHTML = SM.timer(smT.dataset.at); };
+        tick(); smTick(); timer = setInterval(() => { tick(); if (new Date().getSeconds() === 0) smTick(); }, 1000);
 
         // batch choice changes the price
         root.querySelectorAll('.batch-pick button').forEach(b => b.addEventListener('click', () => { batch = b.dataset.batch; keepScroll(render); }));
@@ -1962,12 +2001,14 @@ function initCoursePage() {
             showToast(u.enrollSoon);
         }));
         root.querySelectorAll('.js-enroll').forEach(b => b.addEventListener('click', () => showToast(u.enrollSoon)));
-        const ovPlayer = root.querySelector('.cp-ov-player');
-        if (ovPlayer) {
-            const ovVideo = ovPlayer.querySelector('video');
-            ovPlayer.querySelector('.cv-cover').addEventListener('click', () => ovVideo.play());
-            ovVideo.addEventListener('play', () => ovPlayer.classList.add('playing'));
-        }
+        root.querySelectorAll('.cv-player').forEach(pl => {
+            const v = pl.querySelector('video');
+            pl.querySelector('.cv-cover').addEventListener('click', () => v.play());
+            v.addEventListener('play', () => {
+                pl.classList.add('playing');
+                root.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); });
+            });
+        });
 
         // wishlist (enroll card + related cards) and share
         const toggleWish = (cid, btn, withLabel) => {

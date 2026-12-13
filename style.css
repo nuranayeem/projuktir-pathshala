@@ -1214,7 +1214,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .cat-pill.active .n { background: rgba(255,255,255,.2); color: #fff; }
 
 /* ---------- Layout ---------- */
-.course-browser { padding-top: var(--sec-y); }
+.course-browser { padding-top: 28px; }   /* the course cards start right under the category strip */
 .browser-layout { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
 
 /* Filters sidebar */
@@ -1497,7 +1497,20 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 /* ---------- Layout with sticky enroll card ---------- */
 .cp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 34px; align-items: start; }
 .cp-main { min-width: 0; padding-top: 30px; }
-.cp-aside { margin-top: -330px; position: sticky; top: 92px; z-index: 6; }
+/* sidebar: the enroll card sticks while most of the page scrolls by, then the seminar card and videos follow */
+.cp-aside { margin-top: -330px; position: relative; z-index: 6; align-self: stretch; display: flex; flex-direction: column; gap: 30px; }
+.cp-side-a { flex: 1 0 auto; }
+.cp-side-a .enroll-card { position: sticky; top: 92px; }
+.cp-side-b { padding-bottom: 24px; }   /* lines up with the last block's 24px margin */
+.side-label { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+.side-label i { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; background: rgba(15,95,180,.1); color: var(--blue); }
+.cp-side-b .sm-card { margin-bottom: 30px; }
+.side-vids { display: grid; gap: 16px; }
+.side-vid { border-radius: 16px; box-shadow: 0 14px 34px rgba(11,20,36,.16); }
+.side-vid .cv-play { width: 54px; height: 54px; font-size: 18px; padding-left: 4px; box-shadow: 0 0 0 8px rgba(227,36,43,.25); }
+.side-vid-cap { position: absolute; left: 16px; right: 16px; bottom: 12px; text-align: left; color: #fff; line-height: 1.35; }
+.side-vid-cap b { display: block; font-size: 15px; }
+.side-vid-cap small { font-size: 12.5px; color: rgba(255,255,255,.85); }
 
 .enroll-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(11,20,36,.22); border: 1px solid var(--line); }
 .ec-media { position: relative; aspect-ratio: 2 / 1; }
@@ -1527,7 +1540,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .ec-row .btn.on { color: var(--red); border-color: var(--red); }
 .ec-includes { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
 /* if the window is too short for the whole card, let it scroll with the page instead of sticking */
-@media (max-height: 820px) { .cp-aside { position: static; } }
+@media (max-height: 820px) { .cp-side-a .enroll-card { position: static; } }
 .ec-includes ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
 .ec-includes li { display: flex; gap: 8px; align-items: center; font-size: 14px; line-height: 1.3; }
 .ec-includes li i { width: 18px; color: var(--blue); text-align: center; }
@@ -1554,7 +1567,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .cp-block > h2 i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: rgba(15,95,180,.1); color: var(--blue); }
 .cp-block > p { color: var(--text); }
 /* course overview video (top of the Overview block) */
-.cp-ov-player { border-radius: 16px; box-shadow: none; margin-bottom: 34px; }
+.cp-ov-player { border-radius: 16px; box-shadow: none; max-width: 820px; margin: 0 auto 34px; }   /* balanced, not full width */
 .cp-ov-cap {
     position: absolute; left: 24px; right: 150px; bottom: 20px; text-align: left; color: #fff; line-height: 1.4;
 }
@@ -1739,7 +1752,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 @media (max-width: 1024px) {
     .cp-hero-text { max-width: none; }
     .cp-layout { grid-template-columns: 1fr; }
-    .cp-aside { position: static; margin-top: 24px; order: -1; }
+    .cp-aside { display: contents; }
+    .cp-side-a { order: -1; margin-top: 24px; }
+    .cp-side-a .enroll-card { position: static; }
+    .cp-side-b { order: 1; padding-bottom: 24px; }
     .cp-main { padding-top: 0; }
     .m-enroll { display: flex; }
     body:has(.m-enroll) .to-top { bottom: 84px; }

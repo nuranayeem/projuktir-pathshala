@@ -2322,7 +2322,6 @@ function initOffersPage() {
         const { o, x } = r, L = o[currentLang], live = x.st === 'live', at = live ? x.e : x.s;
         $('ofSpot').innerHTML = `
         <div class="of-spot" style="${vars(o)}">
-            <i class="fa-solid ${o.icon} of-spot-bg"></i>
             <div>
                 <div class="of-spot-kicker"><span class="of-st ${x.st}">${live ? t.live : t.spotNext}</span><span><i class="fa-regular fa-calendar"></i> ${range(x.s, x.e)}</span></div>
                 <h2>${L.name}</h2>
@@ -2332,6 +2331,7 @@ function initOffersPage() {
                     ${live ? `${codeBtn(o)}<a href="courses.html" class="btn btn-white">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>` : bellBtn(o, 'btn-white')}
                 </div>
             </div>
+            <div class="of-spot-photo ph-${o.id}"><img src="images/offers/${o.id}.jpg" alt="${L.name}"></div>
             <div class="of-spot-side">
                 <div><div class="of-big">${offTxt(o)}</div><div class="of-big-label">${o.upto ? t.upto : t.off}</div></div>
                 <div class="of-cd-title">${live ? t.endsIn : t.startsIn}</div>

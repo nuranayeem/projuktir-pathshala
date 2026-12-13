@@ -424,43 +424,18 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    'অফার খুঁজুন... যেমন: ঈদ, ব্ল্যাক ফ্রাইডে': 'Search offers... e.g. Eid, Black Friday',
+    '৬০% পর্যন্ত ছাড়': 'Up to 60% off',
+    'ফ্রি গিফট কোর্স': 'Free gift courses',
+    'এক্সক্লুসিভ কুপন': 'Exclusive coupons',
     'সারা বছর জুড়ে': 'Year-round',
     'সিজনাল অফার': 'Seasonal Offers',
     'ব্ল্যাক ফ্রাইডে, বিজয় দিবস, ক্রিসমাস, ঈদ, পহেলা বৈশাখ — প্রতিটি উৎসবে থাকছে বিশেষ ছাড়, ফ্রি গিফট কোর্স আর এক্সক্লুসিভ কুপন কোড।': 'Black Friday, Victory Day, Christmas, Eid, Pohela Boishakh — every festival brings special discounts, free gift courses and exclusive coupon codes.',
     'সব সিজনাল অফার': 'All Seasonal Offers',
     'চলমান অফারে এখনই ভর্তি হোন, আসন্ন অফারের রিমাইন্ডার নিন — কোনো সুযোগই যেন মিস না হয়।': 'Enroll in a live offer now, or set a reminder for the next one — never miss a chance.',
-    'সারা বছরের অফার ক্যালেন্ডার': 'Year-round Offer Calendar',
-    'কোন মাসে কোন অফার আসছে, আগেই জেনে রাখুন আর পরিকল্পনা করে ভর্তি হোন।': 'See which offer comes in which month and plan your enrollment ahead.',
     'অফারে জনপ্রিয় কোর্সগুলো': 'Popular Courses in the Offer',
     'চলমান অফারের কুপন কোড এই সব কোর্সেই কাজ করবে।': 'The live offer coupon code works on all of these courses.',
-    'যেভাবে অফার নেবেন': 'How to Claim an Offer',
-    'মাত্র চারটি ধাপে অফারের ছাড়ে ভর্তি সম্পন্ন করুন।': 'Enroll at the offer price in just four steps.',
-    'কোর্স বেছে নিন': 'Choose a course',
-    'সকল কোর্স পেজ থেকে আপনার পছন্দের কোর্সটি খুঁজে নিন।': 'Find the course you like on the All Courses page.',
-    'কুপন কোড কপি করুন': 'Copy the coupon code',
-    'চলমান অফারের কার্ড থেকে এক ক্লিকে কুপন কোড কপি করুন।': 'Copy the code from a live offer card in one click.',
-    'চেকআউটে কুপন দিন': 'Apply it at checkout',
     'চেকআউটে কুপন বসালেই ছাড়সহ নতুন দাম দেখতে পাবেন।': 'Enter the coupon at checkout to see the discounted price.',
-    'পেমেন্ট করে শুরু করুন': 'Pay and start learning',
-    'বিকাশ, নগদ, কার্ড বা কিস্তিতে পেমেন্ট করে ক্লাস শুরু করুন।': 'Pay by bKash, Nagad, card or in instalments and start your classes.',
-    'অফার সংক্রান্ত প্রশ্ন ও শর্তাবলি': 'Offer Questions & Terms',
-    'অফার নেওয়ার আগে জেনে নিন গুরুত্বপূর্ণ কিছু তথ্য।': 'A few important things to know before you claim an offer.',
-    'একসাথে একাধিক কুপন ব্যবহার করা যাবে?': 'Can I use more than one coupon?',
-    'না, প্রতিটি ভর্তিতে একটি কুপন কোড ব্যবহার করা যাবে। যে অফারে বেশি ছাড়, সেটি বেছে নিন।': 'No, one coupon code per enrollment. Pick the offer with the bigger discount.',
-    'অফলাইন কোর্সেও কি অফার প্রযোজ্য?': 'Do offers apply to offline courses?',
-    'হ্যাঁ। প্রতিটি অফারের কার্ডে লেখা থাকে কোন ধরনের কোর্সে কত ছাড়। বেশিরভাগ অফার অনলাইন ও অফলাইন দুই ক্ষেত্রেই চলে।': 'Yes. Each offer card shows the discount for each course type. Most offers cover both online and offline courses.',
-    'অফারের দামে কিস্তিতে পেমেন্ট করা যাবে?': 'Can I pay the offer price in instalments?',
-    'হ্যাঁ, ছাড়ের পর যে দাম দাঁড়ায় সেটি কিস্তিতেও পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।': 'Yes, the discounted price can also be paid in instalments. Call our hotline for details.',
-    'অফার শেষ হয়ে গেলে কী করব?': 'What if the offer has ended?',
-    'নিচের ফর্মে আপনার ইমেইল দিন অথবা ক্যালেন্ডার দেখে রাখুন — পরের অফার শুরু হলেই আপনাকে জানানো হবে।': 'Leave your email in the form below or check the calendar — we will tell you when the next offer starts.',
-    'কুপন কোড কাজ না করলে কী করব?': 'What if the coupon code does not work?',
-    'কোডটি অফারের সময়ের মধ্যে ব্যবহার করছেন কি না দেখে নিন। তবুও সমস্যা হলে ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন।': 'Check that you are using it during the offer period. If it still fails, call 01733-662435.',
-    'ফ্রি গিফট কোর্স কবে পাব?': 'When do I get the free gift courses?',
-    'পেমেন্ট সম্পন্ন হওয়ার ২৪ ঘণ্টার মধ্যে গিফট কোর্সগুলো আপনার স্টুডেন্ট ড্যাশবোর্ডে যোগ হয়ে যাবে।': 'Gift courses are added to your student dashboard within 24 hours of payment.',
-    'কোনো অফার আর মিস করবেন না': 'Never Miss an Offer Again',
-    'নতুন অফার শুরু হলেই সবার আগে খবর পেতে আপনার ইমেইল দিন।': 'Leave your email to be the first to hear when a new offer starts.',
-    'আপনার ইমেইল ঠিকানা লিখুন': 'Enter your email address',
-    'রিমাইন্ডার নিন': 'Get a reminder',
 };
 
 const TYPED_WORDS = {
@@ -2242,22 +2217,18 @@ const OFT = {
         off: 'ছাড়', upto: 'পর্যন্ত ছাড়', endsIn: 'অফার শেষ হতে বাকি', startsIn: 'অফার শুরু হতে বাকি',
         d: 'দিন', h: 'ঘণ্টা', m: 'মিনিট', s: 'সেকেন্ড', copy: 'কপি করুন',
         grab: 'অফারে ভর্তি হোন', remind: 'রিমাইন্ডার নিন', endedNote: 'কুপনের মেয়াদ শেষ', nextYear: 'আবার আসবে',
-        statLive: 'চলমান অফার', statSoon: 'আসন্ন অফার', statMax: 'সর্বোচ্চ ছাড়',
-        copied: c => `কুপন কোড ${c} কপি হয়েছে!`, empty: 'এই মুহূর্তে এখানে কোনো অফার নেই।',
-        noMonth: 'কোনো অফার নেই', spotNext: 'পরবর্তী অফার', codeSoon: 'কুপন খুলবে প্রথম দিন',
+                copied: c => `কুপন কোড ${c} কপি হয়েছে!`, empty: 'এই নামে কোনো অফার পাওয়া যায়নি।', reminded: 'রিমাইন্ডার সেট হয়েছে', remindOn: 'অফার শুরু হলে আপনাকে মনে করিয়ে দেওয়া হবে 🔔', remindOff: 'রিমাইন্ডার বাদ দেওয়া হয়েছে',
+        spotNext: 'পরবর্তী অফার', codeSoon: 'কুপন খুলবে প্রথম দিন',
         months: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'],
-        okAlert: 'ধন্যবাদ! নতুন অফার শুরু হলেই আপনাকে জানানো হবে।', badMail: 'সঠিক ইমেইল ঠিকানা লিখুন',
     },
     en: {
         live: 'Live now', soon: 'Coming soon', ended: 'Ended', all: 'All offers',
         off: 'OFF', upto: 'off, up to', endsIn: 'Offer ends in', startsIn: 'Offer starts in',
         d: 'Days', h: 'Hours', m: 'Mins', s: 'Secs', copy: 'Copy',
         grab: 'Enroll with offer', remind: 'Get a reminder', endedNote: 'Coupon expired', nextYear: 'Back next year',
-        statLive: 'Offers live', statSoon: 'Coming offers', statMax: 'Biggest discount',
-        copied: c => `Coupon code ${c} copied!`, empty: 'No offers here right now.',
-        noMonth: 'No offers', spotNext: 'Next offer', codeSoon: 'Coupon opens on day one',
+                copied: c => `Coupon code ${c} copied!`, empty: 'No offers match your search.', reminded: 'Reminder set', remindOn: 'We will remind you when this offer starts 🔔', remindOff: 'Reminder removed',
+        spotNext: 'Next offer', codeSoon: 'Coupon opens on day one',
         months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-        okAlert: 'Thank you! We will let you know as soon as a new offer starts.', badMail: 'Please enter a valid email address',
     },
 };
 
@@ -2282,7 +2253,10 @@ function offerState(o, now = new Date()) {
 function initOffersPage() {
     const $ = id => document.getElementById(id);
     const T = () => OFT[currentLang];
-    let filter = 'all';
+    let filter = 'all', q = '';
+    const hit = o => !q || [o.code, o.bn.name, o.en.name, o.bn.tag, o.en.tag, ...o.bn.perks, ...o.en.perks].join(' ').toLowerCase().includes(q);
+    const remindSet = () => new Set(JSON.parse(localStorage.getItem('pp-remind') || '[]'));
+    const bellBtn = (o, cls) => { const on = remindSet().has(o.id); return `<button class="btn ${cls} js-remind${on ? ' on' : ''}" data-id="${o.id}"><i class="fa-${on ? 'solid' : 'regular'} fa-bell"></i> ${on ? T().reminded : T().remind}</button>`; };
 
     const range = (s, e) => {
         const a = bdParts(s), b = bdParts(e), M = T().months;
@@ -2304,10 +2278,10 @@ function initOffersPage() {
     const vars = o => `--c1:${o.c1};--c2:${o.c2}`;
     const codeBtn = o => `<button class="of-code js-code" data-code="${o.code}" title="${T().copy}">${o.code} <i class="fa-regular fa-copy"></i></button>`;
 
-    const list = () => {
+    const list = (all = false) => {
         const now = new Date();
         const rank = { live: 0, soon: 1, ended: 2 };
-        return OFFERS.map(o => ({ o, x: offerState(o, now) })).filter(r => r.x)
+        return OFFERS.filter(o => all || hit(o)).map(o => ({ o, x: offerState(o, now) })).filter(r => r.x)
             .sort((a, b) => rank[a.x.st] - rank[b.x.st] || (a.x.st === 'ended' ? b.x.e - a.x.e : a.x.st === 'live' ? a.x.e - b.x.e : a.x.s - b.x.s));
     };
 
@@ -2318,7 +2292,7 @@ function initOffersPage() {
         const foot = x.st === 'live'
             ? `${codeBtn(o)}<a href="courses.html" class="btn btn-accent">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>`
             : x.st === 'soon'
-                ? `<span class="of-note"><i class="fa-solid fa-lock"></i> ${t.codeSoon}</span><a href="#ofAlert" class="btn btn-soft"><i class="fa-regular fa-bell"></i> ${t.remind}</a>`
+                ? `<span class="of-note"><i class="fa-solid fa-lock"></i> ${t.codeSoon}</span>${bellBtn(o, 'btn-soft')}`
                 : `<span class="of-note"><i class="fa-solid fa-ban"></i> ${t.endedNote}</span><span class="of-note" style="margin-left:auto"><i class="fa-solid fa-rotate"></i> ${t.nextYear}</span>`;
         return `
         <article class="of-card ${x.st}" id="of-${o.id}" style="${vars(o)};animation-delay:${(i % 6) * 60}ms">
@@ -2354,7 +2328,7 @@ function initOffersPage() {
                 <p class="of-tagline">${L.tag}</p>
                 <ul class="tick-list">${L.perks.map(p => `<li>${p}</li>`).join('')}</ul>
                 <div class="of-actions">
-                    ${live ? `${codeBtn(o)}<a href="courses.html" class="btn btn-white">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>` : `<a href="#ofAlert" class="btn btn-white"><i class="fa-regular fa-bell"></i> ${t.remind}</a>`}
+                    ${live ? `${codeBtn(o)}<a href="courses.html" class="btn btn-white">${t.grab} <i class="fa-solid fa-arrow-right"></i></a>` : bellBtn(o, 'btn-white')}
                 </div>
             </div>
             <div class="of-spot-side">
@@ -2363,16 +2337,6 @@ function initOffersPage() {
                 <div class="of-cd-big of-cd-v" data-at="${+at}" data-big>${cdBig(at)}</div>
             </div>
         </div>`;
-    }
-
-    function renderStats(rows) {
-        const t = T();
-        const live = rows.filter(r => r.x.st === 'live').length, soon = rows.filter(r => r.x.st === 'soon').length;
-        const max = Math.max(...OFFERS.map(o => o.off));
-        $('ofStats').innerHTML = `
-            <div class="of-stat"><i class="fa-solid fa-fire"></i><span><b>${digits(live)}</b><small>${t.statLive}</small></span></div>
-            <div class="of-stat"><i class="fa-regular fa-calendar-check"></i><span><b>${digits(soon)}</b><small>${t.statSoon}</small></span></div>
-            <div class="of-stat"><i class="fa-solid fa-percent"></i><span><b>${digits(max)}%</b><small>${t.statMax}</small></span></div>`;
     }
 
     function renderTabs(rows) {
@@ -2387,23 +2351,6 @@ function initOffersPage() {
         $('ofGrid').innerHTML = shown.length ? shown.map(card).join('') : `<p class="of-empty">${T().empty}</p>`;
     }
 
-    function renderCal(rows) {
-        const t = T(), now = bdParts(new Date());
-        let html = '';
-        for (let k = 0; k < 12; k++) {
-            const m = (now.m + k) % 12, y = now.y + Math.floor((now.m + k) / 12);
-            const items = rows.filter(r => { const s = bdParts(r.x.s); return s.m === m && s.y === y; })
-                .sort((a, b) => a.x.s - b.x.s);
-            html += `
-            <div class="of-month ${k === 0 ? 'now' : ''}">
-                <div class="of-month-head"><b>${t.months[m]}</b><small>${digits(y)}</small></div>
-                ${items.length ? items.map(({ o, x }) => `<button class="of-chip ${x.st}" data-go="${o.id}" style="${vars(o)}"><i class="fa-solid ${o.icon}"></i><span><b>${o[currentLang].short}</b><small>${range(x.s, x.e)}</small></span></button>`).join('')
-                    : `<span class="of-month-empty">${t.noMonth}</span>`}
-            </div>`;
-        }
-        $('ofCal').innerHTML = html;
-    }
-
     function renderCourses() {
         const picks = COURSES.filter(c => c.price > 0).sort((a, b) => b.students - a.students).slice(0, 8);
         $('ofCourses').innerHTML = picks.map(courseCard).join('');
@@ -2411,7 +2358,7 @@ function initOffersPage() {
 
     function render() {
         const rows = list();
-        renderStats(rows); renderSpot(rows); renderTabs(rows); renderGrid(rows); renderCal(rows); renderCourses();
+        renderSpot(list(true)); renderTabs(rows); renderGrid(rows); renderCourses();
     }
 
     // live countdowns
@@ -2433,14 +2380,13 @@ function initOffersPage() {
         }
         const tab = e.target.closest('#ofTabs button');
         if (tab) { filter = tab.dataset.f; const rows = list(); renderTabs(rows); renderGrid(rows); return; }
-        const chip = e.target.closest('.of-chip');
-        if (chip) {
-            if (filter !== 'all') { filter = 'all'; const rows = list(); renderTabs(rows); renderGrid(rows); }
-            const el = document.getElementById('of-' + chip.dataset.go);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-            }
+        const bell = e.target.closest('.js-remind');
+        if (bell) {
+            const set = remindSet(), id = bell.dataset.id, on = !set.has(id);
+            on ? set.add(id) : set.delete(id);
+            localStorage.setItem('pp-remind', JSON.stringify([...set]));
+            renderGrid(list()); renderSpot(list(true));
+            showToast(on ? T().remindOn : T().remindOff);
             return;
         }
         const wish = e.target.closest('#ofCourses .wish');
@@ -2454,16 +2400,14 @@ function initOffersPage() {
         }
     });
 
-    // reminder form (no data is sent anywhere yet)
-    const form = $('ofAlertForm'), mail = $('ofAlertEmail');
-    form.addEventListener('submit', e => {
-        e.preventDefault();
-        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim());
-        form.classList.toggle('err', !ok);
-        showToast(ok ? T().okAlert : T().badMail);
-        if (ok) mail.value = '';
+    // search: matches name, tagline, perks and coupon in both languages
+    const input = $('offerSearch');
+    const runSearch = () => { q = input.value.trim().toLowerCase(); const rows = list(); renderTabs(rows); renderGrid(rows); };
+    input.addEventListener('input', runSearch);
+    $('offerSearchForm').addEventListener('submit', () => {
+        runSearch();
+        document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    mail.addEventListener('input', () => form.classList.remove('err'));
 
     document.addEventListener('langchange', render);
     render();

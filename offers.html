@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261213m">
+    <link rel="stylesheet" href="style.css?v=20261213n">
 </head>
 <body data-page="offers">
 
@@ -101,7 +101,18 @@
             </nav>
             <h1>সারা বছর জুড়ে <span class="hl">সিজনাল অফার</span></h1>
             <p class="hero-sub">ব্ল্যাক ফ্রাইডে, বিজয় দিবস, ক্রিসমাস, ঈদ, পহেলা বৈশাখ — প্রতিটি উৎসবে থাকছে বিশেষ ছাড়, ফ্রি গিফট কোর্স আর এক্সক্লুসিভ কুপন কোড।</p>
-            <div class="of-stats" id="ofStats" data-no-i18n></div>
+            <form class="hero-search ph-search" id="offerSearchForm" onsubmit="return false;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="offerSearch" placeholder="অফার খুঁজুন... যেমন: ঈদ, ব্ল্যাক ফ্রাইডে">
+                <button class="btn btn-accent" type="submit">খুঁজুন</button>
+            </form>
+
+            <div class="ph-badges">
+                <span><i class="fa-solid fa-percent"></i> ৬০% পর্যন্ত ছাড়</span>
+                <span><i class="fa-solid fa-gift"></i> ফ্রি গিফট কোর্স</span>
+                <span><i class="fa-solid fa-ticket"></i> এক্সক্লুসিভ কুপন</span>
+                <span><i class="fa-solid fa-wallet"></i> কিস্তিতে পেমেন্ট</span>
+            </div>
         </div>
     </div>
 </section>
@@ -125,19 +136,8 @@
     </div>
 </section>
 
-<!-- ============ OFFER CALENDAR ============ -->
-<section class="sec" id="offer-calendar">
-    <div class="wrap">
-        <div class="sec-head">
-            <h2>সারা বছরের অফার ক্যালেন্ডার</h2>
-            <p>কোন মাসে কোন অফার আসছে, আগেই জেনে রাখুন আর পরিকল্পনা করে ভর্তি হোন।</p>
-        </div>
-        <div class="of-cal" id="ofCal" data-no-i18n></div>
-    </div>
-</section>
-
 <!-- ============ COURSES IN THE OFFER ============ -->
-<section class="sec light">
+<section class="sec">
     <div class="wrap">
         <div class="sec-head">
             <h2>অফারে জনপ্রিয় কোর্সগুলো</h2>
@@ -145,78 +145,6 @@
         </div>
         <div class="course-grid of-courses" id="ofCourses" data-no-i18n></div>
         <div class="center-row"><a href="courses.html" class="btn btn-primary">সকল কোর্স দেখুন <i class="fa-solid fa-arrow-right"></i></a></div>
-    </div>
-</section>
-
-<!-- ============ HOW TO CLAIM ============ -->
-<section class="sec">
-    <div class="wrap">
-        <div class="sec-head">
-            <h2>যেভাবে অফার নেবেন</h2>
-            <p>মাত্র চারটি ধাপে অফারের ছাড়ে ভর্তি সম্পন্ন করুন।</p>
-        </div>
-        <ol class="of-steps">
-            <li class="reveal"><span class="of-step-ico ico ico-blue"><i class="fa-solid fa-magnifying-glass"></i></span><h3>কোর্স বেছে নিন</h3><p>সকল কোর্স পেজ থেকে আপনার পছন্দের কোর্সটি খুঁজে নিন।</p></li>
-            <li class="reveal"><span class="of-step-ico ico ico-red"><i class="fa-regular fa-copy"></i></span><h3>কুপন কোড কপি করুন</h3><p>চলমান অফারের কার্ড থেকে এক ক্লিকে কুপন কোড কপি করুন।</p></li>
-            <li class="reveal"><span class="of-step-ico ico ico-sky"><i class="fa-solid fa-ticket"></i></span><h3>চেকআউটে কুপন দিন</h3><p>চেকআউটে কুপন বসালেই ছাড়সহ নতুন দাম দেখতে পাবেন।</p></li>
-            <li class="reveal"><span class="of-step-ico ico ico-dark"><i class="fa-solid fa-wallet"></i></span><h3>পেমেন্ট করে শুরু করুন</h3><p>বিকাশ, নগদ, কার্ড বা কিস্তিতে পেমেন্ট করে ক্লাস শুরু করুন।</p></li>
-        </ol>
-    </div>
-</section>
-
-<!-- ============ OFFER TERMS / FAQ ============ -->
-<section class="sec light">
-    <div class="wrap">
-        <div class="sec-head">
-            <h2>অফার সংক্রান্ত প্রশ্ন ও শর্তাবলি</h2>
-            <p>অফার নেওয়ার আগে জেনে নিন গুরুত্বপূর্ণ কিছু তথ্য।</p>
-        </div>
-        <div class="faq">
-            <div class="faq-col">
-                <div class="faq-item open">
-                    <button class="faq-q">একসাথে একাধিক কুপন ব্যবহার করা যাবে?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>না, প্রতিটি ভর্তিতে একটি কুপন কোড ব্যবহার করা যাবে। যে অফারে বেশি ছাড়, সেটি বেছে নিন।</p></div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-q">অফলাইন কোর্সেও কি অফার প্রযোজ্য?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>হ্যাঁ। প্রতিটি অফারের কার্ডে লেখা থাকে কোন ধরনের কোর্সে কত ছাড়। বেশিরভাগ অফার অনলাইন ও অফলাইন দুই ক্ষেত্রেই চলে।</p></div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-q">অফারের দামে কিস্তিতে পেমেন্ট করা যাবে?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>হ্যাঁ, ছাড়ের পর যে দাম দাঁড়ায় সেটি কিস্তিতেও পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।</p></div>
-                </div>
-            </div>
-            <div class="faq-col">
-                <div class="faq-item">
-                    <button class="faq-q">অফার শেষ হয়ে গেলে কী করব?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>নিচের ফর্মে আপনার ইমেইল দিন অথবা ক্যালেন্ডার দেখে রাখুন — পরের অফার শুরু হলেই আপনাকে জানানো হবে।</p></div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-q">কুপন কোড কাজ না করলে কী করব?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>কোডটি অফারের সময়ের মধ্যে ব্যবহার করছেন কি না দেখে নিন। তবুও সমস্যা হলে ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন।</p></div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-q">ফ্রি গিফট কোর্স কবে পাব?<i class="fa-solid fa-plus"></i></button>
-                    <div class="faq-a"><p>পেমেন্ট সম্পন্ন হওয়ার ২৪ ঘণ্টার মধ্যে গিফট কোর্সগুলো আপনার স্টুডেন্ট ড্যাশবোর্ডে যোগ হয়ে যাবে।</p></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============ OFFER ALERT ============ -->
-<section class="sec" id="ofAlert">
-    <div class="wrap">
-        <div class="cta of-alert reveal">
-            <span class="of-alert-ico"><i class="fa-solid fa-bell"></i></span>
-            <h2>কোনো অফার আর মিস করবেন না</h2>
-            <p>নতুন অফার শুরু হলেই সবার আগে খবর পেতে আপনার ইমেইল দিন।</p>
-            <form class="of-alert-form" id="ofAlertForm" novalidate>
-                <i class="fa-regular fa-envelope"></i>
-                <input type="email" id="ofAlertEmail" placeholder="আপনার ইমেইল ঠিকানা লিখুন" required>
-                <button class="btn btn-accent" type="submit">রিমাইন্ডার নিন</button>
-            </form>
-        </div>
     </div>
 </section>
 
@@ -379,6 +307,6 @@
 <button class="to-top" id="toTop" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>
 <div class="toast" id="toast">কুপন কোড কপি হয়েছে!</div>
 
-<script src="script.js?v=20261213m"></script>
+<script src="script.js?v=20261213n"></script>
 </body>
 </html>

@@ -1994,6 +1994,13 @@ function initCoursePage() {
         const smTick = () => { if (smT) smT.innerHTML = SM.timer(smT.dataset.at); };
         tick(); smTick(); timer = setInterval(() => { tick(); if (new Date().getSeconds() === 0) smTick(); }, 1000);
 
+        // sticky enroll card: on short screens it scrolls until its bottom shows, then sticks
+        const card = root.querySelector('.cp-side-a .enroll-card');
+        const fitCard = () => { if (card) card.style.top = Math.min(92, window.innerHeight - card.offsetHeight - 16) + 'px'; };
+        fitCard();
+        if (!window.ppFitCard) window.addEventListener('resize', () => window.ppFitCard());
+        window.ppFitCard = fitCard;
+
         // batch choice changes the price
         root.querySelectorAll('.batch-pick button').forEach(b => b.addEventListener('click', () => { batch = b.dataset.batch; keepScroll(render); }));
         root.querySelectorAll('.js-book').forEach(b => b.addEventListener('click', () => {

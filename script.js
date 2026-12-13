@@ -256,8 +256,8 @@ const EN = {
 
     // Career
     'ক্যারিয়ারের সুযোগ': 'Career Opportunities',
-    'শেখা দক্ষতা কাজে লাগাতে পারবেন তিনভাবে': 'Three Ways to Use Your New Skills',
-    'নিজের দক্ষতা, কাজের নমুনা ও অভিজ্ঞতা অনুযায়ী পছন্দের পথটি বেছে নিন।': 'Choose the path that fits your skills, portfolio and experience.',
+    'দক্ষতা কাজে লাগানোর পথ, সাথে ফ্রি কোর্স': 'Put Your Skills to Work, Plus Free Courses',
+    'ফ্রিল্যান্সিং, চাকরি বা নিজের ব্যবসা — যে পথই বেছে নিন, ভর্তির সঙ্গে পাচ্ছেন সেই পথে এগোতে সহায়ক ফ্রি কোর্সও।': 'Freelancing, a job or your own business: whichever path you choose, your enrolment also brings free courses to help you along it.',
     '০১': '01', '০২': '02', '০৩': '03',
     'ঘরে বসে ফ্রিল্যান্সিং': 'Freelance from Home',
     'Fiverr, Upwork ও Freelancer.com-এ প্রোফাইল, গিগ ও প্রোপোজাল তৈরি করে আন্তর্জাতিক ক্লায়েন্টের কাজ শুরু করুন।': 'Build your profile, gigs and proposals on Fiverr, Upwork and Freelancer.com and start working with international clients.',
@@ -268,8 +268,6 @@ const EN = {
 
     // Bonus courses
     'অতিরিক্ত শেখার সুবিধা': 'Extra Learning Benefits',
-    'ভর্তির সঙ্গে আরও কোর্স সম্পূর্ণ বিনামূল্যে': 'More Courses Completely Free with Enrolment',
-    'মূল কোর্সের পাশাপাশি কমিউনিকেশন ও কম্পিউটার স্কিল উন্নত করার সুযোগ।': 'Improve your communication and computer skills alongside your main course.',
     'ইংরেজিতে কথা বলা ও প্রফেশনাল কমিউনিকেশনে আত্মবিশ্বাস তৈরি করুন।': 'Build confidence in spoken English and professional communication.',
     'সুবিধা জানুন': 'Learn More',
     'Docs, Sheets, Drive আর AI টুলস দিয়ে দৈনন্দিন কাজ দ্রুত সারতে শিখুন।': 'Learn to finish everyday work faster with Docs, Sheets, Drive and AI tools.',
@@ -407,7 +405,6 @@ const EN = {
     'কোর্স খুঁজুন... যেমন: ওয়েব ডেভেলপমেন্ট': 'Search courses... e.g. Web Development',
     'মোবাইলে সকল কোর্সের পেজ': 'All courses page on mobile',
     'মোবাইলে প্রযুক্তির পাঠশালার ওয়েবসাইট': 'Projuktir Pathshala website on mobile',
-    'লার্নিং অ্যাপ · শীঘ্রই আসছে': 'Learning App · Coming Soon',
     'আপনার কোর্স, এখন': 'Your Courses,',
     'আপনার হাতের মুঠোয়': 'Right in Your Hands',
     'লেসনের অগ্রগতি, ক্লাস রেকর্ডিং আর কোর্সের সব তথ্য — এক জায়গায়, আপনার মোবাইলেই।': 'Lesson progress, class recordings and all your course information — in one place, right on your phone.',
@@ -417,7 +414,6 @@ const EN = {
     'লার্নিং রিসোর্স': 'Learning Resources',
     'অ্যাপটি শীঘ্রই আসছে — স্টোর লিংক খুব দ্রুত যুক্ত করা হবে।': 'The app is coming soon — store links will be added shortly.',
     'প্রযুক্তির পাঠশালা': 'Projuktir Pathshala',
-    'আমাদের B2B নেটওয়ার্ক': 'Our B2B Network',
     'ইন্ডাস্ট্রি পার্টনার ও প্রফেশনাল কানেকশন': 'Industry Partners & Professional Connections',
     'বিভিন্ন প্রতিষ্ঠানের সাথে আমাদের সংযোগ শিক্ষার্থীদের ইন্টার্নশিপ, ওয়ার্কশপ আর ক্যারিয়ারের নতুন সুযোগ তৈরি করে।': 'Our connections with organisations open up internships, workshops and new career opportunities for our students.',
     'ডেমো লোগো': 'Demo logo',

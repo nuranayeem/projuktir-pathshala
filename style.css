@@ -1540,7 +1540,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .ec-row .btn.on { color: var(--red); border-color: var(--red); }
 .ec-includes { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
 /* if the window is too short for the whole card, let it scroll with the page instead of sticking */
-@media (max-height: 820px) { .cp-side-a .enroll-card { position: static; } }
 .ec-includes ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
 .ec-includes li { display: flex; gap: 8px; align-items: center; font-size: 14px; line-height: 1.3; }
 .ec-includes li i { width: 18px; color: var(--blue); text-align: center; }

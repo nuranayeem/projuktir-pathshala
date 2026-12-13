@@ -1207,7 +1207,7 @@ const CUI = {
         faq: 'কোর্স নিয়ে প্রশ্নোত্তর',
         faqs: c => [['কোর্সটি কত দিনের?', `কোর্সটি ${digits(c.months)} মাসের, মোট ${digits(c.classes)}টি ক্লাস। প্রতি সপ্তাহে নিয়মিত ক্লাসের পাশাপাশি সাপোর্ট সেশন থাকে।`], ['আগে অভিজ্ঞতা না থাকলে পারব?', 'অবশ্যই। কোর্সটি একদম শুরু থেকে সাজানো, তাই নতুনরাও সহজে বুঝতে পারবেন।'], ['ক্লাস মিস হলে কী করব?', 'প্রতিটি ক্লাসের রেকর্ডিং কোর্স প্যানেলে পাবেন, আর সাপোর্ট সেশনে মেন্টরের কাছ থেকে বুঝে নিতে পারবেন।'], ['কিস্তিতে ফি দেওয়া যাবে?', 'হ্যাঁ, দুই কিস্তিতে ফি পরিশোধ করা যায়। বিস্তারিত জানতে হটলাইনে কল করুন।'], ['সার্টিফিকেট কীভাবে পাব?', 'সব শর্ত পূরণ করলে অনলাইনে যাচাইযোগ্য সার্টিফিকেট দেওয়া হয়।']],
         semTitle: 'এই কোর্সের ফ্রি সেমিনার', semName: 'ফ্রি সেমিনার: কোর্সটি কেমন, কাদের জন্য',
-        vidTitle: 'কোর্সের ভিডিও', vids: [['ক্লাসের এক ঝলক', '২:১৫'], ['শিক্ষার্থীর অভিজ্ঞতা', '৩:৪০'], ['প্রজেক্ট ডেমো', '৪:০৫']],
+        vidTitle: 'সফল শিক্ষার্থীদের ভিডিও রিভিউ', vids: [['সাদিয়া রহমান — কোর্স শেষে প্রথম ক্লায়েন্ট', '২:১৫'], ['আরিফ হোসেন — এখন এজেন্সিতে চাকরি', '৩:৪০'], ['মিম আক্তার — ঘরে বসেই আয়', '৪:০৫']],
         related: 'আরও কিছু কোর্স যা আপনার ভালো লাগবে', notFound: 'কোর্সটি পাওয়া যায়নি', back: 'সকল কোর্সে ফিরে যান',
         enrollSoon: 'অনলাইন পেমেন্ট শীঘ্রই চালু হবে — এখন হটলাইনে কল করে ভর্তি হোন', linkCopied: 'কোর্সের লিংক কপি হয়েছে!',
         wishAdd: 'উইশলিস্টে যোগ হয়েছে ❤', wishRemove: 'উইশলিস্ট থেকে সরানো হয়েছে', free: 'ফ্রি', off: 'ছাড়', best: 'বেস্টসেলার', new: 'নতুন',
@@ -1240,7 +1240,7 @@ const CUI = {
         faq: 'Course FAQ',
         faqs: c => [['How long is the course?', `The course runs for ${c.months} months with ${c.classes} classes in total, plus regular support sessions every week.`], ['Can I join without experience?', 'Absolutely. The course starts from the very beginning, so newcomers can follow easily.'], ['What if I miss a class?', 'Every class recording is available in your course panel, and you can go over it with a mentor in a support session.'], ['Can I pay in instalments?', 'Yes, you can pay the fee in two instalments. Call our hotline for details.'], ['How do I get the certificate?', 'Meet all the requirements and you will receive a certificate that can be verified online.']],
         semTitle: 'Free seminar for this course', semName: 'Free Seminar: What This Course Is and Who It Is For',
-        vidTitle: 'Course videos', vids: [['A glimpse of a class', '2:15'], ['A student\'s experience', '3:40'], ['Project demo', '4:05']],
+        vidTitle: 'Successful Student Video Reviews', vids: [['Sadia Rahman — first client after the course', '2:15'], ['Arif Hossain — now working at an agency', '3:40'], ['Mim Akter — earning from home', '4:05']],
         related: 'More courses you may like', notFound: 'Course not found', back: 'Back to all courses',
         enrollSoon: 'Online payment is coming soon — please call our hotline to enrol', linkCopied: 'Course link copied!',
         wishAdd: 'Added to wishlist ❤', wishRemove: 'Removed from wishlist', free: 'FREE', off: 'OFF', best: 'Bestseller', new: 'New',
@@ -1946,8 +1946,8 @@ function initCoursePage() {
                 <div class="cp-side-b">
                     <p class="side-label"><i class="fa-solid fa-chalkboard-user"></i>${u.semTitle}</p>
                     ${SM.upcoming(courseSeminar(c))}
-                    <p class="side-label"><i class="fa-solid fa-film"></i>${u.vidTitle}</p>
-                    <div class="side-vids">${[IMG(c.img), 'images/stories/foreign-client.jpg', 'images/stories/marketing-agency.jpg'].map((img, i) => `
+                    <p class="side-label"><i class="fa-solid fa-user-graduate"></i>${u.vidTitle}</p>
+                    <div class="side-vids">${['images/stories/first-dollar.jpg', 'images/stories/marketing-agency.jpg', 'images/stories/homemaker-freelancer.jpg'].map((img, i) => `
                         <div class="cv-player side-vid">
                             <video src="${LESSON_VIDEO}" poster="${img}" controls playsinline preload="none"></video>
                             <button type="button" class="cv-cover" aria-label="${u.vids[i][0]}">

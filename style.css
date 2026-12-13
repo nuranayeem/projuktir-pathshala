@@ -1730,7 +1730,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .rv p { font-size: 15px; color: var(--text); }
 
 /* related */
-.related { padding: calc(var(--sec-y) - 24px) 0 var(--sec-y); }   /* the last block above keeps a 24px margin */
+.cp-layout { padding-bottom: calc(var(--sec-y) - 24px); }   /* the last block keeps a 24px margin */
+.related { padding: var(--sec-y) 0; background: var(--light); }
+/* course page: related is light, so the closing sections swap colours to keep alternating */
+body[data-page="course"] .partners-sec { background: #fff; }
+body[data-page="course"] .sister { background: var(--light); }
+body[data-page="course"] .payment { background: #fff; }
 .related h2 { font-size: clamp(24px, 3vw, 34px); color: var(--ink); margin-bottom: 22px; }
 .related .course-grid { grid-template-columns: repeat(3, 1fr); }
 

@@ -412,7 +412,6 @@ const EN = {
     'কোর্সের অগ্রগতি': 'Course Progress',
     'রেকর্ডেড ক্লাস': 'Recorded Classes',
     'লার্নিং রিসোর্স': 'Learning Resources',
-    'অ্যাপটি শীঘ্রই আসছে — স্টোর লিংক খুব দ্রুত যুক্ত করা হবে।': 'The app is coming soon — store links will be added shortly.',
     'প্রযুক্তির পাঠশালা': 'Projuktir Pathshala',
     'ইন্ডাস্ট্রি পার্টনার ও প্রফেশনাল কানেকশন': 'Industry Partners & Professional Connections',
     'বিভিন্ন প্রতিষ্ঠানের সাথে আমাদের সংযোগ শিক্ষার্থীদের ইন্টার্নশিপ, ওয়ার্কশপ আর ক্যারিয়ারের নতুন সুযোগ তৈরি করে।': 'Our connections with organisations open up internships, workshops and new career opportunities for our students.',

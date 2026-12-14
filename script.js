@@ -18,7 +18,7 @@ const EN = {
     'ইনস্টিটিউট': 'INSTITUTE',
     'সকল কোর্স': 'All Courses',
     'আইটি লাইভ কোর্স': 'IT Live Courses',
-    'ভিডিও কোর্স': 'Video Courses',
+    'রেকর্ডেড কোর্স': 'Recorded Courses',
     'ফ্রি কোর্স': 'Free Courses',
     'ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট': 'Industrial Attachment',
     'অফার': 'Offers',
@@ -554,9 +554,9 @@ const CATEGORIES = [
 ];
 
 const TYPES = [
-    { id: 'live',    icon: 'fa-tower-broadcast', color: '#e3242b', bn: 'অনলাইন লাইভ',  en: 'Online Live' },
+    { id: 'live',    icon: 'fa-tower-broadcast', color: '#e3242b', bn: 'অনলাইন',       en: 'Online' },
     { id: 'offline', icon: 'fa-school',          color: '#0f5fb4', bn: 'অফলাইন',       en: 'Offline' },
-    { id: 'video',   icon: 'fa-circle-play',     color: '#0b1424', bn: 'ভিডিও কোর্স',   en: 'Video Course' },
+    { id: 'video',   icon: 'fa-circle-play',     color: '#0b1424', bn: 'রেকর্ডেড কোর্স', en: 'Recorded Course' },
     { id: 'free',    icon: 'fa-gift',            color: '#16a34a', bn: 'ফ্রি কোর্স',     en: 'Free Course' },
 ];
 

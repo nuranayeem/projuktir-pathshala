@@ -1813,46 +1813,17 @@ body[data-page="course"] .payment { background: #fff; }
     content: ""; position: absolute; width: 470px; height: 470px; border-radius: 50%;
     background: radial-gradient(circle, rgba(15,95,180,.20), rgba(27,163,224,.08) 45%, transparent 70%);
 }
-/* phone frame: titanium rim, black bezel, dynamic island; sized in em so it scales from one font-size */
-.app-phone {
-    position: relative; flex-shrink: 0; font-size: 7.6px; width: 31em; padding: 1.15em; border-radius: 5.4em; background: #050505;
-    box-shadow: 0 0 0 .25em #2b2830, 0 0 0 .55em #a89fb3, 0 0 0 .65em #6f667a, 0 4em 8em rgba(11,20,36,.32);
-}
-.app-phone .pb {
-    position: absolute; width: .5em; border-radius: .3em;
-    background: linear-gradient(90deg, #7d7489, #cfc7d9 50%, #7d7489);
-}
-.app-phone .pb-action { left: -1em; top: 11em; height: 3em; }
-.app-phone .pb-up     { left: -1em; top: 16.5em; height: 5.8em; }
-.app-phone .pb-down   { left: -1em; top: 23.4em; height: 5.8em; }
-.app-phone .pb-power  { right: -1em; top: 18.5em; height: 9em; }
-.app-screen { position: relative; border-radius: 4.3em; overflow: hidden; background: #000; }
-.app-status {
-    position: relative; display: flex; justify-content: space-between; align-items: center;
-    height: 4.6em; padding: .3em 2.5em 0 3.1em; background: #000; color: #fff;
-}
-.app-status b { font-size: 1.4em; font-weight: 600; }
-.app-status > span:last-child { font-size: 1.05em; letter-spacing: .15em; }
-.app-island {
-    position: absolute; left: 50%; top: 1em; transform: translateX(-50%);
-    width: 9.8em; height: 2.9em; border-radius: 1.5em; background: #000; border: 1px solid rgba(255,255,255,.06);
-}
-.app-island::after {
-    content: ""; position: absolute; right: .9em; top: 50%; width: 1.05em; height: 1.05em; transform: translateY(-50%);
-    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #4a5f94, #111a33 55%, #05070d);
-}
-.app-screen img { display: block; width: 100%; height: auto; }
-.app-phone-back  { transform: rotate(-8deg) translateY(22px); margin-right: -20px; }
-.app-phone-front { transform: rotate(6deg); z-index: 1; }
-
+/* phone photos (iPhone behind, Android in front) */
+.app-shot { position: relative; display: block; width: min(280px, 48%); height: auto; flex-shrink: 0; filter: drop-shadow(0 26px 40px rgba(11,20,36,.28)); }
+.app-shot-back  { transform: rotate(-7deg) translateY(22px); margin-right: -34px; }
+.app-shot-front { transform: rotate(6deg); z-index: 1; }
 
 @media (max-width: 1024px) {
     .app-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 560px) {
     .app-feats { grid-template-columns: 1fr; }
-    .app-phone { font-size: 5px; }
-    .app-phone-back { margin-right: -14px; transform: rotate(-8deg) translateY(14px); }
+    .app-shot-back { margin-right: -24px; transform: rotate(-7deg) translateY(14px); }
     .app-visual { padding: 10px 0 23px; }
     .app-visual::before { width: 340px; height: 340px; }
 }

@@ -2327,6 +2327,21 @@ function offerState(o, now = new Date()) {
     return next ? { ...next, st: 'soon' } : null;
 }
 
+// Every occurrence of an offer around today: the running one, the next one and the latest finished one.
+function offerOcc(o, now = new Date()) {
+    const y = bdParts(now).y, occ = [];
+    for (let yr = y - 1; yr <= y + 1; yr++) {
+        const w = o.when(yr);
+        if (w) occ.push({ s: new Date(w[0] + 'T00:00:00+06:00'), e: new Date(w[1] + 'T23:59:59+06:00') });
+    }
+    return {
+        run: occ.find(x => x.s <= now && now <= x.e),
+        next: occ.filter(x => x.s > now).sort((a, b) => a.s - b.s)[0],
+        past: occ.filter(x => x.e < now).sort((a, b) => b.e - a.e)[0],
+    };
+}
+const OFFERS_SHOWN = 6, OFFERS_ENDED = 3;   // the offers page lists 6 running/upcoming offers + the 3 that ended last
+
 function initOffersPage() {
     const $ = id => document.getElementById(id);
     const T = () => OFT[currentLang];
@@ -2357,9 +2372,17 @@ function initOffersPage() {
 
     const list = (all = false) => {
         const now = new Date();
-        const rank = { live: 0, soon: 1, ended: 2 };
-        return OFFERS.filter(o => all || hit(o)).map(o => ({ o, x: offerState(o, now) })).filter(r => r.x)
-            .sort((a, b) => rank[a.x.st] - rank[b.x.st] || (a.x.st === 'ended' ? b.x.e - a.x.e : a.x.st === 'live' ? a.x.e - b.x.e : a.x.s - b.x.s));
+        const rows = OFFERS.map(o => ({ o, ...offerOcc(o, now) }));
+        // the 3 offers that finished most recently (and are not running again right now)
+        const ended = rows.filter(r => !r.run && r.past).sort((a, b) => b.past.e - a.past.e).slice(0, OFFERS_ENDED)
+            .map(r => ({ o: r.o, x: { ...r.past, st: 'ended' } }));
+        const taken = new Set(ended.map(r => r.o.id));
+        // then the next 6: running offers first (ending soonest), then upcoming ones (starting soonest)
+        const active = rows.filter(r => !taken.has(r.o.id) && (r.run || r.next))
+            .map(r => ({ o: r.o, x: r.run ? { ...r.run, st: 'live' } : { ...r.next, st: 'soon' } }))
+            .sort((a, b) => (a.x.st === 'live' ? 0 : 1) - (b.x.st === 'live' ? 0 : 1) || (a.x.st === 'live' ? a.x.e - b.x.e : a.x.s - b.x.s))
+            .slice(0, OFFERS_SHOWN);
+        return [...active, ...ended].filter(r => all || hit(r.o));
     };
 
     function card({ o, x }, i) {
@@ -2478,13 +2501,15 @@ function initOffersPage() {
     });
 
     // search: matches name, tagline, perks and coupon in both languages
-    const input = $('offerSearch');
-    const runSearch = () => { q = input.value.trim().toLowerCase(); const rows = list(); renderTabs(rows); renderGrid(rows); };
-    input.addEventListener('input', runSearch);
-    $('offerSearchForm').addEventListener('submit', () => {
-        runSearch();
-        document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const input = $('offerSearch');   // optional: the page may have no search box
+    if (input) {
+        const runSearch = () => { q = input.value.trim().toLowerCase(); const rows = list(); renderTabs(rows); renderGrid(rows); };
+        input.addEventListener('input', runSearch);
+        $('offerSearchForm').addEventListener('submit', () => {
+            runSearch();
+            document.getElementById('all-offers').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
 
     document.addEventListener('langchange', render);
     render();

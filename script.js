@@ -3047,17 +3047,15 @@ function initPostPage() {
             <div class="wrap">
             <div class="post-layout">
                 <article class="post-main">
+                    <header class="post-head"><h1>${L.title}</h1></header>
                     <figure class="post-cover"><img src="images/blog/${post.id}.jpg" alt="${L.title}"></figure>
-                    <header class="post-head">
-                        <h1>${L.title}</h1>
-                        <div class="post-meta">
+                        <div class="post-meta post-metabar">
                             <span class="bauthor"><img src="${a.img}" alt="">${a[currentLang].name}</span>
                             <span><i class="fa-regular fa-calendar"></i> ${blogDate(post.date)}</span>
                             <span><i class="fa-regular fa-clock"></i> ${digits(post.mins)} ${t.min}</span>
                             <a href="#comments" class="post-cmt-link"><i class="fa-regular fa-comments"></i> ${CMT_T[currentLang].count(digits(commentsData().reduce((n, x) => n + 1 + (x.reply ? 1 : 0), 0)))}</a>
                             <a href="blog.html?cat=${c.id}" class="post-cat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</a>
                         </div>
-                    </header>
                     <div class="post-content">
                         <p class="lead">${L.intro}</p>
                         ${body}

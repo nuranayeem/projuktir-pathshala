@@ -2219,21 +2219,61 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 
 /* ---------- contact ---------- */
 .ct-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.ct-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px 26px 26px; transition: transform .3s, box-shadow .3s, border-color .3s; }
-.ct-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.ct-card {
+    --c1: var(--blue); --c2: var(--sky); --rgb: 15, 95, 180;
+    position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 26px 26px;
+    box-shadow: 0 6px 24px rgba(11, 20, 36, .05);
+    transition: transform .35s, box-shadow .35s, border-color .35s;
+}
+.ct-card.c-green { --c1: #128c7e; --c2: #25d366; --rgb: 37, 211, 102; }
+.ct-card.c-red { --c1: var(--red); --c2: #ff7a59; --rgb: 227, 36, 43; }
+.ct-card.c-dark { --c1: var(--ink); --c2: var(--blue); --rgb: 15, 95, 180; }
+/* coloured strip on top + soft glow that fills in on hover */
+.ct-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.ct-card::after {
+    content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(420px 220px at 100% 0%, rgba(var(--rgb), .10), transparent 70%);
+}
+.ct-card:hover { transform: translateY(-8px); border-color: rgba(var(--rgb), .35); box-shadow: 0 24px 50px rgba(var(--rgb), .18); }
+.ct-card:hover::after { opacity: 1; }
+.ct-bg-ico { position: absolute; right: -18px; bottom: -22px; z-index: -1; font-size: 130px; color: rgba(var(--rgb), .06); transform: rotate(-12deg); transition: transform .5s, color .35s; }
+.ct-card:hover .ct-bg-ico { transform: rotate(0deg) scale(1.06); color: rgba(var(--rgb), .1); }
+.ct-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .ct-ico { width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 24px; color: #fff; flex-shrink: 0; }
+.ct-card .ct-ico {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 0 0 7px rgba(var(--rgb), .1), 0 12px 24px rgba(var(--rgb), .3);
+    transition: transform .4s;
+}
+.ct-card:hover .ct-ico { transform: rotate(-8deg) scale(1.06); }
+.ct-tag { font-size: 12.5px; font-weight: 600; color: var(--c1); background: rgba(var(--rgb), .1); padding: 5px 11px; border-radius: 50px; white-space: nowrap; }
+.ct-card.c-dark .ct-tag { color: var(--blue); }
 .ct-blue { background: linear-gradient(135deg, var(--blue), var(--sky)); box-shadow: 0 10px 24px rgba(15,95,180,.3); }
-.ct-green { background: linear-gradient(135deg, #25d366, #128c7e); box-shadow: 0 10px 24px rgba(37,211,102,.3); }
 .ct-red { background: linear-gradient(135deg, var(--red), #ff7a59); box-shadow: 0 10px 24px rgba(227,36,43,.3); }
-.ct-sky { background: linear-gradient(135deg, var(--ink), var(--blue)); box-shadow: 0 10px 24px rgba(11,20,36,.25); }
-.ct-card h3 { font-size: 20px; color: var(--ink); margin: 20px 0 4px; }
-.ct-card > p { color: var(--muted); font-size: 15px; }
-.ct-card ul { margin-top: 12px; }
-.ct-card li a { font-weight: 600; color: var(--ink); font-size: 16px; word-break: break-word; transition: color .2s; }
-.ct-card li a:hover { color: var(--blue); }
-.ct-card li + li { margin-top: 4px; }
-.ct-act { margin-top: auto; padding-top: 20px; font-weight: 600; font-size: 15px; color: var(--blue); }
-.ct-act i { transition: transform .2s; }
+.ct-card h3 { font-size: 21px; color: var(--ink); margin: 24px 0 6px; }
+.ct-card > p { display: flex; gap: 8px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.ct-card > p i { color: var(--c2); margin-top: 5px; }
+.ct-card.c-dark > p i { color: var(--blue); }
+.ct-lines { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.ct-lines a {
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px;
+    background: rgba(var(--rgb), .06); color: var(--ink); font-weight: 600; font-size: 15.5px; word-break: break-word;
+    transition: background .25s, color .25s, transform .25s;
+}
+.ct-lines a i { color: var(--c1); font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; }
+.ct-card.c-dark .ct-lines a i { color: var(--blue); }
+.ct-lines a:hover { background: rgba(var(--rgb), .14); transform: translateX(4px); }
+.ct-act {
+    margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 50px; font-weight: 600; font-size: 15px;
+    color: var(--c1); border: 1.5px solid rgba(var(--rgb), .3); background: #fff;
+    transition: background .3s, color .3s, border-color .3s, box-shadow .3s;
+}
+.ct-act { margin-top: auto; }
+.ct-card > :nth-last-child(2) { margin-bottom: 24px; }
+.ct-act i { transition: transform .25s; }
+.ct-act:hover, .ct-card:hover .ct-act { background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; border-color: transparent; box-shadow: 0 10px 22px rgba(var(--rgb), .3); }
 .ct-act:hover i { transform: translateX(4px); }
 
 .ct-wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 36px; align-items: start; }

@@ -424,6 +424,47 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    // login / sign up page
+    'অ্যাকাউন্ট': 'Account',
+    '২৫,০০০+ শিক্ষার্থীর আস্থার প্রতিষ্ঠান': 'Trusted by 25,000+ learners',
+    'দক্ষতা গড়ুন,': 'Build skills,',
+    'ক্যারিয়ার গড়ুন': 'build your career',
+    'একটি অ্যাকাউন্টেই আপনার সব কোর্স, লাইভ ক্লাস, সার্টিফিকেট আর মেন্টর সাপোর্ট — যেকোনো ডিভাইস থেকে।': 'All your courses, live classes, certificates and mentor support in one account — on any device.',
+    'যেকোনো সময় ক্লাস': 'Learn any time',
+    'লাইভ ক্লাস মিস করলেও রেকর্ডিং দেখে নিন': 'Missed a live class? Watch the recording',
+    'কোর্স শেষে এক ক্লিকে ডাউনলোড করুন': 'Download it in one click when you finish',
+    'যেকোনো সমস্যায় মেন্টর পাশে আছেন': 'Mentors are there whenever you are stuck',
+    'অগ্রগতি ট্র্যাকিং': 'Progress tracking',
+    'নিজের শেখার অগ্রগতি দেখুন প্রতিদিন': 'See how far you have come, every day',
+    'অভিজ্ঞ মেন্টরদের সাথে শিখছেন হাজারো শিক্ষার্থী': 'Thousands of students learning with expert mentors',
+    'লগইন': 'Log in',
+    'সাইন আপ': 'Sign up',
+    'আবার স্বাগতম!': 'Welcome back!',
+    'আপনার অ্যাকাউন্টে লগইন করে শেখা চালিয়ে যান।': 'Log in to your account and keep learning.',
+    'অথবা': 'or',
+    'ইমেইল বা মোবাইল নম্বর': 'Email or mobile number',
+    'পাসওয়ার্ড': 'Password',
+    'আপনার পাসওয়ার্ড': 'Your password',
+    'পাসওয়ার্ড দেখুন': 'Show password',
+    'আমাকে মনে রাখুন': 'Remember me',
+    'পাসওয়ার্ড ভুলে গেছেন?': 'Forgot password?',
+    'লগইন করুন': 'Log in',
+    'অ্যাকাউন্ট নেই?': 'No account yet?',
+    'ফ্রি অ্যাকাউন্ট খুলুন': 'Create a free account',
+    'নতুন অ্যাকাউন্ট খুলুন': 'Create your account',
+    'মাত্র ১ মিনিটে ফ্রি রেজিস্ট্রেশন করে আজই শেখা শুরু করুন।': 'Sign up free in one minute and start learning today.',
+    'পূর্ণ নাম': 'Full name',
+    'কমপক্ষে ৬ অক্ষর': 'At least 6 characters',
+    'পাসওয়ার্ড নিশ্চিত করুন': 'Confirm password',
+    'আবার লিখুন': 'Type it again',
+    'আমি সকল শর্তাবলি ও প্রাইভেসি পলিসি মেনে নিচ্ছি': 'I agree to the Terms and Privacy Policy',
+    'অ্যাকাউন্ট তৈরি করুন': 'Create account',
+    'আগে থেকেই অ্যাকাউন্ট আছে?': 'Already have an account?',
+    'লগইনে ফিরে যান': 'Back to log in',
+    'আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠিয়ে দেব।': 'Enter your account email and we will send you a link to reset your password.',
+    'রিসেট লিংক পাঠান': 'Send reset link',
+    'সাহায্য দরকার?': 'Need help?',
+    'আমাদের সাথে যোগাযোগ করুন': 'Contact us',
     'অফার খুঁজুন... যেমন: ঈদ, ব্ল্যাক ফ্রাইডে': 'Search offers... e.g. Eid, Black Friday',
     '৬০% পর্যন্ত ছাড়': 'Up to 60% off',
     'ফ্রি গিফট কোর্স': 'Free gift courses',
@@ -518,6 +559,10 @@ const TITLES = {
     post: {
         bn: 'ব্লগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'Blog | Projuktir Pathshala Institute',
+    },
+    auth: {
+        bn: 'লগইন / সাইন আপ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Log in / Sign up | Projuktir Pathshala Institute',
     },
     contact: {
         bn: 'যোগাযোগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
@@ -834,6 +879,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('postPage')) initPostPage();
     if (document.getElementById('contactForm')) initContactPage();
     if (document.getElementById('newsForm')) initNewsletter();
+    if (document.getElementById('auth')) initAuthPage();
+    renderAccountBtn();
+    document.addEventListener('langchange', renderAccountBtn);
 
     /* ---------- Start in the saved language ---------- */
     applyLang(currentLang);
@@ -3159,6 +3207,181 @@ function initContactPage() {
     });
     document.addEventListener('langchange', () => { refresh(); form.querySelectorAll('.cf-field.err').forEach(f => check(f.querySelector('input,select,textarea').id)); });
     refresh();
+}
+
+/* =========================================================
+   ACCOUNT — login / sign up (auth.html) and the header button
+   No server yet: the account (name, email, phone — never the password)
+   is kept in this browser only, so the flow can be tried end to end.
+   ========================================================= */
+const AT = {
+    bn: { signIn: 'সাইন ইন', need: 'এই ঘরটি পূরণ করুন', badId: 'সঠিক ইমেইল বা মোবাইল নম্বর লিখুন', badMail: 'সঠিক ইমেইল লিখুন',
+          badPhone: 'সঠিক মোবাইল নম্বর লিখুন (০১XXXXXXXXX)', shortPw: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে', noMatch: 'পাসওয়ার্ড দুটি মিলছে না',
+          terms: 'শর্তাবলি মেনে নিতে টিক দিন', shortName: 'পূর্ণ নাম লিখুন', fix: 'লাল চিহ্নিত ঘরগুলো ঠিক করুন',
+          strength: ['দুর্বল', 'মাঝারি', 'ভালো', 'শক্তিশালী'], social: p => `${p} দিয়ে লগইন শীঘ্রই চালু হবে`,
+          sent: 'পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে', hi: n => `স্বাগতম, ${n}!`, loggedIn: 'আপনি সফলভাবে লগইন করেছেন',
+          created: 'আপনার অ্যাকাউন্ট তৈরি হয়েছে', doneTxt: 'আপনার অ্যাকাউন্ট প্রস্তুত। এখন পছন্দের কোর্সে ভর্তি হয়ে শেখা শুরু করুন।',
+          courses: 'কোর্সগুলো দেখুন', offers: 'চলমান অফার', logout: 'লগ আউট', loggedOut: 'আপনি লগ আউট করেছেন',
+          member: 'সদস্য', show: 'পাসওয়ার্ড দেখুন', hide: 'পাসওয়ার্ড লুকান', student: 'শিক্ষার্থী',
+          quick: [['fa-book-open', 'আমার কোর্স', 'courses.html'], ['fa-tags', 'অফার', 'offers.html'], ['fa-newspaper', 'ব্লগ', 'blog.html'], ['fa-headset', 'সাপোর্ট', 'contact.html']] },
+    en: { signIn: 'Sign In', need: 'Please fill in this field', badId: 'Enter a valid email or mobile number', badMail: 'Enter a valid email',
+          badPhone: 'Enter a valid mobile number (01XXXXXXXXX)', shortPw: 'Password must be at least 6 characters', noMatch: 'Passwords do not match',
+          terms: 'Please accept the terms', shortName: 'Enter your full name', fix: 'Please fix the fields marked in red',
+          strength: ['Weak', 'Fair', 'Good', 'Strong'], social: p => `Log in with ${p} is coming soon`,
+          sent: 'A password reset link has been sent to your email', hi: n => `Welcome, ${n}!`, loggedIn: 'You are logged in',
+          created: 'Your account has been created', doneTxt: 'Your account is ready. Enroll in a course you like and start learning.',
+          courses: 'Browse courses', offers: 'Current offers', logout: 'Log out', loggedOut: 'You have logged out',
+          member: 'Member', show: 'Show password', hide: 'Hide password', student: 'Student',
+          quick: [['fa-book-open', 'My courses', 'courses.html'], ['fa-tags', 'Offers', 'offers.html'], ['fa-newspaper', 'Blog', 'blog.html'], ['fa-headset', 'Support', 'contact.html']] },
+};
+const acct = {
+    user() { try { return JSON.parse(localStorage.getItem('pp-user') || sessionStorage.getItem('pp-user')); } catch { return null; } },
+    signIn(u, remember) { (remember ? localStorage : sessionStorage).setItem('pp-user', JSON.stringify(u)); },
+    signOut() { localStorage.removeItem('pp-user'); sessionStorage.removeItem('pp-user'); },
+    saved() { try { return JSON.parse(localStorage.getItem('pp-account')) || null; } catch { return null; } },
+};
+const initialOf = n => ([...String(n).trim()][0] || '?').toUpperCase();
+
+// header: "Sign In" button, or the signed-in person's name
+function renderAccountBtn() {
+    const btn = document.getElementById('signBtn'), ico = document.getElementById('acctIco');
+    if (!btn) return;
+    const u = acct.user();
+    btn.setAttribute('data-no-i18n', '');
+    btn.classList.toggle('signed', !!u);
+    btn.innerHTML = u ? `<span class="sb-av">${escHTML(initialOf(u.name))}</span>${escHTML(u.name.split(/\s+/)[0])}` : AT[currentLang].signIn;
+    if (ico) { ico.classList.toggle('signed', !!u); ico.innerHTML = u ? `<span class="sb-av">${escHTML(initialOf(u.name))}</span>` : '<i class="fa-regular fa-user"></i>'; }
+}
+
+function initAuthPage() {
+    const $ = id => document.getElementById(id);
+    const T = () => AT[currentLang];
+    const box = $('auth'), tabs = $('authTabs');
+    const panes = [...box.querySelectorAll('.auth-main [data-mode]:not(button):not(a)')];
+    let mode = 'login', doneMsg = 'loggedIn';
+    const toLatin = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+    const isMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+    const isPhone = v => /^(?:\+?88)?01[3-9]\d{8}$/.test(toLatin(v).replace(/[\s-]/g, ''));
+
+    function show(m, focus = true) {
+        if (acct.user() && m !== 'done') m = 'done';
+        mode = m;
+        panes.forEach(p => { p.hidden = p.dataset.mode !== m; });
+        tabs.hidden = m === 'done' || m === 'forgot';
+        tabs.classList.toggle('to-signup', m === 'signup');
+        tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+        const pane = panes.find(p => p.dataset.mode === m);
+        pane.classList.remove('af-in'); void pane.offsetWidth; pane.classList.add('af-in');
+        if (m === 'done') renderDone();
+        if (focus && m !== 'done' && matchMedia('(min-width: 721px)').matches) pane.querySelector('input')?.focus();
+        const url = new URL(location.href);
+        m === 'login' || m === 'done' ? url.searchParams.delete('mode') : url.searchParams.set('mode', m);
+        history.replaceState(null, '', url);
+    }
+
+    function renderDone() {
+        const t = T(), u = acct.user();
+        if (!u) return;
+        $('authDone').innerHTML = `
+            <div class="ad-av">${escHTML(initialOf(u.name))}<i class="fa-solid fa-circle-check"></i></div>
+            <span class="ad-tag"><i class="fa-solid fa-circle-check"></i> ${t[doneMsg]}</span>
+            <h1>${t.hi(escHTML(u.name))}</h1>
+            <p class="af-lead">${t.doneTxt}</p>
+            <div class="ad-info">
+                ${u.email ? `<span><i class="fa-regular fa-envelope"></i> ${escHTML(u.email)}</span>` : ''}
+                ${u.phone ? `<span><i class="fa-solid fa-mobile-screen"></i> ${escHTML(digits(u.phone))}</span>` : ''}
+            </div>
+            <div class="ad-quick">${t.quick.map(([ic, l, href]) => `<a href="${href}"><i class="fa-solid ${ic}"></i>${l}</a>`).join('')}</div>
+            <a href="courses.html" class="btn btn-primary cf-submit">${t.courses} <i class="fa-solid fa-arrow-right"></i></a>
+            <button type="button" class="ad-out js-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> ${t.logout}</button>`;
+    }
+
+    // validation, same look as the contact form
+    const rules = {
+        liId: v => !v.trim() ? 'need' : (isMail(v) || isPhone(v)) || 'badId',
+        liPw: v => !v ? 'need' : v.length >= 6 || 'shortPw',
+        suName: v => v.trim().length >= 3 || 'shortName',
+        suPhone: v => !v.trim() ? 'need' : isPhone(v) || 'badPhone',
+        suEmail: v => !v.trim() ? 'need' : isMail(v) || 'badMail',
+        suPw: v => !v ? 'need' : v.length >= 6 || 'shortPw',
+        suPw2: v => !v ? 'need' : v === $('suPw').value || 'noMatch',
+        suTerms: (v, el) => el.checked || 'terms',
+        fgEmail: v => !v.trim() ? 'need' : isMail(v) || 'badMail',
+    };
+    const check = id => {
+        const el = $(id), r = rules[id](el.value, el), f = el.closest('.cf-field');
+        f.classList.toggle('err', r !== true);
+        f.querySelector('.cf-err').textContent = r === true ? '' : T()[r];
+        return r === true;
+    };
+    const checkAll = form => [...form.querySelectorAll('input')].filter(i => rules[i.id]).map(i => check(i.id)).every(Boolean);
+    box.addEventListener('input', e => {
+        const f = e.target.closest('.cf-field.err'); if (f && rules[e.target.id]) check(e.target.id);
+        if (e.target.id === 'suPw') { meter(); if ($('suPw2').value) check('suPw2'); }
+    });
+    box.addEventListener('change', e => { if (e.target.id === 'suTerms' && e.target.closest('.err')) check('suTerms'); });
+
+    function meter() {
+        const v = $('suPw').value, m = $('pwMeter');
+        let sc = 0;
+        if (v.length >= 6) sc++;
+        if (v.length >= 10) sc++;
+        if (/[a-z]/.test(v) && /[A-Z]/.test(v)) sc++;
+        if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) sc++;
+        sc = v ? Math.max(1, sc) : 0;
+        m.className = 'pw-meter s' + sc;
+        m.querySelector('span').textContent = sc ? T().strength[sc - 1] : '';
+    }
+
+    const fail = form => { showToast(T().fix); form.querySelector('.cf-field.err input')?.focus(); };
+    $('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!checkAll(e.target)) return fail(e.target);
+        const id = $('liId').value.trim(), saved = acct.saved();
+        const mine = saved && (saved.email.toLowerCase() === id.toLowerCase() || toLatin(saved.phone).replace(/\D/g, '').endsWith(toLatin(id).replace(/\D/g, '').slice(-10)));
+        const name = mine ? saved.name : isMail(id) ? id.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : T().student;
+        acct.signIn({ name, email: mine ? saved.email : isMail(id) ? id : '', phone: mine ? saved.phone : isPhone(id) ? id : '' }, $('liRemember').checked);
+        e.target.reset(); $('liRemember').checked = true;
+        doneMsg = 'loggedIn'; renderAccountBtn(); show('done'); showToast(T().hi(name));
+    });
+    $('signupForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!checkAll(e.target)) return fail(e.target);
+        const u = { name: $('suName').value.trim(), email: $('suEmail').value.trim(), phone: $('suPhone').value.trim() };
+        localStorage.setItem('pp-account', JSON.stringify(u));   // no password is stored
+        acct.signIn(u, true);
+        e.target.reset(); meter();
+        doneMsg = 'created'; renderAccountBtn(); show('done'); showToast(T().created);
+    });
+    $('forgotForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!checkAll(e.target)) return fail(e.target);
+        showToast(T().sent); e.target.reset(); show('login');
+    });
+
+    box.addEventListener('click', e => {
+        const m = e.target.closest('.js-mode, #authTabs button');
+        if (m) { e.preventDefault(); show(m.dataset.mode); return; }
+        const eye = e.target.closest('.pw-eye');
+        if (eye) {
+            const inp = eye.parentElement.querySelector('input'), vis = inp.type === 'password';
+            inp.type = vis ? 'text' : 'password';
+            eye.innerHTML = `<i class="fa-regular fa-eye${vis ? '-slash' : ''}"></i>`;
+            eye.setAttribute('aria-label', vis ? T().hide : T().show);
+            return;
+        }
+        const soc = e.target.closest('.js-social');
+        if (soc) { showToast(T().social(soc.dataset.p)); return; }
+        if (e.target.closest('.js-logout')) { acct.signOut(); renderAccountBtn(); show('login'); showToast(T().loggedOut); }
+    });
+
+    document.addEventListener('langchange', () => {
+        box.querySelectorAll('.cf-field.err input').forEach(i => rules[i.id] && check(i.id));
+        meter();
+        if (mode === 'done') renderDone();
+    });
+    const want = new URLSearchParams(location.search).get('mode');
+    show(['signup', 'forgot'].includes(want) ? want : 'login', false);
 }
 
 /* ---------- Newsletter box (blog + post pages) ---------- */

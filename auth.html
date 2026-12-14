@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লগইন / সাইন আপ | প্রযুক্তির পাঠশালা ইনস্টিটিউট</title>
+    <meta name="description" content="প্রযুক্তির পাঠশালা ইনস্টিটিউটে লগইন করুন অথবা ফ্রি অ্যাকাউন্ট খুলে আপনার কোর্স, ক্লাস ও সার্টিফিকেট এক জায়গায় পান।">
+    <link rel="icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20261214i">
+</head>
+<body data-page="auth">
+
+<!-- ============ TOP TICKER ============ -->
+<div class="ticker">
+    <div class="ticker-track">
+        <span><i class="fa-solid fa-phone"></i> ভর্তি ও কোর্সের বিস্তারিত জানতে যোগাযোগ করুন</span>
+        <span><i class="fa-solid fa-gift"></i> ১২.১২ — আসছে একটি বিশেষ ইভেন্ট!</span>
+        <span><i class="fa-solid fa-graduation-cap"></i> ১১টি প্রফেশনাল কোর্স</span>
+        <span><i class="fa-solid fa-laptop"></i> অফলাইন · অনলাইন · রেকর্ডেড</span>
+        <span><i class="fa-solid fa-phone"></i> ভর্তি ও কোর্সের বিস্তারিত জানতে যোগাযোগ করুন</span>
+        <span><i class="fa-solid fa-gift"></i> ১২.১২ — আসছে একটি বিশেষ ইভেন্ট!</span>
+        <span><i class="fa-solid fa-graduation-cap"></i> ১১টি প্রফেশনাল কোর্স</span>
+        <span><i class="fa-solid fa-laptop"></i> অফলাইন · অনলাইন · রেকর্ডেড</span>
+    </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা ইনস্টিটিউট লোগো">
+            <span class="brand-text">
+                <strong>প্রযুক্তির <em>পাঠশালা</em></strong>
+                <small>ইনস্টিটিউট</small>
+            </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav">
+            <ul>
+                <li class="has-drop">
+                    <a href="courses.html">সকল কোর্স <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="courses.html"><i class="fa-solid fa-layer-group"></i> সকল কোর্স</a></li>
+                        <li><a href="courses.html?type=live">আইটি লাইভ কোর্স</a></li>
+                        <li><a href="courses.html?type=video">রেকর্ডেড কোর্স</a></li>
+                        <li><a href="courses.html?type=free">ফ্রি কোর্স</a></li>
+                        <li><a href="#">ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট</a></li>
+                    </ul>
+                </li>
+                <li><a href="offers.html">অফার</a></li>
+                <li class="has-drop">
+                    <a href="#">আপকামিং <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="drop">
+                        <li><a href="#">আপকামিং ব্যাচ</a></li>
+                        <li><a href="index.html#seminar">আপকামিং সেমিনার</a></li>
+                    </ul>
+                </li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <div class="hotline">
+                <a href="tel:+8801733662435"><i class="fa-solid fa-phone"></i> ০১৭৩৩-৬৬২৪৩৫</a>
+                <a href="tel:+8801800000000"><i class="fa-brands fa-whatsapp"></i> ০১৮০০-০০০০০০</a>
+            </div>
+            <div class="lang" id="lang" data-no-i18n>
+                <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language / ভাষা">
+                    <img class="lang-flag" id="langFlag" src="images/flags/bd.svg" alt="বাংলা" width="30" height="20">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <ul class="lang-menu" role="menu">
+                    <li><button data-lang="bn" role="menuitem"><img class="lang-flag" src="images/flags/bd.svg" alt="" width="30" height="20"> বাংলা</button></li>
+                    <li><button data-lang="en" role="menuitem"><img class="lang-flag" src="images/flags/us.svg" alt="" width="30" height="20"> English</button></li>
+                </ul>
+            </div>
+            <a href="#" class="icon-btn" aria-label="কার্ট"><i class="fa-solid fa-cart-shopping"></i><span class="badge">0</span></a>
+            <a href="auth.html" class="icon-btn acct-ico" id="acctIco" aria-label="অ্যাকাউন্ট"><i class="fa-regular fa-user"></i></a>
+            <a href="auth.html" class="btn btn-primary btn-sm" id="signBtn">সাইন ইন</a>
+            <button class="burger" id="burger" aria-label="মেনু"><span></span><span></span><span></span></button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ============ LOGIN / SIGN UP ============ -->
+<section class="sec light auth-sec">
+    <div class="wrap">
+        <div class="auth" id="auth">
+
+            <!-- left: why join -->
+            <aside class="auth-side">
+                <span class="as-kick"><i class="fa-solid fa-graduation-cap"></i> ২৫,০০০+ শিক্ষার্থীর আস্থার প্রতিষ্ঠান</span>
+                <h2>দক্ষতা গড়ুন,<br><span>ক্যারিয়ার গড়ুন</span></h2>
+                <p class="as-lead">একটি অ্যাকাউন্টেই আপনার সব কোর্স, লাইভ ক্লাস, সার্টিফিকেট আর মেন্টর সাপোর্ট — যেকোনো ডিভাইস থেকে।</p>
+                <ul class="as-list">
+                    <li><span><i class="fa-solid fa-circle-play"></i></span><div><b>যেকোনো সময় ক্লাস</b><small>লাইভ ক্লাস মিস করলেও রেকর্ডিং দেখে নিন</small></div></li>
+                    <li><span><i class="fa-solid fa-award"></i></span><div><b>ভেরিফাইড সার্টিফিকেট</b><small>কোর্স শেষে এক ক্লিকে ডাউনলোড করুন</small></div></li>
+                    <li><span><i class="fa-solid fa-headset"></i></span><div><b>লাইফটাইম সাপোর্ট</b><small>যেকোনো সমস্যায় মেন্টর পাশে আছেন</small></div></li>
+                    <li><span><i class="fa-solid fa-chart-line"></i></span><div><b>অগ্রগতি ট্র্যাকিং</b><small>নিজের শেখার অগ্রগতি দেখুন প্রতিদিন</small></div></li>
+                </ul>
+                <div class="as-card">
+                    <div class="as-avs">
+                        <img src="images/mentors/hasanul-islam-khan.webp" alt="">
+                        <img src="images/mentors/nipa-manda.png" alt="">
+                        <img src="images/mentors/shovon-sinha.webp" alt="">
+                        <img src="images/mentors/belal-hossain.webp" alt="">
+                    </div>
+                    <div>
+                        <div class="as-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <b>৪.৯</b></div>
+                        <small>অভিজ্ঞ মেন্টরদের সাথে শিখছেন হাজারো শিক্ষার্থী</small>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- right: forms -->
+            <div class="auth-main">
+                <div class="auth-tabs" id="authTabs" role="tablist">
+                    <button type="button" role="tab" data-mode="login" class="active"><i class="fa-solid fa-right-to-bracket"></i> লগইন</button>
+                    <button type="button" role="tab" data-mode="signup"><i class="fa-solid fa-user-plus"></i> সাইন আপ</button>
+                    <span class="at-ind" aria-hidden="true"></span>
+                </div>
+
+                <!-- LOGIN -->
+                <form class="auth-form" id="loginForm" data-mode="login" novalidate>
+                    <h1>আবার স্বাগতম!</h1>
+                    <p class="af-lead">আপনার অ্যাকাউন্টে লগইন করে শেখা চালিয়ে যান।</p>
+                    <div class="af-social">
+                        <button type="button" class="af-soc js-social" data-p="Google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google</button>
+                        <button type="button" class="af-soc js-social" data-p="Facebook"><i class="fa-brands fa-facebook" style="color:#1877f2"></i> Facebook</button>
+                    </div>
+                    <div class="af-or"><span>অথবা</span></div>
+                    <div class="cf-field">
+                        <label for="liId">ইমেইল বা মোবাইল নম্বর</label>
+                        <div class="cf-input"><i class="fa-regular fa-envelope"></i><input type="text" id="liId" placeholder="you@example.com / ০১XXXXXXXXX" autocomplete="username"></div>
+                        <small class="cf-err" data-no-i18n></small>
+                    </div>
+                    <div class="cf-field">
+                        <label for="liPw">পাসওয়ার্ড</label>
+                        <div class="cf-input"><i class="fa-solid fa-lock"></i><input type="password" id="liPw" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password"><button type="button" class="pw-eye" aria-label="পাসওয়ার্ড দেখুন"><i class="fa-regular fa-eye"></i></button></div>
+                        <small class="cf-err" data-no-i18n></small>
+                    </div>
+                    <div class="af-row">
+                        <label class="af-check"><input type="checkbox" id="liRemember" checked><span></span> আমাকে মনে রাখুন</label>
+                        <a href="#" class="af-link js-mode" data-mode="forgot">পাসওয়ার্ড ভুলে গেছেন?</a>
+                    </div>
+                    <button class="btn btn-primary cf-submit" type="submit">লগইন করুন <i class="fa-solid fa-arrow-right"></i></button>
+                    <p class="af-switch">অ্যাকাউন্ট নেই? <a href="#" class="js-mode" data-mode="signup">ফ্রি অ্যাকাউন্ট খুলুন</a></p>
+                </form>
+
+                <!-- SIGN UP -->
+                <form class="auth-form" id="signupForm" data-mode="signup" novalidate hidden>
+                    <h1>নতুন অ্যাকাউন্ট খুলুন</h1>
+                    <p class="af-lead">মাত্র ১ মিনিটে ফ্রি রেজিস্ট্রেশন করে আজই শেখা শুরু করুন।</p>
+                    <div class="af-social">
+                        <button type="button" class="af-soc js-social" data-p="Google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Google</button>
+                        <button type="button" class="af-soc js-social" data-p="Facebook"><i class="fa-brands fa-facebook" style="color:#1877f2"></i> Facebook</button>
+                    </div>
+                    <div class="af-or"><span>অথবা</span></div>
+                    <div class="cf-row">
+                        <div class="cf-field">
+                            <label for="suName">পূর্ণ নাম <b>*</b></label>
+                            <div class="cf-input"><i class="fa-regular fa-user"></i><input type="text" id="suName" placeholder="আপনার নাম" autocomplete="name"></div>
+                            <small class="cf-err" data-no-i18n></small>
+                        </div>
+                        <div class="cf-field">
+                            <label for="suPhone">মোবাইল নম্বর <b>*</b></label>
+                            <div class="cf-input"><i class="fa-solid fa-mobile-screen"></i><input type="tel" id="suPhone" placeholder="০১XXXXXXXXX" autocomplete="tel"></div>
+                            <small class="cf-err" data-no-i18n></small>
+                        </div>
+                    </div>
+                    <div class="cf-field">
+                        <label for="suEmail">ইমেইল <b>*</b></label>
+                        <div class="cf-input"><i class="fa-regular fa-envelope"></i><input type="email" id="suEmail" placeholder="you@example.com" autocomplete="email"></div>
+                        <small class="cf-err" data-no-i18n></small>
+                    </div>
+                    <div class="cf-row">
+                        <div class="cf-field">
+                            <label for="suPw">পাসওয়ার্ড <b>*</b></label>
+                            <div class="cf-input"><i class="fa-solid fa-lock"></i><input type="password" id="suPw" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password"><button type="button" class="pw-eye" aria-label="পাসওয়ার্ড দেখুন"><i class="fa-regular fa-eye"></i></button></div>
+                            <div class="pw-meter" id="pwMeter" data-no-i18n><i></i><i></i><i></i><i></i><span></span></div>
+                            <small class="cf-err" data-no-i18n></small>
+                        </div>
+                        <div class="cf-field">
+                            <label for="suPw2">পাসওয়ার্ড নিশ্চিত করুন <b>*</b></label>
+                            <div class="cf-input"><i class="fa-solid fa-shield-halved"></i><input type="password" id="suPw2" placeholder="আবার লিখুন" autocomplete="new-password"><button type="button" class="pw-eye" aria-label="পাসওয়ার্ড দেখুন"><i class="fa-regular fa-eye"></i></button></div>
+                            <small class="cf-err" data-no-i18n></small>
+                        </div>
+                    </div>
+                    <div class="cf-field af-terms">
+                        <label class="af-check"><input type="checkbox" id="suTerms"><span></span> আমি সকল শর্তাবলি ও প্রাইভেসি পলিসি মেনে নিচ্ছি</label>
+                        <small class="cf-err" data-no-i18n></small>
+                    </div>
+                    <button class="btn btn-primary cf-submit" type="submit">অ্যাকাউন্ট তৈরি করুন <i class="fa-solid fa-arrow-right"></i></button>
+                    <p class="af-switch">আগে থেকেই অ্যাকাউন্ট আছে? <a href="#" class="js-mode" data-mode="login">লগইন করুন</a></p>
+                </form>
+
+                <!-- FORGOT PASSWORD -->
+                <form class="auth-form" id="forgotForm" data-mode="forgot" novalidate hidden>
+                    <a href="#" class="af-back js-mode" data-mode="login"><i class="fa-solid fa-arrow-left"></i> লগইনে ফিরে যান</a>
+                    <span class="af-badge"><i class="fa-solid fa-key"></i></span>
+                    <h1>পাসওয়ার্ড ভুলে গেছেন?</h1>
+                    <p class="af-lead">আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠিয়ে দেব।</p>
+                    <div class="cf-field">
+                        <label for="fgEmail">ইমেইল</label>
+                        <div class="cf-input"><i class="fa-regular fa-envelope"></i><input type="email" id="fgEmail" placeholder="you@example.com" autocomplete="email"></div>
+                        <small class="cf-err" data-no-i18n></small>
+                    </div>
+                    <button class="btn btn-primary cf-submit" type="submit">রিসেট লিংক পাঠান <i class="fa-solid fa-paper-plane"></i></button>
+                    <p class="af-switch">সাহায্য দরকার? <a href="contact.html">আমাদের সাথে যোগাযোগ করুন</a></p>
+                </form>
+
+                <!-- SIGNED IN -->
+                <div class="auth-done" id="authDone" data-mode="done" data-no-i18n hidden></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" id="contact">
+    <div class="wrap footer-grid">
+        <div>
+            <a href="index.html" class="brand brand-footer">
+                <img src="images/logo.png" alt="প্রযুক্তির পাঠশালা লোগো">
+                <span class="brand-text"><strong>প্রযুক্তির <em>পাঠশালা</em></strong><small>ইনস্টিটিউট</small></span>
+            </a>
+            <p class="f-about">প্রযুক্তি ও হাতে-কলমে প্রশিক্ষণের মাধ্যমে শিক্ষার্থীদের দক্ষতা গড়ে তুলতে সাহায্য করি।</p>
+            <p class="f-about f-about-more">অভিজ্ঞ মেন্টরদের লাইভ ক্লাস, রিয়েল প্রজেক্ট আর ক্যারিয়ার সাপোর্টের মাধ্যমে আমরা শিক্ষার্থীদের চাকরি, ফ্রিল্যান্সিং ও নিজের ব্যবসার পথে আত্মবিশ্বাসের সাথে এগিয়ে যেতে প্রস্তুত করি।</p>
+            <div class="socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4>গুরুত্বপূর্ণ লিংক</h4>
+            <ul class="f-links">
+                <li><a href="index.html">হোম</a></li>
+                <li><a href="courses.html">সকল কোর্স</a></li>
+                <li><a href="offers.html">সিজনাল অফার</a></li>
+                <li><a href="#">আমাদের সম্পর্কে</a></li>
+                <li><a href="blog.html">ব্লগ</a></li>
+                <li><a href="contact.html">যোগাযোগ</a></li>
+                <li><a href="#">প্রাইভেসি পলিসি</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>জনপ্রিয় কোর্স</h4>
+            <ul class="f-links">
+                <li><a href="courses.html?cat=it">কম্পিউটার ও অফিস অ্যাপ্লিকেশন</a></li>
+                <li><a href="courses.html?q=Excel">অ্যাডভান্সড এক্সেল</a></li>
+                <li><a href="courses.html?cat=marketing">ডিজিটাল মার্কেটিং</a></li>
+                <li><a href="courses.html?cat=design">গ্রাফিক্স ডিজাইন</a></li>
+                <li><a href="course.html?id=3">ফুল স্ট্যাক MERN</a></li>
+                <li><a href="course.html?id=13">UI/UX মাস্টারি</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>যোগাযোগ করুন</h4>
+            <ul class="f-list">
+                <li><i class="fa-solid fa-phone"></i> <a href="tel:+8801733662435">০১৭৩৩-৬৬২৪৩৫</a></li>
+                <li><i class="fa-solid fa-phone"></i> <a href="tel:+8801768527506">০১৭৬৮-৫২৭৫০৬</a></li>
+                <li><i class="fa-solid fa-phone"></i> <a href="tel:+8801841516353">০১৮৪১-৫১৬৩৫৩</a></li>
+                <li><i class="fa-solid fa-globe"></i> <a href="https://www.projuktirpathshalabd.com" target="_blank" rel="noopener" data-no-i18n>www.projuktirpathshalabd.com</a></li>
+                <li><i class="fa-solid fa-location-dot"></i> ফ্ল্যাট ৬/এ, লেভেল ৭, বাড়ি ১০, রোড ০২, সেক্টর ০৬, উত্তরা, ঢাকা ১২৩০</li>
+                <li><i class="fa-regular fa-envelope"></i> <a href="mailto:enroll@projuktirpathshalabd.com" data-no-i18n>enroll@projuktirpathshalabd.com</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrap f-legal" data-no-i18n>
+        <a href="https://www.digitalmarketingbd.com/terms-and-condition" target="_blank" rel="noopener">Terms And Condition</a>
+        <a href="https://www.digitalmarketingbd.com/privacy-and-cookies" target="_blank" rel="noopener">Privacy And Cookies</a>
+        <a href="https://www.digitalmarketingbd.com/refund-policy" target="_blank" rel="noopener">Refund Policy</a>
+        <a href="https://www.digitalmarketingbd.com/disclaimer" target="_blank" rel="noopener">Disclaimer</a>
+    </div>
+    <div class="wrap copy">© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট — <span data-no-i18n>Design &amp; Development By :- <a href="https://www.digitalmarketingbd.com/" target="_blank" rel="noopener">Digital Marketing Solution (Pvt.) Ltd.</a></span></div>
+</footer>
+
+<!-- Social links fixed on the right edge -->
+<nav class="side-social" aria-label="Social media">
+    <a href="#" class="ss-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#" class="ss-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#" class="ss-in" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" class="ss-be" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+    <a href="#" class="ss-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</nav>
+<button class="to-top" id="toTop" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast" data-no-i18n></div>
+
+<script src="script.js?v=20261214i"></script>
+</body>
+</html>

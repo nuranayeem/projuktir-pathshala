@@ -3349,10 +3349,10 @@ function initLiveSearch(form) {
             <div class="ls-list">${shown.map(c => item(c, q)).join('')}</div>
             <div class="ls-foot"><span>${t.hint}</span>${q ? `<a href="courses.html?q=${encodeURIComponent(q)}" class="ls-all">${t.all} <i class="fa-solid fa-arrow-right"></i></a>` : ''}</div>`;
         active = -1; place(); box.hidden = false; input.setAttribute('aria-expanded', 'true');
-        // show 5 courses; the rest are reached by scrolling (the scrollbar itself is hidden)
-        const ls = box.querySelector('.ls-list'), its = items();
+        // show 5 courses (3 on phones); the rest are reached by scrolling (the scrollbar itself is hidden)
+        const ls = box.querySelector('.ls-list'), its = items(), n = matchMedia('(max-width: 720px)').matches ? 3 : 5;
         ls.style.maxHeight = '';
-        if (its.length > 5) ls.style.maxHeight = Math.ceil(its[4].getBoundingClientRect().bottom - ls.getBoundingClientRect().top + 8) + 'px';
+        if (its.length > n) ls.style.maxHeight = Math.ceil(its[n - 1].getBoundingClientRect().bottom - ls.getBoundingClientRect().top + 8) + 'px';
         ls.scrollTop = 0; fade();
     }
     const fade = () => { const ls = box.querySelector('.ls-list'); if (ls) ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 4); };

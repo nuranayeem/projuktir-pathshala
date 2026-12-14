@@ -2167,7 +2167,8 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 .blog-head { text-align: center; margin-bottom: 30px; }
 .blog-head h1 { font-size: clamp(32px, 3.2vw, 46px); color: var(--ink); line-height: 1.2; margin-top: 16px; }
 /* single post: title + meta under the cover image */
-.post-crumbs { margin-bottom: 26px; }
+.post-sec { padding-top: 40px; }
+@media (max-width: 720px) { .post-sec { padding-top: 28px; } }
 .post-head { margin: 0 0 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
 .post-head h1 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.35; color: var(--ink); margin-bottom: 18px; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; color: var(--muted); font-size: 15px; }

@@ -2853,7 +2853,6 @@ function initPostPage() {
         root.innerHTML = `
         <section class="sec post-sec">
             <div class="wrap">
-            <nav class="crumbs crumbs-light post-crumbs" aria-label="breadcrumb"><a href="index.html"><i class="fa-solid fa-house"></i> ${t.home}</a><i class="fa-solid fa-chevron-right"></i><a href="blog.html">${t.blog}</a><i class="fa-solid fa-chevron-right"></i><span>${c[currentLang]}</span></nav>
             <div class="post-layout">
                 <article class="post-main">
                     <figure class="post-cover"><img src="images/blog/${post.id}.jpg" alt="${L.title}"></figure>

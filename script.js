@@ -2765,7 +2765,8 @@ function initBlogPage() {
     const $ = id => document.getElementById(id);
     const params = new URLSearchParams(location.search);
     const state = { cat: params.get('cat') || '', q: (params.get('q') || '').toLowerCase() };
-    if (state.q) $('blogSearch').value = params.get('q');
+    const search = $('blogSearch');   // optional: the page may not have a search box
+    if (search && state.q) search.value = params.get('q');
 
     const match = p => {
         if (state.cat && p.cat !== state.cat) return false;
@@ -2776,7 +2777,7 @@ function initBlogPage() {
     function render() {
         const t = BT[currentLang];
         const count = id => BLOG_POSTS.filter(p => p.cat === id).length;
-        $('blogPills').innerHTML = `<button class="cat-pill ${!state.cat ? 'active' : ''}" data-cat=""><i class="fa-solid fa-layer-group"></i><span class="lbl">${t.all}</span><span class="n">${digits(BLOG_POSTS.length)}</span></button>` +
+        $('blogPills').innerHTML = `<button class="cat-pill ${!state.cat && !state.q ? 'active' : ''}" data-cat=""><i class="fa-solid fa-layer-group"></i><span class="lbl">${t.all}</span><span class="n">${digits(BLOG_POSTS.length)}</span></button>` +
             BLOG_CATS.map(c => `<button class="cat-pill ${state.cat === c.id ? 'active' : ''}" data-cat="${c.id}"><i class="fa-solid ${c.icon}"></i><span class="lbl">${c[currentLang]}</span><span class="n">${digits(count(c.id))}</span></button>`).join('');
 
         const list = blogSorted().filter(match);
@@ -2805,8 +2806,12 @@ function initBlogPage() {
 
     const go = () => $('blogMain').scrollIntoView({ behavior: 'smooth', block: 'start' });
     const setCat = cat => {
-        state.cat = cat; render();
-        const u = new URL(location.href); cat ? u.searchParams.set('cat', cat) : u.searchParams.delete('cat'); history.replaceState(null, '', u);
+        state.cat = cat;
+        if (!cat) { state.q = ''; if (search) search.value = ''; }   // "All posts" clears every filter
+        render();
+        const u = new URL(location.href); cat ? u.searchParams.set('cat', cat) : u.searchParams.delete('cat');
+        if (!state.q) u.searchParams.delete('q');
+        history.replaceState(null, '', u);
     };
     document.addEventListener('click', e => {
         const pill = e.target.closest('#blogPills .cat-pill');
@@ -2814,11 +2819,13 @@ function initBlogPage() {
         const side = e.target.closest('#blogSide [data-cat]');
         if (side) { e.preventDefault(); setCat(state.cat === side.dataset.cat ? '' : side.dataset.cat); go(); return; }
         const tag = e.target.closest('#blogSide .btags a');
-        if (tag) { e.preventDefault(); const q = tag.textContent.slice(1); $('blogSearch').value = q; state.q = q.toLowerCase(); state.cat = ''; render(); go(); return; }
-        if (e.target.closest('#blogReset')) { state.cat = ''; state.q = ''; $('blogSearch').value = ''; render(); }
+        if (tag) { e.preventDefault(); const q = tag.textContent.slice(1); if (search) search.value = q; state.q = q.toLowerCase(); state.cat = ''; render(); go(); return; }
+        if (e.target.closest('#blogReset')) { setCat(''); }
     });
-    $('blogSearch').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
-    $('blogSearchForm').addEventListener('submit', () => { state.q = $('blogSearch').value.trim().toLowerCase(); render(); go(); });
+    if (search) {
+        search.addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+        $('blogSearchForm').addEventListener('submit', () => { state.q = search.value.trim().toLowerCase(); render(); go(); });
+    }
 
     document.addEventListener('langchange', render);
     render();
@@ -2844,26 +2851,21 @@ function initPostPage() {
             ${i === 1 ? `<div class="pkey"><h4><i class="fa-solid fa-lightbulb"></i> ${t.keyPoints}</h4><ul class="tick-list dark">${L.tips.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}`).join('');
 
         root.innerHTML = `
-        <section class="page-hero post-hero">
-            <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
-            <div class="wrap page-hero-inner">
-                <div class="ph-text">
-                    <nav class="crumbs" aria-label="breadcrumb"><a href="index.html"><i class="fa-solid fa-house"></i> ${t.home}</a><i class="fa-solid fa-chevron-right"></i><a href="blog.html">${t.blog}</a><i class="fa-solid fa-chevron-right"></i><span>${c[currentLang]}</span></nav>
-                    <h1>${L.title}</h1>
-                    <div class="post-meta">
-                        <span class="bauthor"><img src="${a.img}" alt="">${a[currentLang].name}</span>
-                        <span><i class="fa-regular fa-calendar"></i> ${blogDate(post.date)}</span>
-                        <span><i class="fa-regular fa-clock"></i> ${digits(post.mins)} ${t.min}</span>
-                        <a href="blog.html?cat=${c.id}" class="post-cat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section class="sec post-sec">
-            <div class="wrap post-layout">
+            <div class="wrap">
+            <nav class="crumbs crumbs-light post-crumbs" aria-label="breadcrumb"><a href="index.html"><i class="fa-solid fa-house"></i> ${t.home}</a><i class="fa-solid fa-chevron-right"></i><a href="blog.html">${t.blog}</a><i class="fa-solid fa-chevron-right"></i><span>${c[currentLang]}</span></nav>
+            <div class="post-layout">
                 <article class="post-main">
                     <figure class="post-cover"><img src="images/blog/${post.id}.jpg" alt="${L.title}"></figure>
+                    <header class="post-head">
+                        <h1>${L.title}</h1>
+                        <div class="post-meta">
+                            <span class="bauthor"><img src="${a.img}" alt="">${a[currentLang].name}</span>
+                            <span><i class="fa-regular fa-calendar"></i> ${blogDate(post.date)}</span>
+                            <span><i class="fa-regular fa-clock"></i> ${digits(post.mins)} ${t.min}</span>
+                            <a href="blog.html?cat=${c.id}" class="post-cat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</a>
+                        </div>
+                    </header>
                     <div class="post-content">
                         <p class="lead">${L.intro}</p>
                         ${body}
@@ -2893,6 +2895,7 @@ function initPostPage() {
                     ${course ? `<div class="bside-card pcourse"><h4><i class="fa-solid fa-graduation-cap"></i> ${t.relCourse}</h4><a href="course.html?id=${course.id}" class="pcourse-link"><img src="${IMG(course.img)}" alt="" loading="lazy"><b>${course.title}</b><span class="pcourse-price">${course.price ? money(course.price) : UI[currentLang].free}${course.old > course.price ? ` <del>${money(course.old)}</del>` : ''}</span></a><a href="course.html?id=${course.id}" class="btn btn-primary">${t.enroll} <i class="fa-solid fa-arrow-right"></i></a></div>` : ''}
                     ${blogSideHTML({ skip: post.id, noCats: true })}
                 </aside>
+            </div>
             </div>
         </section>
 

@@ -2832,10 +2832,128 @@ function initBlogPage() {
 }
 
 /* ---------- Single post page ---------- */
+/* ---------- Blog comments ----------
+   Sample comments are below. Comments readers add are saved in their own browser (localStorage),
+   because this static site has no server yet. */
+const CMT_SEED = [
+    { id: 's1', days: 1, name: { bn: 'আরিফ হোসেন', en: 'Arif Hossain' },
+      bn: 'খুবই কাজের লেখা! সহজ ভাষায় ধাপে ধাপে বুঝিয়েছেন, বিশেষ করে "মনে রাখার মতো কথা" অংশটা আমার অনেক উপকারে আসবে।',
+      en: 'Really useful post! You explained it step by step in simple words — the “key points” section will help me a lot.',
+      reply: { days: 1, bn: 'ধন্যবাদ আরিফ! লেখাটি কাজে লেগেছে জেনে ভালো লাগলো। কোনো প্রশ্ন থাকলে এখানেই জানাবেন।', en: 'Thank you, Arif! Glad the post helped. If you have any questions, just ask here.' } },
+    { id: 's2', days: 2, name: { bn: 'সুমাইয়া আক্তার', en: 'Sumaiya Akter' },
+      bn: 'এই বিষয়ে কি আপনাদের কোনো কোর্স বা ফ্রি সেমিনার আছে? একদম নতুন হিসেবে কোথা থেকে শুরু করবো বুঝতে পারছি না।',
+      en: 'Do you have a course or free seminar on this topic? As a complete beginner I am not sure where to start.',
+      reply: { days: 2, bn: 'অবশ্যই আছে! এই বিষয়ের কোর্সটি পাশের "এই বিষয়ে কোর্স" অংশে দেওয়া আছে, আর প্রতি সপ্তাহে ফ্রি সেমিনারও হয়। বিস্তারিত জানতে ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন।', en: 'Yes! The course is shown in the “Course on this topic” box, and we run a free seminar every week. Call 01733-662435 for details.' } },
+    { id: 's3', days: 4, name: { bn: 'মেহেদী হাসান', en: 'Mehedi Hasan' },
+      bn: 'অনেক দিন ধরে এমন একটা গাইড খুঁজছিলাম। পরের লেখার অপেক্ষায় রইলাম।',
+      en: 'I have been looking for a guide like this for a long time. Waiting for the next post!' },
+];
+const CMT_T = {
+    bn: { title: 'মন্তব্য', leave: 'আপনার মন্তব্য লিখুন', note: 'আপনার ইমেইল প্রকাশ করা হবে না। * চিহ্নিত ঘরগুলো পূরণ করুন।',
+          name: 'আপনার নাম', email: 'ইমেইল (ঐচ্ছিক)', text: 'আপনার মন্তব্য', textPh: 'লেখাটি সম্পর্কে আপনার মতামত বা প্রশ্ন লিখুন...', namePh: 'পূর্ণ নাম',
+          post: 'মন্তব্য করুন', reply: 'উত্তর দিন', like: 'ভালো লেগেছে', author: 'লেখক', you: 'আপনি', now: 'এইমাত্র', min: 'মিনিট আগে', hour: 'ঘণ্টা আগে',
+          posted: 'আপনার মন্তব্য প্রকাশিত হয়েছে। ধন্যবাদ!', needName: 'আপনার নাম লিখুন', needText: 'মন্তব্য লিখুন (অন্তত ৩টি অক্ষর)', badMail: 'সঠিক ইমেইল লিখুন',
+          empty: 'এখনো কোনো মন্তব্য নেই — প্রথম মন্তব্যটি আপনিই করুন!', count: n => `${n}টি মন্তব্য`, del: 'মুছুন', deleted: 'মন্তব্য মুছে ফেলা হয়েছে' },
+    en: { title: 'Comments', leave: 'Leave a comment', note: 'Your email will not be published. Fields marked * are required.',
+          name: 'Your name', email: 'Email (optional)', text: 'Your comment', textPh: 'Share your thoughts or ask a question about this post...', namePh: 'Full name',
+          post: 'Post comment', reply: 'Reply', like: 'Like', author: 'Author', you: 'You', now: 'just now', min: 'min ago', hour: 'h ago',
+          posted: 'Your comment is published. Thank you!', needName: 'Please enter your name', needText: 'Please write a comment (at least 3 characters)', badMail: 'Enter a valid email',
+          empty: 'No comments yet — be the first to comment!', count: n => `${n} comment${+n === 1 ? '' : 's'}`, del: 'Delete', deleted: 'Comment deleted' },
+};
+const escHTML = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const cmtStore = {
+    all() { try { return JSON.parse(localStorage.getItem('pp-comments')) || {}; } catch { return {}; } },
+    list(pid) { return this.all()[pid] || []; },
+    save(pid, list) { const a = this.all(); a[pid] = list; localStorage.setItem('pp-comments', JSON.stringify(a)); },
+    likes() { try { return new Set(JSON.parse(localStorage.getItem('pp-cmt-likes')) || []); } catch { return new Set(); } },
+    saveLikes(set) { localStorage.setItem('pp-cmt-likes', JSON.stringify([...set])); },
+};
+const AV_COLORS = ['#0f5fb4', '#e3242b', '#22a861', '#f57c00', '#7b5cff', '#1ba3e0', '#c2185b'];
+const avatarOf = name => { let h = 0; for (const ch of name) h = (h * 31 + ch.codePointAt(0)) >>> 0; return AV_COLORS[h % AV_COLORS.length]; };
+// small stable "like" counts for the sample comments
+const seedLikes = (pid, cid) => { let h = 0; for (const ch of pid + cid) h = (h * 17 + ch.charCodeAt(0)) >>> 0; return 2 + h % 14; };
+
 function initPostPage() {
     const root = document.getElementById('postPage');
     const id = new URLSearchParams(location.search).get('id');
     const post = BLOG_POSTS.find(p => p.id === id) || blogSorted()[0];
+
+    const addDays = (iso, n) => { const d = new Date(iso + 'T10:00:00'); d.setDate(d.getDate() + n); return d; };
+    const whenText = ms => {
+        const t = CMT_T[currentLang], diff = (Date.now() - ms) / 60000;
+        if (diff < 1) return t.now;
+        if (diff < 60) return `${digits(Math.floor(diff))} ${t.min}`;
+        if (diff < 1440) return `${digits(Math.floor(diff / 60))} ${t.hour}`;
+        const d = new Date(ms);
+        return blogDate(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`);
+    };
+    function commentHTML(c, isReply = false) {
+        const t = CMT_T[currentLang], likes = cmtStore.likes(), liked = likes.has(post.id + ':' + c.id);
+        const count = (c.likes || 0) + (liked ? 1 : 0);
+        const av = c.img ? `<img src="${c.img}" alt="">` : `<span style="background:${avatarOf(c.name)}">${escHTML([...c.name.trim()][0] || '?')}</span>`;
+        return `
+        <div class="cmt${isReply ? ' cmt-reply' : ''}${c.mine ? ' cmt-mine' : ''}" id="cmt-${c.id}">
+            <div class="cmt-av">${av}</div>
+            <div class="cmt-body">
+                <div class="cmt-top">
+                    <b>${escHTML(c.name)}</b>
+                    ${c.badge ? `<span class="cmt-badge">${c.badge}</span>` : ''}
+                    <time>${whenText(c.time)}</time>
+                </div>
+                <p>${escHTML(c.text).replace(/\n/g, '<br>')}</p>
+                <div class="cmt-acts">
+                    <button type="button" class="js-like${liked ? ' on' : ''}" data-cid="${c.id}"><i class="fa-${liked ? 'solid' : 'regular'} fa-thumbs-up"></i> ${t.like}${count ? ` <em>${digits(count)}</em>` : ''}</button>
+                    ${isReply ? '' : `<button type="button" class="js-reply" data-name="${escHTML(c.name)}"><i class="fa-solid fa-reply"></i> ${t.reply}</button>`}
+                    ${c.mine ? `<button type="button" class="js-del" data-cid="${c.id}"><i class="fa-regular fa-trash-can"></i> ${t.del}</button>` : ''}
+                </div>
+            </div>
+        </div>`;
+    }
+    function commentsData() {
+        const a = BLOG_AUTHORS[post.author][currentLang], img = BLOG_AUTHORS[post.author].img, t = CMT_T[currentLang];
+        const mine = cmtStore.list(post.id).slice().reverse().map(c => ({ ...c, mine: true, badge: t.you, likes: 0 }));
+        const seeds = CMT_SEED.map(c => ({
+            id: c.id, name: c.name[currentLang], text: c[currentLang], time: addDays(post.date, c.days).getTime(), likes: seedLikes(post.id, c.id),
+            reply: c.reply && { id: c.id + 'r', name: a.name, img, badge: t.author, text: c.reply[currentLang], time: addDays(post.date, c.reply.days).getTime() + 3 * 36e5, likes: seedLikes(post.id, c.id + 'r') },
+        }));
+        return [...mine, ...seeds];
+    }
+    function commentsHTML() {
+        const t = CMT_T[currentLang], list = commentsData();
+        const total = list.reduce((n, c) => n + 1 + (c.reply ? 1 : 0), 0);
+        return `
+        <section class="pcomments" id="comments">
+            <h3 class="pc-title"><i class="fa-regular fa-comments"></i> ${t.title} <span>${digits(total)}</span></h3>
+            <div class="pc-list" id="cmtList">
+                ${list.length ? list.map(c => `<div class="cmt-thread">${commentHTML(c)}${c.reply ? commentHTML(c.reply, true) : ''}</div>`).join('') : `<p class="pc-empty">${t.empty}</p>`}
+            </div>
+            <form class="pc-form" id="cmtForm" novalidate>
+                <h4><i class="fa-regular fa-pen-to-square"></i> ${t.leave}</h4>
+                <p class="pc-note">${t.note}</p>
+                <div class="cf-row">
+                    <div class="cf-field">
+                        <label for="cmtName">${t.name} <b>*</b></label>
+                        <div class="cf-input"><i class="fa-regular fa-user"></i><input type="text" id="cmtName" maxlength="60" placeholder="${t.namePh}" autocomplete="name"></div>
+                        <small class="cf-err"></small>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cmtEmail">${t.email}</label>
+                        <div class="cf-input"><i class="fa-regular fa-envelope"></i><input type="email" id="cmtEmail" maxlength="100" placeholder="you@example.com" autocomplete="email"></div>
+                        <small class="cf-err"></small>
+                    </div>
+                </div>
+                <div class="cf-field">
+                    <label for="cmtText">${t.text} <b>*</b></label>
+                    <div class="cf-input cf-ta"><textarea id="cmtText" rows="4" maxlength="1500" placeholder="${t.textPh}"></textarea></div>
+                    <small class="cf-err"></small>
+                </div>
+                <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> ${t.post}</button>
+            </form>
+        </section>`;
+    }
+    // keep what the reader has typed when the page re-renders (language switch, new comment)
+    const keepForm = () => { const v = {}; ['cmtName', 'cmtEmail', 'cmtText'].forEach(k => { const el = document.getElementById(k); if (el) v[k] = el.value; }); return v; };
+    const restoreForm = v => Object.entries(v).forEach(([k, val]) => { const el = document.getElementById(k); if (el) el.value = val; });
 
     function render() {
         const t = BT[currentLang], L = post[currentLang], c = blogCat(post.cat), a = BLOG_AUTHORS[post.author];
@@ -2862,6 +2980,7 @@ function initPostPage() {
                             <span class="bauthor"><img src="${a.img}" alt="">${a[currentLang].name}</span>
                             <span><i class="fa-regular fa-calendar"></i> ${blogDate(post.date)}</span>
                             <span><i class="fa-regular fa-clock"></i> ${digits(post.mins)} ${t.min}</span>
+                            <a href="#comments" class="post-cmt-link"><i class="fa-regular fa-comments"></i> ${CMT_T[currentLang].count(digits(commentsData().reduce((n, x) => n + 1 + (x.reply ? 1 : 0), 0)))}</a>
                             <a href="blog.html?cat=${c.id}" class="post-cat"><i class="fa-solid ${c.icon}"></i> ${c[currentLang]}</a>
                         </div>
                     </header>
@@ -2888,6 +3007,7 @@ function initPostPage() {
                         ${prev ? `<a href="${blogUrl(prev)}" class="pnav-prev"><small><i class="fa-solid fa-arrow-left"></i> ${t.prev}</small><b>${prev[currentLang].title}</b></a>` : '<span></span>'}
                         ${next ? `<a href="${blogUrl(next)}" class="pnav-next"><small>${t.next} <i class="fa-solid fa-arrow-right"></i></small><b>${next[currentLang].title}</b></a>` : '<span></span>'}
                     </nav>
+                    ${commentsHTML()}
                 </article>
                 <aside class="post-side">
                     <div class="bside-card ptoc"><h4><i class="fa-solid fa-list-ul"></i> ${t.toc}</h4><ol>${L.sections.map(([h], i) => `<li><a href="#sec-${i + 1}">${h}</a></li>`).join('')}</ol></div>
@@ -2917,7 +3037,42 @@ function initPostPage() {
 
     document.addEventListener('click', e => {
         if (e.target.closest('.js-copy-link')) { navigator.clipboard?.writeText(location.href).catch(() => {}); showToast(BT[currentLang].linkCopied); }
+        const like = e.target.closest('.js-like');
+        if (like) {
+            const key = post.id + ':' + like.dataset.cid, set = cmtStore.likes();
+            set.has(key) ? set.delete(key) : set.add(key); cmtStore.saveLikes(set);
+            const v = keepForm(), y = scrollY; render(); restoreForm(v); scrollTo(0, y);
+        }
+        const rep = e.target.closest('.js-reply');
+        if (rep) {
+            const ta = document.getElementById('cmtText');
+            ta.value = `@${rep.dataset.name} ` + ta.value.replace(/^@\S+(\s\S+)?\s/, '');
+            ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); ta.focus({ preventScroll: true });
+        }
+        const del = e.target.closest('.js-del');
+        if (del) {
+            cmtStore.save(post.id, cmtStore.list(post.id).filter(c => c.id !== del.dataset.cid));
+            const v = keepForm(), y = scrollY; render(); restoreForm(v); scrollTo(0, y); showToast(CMT_T[currentLang].deleted);
+        }
     });
+    document.addEventListener('submit', e => {
+        if (e.target.id !== 'cmtForm') return;
+        e.preventDefault();
+        const t = CMT_T[currentLang], $ = id => document.getElementById(id);
+        const name = $('cmtName').value.trim(), mail = $('cmtEmail').value.trim(), text = $('cmtText').value.trim();
+        const checks = [['cmtName', name.length >= 2 || t.needName], ['cmtEmail', !mail || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail) || t.badMail], ['cmtText', text.length >= 3 || t.needText]];
+        let ok = true;
+        checks.forEach(([id, r]) => { const box = $(id).closest('.cf-field'); box.classList.toggle('err', r !== true); box.querySelector('.cf-err').textContent = r === true ? '' : r; if (r !== true) ok = false; });
+        if (!ok) { e.target.querySelector('.cf-field.err input, .cf-field.err textarea').focus(); return; }
+        const c = { id: 'u' + Date.now(), name, text, time: Date.now() };
+        cmtStore.save(post.id, [...cmtStore.list(post.id), c]);
+        const y = scrollY; render(); scrollTo(0, y);
+        const el = document.getElementById('cmt-' + c.id);
+        el.classList.add('cmt-new'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(t.posted);
+    });
+    document.addEventListener('input', e => { const f = e.target.closest('#cmtForm .cf-field.err'); if (f) { f.classList.remove('err'); f.querySelector('.cf-err').textContent = ''; } });
+
     // reading progress bar under the header
     const bar = document.getElementById('readBar');
     const prog = () => {
@@ -2926,7 +3081,7 @@ function initPostPage() {
         bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / total))})`;
     };
     window.addEventListener('scroll', prog, { passive: true });
-    document.addEventListener('langchange', () => { const y = scrollY; render(); scrollTo(0, y); });
+    document.addEventListener('langchange', () => { const v = keepForm(), y = scrollY; render(); restoreForm(v); scrollTo(0, y); });
     render(); prog();
 }
 

@@ -2395,3 +2395,53 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
     .ctq-item { padding: 16px 48px 16px 16px; gap: 14px; }
     .ctq-ico { width: 46px; height: 46px; font-size: 26px; border-radius: 12px; }
 }
+
+/* ---------- blog post: comments ---------- */
+.post-cmt-link { color: var(--muted); transition: color .2s; }
+.post-cmt-link:hover { color: var(--blue); }
+.pcomments { margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line); }
+.pc-title { display: flex; align-items: center; gap: 10px; font-size: 24px; color: var(--ink); margin-bottom: 24px; }
+.pc-title i { color: var(--blue); }
+.pc-title span { font-size: 14px; font-weight: 600; background: var(--blue); color: #fff; padding: 2px 11px; border-radius: 50px; }
+.pc-list { display: flex; flex-direction: column; gap: 18px; }
+.cmt-thread { display: flex; flex-direction: column; gap: 12px; }
+.cmt { display: flex; gap: 16px; padding: 20px 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); transition: border-color .3s, box-shadow .3s; }
+.cmt:hover { border-color: rgba(15,95,180,.25); box-shadow: 0 10px 26px rgba(11,20,36,.06); }
+.cmt-reply { margin-left: 64px; background: var(--light); border-color: transparent; position: relative; }
+.cmt-reply::before { content: ""; position: absolute; left: -34px; top: -12px; width: 24px; height: 44px; border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); border-bottom-left-radius: 14px; }
+.cmt-mine { border-color: rgba(34,168,97,.35); }
+.cmt-new { animation: cmtNew 2.4s ease; }
+@keyframes cmtNew { 0%, 30% { background: rgba(34,168,97,.12); border-color: #22a861; } 100% { background: #fff; } }
+.cmt-av { flex-shrink: 0; }
+.cmt-av img, .cmt-av span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; object-fit: cover; object-position: top; color: #fff; font-weight: 700; font-size: 19px; background: var(--light); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(11,20,36,.12); }
+.cmt-body { flex: 1; min-width: 0; }
+.cmt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.cmt-top b { color: var(--ink); font-size: 16px; }
+.cmt-badge { font-size: 12px; font-weight: 600; color: var(--blue); background: rgba(15,95,180,.1); padding: 2px 9px; border-radius: 50px; }
+.cmt-mine .cmt-badge { color: #18864c; background: rgba(34,168,97,.12); }
+.cmt-top time { font-size: 13px; color: var(--muted); }
+.cmt-top time::before { content: "•"; margin-right: 8px; opacity: .5; }
+.cmt-body p { margin: 6px 0 10px; color: var(--text); font-size: 15.5px; line-height: 1.75; word-break: break-word; }
+.cmt-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmt-acts button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); padding: 5px 10px; border-radius: 8px; cursor: pointer; transition: background .2s, color .2s; }
+.cmt-acts button:hover { background: var(--light); color: var(--blue); }
+.cmt-reply .cmt-acts button:hover { background: #fff; }
+.cmt-acts button.on { color: var(--blue); }
+.cmt-acts em { font-style: normal; background: rgba(15,95,180,.1); color: var(--blue); padding: 0 7px; border-radius: 50px; font-size: 12px; }
+.cmt-acts .js-del:hover { color: var(--red); }
+.pc-empty { color: var(--muted); text-align: center; padding: 24px; background: var(--light); border-radius: var(--radius); }
+.pc-form { margin-top: 30px; padding: 30px; border-radius: var(--radius-lg); background: var(--light); border: 1px solid var(--line); }
+.pc-form h4 { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--ink); }
+.pc-form h4 i { color: var(--red); }
+.pc-note { font-size: 14px; color: var(--muted); margin: 4px 0 20px; }
+.pc-form .cf-input { background: #fff; }
+.pc-form .cf-ta textarea { min-height: 110px; }
+.pc-form .btn { margin-top: 4px; }
+@media (max-width: 720px) {
+    .cmt { padding: 16px; gap: 12px; }
+    .cmt-av img, .cmt-av span { width: 40px; height: 40px; font-size: 16px; }
+    .cmt-reply { margin-left: 26px; }
+    .cmt-reply::before { left: -18px; width: 12px; }
+    .pc-form { padding: 22px 16px; }
+    .pc-form .btn { width: 100%; justify-content: center; }
+}

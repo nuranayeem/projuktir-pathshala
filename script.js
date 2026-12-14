@@ -3329,19 +3329,19 @@ function initLiveSearch(form) {
         const t = LS_T[currentLang], q = input.value.trim();
         const pop = [...COURSES].sort((a, b) => b.students - a.students);
         let head, list, note = '', cats = '';
-        if (!q) { head = t.popular; list = pop.slice(0, 5); }
+        if (!q) { head = t.popular; list = pop; }
         else {
             const scored = COURSES.map(c => ({ c, s: courseScore(c, q) })).filter(x => x.s >= SRCH_MIN)
                 .sort((a, b) => b.s - a.s || b.c.students - a.c.students);
             const exact = scored.filter(x => x.s >= .9);
             if (exact.length) { head = t.results(digits(exact.length)); list = exact.map(x => x.c); }
             else if (scored.length) { head = t.didYouMean; list = scored.map(x => x.c); }
-            else { head = t.popular; note = t.noExact(esc(q)); list = pop.slice(0, 4); }
+            else { head = t.popular; note = t.noExact(esc(q)); list = pop; }
             const qs = srchNorm(q).split(' ');
             const mc = CATEGORIES.filter(cg => { const w = srchNorm(cg.bn + ' ' + cg.en).split(' '); return qs.every(tk => tokenScore(tk, w) >= .6); }).slice(0, 3);
             if (mc.length) cats = `<div class="ls-cats"><span>${t.cats}:</span>${mc.map(cg => `<a href="courses.html?cat=${cg.id}"><i class="fa-solid ${cg.icon}"></i> ${cg[currentLang]}</a>`).join('')}</div>`;
         }
-        const shown = list.slice(0, 6);
+        const shown = list;
         box.innerHTML = `
             ${note ? `<p class="ls-note"><i class="fa-regular fa-lightbulb"></i> ${note}</p>` : ''}
             ${cats}
@@ -3349,13 +3349,22 @@ function initLiveSearch(form) {
             <div class="ls-list">${shown.map(c => item(c, q)).join('')}</div>
             <div class="ls-foot"><span>${t.hint}</span>${q ? `<a href="courses.html?q=${encodeURIComponent(q)}" class="ls-all">${t.all} <i class="fa-solid fa-arrow-right"></i></a>` : ''}</div>`;
         active = -1; place(); box.hidden = false; input.setAttribute('aria-expanded', 'true');
+        // show 5 courses; the rest are reached by scrolling (the scrollbar itself is hidden)
+        const ls = box.querySelector('.ls-list'), its = items();
+        ls.style.maxHeight = '';
+        if (its.length > 5) ls.style.maxHeight = Math.ceil(its[4].getBoundingClientRect().bottom - ls.getBoundingClientRect().top + 8) + 'px';
+        ls.scrollTop = 0; fade();
     }
+    const fade = () => { const ls = box.querySelector('.ls-list'); if (ls) ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 4); };
+    box.addEventListener('scroll', fade, true);
     const items = () => [...box.querySelectorAll('.ls-item')];
     const setActive = i => {
         const all = items(); if (!all.length) return;
         active = (i + all.length) % all.length;
         all.forEach((el, k) => el.classList.toggle('on', k === active));
-        all[active].scrollIntoView({ block: 'nearest' });
+        const ls = box.querySelector('.ls-list'), el = all[active];
+        if (el.offsetTop < ls.scrollTop + ls.offsetTop) ls.scrollTop = el.offsetTop - ls.offsetTop;
+        else if (el.offsetTop + el.offsetHeight > ls.scrollTop + ls.offsetTop + ls.clientHeight) ls.scrollTop = el.offsetTop + el.offsetHeight + 8 - ls.offsetTop - ls.clientHeight;
     };
 
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });

@@ -465,6 +465,15 @@ const EN = {
     'রিসেট লিংক পাঠান': 'Send reset link',
     'সাহায্য দরকার?': 'Need help?',
     'আমাদের সাথে যোগাযোগ করুন': 'Contact us',
+    'আপনি কীভাবে যোগ দিতে চান?': 'How do you want to join?',
+    'অ্যাকাউন্টের ধরন': 'Account type',
+    'কোর্সে ভর্তি হয়ে শিখতে চাই': 'I want to enroll and learn',
+    'আমি শিক্ষার্থী': 'Student',
+    'আমি শিক্ষক': 'Teacher',
+    'মেন্টর হিসেবে ক্লাস নিতে চাই': 'I want to teach as a mentor',
+    'শিক্ষক অ্যাকাউন্ট আমাদের টিম যাচাই করে চালু করবে।': 'Our team will verify and activate teacher accounts.',
+    'যে বিষয়ে পড়াবেন': 'Subject you will teach',
+    'শিক্ষকতার অভিজ্ঞতা': 'Teaching experience',
     'অফার খুঁজুন... যেমন: ঈদ, ব্ল্যাক ফ্রাইডে': 'Search offers... e.g. Eid, Black Friday',
     '৬০% পর্যন্ত ছাড়': 'Up to 60% off',
     'ফ্রি গিফট কোর্স': 'Free gift courses',
@@ -3436,6 +3445,9 @@ const AT = {
           sent: 'পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে', hi: n => `স্বাগতম, ${n}!`, loggedIn: 'আপনি সফলভাবে লগইন করেছেন',
           created: 'আপনার অ্যাকাউন্ট তৈরি হয়েছে', doneTxt: 'আপনার অ্যাকাউন্ট প্রস্তুত। এখন পছন্দের কোর্সে ভর্তি হয়ে শেখা শুরু করুন।',
           courses: 'কোর্সগুলো দেখুন', offers: 'চলমান অফার', logout: 'লগ আউট', loggedOut: 'আপনি লগ আউট করেছেন',
+          pickSkill: 'একটি বিষয় বেছে নিন', pickExp: 'অভিজ্ঞতা বেছে নিন', exp: ['১ বছরের কম', '১ – ৩ বছর', '৩ – ৫ বছর', '৫ বছরের বেশি'],
+          roleStudent: 'শিক্ষার্থী অ্যাকাউন্ট', roleTeacher: 'শিক্ষক অ্যাকাউন্ট', teacherCreated: 'শিক্ষক হিসেবে আবেদন জমা হয়েছে',
+          doneTeacher: 'আপনার আবেদন আমরা পেয়েছি। যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে আমাদের টিম আপনার সাথে যোগাযোগ করবে।', pending: 'যাচাই চলছে',
           member: 'সদস্য', show: 'পাসওয়ার্ড দেখুন', hide: 'পাসওয়ার্ড লুকান', student: 'শিক্ষার্থী',
           quick: [['fa-book-open', 'আমার কোর্স', 'courses.html'], ['fa-tags', 'অফার', 'offers.html'], ['fa-newspaper', 'ব্লগ', 'blog.html'], ['fa-headset', 'সাপোর্ট', 'contact.html']] },
     en: { signIn: 'Sign In', need: 'Please fill in this field', badId: 'Enter a valid email or mobile number', badMail: 'Enter a valid email',
@@ -3445,6 +3457,9 @@ const AT = {
           sent: 'A password reset link has been sent to your email', hi: n => `Welcome, ${n}!`, loggedIn: 'You are logged in',
           created: 'Your account has been created', doneTxt: 'Your account is ready. Enroll in a course you like and start learning.',
           courses: 'Browse courses', offers: 'Current offers', logout: 'Log out', loggedOut: 'You have logged out',
+          pickSkill: 'Choose a subject', pickExp: 'Choose experience', exp: ['Less than 1 year', '1 – 3 years', '3 – 5 years', 'More than 5 years'],
+          roleStudent: 'Student account', roleTeacher: 'Teacher account', teacherCreated: 'Your teacher application is in',
+          doneTeacher: 'We have your application. After a quick check our team will contact you within 24 hours.', pending: 'Under review',
           member: 'Member', show: 'Show password', hide: 'Hide password', student: 'Student',
           quick: [['fa-book-open', 'My courses', 'courses.html'], ['fa-tags', 'Offers', 'offers.html'], ['fa-newspaper', 'Blog', 'blog.html'], ['fa-headset', 'Support', 'contact.html']] },
 };
@@ -3499,11 +3514,13 @@ function initAuthPage() {
         $('authDone').innerHTML = `
             <div class="ad-av">${escHTML(initialOf(u.name))}<i class="fa-solid fa-circle-check"></i></div>
             <span class="ad-tag"><i class="fa-solid fa-circle-check"></i> ${t[doneMsg]}</span>
+            <span class="ad-role ${u.role === 'teacher' ? 'teacher' : ''}"><i class="fa-solid ${u.role === 'teacher' ? 'fa-chalkboard-user' : 'fa-user-graduate'}"></i> ${u.role === 'teacher' ? t.roleTeacher : t.roleStudent}${u.role === 'teacher' ? ` <em>${t.pending}</em>` : ''}</span>
             <h1>${t.hi(escHTML(u.name))}</h1>
-            <p class="af-lead">${t.doneTxt}</p>
+            <p class="af-lead">${u.role === 'teacher' ? t.doneTeacher : t.doneTxt}</p>
             <div class="ad-info">
                 ${u.email ? `<span><i class="fa-regular fa-envelope"></i> ${escHTML(u.email)}</span>` : ''}
                 ${u.phone ? `<span><i class="fa-solid fa-mobile-screen"></i> ${escHTML(digits(u.phone))}</span>` : ''}
+                ${u.role === 'teacher' && u.skill ? `<span><i class="fa-solid fa-book-open"></i> ${escHTML((CATEGORIES.find(c => c.id === u.skill) || {})[currentLang] || '')}</span>` : ''}
             </div>
             <div class="ad-quick">${t.quick.map(([ic, l, href]) => `<a href="${href}"><i class="fa-solid ${ic}"></i>${l}</a>`).join('')}</div>
             <a href="courses.html" class="btn btn-primary cf-submit">${t.courses} <i class="fa-solid fa-arrow-right"></i></a>
@@ -3520,6 +3537,8 @@ function initAuthPage() {
         suPw: v => !v ? 'need' : v.length >= 6 || 'shortPw',
         suPw2: v => !v ? 'need' : v === $('suPw').value || 'noMatch',
         suTerms: (v, el) => el.checked || 'terms',
+        suSkill: v => !isTeacher() || v !== '' || 'pickSkill',
+        suExp: v => !isTeacher() || v !== '' || 'pickExp',
         fgEmail: v => !v.trim() ? 'need' : isMail(v) || 'badMail',
     };
     const check = id => {
@@ -3528,12 +3547,30 @@ function initAuthPage() {
         f.querySelector('.cf-err').textContent = r === true ? '' : T()[r];
         return r === true;
     };
-    const checkAll = form => [...form.querySelectorAll('input')].filter(i => rules[i.id]).map(i => check(i.id)).every(Boolean);
+    const checkAll = form => [...form.querySelectorAll('input, select')].filter(i => rules[i.id]).map(i => check(i.id)).every(Boolean);
+    // student / teacher choice
+    const isTeacher = () => document.querySelector('input[name="suRole"]:checked')?.value === 'teacher';
+    function fillTeacherSelects() {
+        const t = T(), sk = $('suSkill'), ex = $('suExp'), a = sk.value, b = ex.value;
+        sk.innerHTML = `<option value="">${t.pickSkill}</option>` + CATEGORIES.map(c => `<option value="${c.id}">${c[currentLang]}</option>`).join('');
+        ex.innerHTML = `<option value="">${t.pickExp}</option>` + t.exp.map((x, i) => `<option value="${i}">${x}</option>`).join('');
+        sk.value = a; ex.value = b;
+    }
+    function syncRole() {
+        const tch = isTeacher();
+        $('teacherFields').hidden = !tch;
+        $('signupForm').classList.toggle('as-teacher', tch);
+        if (!tch) ['suSkill', 'suExp'].forEach(id => { const f = $(id).closest('.cf-field'); f.classList.remove('err'); f.querySelector('.cf-err').textContent = ''; });
+    }
+    fillTeacherSelects();
     box.addEventListener('input', e => {
         const f = e.target.closest('.cf-field.err'); if (f && rules[e.target.id]) check(e.target.id);
         if (e.target.id === 'suPw') { meter(); if ($('suPw2').value) check('suPw2'); }
     });
-    box.addEventListener('change', e => { if (e.target.id === 'suTerms' && e.target.closest('.err')) check('suTerms'); });
+    box.addEventListener('change', e => {
+        if (e.target.name === 'suRole') { syncRole(); return; }
+        if (rules[e.target.id] && e.target.closest('.err')) check(e.target.id);
+    });
 
     function meter() {
         const v = $('suPw').value, m = $('pwMeter');
@@ -3547,25 +3584,26 @@ function initAuthPage() {
         m.querySelector('span').textContent = sc ? T().strength[sc - 1] : '';
     }
 
-    const fail = form => { showToast(T().fix); form.querySelector('.cf-field.err input')?.focus(); };
+    const fail = form => { showToast(T().fix); form.querySelector('.cf-field.err input, .cf-field.err select')?.focus(); };
     $('loginForm').addEventListener('submit', e => {
         e.preventDefault();
         if (!checkAll(e.target)) return fail(e.target);
         const id = $('liId').value.trim(), saved = acct.saved();
         const mine = saved && (saved.email.toLowerCase() === id.toLowerCase() || toLatin(saved.phone).replace(/\D/g, '').endsWith(toLatin(id).replace(/\D/g, '').slice(-10)));
         const name = mine ? saved.name : isMail(id) ? id.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : T().student;
-        acct.signIn({ name, email: mine ? saved.email : isMail(id) ? id : '', phone: mine ? saved.phone : isPhone(id) ? id : '' }, $('liRemember').checked);
+        acct.signIn({ name, email: mine ? saved.email : isMail(id) ? id : '', phone: mine ? saved.phone : isPhone(id) ? id : '', role: mine ? saved.role || 'student' : 'student', ...(mine && saved.skill ? { skill: saved.skill } : {}) }, $('liRemember').checked);
         e.target.reset(); $('liRemember').checked = true;
         doneMsg = 'loggedIn'; renderAccountBtn(); show('done'); showToast(T().hi(name));
     });
     $('signupForm').addEventListener('submit', e => {
         e.preventDefault();
         if (!checkAll(e.target)) return fail(e.target);
-        const u = { name: $('suName').value.trim(), email: $('suEmail').value.trim(), phone: $('suPhone').value.trim() };
+        const role = isTeacher() ? 'teacher' : 'student';
+        const u = { name: $('suName').value.trim(), email: $('suEmail').value.trim(), phone: $('suPhone').value.trim(), role, ...(role === 'teacher' ? { skill: $('suSkill').value, exp: $('suExp').value } : {}) };
         localStorage.setItem('pp-account', JSON.stringify(u));   // no password is stored
         acct.signIn(u, true);
-        e.target.reset(); meter();
-        doneMsg = 'created'; renderAccountBtn(); show('done'); showToast(T().created);
+        e.target.reset(); meter(); syncRole();
+        doneMsg = role === 'teacher' ? 'teacherCreated' : 'created'; renderAccountBtn(); show('done'); showToast(T()[doneMsg]);
     });
     $('forgotForm').addEventListener('submit', e => {
         e.preventDefault();
@@ -3590,10 +3628,13 @@ function initAuthPage() {
     });
 
     document.addEventListener('langchange', () => {
-        box.querySelectorAll('.cf-field.err input').forEach(i => rules[i.id] && check(i.id));
+        fillTeacherSelects();
+        box.querySelectorAll('.cf-field.err input, .cf-field.err select').forEach(i => rules[i.id] && check(i.id));
         meter();
         if (mode === 'done') renderDone();
     });
+    if (new URLSearchParams(location.search).get('role') === 'teacher') { document.querySelector('input[name="suRole"][value="teacher"]').checked = true; }
+    syncRole();
     const want = new URLSearchParams(location.search).get('mode');
     show(['signup', 'forgot'].includes(want) ? want : 'login', false);
 }

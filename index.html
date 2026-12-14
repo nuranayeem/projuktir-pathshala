@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=20261214u">
+    <link rel="stylesheet" href="style.css?v=20261214v">
 </head>
 <body>
 
@@ -456,50 +456,54 @@
             <h2>আমাদের অনুমোদন ও স্বীকৃতি</h2>
             <p>সরকারি নিবন্ধন আর দেশের প্রধান আইটি সংগঠনগুলোর সদস্যপদ: আপনি নিশ্চিন্তে একটি বৈধ প্রতিষ্ঠানে শিখছেন।</p>
         </div>
-        <ul class="appr-grid">
-            <li class="appr-card a1 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-file-contract"></i></span>
-                <b>ট্রেড লাইসেন্স</b>
-                <small data-no-i18n>Trade License</small>
-                <p>সিটি কর্পোরেশন থেকে নিবন্ধিত বৈধ প্রতিষ্ঠান</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-            <li class="appr-card a2 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-fingerprint"></i></span>
-                <b>DBID</b>
-                <small data-no-i18n>Digital Business ID</small>
-                <p>বাণিজ্য মন্ত্রণালয়ের ডিজিটাল বিজনেস আইডেন্টিটি</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-            <li class="appr-card a3 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-cart-shopping"></i></span>
-                <b>e-CAB</b>
-                <small data-no-i18n>e-Commerce Association of Bangladesh</small>
-                <p>ই-কমার্স অ্যাসোসিয়েশন অব বাংলাদেশের সদস্য</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-            <li class="appr-card a4 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-award"></i></span>
-                <b>NSDA</b>
-                <small data-no-i18n>National Skills Development Authority</small>
-                <p>জাতীয় দক্ষতা উন্নয়ন কর্তৃপক্ষের সাথে যুক্ত</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-            <li class="appr-card a5 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-laptop-code"></i></span>
-                <b>BASIS</b>
-                <small data-no-i18n>Bangladesh Association of Software & Information Services</small>
-                <p>বাংলাদেশ অ্যাসোসিয়েশন অব সফটওয়্যার অ্যান্ড ইনফরমেশন সার্ভিসেসের সদস্য</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-            <li class="appr-card a6 reveal">
-                <span class="appr-ico"><i class="fa-solid fa-headset"></i></span>
-                <b>BACCO</b>
-                <small data-no-i18n>Bangladesh Association of Contact Center & Outsourcing</small>
-                <p>কন্টাক্ট সেন্টার ও আউটসোর্সিং অ্যাসোসিয়েশনের সদস্য</p>
-                <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
-            </li>
-        </ul>
+        <div class="appr-carousel reveal" id="apprCarousel">
+            <button type="button" class="sr-arrow prev" aria-label="আগেরটি"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="appr-viewport"><ul class="appr-track">
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/gov-seal.png" alt="Trade License" decoding="async" data-no-i18n></span>
+                    <b>ট্রেড লাইসেন্স</b>
+                    <small data-no-i18n>Trade License</small>
+                    <p>সিটি কর্পোরেশন থেকে নিবন্ধিত বৈধ প্রতিষ্ঠান</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/dbid.png" alt="Digital Business ID" decoding="async" data-no-i18n></span>
+                    <b>DBID</b>
+                    <small data-no-i18n>Digital Business ID</small>
+                    <p>বাণিজ্য মন্ত্রণালয়ের ডিজিটাল বিজনেস আইডেন্টিটি</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/ecab.png" alt="e-Commerce Association of Bangladesh" decoding="async" data-no-i18n></span>
+                    <b>e-CAB</b>
+                    <small data-no-i18n>e-Commerce Association of Bangladesh</small>
+                    <p>ই-কমার্স অ্যাসোসিয়েশন অব বাংলাদেশের সদস্য</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/gov-seal.png" alt="National Skills Development Authority" decoding="async" data-no-i18n></span>
+                    <b>NSDA</b>
+                    <small data-no-i18n>National Skills Development Authority</small>
+                    <p>জাতীয় দক্ষতা উন্নয়ন কর্তৃপক্ষের সাথে যুক্ত</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/basis.png" alt="Bangladesh Association of Software & Information Services" decoding="async" data-no-i18n></span>
+                    <b>BASIS</b>
+                    <small data-no-i18n>Bangladesh Association of Software & Information Services</small>
+                    <p>বাংলাদেশ অ্যাসোসিয়েশন অব সফটওয়্যার অ্যান্ড ইনফরমেশন সার্ভিসেসের সদস্য</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+                <li class="appr-card">
+                    <span class="appr-logo"><img src="images/approvals/bacco.png" alt="Bangladesh Association of Contact Center & Outsourcing" decoding="async" data-no-i18n></span>
+                    <b>BACCO</b>
+                    <small data-no-i18n>Bangladesh Association of Contact Center & Outsourcing</small>
+                    <p>কন্টাক্ট সেন্টার ও আউটসোর্সিং অ্যাসোসিয়েশনের সদস্য</p>
+                    <span class="appr-ok"><i class="fa-solid fa-circle-check"></i> অনুমোদিত</span>
+                </li>
+            </ul></div>
+            <button type="button" class="sr-arrow next" aria-label="পরেরটি"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
     </div>
 </section>
 
@@ -756,6 +760,6 @@
 <button class="to-top" id="toTop" aria-label="উপরে যান"><i class="fa-solid fa-arrow-up"></i></button>
 <div class="toast" id="toast">কুপন কোড কপি হয়েছে!</div>
 
-<script src="script.js?v=20261214u"></script>
+<script src="script.js?v=20261214v"></script>
 </body>
 </html>

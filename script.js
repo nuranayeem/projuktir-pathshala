@@ -424,6 +424,8 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    'পরেরটি': 'Next',
+    'আগেরটি': 'Previous',
     'আমাদের অনুমোদন ও স্বীকৃতি': 'Our Approvals & Authorisations',
     'সরকারি নিবন্ধন আর দেশের প্রধান আইটি সংগঠনগুলোর সদস্যপদ: আপনি নিশ্চিন্তে একটি বৈধ প্রতিষ্ঠানে শিখছেন।': 'Government registration and membership of the country\'s leading IT bodies: you are learning at a fully legal institute.',
     'ট্রেড লাইসেন্স': 'Trade License',
@@ -3661,3 +3663,61 @@ function initNewsletter() {
         if (ok) form.reset();
     });
 }
+
+// ---------- home: approvals carousel (loops both ways, autoplay, swipe) ----------
+(function initApprCarousel() {
+    const root = document.getElementById('apprCarousel');
+    if (!root) return;
+    const track = root.querySelector('.appr-track');
+    const originals = [...track.children];
+    const n = originals.length;
+    let index = n, busy = false, timer = null, paused = false;
+
+    // one copy before and one after the real cards, so the loop never shows an empty edge
+    const build = () => {
+        track.querySelectorAll('.appr-clone').forEach(c => c.remove());
+        const copy = () => originals.map(c => { const k = c.cloneNode(true); k.classList.add('appr-clone'); k.setAttribute('aria-hidden', 'true'); return k; });
+        track.prepend(...copy());
+        track.append(...copy());
+        place(false);
+    };
+    const step = () => originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    const place = animate => {
+        track.classList.toggle('anim', animate);
+        track.style.transform = `translateX(${-index * step()}px)`;
+    };
+    const go = to => { if (busy) return; busy = true; index = to; place(true); };
+    track.addEventListener('transitionend', e => {
+        if (e.target !== track) return;
+        if (index >= 2 * n) index -= n;
+        if (index < n) index += n;
+        place(false);
+        busy = false;
+    });
+
+    const restart = () => {
+        clearInterval(timer);
+        timer = setInterval(() => { if (!paused && !document.hidden) go(index + 1); }, 3500);
+    };
+    root.addEventListener('click', e => {
+        if (e.target.closest('.prev')) { go(index - 1); restart(); }
+        else if (e.target.closest('.next')) { go(index + 1); restart(); }
+    });
+    let x0 = null;
+    root.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && e.target.closest('.appr-track')) x0 = e.clientX; });
+    root.addEventListener('pointerup', e => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+    });
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+    window.addEventListener('resize', () => place(false));
+    // the language switch translates the real cards; copy them again so the clones match
+    document.addEventListener('langchange', () => setTimeout(build, 0));
+
+    build();
+    restart();
+})();

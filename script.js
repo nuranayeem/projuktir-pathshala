@@ -2789,12 +2789,22 @@ const BT = {
     bn: { all: 'সব লেখা', min: 'মিনিট পড়া', read: 'পুরোটা পড়ুন', featured: 'ফিচারড', found: n => `<b>${n}</b>টি লেখা পাওয়া গেছে`,
           empty: 'এই নামে কোনো লেখা পাওয়া যায়নি।', cats: 'ক্যাটাগরি', popular: 'জনপ্রিয় লেখা', tags: 'জনপ্রিয় ট্যাগ',
           promoKick: 'ফ্রি সেমিনার', promoTitle: 'শেখা শুরু করুন আজই', promoText: 'অভিজ্ঞ মেন্টরের সাথে লাইভ ক্লাসে হাতে-কলমে শিখুন।', promoBtn: 'কোর্স দেখুন',
+          topCourses: 'জনপ্রিয় কোর্স', allCourses: 'সব কোর্স দেখুন', students: 'শিক্ষার্থী',
+          cKick: 'ফ্রি কাউন্সেলিং', cTitle: 'কোন কোর্স আপনার জন্য সঠিক?', cText: 'আমাদের ক্যারিয়ার কাউন্সেলরের সাথে কথা বলুন — বিনামূল্যে সঠিক পথ বেছে নিন।',
+          cCall: 'কল করুন', cWa: 'হোয়াটসঅ্যাপ', cHours: 'শনি – বৃহস্পতিবার, সকাল ১০টা – রাত ৮টা',
+          sLearners: 'শিক্ষার্থী', sRating: 'গড় রেটিং', sCourses: 'কোর্স',
+          follow: 'আমাদের সাথে থাকুন', followText: 'নতুন লেখা, ফ্রি ক্লাস আর অফারের খবর সবার আগে পেতে ফলো করুন।',
           home: 'হোম', blog: 'ব্লগ', toc: 'এই লেখায় যা আছে', keyPoints: 'মনে রাখার মতো কথা', share: 'শেয়ার করুন', copyLink: 'লিংক কপি করুন', linkCopied: 'লিংক কপি হয়েছে!',
           writtenBy: 'লেখক', prev: 'আগের লেখা', next: 'পরের লেখা', related: 'আরও পড়ুন', relCourse: 'এই বিষয়ে কোর্স', enroll: 'বিস্তারিত দেখুন', back: 'ব্লগে ফিরে যান',
           site: 'প্রযুক্তির পাঠশালা', months: ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'] },
     en: { all: 'All posts', min: 'min read', read: 'Read more', featured: 'Featured', found: n => `<b>${n}</b> posts found`,
           empty: 'No posts match your search.', cats: 'Categories', popular: 'Popular posts', tags: 'Popular tags',
           promoKick: 'Free seminar', promoTitle: 'Start learning today', promoText: 'Learn hands-on in live classes with experienced mentors.', promoBtn: 'View courses',
+          topCourses: 'Popular courses', allCourses: 'See all courses', students: 'students',
+          cKick: 'Free counselling', cTitle: 'Which course is right for you?', cText: 'Talk to our career counsellor and pick the right path — free of charge.',
+          cCall: 'Call us', cWa: 'WhatsApp', cHours: 'Sat – Thu, 10 am – 8 pm',
+          sLearners: 'Learners', sRating: 'Avg. rating', sCourses: 'Courses',
+          follow: 'Stay connected', followText: 'Follow us to hear first about new posts, free classes and offers.',
           home: 'Home', blog: 'Blog', toc: 'In this article', keyPoints: 'Key points to remember', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied!',
           writtenBy: 'Written by', prev: 'Previous post', next: 'Next post', related: 'Read more', relCourse: 'Course on this topic', enroll: 'View details', back: 'Back to blog',
           site: 'Projuktir Pathshala', months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
@@ -2831,7 +2841,35 @@ function blogSideHTML(opts = {}) {
     const promo = `<div class="bside-promo"><span class="bp-kick"><i class="fa-solid fa-chalkboard-user"></i> ${t.promoKick}</span><h4>${t.promoTitle}</h4><p>${t.promoText}</p><a href="courses.html" class="btn btn-accent">${t.promoBtn} <i class="fa-solid fa-arrow-right"></i></a></div>`;
     const tagSet = [...new Set(BLOG_POSTS.flatMap(p => p[currentLang].tags))].slice(0, 14);
     const tags = `<div class="bside-card"><h4><i class="fa-solid fa-hashtag"></i> ${t.tags}</h4><div class="btags">${tagSet.map(g => `<a href="blog.html?q=${encodeURIComponent(g)}">#${g}</a>`).join('')}</div></div>`;
-    return (opts.noCats ? '' : cats) + pop + promo + tags;
+    // popular courses
+    const top = [...COURSES].filter(c => c.price > 0).sort((a, b) => b.students - a.students).slice(0, 3);
+    const courses = `<div class="bside-card"><h4><i class="fa-solid fa-graduation-cap"></i> ${t.topCourses}</h4><ul class="bside-courses">${top.map(c => `
+        <li><a href="course.html?id=${c.id}"><img src="${IMG(c.img).replace('w=800', 'w=200')}" alt="" loading="lazy"><span>
+            <b>${c.title}</b>
+            <small><i class="fa-solid fa-star"></i> ${digits(c.rating)} <em>·</em> ${fmtNum(c.students)} ${t.students}</small>
+            <strong>${money(c.price)}${c.old > c.price ? ` <del>${money(c.old)}</del>` : ''}</strong>
+        </span></a></li>`).join('')}</ul><a href="courses.html" class="bside-more">${t.allCourses} <i class="fa-solid fa-arrow-right"></i></a></div>`;
+    // free counselling + follow us: these two stay in view while the reader scrolls past the sidebar
+    const counsel = `<div class="bside-counsel">
+        <span class="bc-kick"><span class="bc-dot"></span> ${t.cKick}</span>
+        <div class="bc-team">${['hasanul-islam-khan.webp', 'nipa-manda.png', 'shovon-sinha.webp'].map(f => `<img src="images/mentors/${f}" alt="">`).join('')}<span><i class="fa-solid fa-headset"></i></span></div>
+        <h4>${t.cTitle}</h4>
+        <p>${t.cText}</p>
+        <div class="bc-btns">
+            <a href="tel:+8801733662435" class="btn btn-accent"><i class="fa-solid fa-phone"></i> ${t.cCall}</a>
+            <a href="https://wa.me/8801800000000" target="_blank" rel="noopener" class="btn bc-wa"><i class="fa-brands fa-whatsapp"></i> ${t.cWa}</a>
+        </div>
+        <small class="bc-hours"><i class="fa-regular fa-clock"></i> ${t.cHours}</small>
+        <div class="bc-stats"><span><b>${fmtNum(25000)}+</b>${t.sLearners}</span><span><b>${digits('4.9')}</b>${t.sRating}</span><span><b>${digits(COURSES.length)}+</b>${t.sCourses}</span></div>
+    </div>`;
+    const follow = `<div class="bside-card bside-follow"><h4><i class="fa-solid fa-heart"></i> ${t.follow}</h4><p>${t.followText}</p><div class="bf-grid">
+        <a href="#" class="f-fb"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
+        <a href="#" class="f-yt"><i class="fa-brands fa-youtube"></i>YouTube</a>
+        <a href="#" class="f-in"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+        <a href="https://wa.me/8801800000000" target="_blank" rel="noopener" class="f-wa"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
+    </div></div>`;
+    // the blog list is shorter than a post, so it skips the course list to keep both columns about equal
+    return (opts.noCats ? '' : cats) + pop + promo + tags + (opts.noCats ? courses : '') + `<div class="bside-stick">${counsel}${follow}</div>`;
 }
 
 /* ---------- Blog list page ---------- */

@@ -2170,10 +2170,12 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 .blog-head h1 { margin-top: -0.14em; }
 html[lang="en"] .blog-head h1 { margin-top: -0.21em; }
 /* single post: title + meta under the cover image */
-.post-sec { padding-top: 40px; }
-@media (max-width: 720px) { .post-sec { padding-top: 28px; } }
-.post-head { margin: 0 0 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
-.post-head h1 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.35; color: var(--ink); margin-bottom: 18px; }
+.post-head { margin: 0 0 26px; }
+.post-head h1 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.35; color: var(--ink); }
+/* pull the title up by the empty space the font leaves above the letters, so the visible gap under the header is exactly 80px / 60px */
+.post-head h1 { margin-top: -0.035em; }
+html[lang="en"] .post-head h1 { margin-top: -0.215em; }
+.post-metabar { padding-bottom: 24px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; color: var(--muted); font-size: 15px; }
 .post-meta i { color: var(--red); margin-right: 5px; }
 .post-meta .bauthor { color: var(--ink); }
@@ -2183,7 +2185,7 @@ html[lang="en"] .blog-head h1 { margin-top: -0.21em; }
 .post-cat i { color: inherit; }
 
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 50px; align-items: start; }
-.post-cover { margin: 0 0 28px; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow-lg); }
+.post-cover { margin: 0 0 24px; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow-lg); }
 .post-cover img { width: 100%; height: 100%; object-fit: cover; }
 .post-content { font-size: 17.5px; line-height: 1.9; color: var(--text); }
 .post-content p { margin-bottom: 20px; }
@@ -2459,6 +2461,20 @@ html[lang="en"] .blog-head h1 { margin-top: -0.21em; }
 .acct-ico.signed { background: transparent; }
 .acct-ico .sb-av { width: 34px; height: 34px; }
 @media (max-width: 720px) { .acct-ico { display: grid; } #signBtn, #signBtn.signed { display: none; } }
+/* small phones: slightly smaller header buttons so logo + 4 buttons always fit */
+@media (max-width: 420px) {
+    .header-actions { gap: 6px; }
+    .header-actions .icon-btn, .burger { width: 38px; height: 38px; }
+    .lang-btn { height: 38px; padding: 0 8px; }
+    .acct-ico .sb-av { width: 30px; height: 30px; }
+}
+@media (max-width: 360px) {
+    .header-actions { gap: 4px; }
+    .header-actions .icon-btn, .burger { width: 34px; height: 34px; }
+    .lang-btn { height: 34px; padding: 0 6px; }
+    .brand img { width: 38px; height: 38px; }
+    .brand-text strong { font-size: 15px; }
+}
 
 .auth-sec { padding: 60px 0; }
 .auth { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); max-width: 1180px; margin: 0 auto; background: #fff; border-radius: 28px; box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--line); }

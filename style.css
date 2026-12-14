@@ -2157,18 +2157,29 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 
 /* ---------- single post ---------- */
 .read-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--red), var(--sky)); transform: scaleX(0); transform-origin: left; pointer-events: none; }
-.post-hero { padding-bottom: var(--sec-y); }
-.post-hero h1 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.3; margin: 22px 0 22px; }
-.post-meta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 22px; color: rgba(255,255,255,.8); font-size: 15px; }
-.post-meta i { color: var(--sky); margin-right: 5px; }
-.post-meta .bauthor { color: #fff; }
-.post-meta .bauthor img { width: 38px; height: 38px; border-color: rgba(255,255,255,.6); }
-.post-cat { display: inline-flex; align-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 5px 14px; border-radius: 50px; color: #fff; transition: .2s; }
-.post-cat:hover { background: var(--red); border-color: var(--red); }
+/* breadcrumb on white / light backgrounds */
+.crumbs.crumbs-light { background: #fff; border-color: var(--line); color: var(--muted); box-shadow: 0 4px 14px rgba(11,20,36,.04); }
+.crumbs.crumbs-light a { color: var(--muted); }
+.crumbs.crumbs-light a:hover { color: var(--blue); }
+.crumbs.crumbs-light > i { opacity: .6; }
+.crumbs.crumbs-light span { color: var(--blue); }
+/* blog page head (no hero) */
+.blog-head { text-align: center; margin-bottom: 30px; }
+.blog-head h1 { font-size: clamp(32px, 3.2vw, 46px); color: var(--ink); line-height: 1.2; margin-top: 16px; }
+/* single post: title + meta under the cover image */
+.post-crumbs { margin-bottom: 26px; }
+.post-head { margin: 0 0 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.post-head h1 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.35; color: var(--ink); margin-bottom: 18px; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; color: var(--muted); font-size: 15px; }
+.post-meta i { color: var(--red); margin-right: 5px; }
+.post-meta .bauthor { color: var(--ink); }
+.post-meta .bauthor img { width: 38px; height: 38px; }
+.post-cat { display: inline-flex; align-items: center; background: rgba(15,95,180,.08); color: var(--blue); font-weight: 600; padding: 5px 14px; border-radius: 50px; transition: .2s; }
+.post-cat:hover { background: var(--blue); color: #fff; }
 .post-cat i { color: inherit; }
 
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 50px; align-items: start; }
-.post-cover { margin: 0 0 36px; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow-lg); }
+.post-cover { margin: 0 0 28px; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow-lg); }
 .post-cover img { width: 100%; height: 100%; object-fit: cover; }
 .post-content { font-size: 17.5px; line-height: 1.9; color: var(--text); }
 .post-content p { margin-bottom: 20px; }

@@ -494,6 +494,11 @@ const EN = {
     'উত্তরা সেক্টর ০৬-এ আমাদের আধুনিক ক্লাসরুম ও কম্পিউটার ল্যাব। আসার আগে কল করে নিলে কাউন্সেলর আপনার জন্য অপেক্ষা করবেন।': 'Our modern classrooms and computer lab are in Uttara Sector 06. Call before you come and a counsellor will be waiting for you.',
     'প্রযুক্তির পাঠশালা ইনস্টিটিউট': 'Projuktir Pathshala Institute',
     'দিকনির্দেশনা নিন': 'Get directions',
+    'সরাসরি যোগাযোগের মাধ্যম': 'Ways to reach us',
+    'কল, হোয়াটসঅ্যাপ, ইমেইল অথবা সরাসরি ক্যাম্পাসে — যেভাবে আপনার সুবিধা, সেভাবেই আমাদের পাবেন।': 'Call, WhatsApp, email or visit the campus — reach us whichever way suits you.',
+    '৩টি হটলাইন': '3 hotlines',
+    'দ্রুত উত্তর': 'Quick reply',
+    '২৪ ঘণ্টায় উত্তর': 'Reply in 24h',
 };
 
 const TYPED_WORDS = {

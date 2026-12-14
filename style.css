@@ -2166,6 +2166,9 @@ html[lang="bn"] .of-cd-big b { font-family: 'Hind Siliguri', sans-serif; }
 /* blog page head (no hero) */
 .blog-head { text-align: center; margin-bottom: 30px; }
 .blog-head h1 { font-size: clamp(32px, 3.2vw, 46px); color: var(--ink); line-height: 1.2; }
+/* pull the title up by the empty space the font leaves above the letters, so the visible gap under the header is exactly the section gap (80px / 60px), like the offers page */
+.blog-head h1 { margin-top: -0.14em; }
+html[lang="en"] .blog-head h1 { margin-top: -0.21em; }
 /* single post: title + meta under the cover image */
 .post-sec { padding-top: 40px; }
 @media (max-width: 720px) { .post-sec { padding-top: 28px; } }

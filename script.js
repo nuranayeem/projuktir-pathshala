@@ -880,6 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('contactForm')) initContactPage();
     if (document.getElementById('newsForm')) initNewsletter();
     if (document.getElementById('auth')) initAuthPage();
+    document.querySelectorAll('.hero-search').forEach(initLiveSearch);
     renderAccountBtn();
     document.addEventListener('langchange', renderAccountBtn);
 
@@ -943,7 +944,7 @@ function initCoursesPage() {
             if (q) {
                 const cat = catOf(c.cat);
                 const hay = [c.title, cat.bn, cat.en, c.mentor.bn, c.mentor.en, typeOf(c.type).bn, typeOf(c.type).en].join(' ').toLowerCase();
-                if (!hay.includes(q)) return false;
+                if (!hay.includes(q) && courseScore(c, q) < SRCH_MIN) return false;
             }
             return true;
         });
@@ -3207,6 +3208,174 @@ function initContactPage() {
     });
     document.addEventListener('langchange', () => { refresh(); form.querySelectorAll('.cf-field.err').forEach(f => check(f.querySelector('input,select,textarea').id)); });
     refresh();
+}
+
+/* =========================================================
+   LIVE COURSE SEARCH — suggestions with photos while typing.
+   Typo tolerant: "wordpres", "pyhton", "grafic" still find the course;
+   when nothing is close, popular courses are suggested instead of "not found".
+   ========================================================= */
+// extra words people may type for each course (Bangla spelling, short names)
+const COURSE_ALIASES = {
+    1: 'ডিজিটাল মার্কেটিং এসইও এসএমএম ইমেইল মার্কেটিং smm seo email marketing facebook ফেসবুক',
+    2: 'গ্রাফিক ডিজাইন গ্রাফিক্স ফটোশপ ইলাস্ট্রেটর photoshop illustrator graphics canva',
+    3: 'ওয়েব ডেভেলপমেন্ট মার্ন রিয়্যাক্ট নোড জাভাস্ক্রিপ্ট react node javascript mongodb website',
+    4: 'এসইও গুগল র‍্যাংকিং seo google ranking',
+    5: 'এথিক্যাল হ্যাকিং সাইবার সিকিউরিটি হ্যাকিং hacking security',
+    6: 'স্পোকেন ইংলিশ ইংরেজি ইংলিশ english ielts',
+    7: 'ডিজিটাল মার্কেটিং ফ্রি বেসিক free marketing basic',
+    8: 'ভিডিও এডিটিং প্রিমিয়ার আফটার ইফেক্টস ইউটিউব premiere after effects youtube capcut',
+    9: 'পাইথন প্রোগ্রামিং জ্যাঙ্গো python django programming',
+    10: 'ডাটা এন্ট্রি ডেটা এন্ট্রি এক্সেল কম্পিউটার বেসিক অফিস excel data entry computer office',
+    11: 'এআই অটোমেশন এআই এজেন্ট আর্টিফিশিয়াল ইন্টেলিজেন্স ai agent automation n8n',
+    12: 'ফ্লাটার অ্যাপ ডেভেলপমেন্ট মোবাইল অ্যাপ অ্যান্ড্রয়েড flutter app android mobile',
+    13: 'ইউআই ইউএক্স ফিগমা ডিজাইন ui ux figma',
+    14: 'ক্লাউড কম্পিউটিং ডেভঅপস cloud devops aws',
+    15: 'আরডুইনো রোবটিক্স রোবট arduino robotics robot',
+    16: 'বাচ্চাদের প্রোগ্রামিং কিডস স্ক্র্যাচ পাইথন kids scratch python children',
+    17: 'অটোক্যাড ইঞ্জিনিয়ারিং ক্যাড autocad cad engineering',
+    18: 'সোশ্যাল মিডিয়া মার্কেটিং ফেসবুক অ্যাডস মেটা social media facebook ads meta',
+    19: 'ওয়ার্ডপ্রেস ওয়েবসাইট wordpress website',
+    20: 'চ্যাটজিপিটি এআই টুলস chatgpt ai tools gpt',
+};
+const LS_T = {
+    bn: { results: n => `কোর্স (${n})`, didYouMean: 'আপনি কি এগুলো খুঁজছেন?', popular: 'জনপ্রিয় কোর্স', noExact: q => `"${q}" নামে হুবহু কিছু নেই — এই কোর্সগুলো দেখতে পারেন`,
+          all: 'সব ফলাফল দেখুন', cats: 'ক্যাটাগরি', hint: '↑ ↓ দিয়ে বাছাই, Enter দিয়ে খুলুন' },
+    en: { results: n => `Courses (${n})`, didYouMean: 'Did you mean?', popular: 'Popular courses', noExact: q => `Nothing named "${q}" — you might like these`,
+          all: 'See all results', cats: 'Categories', hint: 'Use ↑ ↓ to choose, Enter to open' },
+};
+const srchNorm = s => String(s).toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+// edit distance that counts a swap of two neighbours as one typo
+function typoDist(a, b) {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+}
+const srchIndex = new Map();   // course id -> words it can be found by
+function srchWords(c) {
+    if (!srchIndex.has(c.id)) {
+        const cat = catOf(c.cat), ty = typeOf(c.type);
+        srchIndex.set(c.id, [...new Set(srchNorm([c.title, cat.bn, cat.en, ty.bn, ty.en, c.mentor.bn, c.mentor.en, COURSE_ALIASES[c.id] || ''].join(' ')).split(' '))]);
+    }
+    return srchIndex.get(c.id);
+}
+// 1 = exact word start, ~.9 = inside a word, .5-.85 = close with typos, 0 = no match
+function tokenScore(tok, words) {
+    let best = 0;
+    const L = [...tok].length, allow = L <= 2 ? 0 : L <= 4 ? 1 : L <= 7 ? 2 : 3;
+    for (const w of words) {
+        if (w.startsWith(tok)) return 1;
+        if (L >= 3 && w.includes(tok)) { best = Math.max(best, .9); continue; }
+        if (!allow) continue;
+        const cw = [...w], ct = [...tok];
+        const d = Math.min(typoDist(ct, cw), typoDist(ct, cw.slice(0, L)) + (cw.length > L ? .5 : 0), typoDist(ct, cw.slice(0, L + 1)) + .5);
+        if (d <= allow) best = Math.max(best, .85 - .35 * (d / allow));
+    }
+    return best;
+}
+function courseScore(c, q) {
+    const toks = srchNorm(q).split(' ').filter(Boolean);
+    if (!toks.length) return 0;
+    const words = srchWords(c), sc = toks.map(t => tokenScore(t, words));
+    const hit = sc.filter(Boolean).length;
+    if (hit === 0 || hit < Math.ceil(toks.length / 2)) return 0;
+    return sc.reduce((a, b) => a + b, 0) / toks.length;
+}
+const SRCH_MIN = .45;
+
+function initLiveSearch(form) {
+    const input = form.querySelector('input');
+    if (!input) return;
+    const onCoursesPage = !!document.getElementById('courseGrid');
+    const box = document.createElement('div');
+    box.className = 'ls-box'; box.hidden = true; box.setAttribute('data-no-i18n', ''); box.setAttribute('role', 'listbox');
+    document.body.appendChild(box);
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'false');
+    let active = -1, timer;
+
+    const place = () => {
+        const r = form.getBoundingClientRect();
+        box.style.left = (r.left + scrollX) + 'px';
+        box.style.top = (r.bottom + scrollY + 10) + 'px';
+        box.style.width = r.width + 'px';
+    };
+    const close = () => { box.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); };
+    const esc = s => escHTML(s);
+    const mark = (title, q) => {
+        let out = esc(title);
+        srchNorm(q).split(' ').filter(t => t.length >= 2).forEach(t => {
+            out = out.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>');
+        });
+        return out;
+    };
+    const small = id => IMG(id).replace('w=800', 'w=160');
+    const item = (c, q) => {
+        const cat = catOf(c.cat), ty = typeOf(c.type);
+        return `<a class="ls-item" role="option" href="course.html?id=${c.id}">
+            <img src="${small(c.img)}" alt="" loading="lazy">
+            <span class="ls-txt"><b>${mark(c.title, q)}</b>
+                <small><i class="fa-solid ${cat.icon}"></i> ${cat[currentLang]} <em style="--tc:${ty.color}">${ty[currentLang]}</em></small></span>
+            <span class="ls-price">${c.price ? money(c.price) : `<i class="free">${UI[currentLang].free}</i>`}<small><i class="fa-solid fa-star"></i> ${digits(c.rating)}</small></span>
+        </a>`;
+    };
+
+    function render() {
+        const t = LS_T[currentLang], q = input.value.trim();
+        const pop = [...COURSES].sort((a, b) => b.students - a.students);
+        let head, list, note = '', cats = '';
+        if (!q) { head = t.popular; list = pop.slice(0, 5); }
+        else {
+            const scored = COURSES.map(c => ({ c, s: courseScore(c, q) })).filter(x => x.s >= SRCH_MIN)
+                .sort((a, b) => b.s - a.s || b.c.students - a.c.students);
+            const exact = scored.filter(x => x.s >= .9);
+            if (exact.length) { head = t.results(digits(exact.length)); list = exact.map(x => x.c); }
+            else if (scored.length) { head = t.didYouMean; list = scored.map(x => x.c); }
+            else { head = t.popular; note = t.noExact(esc(q)); list = pop.slice(0, 4); }
+            const qs = srchNorm(q).split(' ');
+            const mc = CATEGORIES.filter(cg => { const w = srchNorm(cg.bn + ' ' + cg.en).split(' '); return qs.every(tk => tokenScore(tk, w) >= .6); }).slice(0, 3);
+            if (mc.length) cats = `<div class="ls-cats"><span>${t.cats}:</span>${mc.map(cg => `<a href="courses.html?cat=${cg.id}"><i class="fa-solid ${cg.icon}"></i> ${cg[currentLang]}</a>`).join('')}</div>`;
+        }
+        const shown = list.slice(0, 6);
+        box.innerHTML = `
+            ${note ? `<p class="ls-note"><i class="fa-regular fa-lightbulb"></i> ${note}</p>` : ''}
+            ${cats}
+            <div class="ls-head">${head}</div>
+            <div class="ls-list">${shown.map(c => item(c, q)).join('')}</div>
+            <div class="ls-foot"><span>${t.hint}</span>${q ? `<a href="courses.html?q=${encodeURIComponent(q)}" class="ls-all">${t.all} <i class="fa-solid fa-arrow-right"></i></a>` : ''}</div>`;
+        active = -1; place(); box.hidden = false; input.setAttribute('aria-expanded', 'true');
+    }
+    const items = () => [...box.querySelectorAll('.ls-item')];
+    const setActive = i => {
+        const all = items(); if (!all.length) return;
+        active = (i + all.length) % all.length;
+        all.forEach((el, k) => el.classList.toggle('on', k === active));
+        all[active].scrollIntoView({ block: 'nearest' });
+    };
+
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+    input.addEventListener('focus', render);
+    input.addEventListener('keydown', e => {
+        if (box.hidden && e.key === 'ArrowDown') { render(); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+        else if (e.key === 'Escape') close();
+        else if (e.key === 'Enter' && active >= 0 && !box.hidden) { e.preventDefault(); location.href = items()[active].href; }
+    });
+    form.addEventListener('submit', close);
+    box.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the input while clicking
+    box.addEventListener('click', e => {
+        const all = e.target.closest('.ls-all');
+        if (all && onCoursesPage) { e.preventDefault(); close(); form.requestSubmit(); }
+    });
+    document.addEventListener('click', e => { if (!form.contains(e.target) && !box.contains(e.target)) close(); });
+    window.addEventListener('resize', () => { if (!box.hidden) place(); });
+    document.addEventListener('langchange', () => { if (!box.hidden) render(); });
 }
 
 /* =========================================================

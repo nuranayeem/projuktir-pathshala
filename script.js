@@ -424,6 +424,7 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    'অনুমোদন ও সদস্যপদ': 'Approvals & memberships',
     'আমাদের উদ্দেশ্য': 'Our goal',
     'প্রতিটি ব্যাচের শিক্ষার্থীকে কোর্স শেষে বাস্তব কাজের জন্য প্রস্তুত করা — ফ্রিল্যান্সিং, চাকরি বা নিজের ব্যবসায়।': 'To make every batch ready for real work by the end of the course — in freelancing, a job or their own business.',
     'আমাদের প্রতিশ্রুতি': 'Our promise',
@@ -3783,4 +3784,30 @@ function initNewsletter() {
 
     build();
     restart();
+})();
+
+// ---------- about: number cards count up once they scroll into view ----------
+(function initAboutCounters() {
+    const els = [...document.querySelectorAll('.ab-count')];
+    if (!els.length) return;
+    const show = (el, v) => {
+        el._v = v;
+        const dec = el.dataset.dec ? 1 : 0;
+        const num = dec ? digits(v.toFixed(1)) : fmtNum(Math.round(v));
+        el.textContent = num + (el.dataset['sfx' + (currentLang === 'bn' ? 'Bn' : 'En')] || '');
+    };
+    els.forEach(el => show(el, 0));
+    const obs = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target, to = parseFloat(el.dataset.to), t0 = performance.now();
+        obs.unobserve(el);
+        (function tick(now) {
+            const p = Math.min((now - t0) / 1800, 1);
+            show(el, to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick); else el.dataset.done = '1';
+        })(t0);
+    }), { threshold: .4 });
+    els.forEach(el => obs.observe(el));
+    // switching language redraws the numbers in that language's digits
+    document.addEventListener('langchange', () => els.forEach(el => show(el, el._v || 0)));
 })();

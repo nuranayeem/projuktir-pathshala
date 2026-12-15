@@ -424,6 +424,63 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    '০৪': '04',
+    '০৫': '05',
+    '০৬': '06',
+    'দক্ষতা দিয়ে গড়ছি': 'Building the careers of',
+    'আগামীর ক্যারিয়ার': 'tomorrow, through skills',
+    'প্রযুক্তির পাঠশালা ইনস্টিটিউট একটি প্র্যাকটিক্যাল আইটি ট্রেনিং প্রতিষ্ঠান। আমরা বিশ্বাস করি, সঠিক গাইডলাইন আর হাতে-কলমে কাজ করার সুযোগ পেলে যে কেউ নিজের পায়ে দাঁড়াতে পারে।': 'Projuktir Pathshala Institute is a practical IT training institute. We believe anyone can stand on their own feet with the right guidance and real hands-on work.',
+    'ফ্রিল্যান্সিং, চাকরি কিংবা নিজের ব্যবসা — শিক্ষার্থী যে পথই বেছে নিক, অভিজ্ঞ মেন্টর, বাস্তব প্রজেক্ট আর কোর্স শেষেও সাপোর্ট দিয়ে আমরা তার পাশে থাকি।': 'Freelancing, a job or a business of their own — whichever path a learner picks, we stand by them with experienced mentors, real projects and support even after the course.',
+    'হাতে-কলমে প্রজেক্টভিত্তিক শেখা': 'Hands-on, project-based learning',
+    'অনলাইন, অফলাইন ও রেকর্ডেড ক্লাস': 'Online, offline and recorded classes',
+    'কোর্স শেষে লাইফটাইম সাপোর্ট': 'Lifetime support after the course',
+    'সরকারি নিবন্ধিত প্রতিষ্ঠান': 'Government-registered institute',
+    'কোর্সগুলো দেখুন': 'Explore courses',
+    'শিক্ষার্থীর আস্থা': 'learners trust us',
+    '৪.৯ / ৫': '4.9 / 5',
+    'গড় রেটিং': 'Average rating',
+    'প্রশিক্ষিত শিক্ষার্থী': 'Trained learners',
+    '১১টি': '11',
+    '৩টি': '3',
+    '৪.৯': '4.9',
+    'শেখার মোড': 'Learning modes',
+    'আমাদের লক্ষ্য ও স্বপ্ন': 'Our Mission & Vision',
+    'শুধু সার্টিফিকেট নয়, কাজের উপযোগী দক্ষতা তৈরি করাই আমাদের মূল উদ্দেশ্য।': 'Not just a certificate: our real goal is skills you can work with.',
+    'আমাদের মিশন': 'Our mission',
+    'সহজ ভাষায়, হাতে-কলমে আর সাশ্রয়ী খরচে আইটি দক্ষতা শেখানো, যাতে প্রতিটি শিক্ষার্থী শেখা শেষে আয় করার মতো আত্মবিশ্বাস পায়।': 'To teach IT skills in plain language, hands-on and at an affordable cost, so every learner finishes with the confidence to earn.',
+    'আমাদের ভিশন': 'Our vision',
+    'দেশের প্রতিটি প্রান্তে দক্ষ আইটি জনশক্তি তৈরি করা, যারা দেশে-বিদেশে কাজ করে নিজের ও দেশের অর্থনীতিতে অবদান রাখবে।': 'A skilled IT workforce in every corner of the country, working at home and abroad and contributing to their own and the national economy.',
+    'আমাদের মূল্যবোধ': 'Our values',
+    'সততা ও স্বচ্ছতা': 'Honesty and transparency',
+    'শিক্ষার্থীর সাফল্যই আমাদের সাফল্য': 'Our learners\' success is our success',
+    'সবসময় নতুন কিছু শেখা': 'Always learning something new',
+    'কেন প্রযুক্তির পাঠশালা?': 'Why Projuktir Pathshala?',
+    'ভর্তি থেকে কাজ পাওয়া পর্যন্ত পুরো পথে আমরা আপনার সাথে থাকি।': 'We are with you all the way, from enrolment to landing work.',
+    'প্রজেক্টভিত্তিক শেখা': 'Project-based learning',
+    'প্রতিটি মডিউল শেষে বাস্তব প্রজেক্ট, যা দিয়ে আপনার নিজের পোর্টফোলিও তৈরি হয়।': 'A real project at the end of every module, building your own portfolio.',
+    'অভিজ্ঞ মেন্টর': 'Experienced mentors',
+    'ইন্ডাস্ট্রিতে কাজ করা মেন্টরদের কাছ থেকে সরাসরি শিখুন, প্রশ্ন করুন যেকোনো সময়।': 'Learn straight from mentors working in the industry, and ask questions any time.',
+    'ফ্রি রি-অ্যাটেন্ড': 'Free re-attend',
+    'কোনো বিষয় বুঝতে না পারলে বাড়তি ফি ছাড়াই পরের ব্যাচে আবার ক্লাস করুন।': 'If a topic did not click, join the next batch again at no extra fee.',
+    'ইন্টার্নশিপ ও জব সাপোর্ট': 'Internship and job support',
+    'সিভি, ইন্টারভিউ প্রস্তুতি আর যোগ্যদের জন্য পেইড ইন্টার্নশিপের সুযোগ।': 'CV and interview preparation, and paid internships for those who qualify.',
+    'আধুনিক ক্যাম্পাস ল্যাব': 'Modern campus lab',
+    'নিজের কম্পিউটার না থাকলেও ক্যাম্পাসের ল্যাবে বসে প্র্যাকটিস করতে পারবেন।': 'No computer of your own? Practise in the campus lab.',
+    'কোর্স শেষ হলেও সাপোর্ট গ্রুপে মেন্টর আর সহপাঠীদের সাহায্য পাবেন।': 'Even after the course, mentors and classmates help you in the support group.',
+    'যেভাবে আমরা শেখাই': 'How We Teach',
+    'চার ধাপে শূন্য থেকে কাজের উপযোগী দক্ষতা।': 'From zero to job-ready skills in four steps.',
+    'কাউন্সেলিং': 'Counselling',
+    'আপনার লক্ষ্য বুঝে সঠিক কোর্স বেছে নিতে সাহায্য করি।': 'We understand your goal and help you pick the right course.',
+    'ধাপে ধাপে ক্লাস': 'Step-by-step classes',
+    'বেসিক থেকে অ্যাডভান্সড, সহজ ভাষায় লাইভ ক্লাস।': 'Live classes in plain language, from basics to advanced.',
+    'প্র্যাকটিস ও প্রজেক্ট': 'Practice and projects',
+    'প্রতিটি বিষয় হাতে-কলমে করে মেন্টরের ফিডব্যাক নিন।': 'Do every topic hands-on and get feedback from your mentor.',
+    'ক্যারিয়ার শুরু': 'Start your career',
+    'ফ্রিল্যান্সিং, চাকরি বা নিজের ব্যবসায় দক্ষতা কাজে লাগান।': 'Put your skills to work in freelancing, a job or your own business.',
+    'আমাদের মেন্টর টিম': 'Our Mentor Team',
+    'যাঁরা নিজেরাই ইন্ডাস্ট্রিতে কাজ করেন, তাঁরাই আপনাকে শেখাবেন।': 'You learn from people who work in the industry themselves.',
+    'আপনার যাত্রা শুরু হোক আজই': 'Start your journey today',
+    'কোন কোর্স আপনার জন্য সঠিক বুঝতে পারছেন না? আমাদের কাউন্সেলরের সাথে কথা বলুন, সম্পূর্ণ ফ্রি।': 'Not sure which course is right for you? Talk to our counsellor, completely free.',
     'পরেরটি': 'Next',
     'আগেরটি': 'Previous',
     'আমাদের অনুমোদন ও স্বীকৃতি': 'Our Approvals & Authorisations',
@@ -588,6 +645,10 @@ const TITLES = {
     contact: {
         bn: 'যোগাযোগ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'Contact Us | Projuktir Pathshala Institute',
+    },
+    about: {
+        bn: 'আমাদের সম্পর্কে | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'About Us | Projuktir Pathshala Institute',
     },
     offers: {
         bn: 'সিজনাল অফার | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
@@ -1633,10 +1694,8 @@ function initReviews() {
         </article>`;
 
     let index = n, busy = false, track;
-    const step = () => {
-        const first = track.children[0];
-        return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-    };
+    // distance between two neighbouring cards, so the step always matches the real layout
+    const step = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
     const place = animate => {
         track.classList.toggle('anim', animate);
         track.style.transform = `translateX(${-index * step()}px)`;
@@ -3681,7 +3740,7 @@ function initNewsletter() {
         track.append(...copy());
         place(false);
     };
-    const step = () => originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+    const step = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
     const place = animate => {
         track.classList.toggle('anim', animate);
         track.style.transform = `translateX(${-index * step()}px)`;

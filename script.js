@@ -424,6 +424,24 @@ const EN = {
     'পার্টনার ০৬': 'Partner 06',
     'পার্টনার ০৭': 'Partner 07',
     'পার্টনার ০৮': 'Partner 08',
+    'আমাদের সম্পর্কে বিস্তারিত': 'More About Us',
+    'লার্নিং অ্যাপ': 'Learning App',
+    'যেকোনো সময়, যেকোনো জায়গা থেকে ক্লাস দেখুন': 'Watch classes any time, from anywhere',
+    'প্রতিটি লেসন শেষে নিজের অগ্রগতি দেখুন': 'See your progress after every lesson',
+    'মিস হওয়া ক্লাস যতবার খুশি আবার দেখুন': 'Rewatch missed classes as often as you like',
+    'নোট, ফাইল আর অ্যাসাইনমেন্ট এক জায়গায়': 'Notes, files and assignments in one place',
+    'আরও রিভিউ দেখুন': 'See More Reviews',
+    'ফিডব্যাক': 'Feedback',
+    'শিক্ষার্থীদের': 'Student',
+    'সাফল্যের গল্প': 'Success Stories',
+    'রিভিউ': 'Reviews',
+    'ভিডিওতে শুনুন আমাদের শিক্ষার্থীদের নিজের মুখে তাদের শেখা, প্রথম কাজ আর এগিয়ে যাওয়ার গল্প।': 'Hear our students tell, in their own words, how they learned, landed their first work and moved ahead.',
+    'কোর্স বেছে নিন আর পড়ুন, আমাদের শিক্ষার্থীরা সেই কোর্স নিয়ে কী বলছেন।': 'Pick a course and read what our students say about it.',
+    'অভিজ্ঞ': 'Our Expert',
+    'মেন্টর টিম': 'Mentor Team',
+    'মেন্টর হিসেবে যোগ দিতে চান?': 'Want to join as a mentor?',
+    'আপনার দক্ষতা দিয়ে নতুনদের ক্যারিয়ার গড়তে সাহায্য করুন। শিক্ষক হিসেবে অ্যাকাউন্ট খুলে আবেদন করুন।': 'Help newcomers build their careers with your skills. Open a teacher account to apply.',
+    'শিক্ষক হিসেবে আবেদন': 'Apply as a Teacher',
     'অনুমোদন ও সদস্যপদ': 'Approvals & memberships',
     'আমাদের উদ্দেশ্য': 'Our goal',
     'প্রতিটি ব্যাচের শিক্ষার্থীকে কোর্স শেষে বাস্তব কাজের জন্য প্রস্তুত করা — ফ্রিল্যান্সিং, চাকরি বা নিজের ব্যবসায়।': 'To make every batch ready for real work by the end of the course — in freelancing, a job or their own business.',
@@ -654,6 +672,26 @@ const TITLES = {
     about: {
         bn: 'আমাদের সম্পর্কে | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'About Us | Projuktir Pathshala Institute',
+    },
+    feedback: {
+        bn: 'ফিডব্যাক | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Feedback | Projuktir Pathshala Institute',
+    },
+    reviews: {
+        bn: 'শিক্ষার্থীদের রিভিউ | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Student Reviews | Projuktir Pathshala Institute',
+    },
+    mentors: {
+        bn: 'আমাদের মেন্টর | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Our Mentors | Projuktir Pathshala Institute',
+    },
+    mentor: {
+        bn: 'মেন্টর প্রোফাইল | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Mentor Profile | Projuktir Pathshala Institute',
+    },
+    legal: {
+        bn: 'নীতিমালা | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
+        en: 'Policies | Projuktir Pathshala Institute',
     },
     offers: {
         bn: 'সিজনাল অফার | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
@@ -1669,54 +1707,90 @@ const REVIEWS = [
       bn: 'পাইথনের বেসিক থেকে Django দিয়ে পুরো ওয়েব অ্যাপ বানানো পর্যন্ত শিখেছি। মেন্টররা ক্লাসের বাইরেও সাপোর্ট দিয়েছেন। প্রথম ফ্রিল্যান্স প্রজেক্টটা কোর্স চলাকালীনই পেয়ে যাই।',
       en: 'I went from Python basics to building a full web app with Django. The mentors supported me outside class too. I landed my first freelance project while the course was still running.',
       result: { bn: 'প্রথম ফ্রিল্যান্স প্রজেক্ট', en: 'First freelance project' } },
+    { course: 1, name: {"bn": "নাসরিন সুলতানা", "en": "Nasrin Sultana"}, bn: "নিজের অনলাইন পোশাকের ব্যবসার জন্য ফেসবুক মার্কেটিং শিখতে এসেছিলাম। এখন নিজেই বিজ্ঞাপন চালাই, আর আগের চেয়ে অর্ডার প্রায় দ্বিগুণ।", en: "I came to learn Facebook marketing for my online clothing shop. Now I run the ads myself and orders have nearly doubled.", result: {"bn": "অনলাইন ব্যবসায় দ্বিগুণ অর্ডার", "en": "Doubled online orders"} },
+    { course: 1, name: {"bn": "ইমরান কবির", "en": "Imran Kabir"}, bn: "SEO আর ইমেইল মার্কেটিংয়ের ক্লাসগুলো একদম বাস্তব কাজের মতো ছিল। কোর্স শেষ হওয়ার আগেই Upwork-এ প্রথম ক্লায়েন্ট পেয়েছি।", en: "The SEO and email marketing classes felt just like real work. I got my first Upwork client before the course even ended.", result: {"bn": "Upwork-এ প্রথম ক্লায়েন্ট", "en": "First Upwork client"} },
+    { course: 2, name: {"bn": "তাসনিম জাহান", "en": "Tasnim Jahan"}, bn: "Illustrator-এর টুলগুলো আগে খুব কঠিন মনে হতো। প্রতিটা ক্লাসে ছোট ছোট প্রজেক্ট দিয়ে শেখানো হয়েছে, এখন একটা প্রিন্টিং প্রেসে ডিজাইনার হিসেবে কাজ করছি।", en: "Illustrator used to feel very hard. Every class taught through small projects, and now I work as a designer at a printing press.", result: {"bn": "প্রিন্টিং প্রেসে ডিজাইনার", "en": "Designer at a printing press"} },
+    { course: 2, name: {"bn": "রিয়াদ হাসান", "en": "Riad Hasan"}, bn: "ক্লাসের সময় অফিস থাকায় রেকর্ডেড ক্লাসই ভরসা ছিল। রাতে দেখে অনুশীলন করতাম, সাপোর্ট সেশনে প্রশ্ন করতাম। এখন পার্ট-টাইম ফ্রিল্যান্সিং করছি।", en: "Work clashed with class times, so the recordings were my lifeline. I practised at night and asked questions in support sessions. Now I freelance part-time.", result: {"bn": "পার্ট-টাইম ফ্রিল্যান্সার", "en": "Part-time freelancer"} },
+    { course: 3, name: {"bn": "জুবায়ের আলম", "en": "Zubayer Alam"}, bn: "React আর Node.js দুটোই প্রজেক্ট বানিয়ে শিখেছি। কোড রিভিউতে মেন্টরের ফিডব্যাক খুব কাজে লেগেছে, এখন একটা স্টার্টআপে ইন্টার্নশিপ করছি।", en: "I learned React and Node.js by building projects. The mentor’s code reviews helped a lot, and I am now interning at a startup.", result: {"bn": "স্টার্টআপে ইন্টার্নশিপ", "en": "Startup internship"} },
+    { course: 3, name: {"bn": "মারিয়া রহমান", "en": "Maria Rahman"}, bn: "প্রোগ্রামিংয়ে একদম নতুন ছিলাম। HTML থেকে শুরু করে ধীরে ধীরে পুরো MERN অ্যাপ বানাতে পেরেছি। কোর্স শেষেও সাপোর্ট গ্রুপে সাহায্য পাই।", en: "I was completely new to programming. Starting from HTML, I gradually built a full MERN app. I still get help in the support group after the course.", result: {"bn": "নিজের প্রথম ওয়েব অ্যাপ", "en": "My first web app"} },
+    { course: 13, name: {"bn": "সাদিয়া আফরিন", "en": "Sadia Afrin"}, bn: "ইউজার রিসার্চ থেকে প্রোটোটাইপ পর্যন্ত পুরো প্রক্রিয়া হাতে-কলমে শিখেছি। কেস স্টাডিগুলো দেখিয়েই একটা সফটওয়্যার ফার্মে চাকরি পেয়েছি।", en: "I learned the whole process hands-on, from user research to prototype. My case studies landed me a job at a software firm.", result: {"bn": "সফটওয়্যার ফার্মে চাকরি", "en": "Hired at a software firm"} },
+    { course: 13, name: {"bn": "আবির চৌধুরী", "en": "Abir Chowdhury"}, bn: "ক্যাম্পাসের ল্যাবে বসে মেন্টরের সাথে সরাসরি কাজ করার অভিজ্ঞতা দারুণ ছিল। Figma-তে এখন যেকোনো অ্যাপের ডিজাইন আত্মবিশ্বাসের সাথে করি।", en: "Working right beside the mentor in the campus lab was a great experience. I now design any app in Figma with confidence.", result: {"bn": "আত্মবিশ্বাসী UI ডিজাইনার", "en": "Confident UI designer"} },
+    { course: 11, name: {"bn": "শাহরিয়ার ইসলাম", "en": "Shahriar Islam"}, bn: "ChatGPT আর অটোমেশন টুল দিয়ে কাস্টমারের প্রশ্নের উত্তর দেওয়া অটোমেট করেছি। আমাদের ছোট ব্যবসায় এখন অনেক সময় বাঁচে।", en: "I automated replies to customer questions with ChatGPT and automation tools. Our small business now saves a lot of time.", result: {"bn": "ব্যবসায় অটোমেশন", "en": "Business automation"} },
+    { course: 11, name: {"bn": "নুসরাত জেরিন", "en": "Nusrat Jerin"}, bn: "কোডিং না জেনেও AI এজেন্ট বানানো যায়, এটা এই কোর্সেই শিখেছি। এখন ফ্রিল্যান্সিংয়ে অটোমেশনের কাজ নিচ্ছি।", en: "This course showed me you can build AI agents without knowing how to code. I now take automation jobs as a freelancer.", result: {"bn": "অটোমেশন ফ্রিল্যান্সার", "en": "Automation freelancer"} },
 ];
 
-function initReviews() {
-    const root = document.getElementById('srCarousel');
-    const T = {
-        bn: { prev: 'আগের রিভিউ', next: 'পরের রিভিউ' },
-        en: { prev: 'Previous review', next: 'Next review' },
-    };
-    const items = REVIEWS.map(r => ({ ...r, c: COURSES.find(c => c.id === r.course) })).filter(r => r.c);
-    const n = items.length;
-    const stars = '<i class="fa-solid fa-star"></i>'.repeat(5);
-
-    const card = (r, clone) => `
+const RV_SHORT = { 1: 'Digital Marketing', 2: 'Graphic Design', 3: 'MERN Stack', 4: 'SEO', 6: 'Spoken English', 8: 'Video Editing', 9: 'Python', 11: 'AI Automation', 13: 'UI/UX Design' };
+const RV_T = {
+    bn: { prev: 'আগের রিভিউ', next: 'পরের রিভিউ', all: 'সব কোর্স' },
+    en: { prev: 'Previous review', next: 'Next review', all: 'All' },
+};
+const reviewItems = () => REVIEWS.map(r => ({ ...r, c: COURSES.find(c => c.id === r.course) })).filter(r => r.c);
+function reviewCard(r, clone) {
+    const name = Lng(r.name);
+    const face = r.img
+        ? `<img src="${RV_FACE(r.img)}" alt="${name}" loading="lazy">`
+        : `<span class="sr-ini">${name.charAt(0)}</span>`;
+    return `
         <article class="sr-card"${clone ? ' aria-hidden="true"' : ''}>
             <div class="sr-card-top">
                 <span class="sr-quote"><i class="fa-solid fa-quote-left"></i></span>
-                <span class="stars" aria-label="5/5">${stars}</span>
+                <span class="stars" aria-label="5/5">${'<i class="fa-solid fa-star"></i>'.repeat(5)}</span>
             </div>
             <p class="sr-text">${Lng(r)}</p>
             <div class="sr-person">
-                <span class="sr-avatar"><img src="${RV_FACE(r.img)}" alt="${Lng(r.name)}" loading="lazy"></span>
+                <span class="sr-avatar">${face}</span>
                 <div>
-                    <b>${Lng(r.name)}</b>
+                    <b>${name}</b>
                     <span class="sr-role">${Lng(r.result)}</span>
                     <span class="sr-course">${r.c.title}</span>
                 </div>
             </div>
         </article>`;
+}
+// "All courses" first, then each course that has reviews (most reviews first)
+function reviewTabs(el, items, active) {
+    const counts = new Map();
+    items.forEach(r => counts.set(r.course, (counts.get(r.course) || 0) + 1));
+    const ids = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a));
+    el.innerHTML = [0, ...ids].map(id => {
+        const label = id ? (RV_SHORT[id] || COURSES.find(c => c.id === id).title) : RV_T[currentLang].all;
+        return `<button type="button" role="tab" class="sr-tab${id === active ? ' active' : ''}" data-course="${id}" aria-selected="${id === active}">${label}<span>${digits(id ? counts.get(id) : items.length)}</span></button>`;
+    }).join('');
+}
 
-    let index = n, busy = false, track;
+function initReviews() {
+    const root = document.getElementById('srCarousel');
+    const tabs = document.getElementById('srTabs');
+    const more = document.getElementById('srMore');
+    const all = reviewItems();
+    let filter = 0, items = all, n = 0, loop = false, index = 0, busy = false, track;
+
+    const per = () => parseInt(getComputedStyle(root).getPropertyValue('--per'), 10) || 1;
     // distance between two neighbouring cards, so the step always matches the real layout
     const step = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
     const place = animate => {
+        if (!loop) return;
         track.classList.toggle('anim', animate);
         track.style.transform = `translateX(${-index * step()}px)`;
     };
-    const go = to => { if (busy) return; busy = true; index = to; place(true); };
+    const go = to => { if (!loop || busy) return; busy = true; index = to; place(true); };
 
     const render = () => {
-        const t = T[currentLang];
-        root.innerHTML = `
+        const t = RV_T[currentLang];
+        items = filter ? all.filter(r => r.course === filter) : all;
+        n = items.length; loop = n > per(); index = n; busy = false;
+        if (tabs) reviewTabs(tabs, all, filter);
+        if (more) more.href = filter ? `reviews.html?course=${filter}` : 'reviews.html';
+        root.classList.toggle('static', !loop);
+        const real = items.map(r => reviewCard(r, false)).join('');
+        const copy = items.map(r => reviewCard(r, true)).join('');
+        root.innerHTML = loop ? `
             <button type="button" class="sr-arrow prev" aria-label="${t.prev}"><i class="fa-solid fa-arrow-left"></i></button>
-            <div class="sr-viewport"><div class="sr-track">
-                ${items.map(r => card(r, true)).join('')}${items.map(r => card(r, false)).join('')}${items.map(r => card(r, true)).join('')}
-            </div></div>
-            <button type="button" class="sr-arrow next" aria-label="${t.next}"><i class="fa-solid fa-arrow-right"></i></button>`;
+            <div class="sr-viewport"><div class="sr-track">${copy}${real}${copy}</div></div>
+            <button type="button" class="sr-arrow next" aria-label="${t.next}"><i class="fa-solid fa-arrow-right"></i></button>`
+            : `<div class="sr-viewport"><div class="sr-track">${real}</div></div>`;
         track = root.querySelector('.sr-track');
-        busy = false;
+        if (!loop) return;
         track.addEventListener('transitionend', e => {
             if (e.target !== track) return;
             if (index >= 2 * n) index -= n;
@@ -1727,6 +1801,10 @@ function initReviews() {
         place(false);
     };
 
+    tabs?.addEventListener('click', e => {
+        const b = e.target.closest('.sr-tab'); if (!b) return;
+        filter = +b.dataset.course; render(); restart();
+    });
     root.addEventListener('click', e => {
         if (e.target.closest('.sr-arrow.prev')) { go(index - 1); restart(); }
         else if (e.target.closest('.sr-arrow.next')) { go(index + 1); restart(); }
@@ -1752,7 +1830,8 @@ function initReviews() {
     root.addEventListener('focusin', () => { paused = true; });
     root.addEventListener('focusout', () => { paused = false; });
 
-    window.addEventListener('resize', () => place(false));
+    // a wider or narrower screen can turn the loop on or off
+    window.addEventListener('resize', () => { if ((n > per()) !== loop) render(); else place(false); });
     document.addEventListener('langchange', render);
     render();
     restart();
@@ -3810,4 +3889,664 @@ function initNewsletter() {
     els.forEach(el => obs.observe(el));
     // switching language redraws the numbers in that language's digits
     document.addEventListener('langchange', () => els.forEach(el => show(el, el._v || 0)));
+})();
+
+/* =========================================================
+   SUCCESS STORIES — home grid (first 8) and the Feedback page (all).
+   A click plays the sample clip until the real student videos are added.
+   ========================================================= */
+const STORIES = [
+    { img: 'images/stories/web-dev-job.jpg', course: 3, bn: "ওয়েব ডেভেলপমেন্ট শিখে পড়াশোনার পাশাপাশি চাকরি", en: "Landed a job while still studying, thanks to web development" },
+    { img: 'images/stories/first-dollar.jpg', course: 1, bn: "৩ মাসেই প্রথম ডলার ইনকাম", en: "First dollar income in just 3 months" },
+    { img: 'images/stories/graphic-design.jpg', course: 2, bn: "গ্রাফিক ডিজাইনে মাসে লাখ টাকার আয়", en: "Earning a lakh taka a month from graphic design" },
+    { img: 'images/stories/foreign-client.jpg', course: 2, bn: "মাত্র ৮ ক্লাসেই প্রথম বিদেশি ক্লায়েন্ট", en: "First international client after only 8 classes" },
+    { img: 'images/stories/homemaker-freelancer.jpg', course: 1, bn: "গৃহিণী থেকে সফল ফ্রিল্যান্সার", en: "From homemaker to successful freelancer" },
+    { img: 'images/stories/marketing-agency.jpg', course: 18, bn: "ডিজিটাল মার্কেটিং দিয়ে নিজের এজেন্সি", en: "An agency of my own with digital marketing" },
+    { img: 'photo-1559629819-638a8f0a4303', course: 8, bn: "ভিডিও এডিটিং শিখে ইউটিউবে সফল ক্যারিয়ার", en: "A YouTube career built on video editing" },
+    { img: 'photo-1706943262459-3ef6ce03305c', course: 13, bn: "UI/UX ডিজাইনে রিমোট চাকরি", en: "A remote job in UI/UX design" },
+    { img: 'photo-1762709412743-3395ed866302', course: 9, bn: "পাইথন শিখে সফটওয়্যার কোম্পানিতে চাকরি", en: "Learned Python, joined a software company" },
+    { img: 'photo-1764740128390-4196892b3f61', course: 6, bn: "স্পোকেন ইংলিশে আত্মবিশ্বাস, এখন বিদেশি ক্লায়েন্টের সাথে মিটিং", en: "Confident in English, now meeting overseas clients" },
+    { img: 'photo-1632736849027-25b799ad1527', course: 11, bn: "AI অটোমেশনে অফিসের কাজ অর্ধেক সময়ে", en: "Office work done in half the time with AI automation" },
+    { img: 'photo-1690037901153-7fd75205941a', course: 1, bn: "SEO আর সোশ্যাল মিডিয়া শিখে এজেন্সিতে চাকরি", en: "Hired at an agency after learning SEO and social media" },
+];
+const STORY_IMG = s => s.img.startsWith('images/') ? s.img : `https://images.unsplash.com/${s.img}?w=600&h=1066&fit=crop&crop=faces&q=72&auto=format`;
+const ST_T = {
+    bn: { view: 'কোর্সটি দেখুন', close: 'বন্ধ করুন' },
+    en: { view: 'View Course', close: 'Close' },
+};
+let storyModal = null;
+function openStory(s) {
+    const t = ST_T[currentLang], c = COURSES.find(x => x.id === s.course), cat = catOf(c.cat);
+    if (!storyModal) {
+        storyModal = document.createElement('div');
+        storyModal.className = 'vp-modal';
+        storyModal.setAttribute('data-no-i18n', '');
+        storyModal.innerHTML = `
+            <div class="vp-dialog" role="dialog" aria-modal="true">
+                <button type="button" class="vp-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="vp-frame"><video controls playsinline preload="none"></video></div>
+                <div class="vp-meta"><div><span class="ccat"></span><h3></h3><p></p></div><a class="btn btn-primary"></a></div>
+            </div>`;
+        document.body.appendChild(storyModal);
+        const close = () => { storyModal.classList.remove('open'); storyModal.querySelector('video').pause(); document.body.style.overflow = ''; };
+        storyModal.addEventListener('click', e => { if (e.target === storyModal || e.target.closest('.vp-close')) close(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && storyModal.classList.contains('open')) close(); });
+        document.addEventListener('langchange', () => { if (storyModal.classList.contains('open')) close(); });
+    }
+    const m = storyModal, v = m.querySelector('video'), link = m.querySelector('.vp-meta .btn');
+    m.querySelector('.vp-close').setAttribute('aria-label', t.close);
+    m.querySelector('.ccat').innerHTML = `<i class="fa-solid ${cat.icon}"></i> ${Lng(cat)}`;
+    m.querySelector('h3').textContent = Lng(s);
+    m.querySelector('p').textContent = c.title;
+    link.href = `course.html?id=${c.id}`;
+    link.innerHTML = `${t.view} <i class="fa-solid fa-arrow-right"></i>`;
+    v.poster = STORY_IMG(s);
+    v.src = LESSON_VIDEO;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    v.play().catch(() => {});
+}
+(function initStoryGrid() {
+    const grid = document.getElementById('storyGrid');
+    if (!grid) return;
+    const list = STORIES.slice(0, +grid.dataset.limit || STORIES.length);
+    const render = () => {
+        grid.innerHTML = list.map((s, i) => {
+            const c = COURSES.find(x => x.id === s.course);
+            return `
+            <a href="course.html?id=${c.id}" class="story reel st-card s${i % 3 + 1}" data-i="${i}">
+                <img class="story-img" src="${STORY_IMG(s)}" alt="" loading="lazy">
+                <span class="reel-badge"><i class="fa-solid fa-clapperboard"></i> Reels</span>
+                <span class="play"><i class="fa-solid fa-play"></i></span>
+                <span class="st-text"><h3>${Lng(s)}</h3><small>${Lng(catOf(c.cat))}</small></span>
+            </a>`;
+        }).join('');
+    };
+    grid.addEventListener('click', e => {
+        const card = e.target.closest('.st-card'); if (!card) return;
+        e.preventDefault();
+        openStory(list[+card.dataset.i]);
+    });
+    document.addEventListener('langchange', render);
+    render();
+})();
+
+/* ---------- Student reviews page: every review, filtered by course ---------- */
+(function initReviewsPage() {
+    const grid = document.getElementById('rvGrid');
+    if (!grid) return;
+    const tabs = document.getElementById('rvTabs');
+    const all = reviewItems();
+    let filter = +new URLSearchParams(location.search).get('course') || 0;
+    if (!all.some(r => r.course === filter)) filter = 0;
+    const render = () => {
+        reviewTabs(tabs, all, filter);
+        grid.innerHTML = (filter ? all.filter(r => r.course === filter) : all).map(r => reviewCard(r, false)).join('');
+    };
+    tabs.addEventListener('click', e => {
+        const b = e.target.closest('.sr-tab'); if (!b) return;
+        filter = +b.dataset.course;
+        history.replaceState(null, '', filter ? `?course=${filter}` : location.pathname);
+        render();
+    });
+    document.addEventListener('langchange', render);
+    render();
+})();
+
+/* =========================================================
+   MENTORS — names, roles, photos and bios come from BLOG_AUTHORS
+   ========================================================= */
+const MENTORS = [
+    {
+        "id": "hasan",
+        "a": 1,
+        "field": {
+            "bn": "বেসিক কম্পিউটার",
+            "en": "Basic Computer"
+        },
+        "skills": [
+            "MS Word",
+            "MS Excel",
+            "PowerPoint",
+            "Google Workspace",
+            "Zoom"
+        ],
+        "topics": {
+            "bn": [
+                "কম্পিউটারের মৌলিক ব্যবহার ও ফাইল ব্যবস্থাপনা",
+                "MS Word, Excel ও PowerPoint",
+                "ইন্টারনেট, ইমেইল ও অনলাইন নিরাপত্তা",
+                "বাংলা ও ইংরেজি টাইপিং"
+            ],
+            "en": [
+                "Computer basics and file management",
+                "MS Word, Excel and PowerPoint",
+                "Internet, email and staying safe online",
+                "Bangla and English typing"
+            ]
+        }
+    },
+    {
+        "id": "nipa",
+        "a": 2,
+        "field": {
+            "bn": "ব্র্যান্ডিং ও UI/UX ডিজাইন",
+            "en": "Branding & UI/UX Design"
+        },
+        "skills": [
+            "Photoshop",
+            "Illustrator",
+            "Figma",
+            "Canva",
+            "Midjourney"
+        ],
+        "topics": {
+            "bn": [
+                "লোগো ও ব্র্যান্ড আইডেন্টিটি ডিজাইন",
+                "সোশ্যাল মিডিয়া ও প্রিন্ট ডিজাইন",
+                "Figma-তে UI/UX ডিজাইন",
+                "পোর্টফোলিও তৈরি ও ক্লায়েন্টের সাথে কাজ"
+            ],
+            "en": [
+                "Logo and brand identity design",
+                "Social media and print design",
+                "UI/UX design in Figma",
+                "Building a portfolio and working with clients"
+            ]
+        }
+    },
+    {
+        "id": "shovon",
+        "a": 3,
+        "field": {
+            "bn": "ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন",
+            "en": "WordPress Website Design"
+        },
+        "skills": [
+            "WordPress",
+            "Elementor",
+            "WooCommerce",
+            "HTML5",
+            "CSS3"
+        ],
+        "topics": {
+            "bn": [
+                "ডোমেইন, হোস্টিং ও ওয়ার্ডপ্রেস সেটআপ",
+                "Elementor দিয়ে পেজ ডিজাইন",
+                "WooCommerce দিয়ে অনলাইন শপ",
+                "ওয়েবসাইটের স্পিড ও নিরাপত্তা"
+            ],
+            "en": [
+                "Domain, hosting and WordPress setup",
+                "Page design with Elementor",
+                "Online shops with WooCommerce",
+                "Website speed and security"
+            ]
+        }
+    },
+    {
+        "id": "belal",
+        "a": 5,
+        "field": {
+            "bn": "ডিজিটাল মার্কেটিং",
+            "en": "Digital Marketing"
+        },
+        "skills": [
+            "Meta Ads Manager",
+            "Google Ads",
+            "Google Analytics 4",
+            "Search Console",
+            "Mailchimp"
+        ],
+        "topics": {
+            "bn": [
+                "ফেসবুক ও ইনস্টাগ্রাম মার্কেটিং",
+                "SEO ও গুগল র‍্যাংকিং",
+                "পেইড অ্যাড ক্যাম্পেইন",
+                "ইমেইল মার্কেটিং ও রিপোর্টিং"
+            ],
+            "en": [
+                "Facebook and Instagram marketing",
+                "SEO and Google ranking",
+                "Paid ad campaigns",
+                "Email marketing and reporting"
+            ]
+        }
+    }
+];
+const MT_T = {
+    bn: { profile: 'প্রোফাইল দেখুন', back: 'সকল মেন্টর', about: 'পরিচিতি', topics: 'যা শেখান', skills: 'দক্ষতা ও টুলস', talk: 'ফ্রি কাউন্সেলিং নিন', site: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট' },
+    en: { profile: 'View Profile', back: 'All Mentors', about: 'About', topics: 'What they teach', skills: 'Skills & Tools', talk: 'Get Free Counselling', site: 'Projuktir Pathshala Institute' },
+};
+(function initMentorsPage() {
+    const grid = document.getElementById('mentorGrid');
+    if (!grid) return;
+    const render = () => {
+        const t = MT_T[currentLang];
+        grid.innerHTML = MENTORS.map(m => {
+            const p = BLOG_AUTHORS[m.id], a = p[currentLang], url = `mentor.html?id=${m.id}`;
+            return `
+            <div class="mentor">
+                <a href="${url}" class="mentor-photo a${m.a}"><img src="${p.img}" alt="${a.name}" loading="lazy"></a>
+                <h3><a href="${url}">${a.name}</a></h3>
+                <span class="role">${a.role}</span>
+                <p>${Lng(m.field)}</p>
+                <a href="${url}">${t.profile} <i class="fa-solid fa-arrow-right"></i></a>
+            </div>`;
+        }).join('');
+    };
+    document.addEventListener('langchange', render);
+    render();
+})();
+(function initMentorPage() {
+    const root = document.getElementById('mentorProfile');
+    if (!root) return;
+    const m = MENTORS.find(x => x.id === new URLSearchParams(location.search).get('id')) || MENTORS[0];
+    const render = () => {
+        const t = MT_T[currentLang], p = BLOG_AUTHORS[m.id], a = p[currentLang];
+        document.title = `${a.name} | ${t.site}`;
+        root.innerHTML = `
+            <a class="mp-back" href="mentors.html"><i class="fa-solid fa-arrow-left"></i> ${t.back}</a>
+            <div class="mp-grid">
+                <aside class="mp-card">
+                    <div class="mp-photo mentor-photo a${m.a}"><img src="${p.img}" alt="${a.name}"></div>
+                    <h1>${a.name}</h1>
+                    <span class="role">${a.role}</span>
+                    <span class="mp-field"><i class="fa-solid fa-briefcase"></i> ${Lng(m.field)}</span>
+                    <div class="mp-social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-headset"></i> ${t.talk}</a>
+                </aside>
+                <div class="mp-main">
+                    <section class="mp-box"><h2><i class="fa-regular fa-user"></i> ${t.about}</h2><p>${a.bio}</p></section>
+                    <section class="mp-box"><h2><i class="fa-solid fa-book-open"></i> ${t.topics}</h2>
+                        <ul class="mp-topics">${m.topics[currentLang].map(x => `<li><i class="fa-solid fa-circle-check"></i> ${x}</li>`).join('')}</ul></section>
+                    <section class="mp-box"><h2><i class="fa-solid fa-screwdriver-wrench"></i> ${t.skills}</h2>
+                        <div class="mp-skills">${m.skills.map(toolChip).join('')}</div></section>
+                </div>
+            </div>`;
+    };
+    document.addEventListener('langchange', render);
+    render();
+})();
+
+/* =========================================================
+   POLICIES — terms, privacy, refund and disclaimer on one page (legal.html?p=...)
+   Sample wording: have it checked before relying on it.
+   ========================================================= */
+const LEGAL = {
+  "terms": {
+    "icon": "fa-file-contract",
+    "bn": {
+      "nav": "শর্তাবলি",
+      "title": [
+        "শর্তাবলি",
+        "ও নিয়মাবলি"
+      ],
+      "intro": "প্রযুক্তির পাঠশালা ইনস্টিটিউটের ওয়েবসাইট ব্যবহার এবং যেকোনো কোর্সে ভর্তির মাধ্যমে আপনি নিচের শর্তাবলি মেনে নিচ্ছেন। ভর্তির আগে অনুগ্রহ করে মনোযোগ দিয়ে পড়ুন।",
+      "sections": [
+        [
+          "ভর্তি ও অ্যাকাউন্ট",
+          [
+            "ভর্তির সময় নিজের সঠিক নাম, মোবাইল নম্বর ও ইমেইল দিতে হবে।",
+            "একটি অ্যাকাউন্ট শুধু একজন শিক্ষার্থী ব্যবহার করতে পারবেন; অ্যাকাউন্টের পাসওয়ার্ড গোপন রাখার দায়িত্ব শিক্ষার্থীর।",
+            "ভুল তথ্য দিলে ভর্তি বাতিল করা হতে পারে।"
+          ]
+        ],
+        [
+          "কোর্স ফি ও পেমেন্ট",
+          [
+            "কোর্স ফি ওয়েবসাইটে দেখানো দাম অনুযায়ী প্রযোজ্য; অফারের দাম শুধু অফারের নির্দিষ্ট সময়ের জন্য।",
+            "পেমেন্ট বিকাশ, নগদ, রকেট, ব্যাংক ট্রান্সফার বা ক্যাম্পাসে সরাসরি করা যায়।",
+            "কিস্তিতে ভর্তি হলে নির্ধারিত তারিখের মধ্যে বাকি ফি পরিশোধ করতে হবে।"
+          ]
+        ],
+        [
+          "ক্লাস ও সময়সূচি",
+          "ব্যাচের সময়সূচি ভর্তির সময় জানিয়ে দেওয়া হয়। প্রয়োজনে ক্লাসের সময় বা মেন্টর পরিবর্তন হতে পারে; সেক্ষেত্রে আগে থেকেই শিক্ষার্থীদের জানানো হবে। প্রতিটি লাইভ ক্লাসের রেকর্ডিং কোর্সের সময়কাল জুড়ে দেখা যাবে।"
+        ],
+        [
+          "কোর্স কনটেন্টের ব্যবহার",
+          "ক্লাস রেকর্ডিং, নোট, ফাইল ও অন্যান্য কনটেন্ট শুধু নিজের শেখার জন্য। এগুলো অন্য কারও সাথে শেয়ার, বিক্রি, ডাউনলোড করে বিতরণ বা পুনঃপ্রকাশ করা যাবে না।"
+        ],
+        [
+          "আচরণবিধি",
+          [
+            "ক্লাসে ও সাপোর্ট গ্রুপে সবার প্রতি সম্মানজনক আচরণ করতে হবে।",
+            "অশালীন ভাষা, হয়রানি বা স্প্যাম করা যাবে না।",
+            "নিয়ম ভাঙলে সতর্ক করা হবে; বারবার ভাঙলে কোনো ফেরত ছাড়াই ভর্তি বাতিল হতে পারে।"
+          ]
+        ],
+        [
+          "সার্টিফিকেট",
+          "কোর্সের নির্ধারিত ক্লাস, অ্যাসাইনমেন্ট ও ফাইনাল প্রজেক্ট সম্পন্ন করলে সার্টিফিকেট দেওয়া হয়।"
+        ],
+        [
+          "শর্তাবলির পরিবর্তন",
+          "প্রয়োজনে এই শর্তাবলি হালনাগাদ করা হতে পারে। সর্বশেষ সংস্করণ সবসময় এই পেজে পাওয়া যাবে।"
+        ]
+      ]
+    },
+    "en": {
+      "nav": "Terms & Conditions",
+      "title": [
+        "Terms",
+        "& Conditions"
+      ],
+      "intro": "By using the Projuktir Pathshala Institute website or enrolling in any of our courses, you agree to the terms below. Please read them carefully before you enrol.",
+      "sections": [
+        [
+          "Enrolment and account",
+          [
+            "Give your correct name, mobile number and email when you enrol.",
+            "An account is for one learner only, and keeping its password private is the learner's responsibility.",
+            "Enrolment may be cancelled if the information given is false."
+          ]
+        ],
+        [
+          "Course fees and payment",
+          [
+            "Course fees are as shown on the website; offer prices apply only for the offer period.",
+            "You can pay by bKash, Nagad, Rocket, bank transfer or in person at the campus.",
+            "If you enrol in instalments, the rest of the fee must be paid by the agreed dates."
+          ]
+        ],
+        [
+          "Classes and schedule",
+          "The batch schedule is shared when you enrol. Class times or mentors may change when needed, and learners will be told in advance. Recordings of every live class stay available for the length of the course."
+        ],
+        [
+          "Use of course content",
+          "Class recordings, notes, files and other content are for your own learning only. They may not be shared, sold, downloaded for distribution or republished."
+        ],
+        [
+          "Code of conduct",
+          [
+            "Treat everyone in class and in the support group with respect.",
+            "No offensive language, harassment or spam.",
+            "Breaking the rules brings a warning; repeated breaches may cancel the enrolment without a refund."
+          ]
+        ],
+        [
+          "Certificate",
+          "A certificate is given once the course's set classes, assignments and final project are complete."
+        ],
+        [
+          "Changes to these terms",
+          "These terms may be updated when needed. The latest version is always on this page."
+        ]
+      ]
+    }
+  },
+  "privacy": {
+    "icon": "fa-user-shield",
+    "bn": {
+      "nav": "প্রাইভেসি ও কুকিজ",
+      "title": [
+        "প্রাইভেসি",
+        "ও কুকিজ পলিসি"
+      ],
+      "intro": "আপনার ব্যক্তিগত তথ্যের গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ। আমরা কোন তথ্য সংগ্রহ করি, কেন করি আর কীভাবে সুরক্ষিত রাখি, তা এই পেজে জানানো হলো।",
+      "sections": [
+        [
+          "যে তথ্য সংগ্রহ করি",
+          [
+            "নাম, মোবাইল নম্বর, ইমেইল ও প্রয়োজনে ঠিকানা।",
+            "পেমেন্টের রেফারেন্স নম্বর (কার্ড বা পিন নম্বর আমরা সংরক্ষণ করি না)।",
+            "কোর্সের অগ্রগতি, অ্যাসাইনমেন্ট ও ক্লাসে উপস্থিতি।",
+            "ওয়েবসাইট ব্যবহারের সাধারণ তথ্য, যেমন ডিভাইস ও ব্রাউজারের ধরন।"
+          ]
+        ],
+        [
+          "তথ্যের ব্যবহার",
+          [
+            "ভর্তি, ক্লাসের আপডেট ও সাপোর্ট দিতে।",
+            "সার্টিফিকেট তৈরি ও যাচাই করতে।",
+            "আপনার সম্মতি থাকলে নতুন কোর্স ও অফারের খবর জানাতে।",
+            "ওয়েবসাইট ও ক্লাসের মান উন্নত করতে।"
+          ]
+        ],
+        [
+          "কুকিজ ও ব্রাউজারে সংরক্ষিত তথ্য",
+          "ভাষা, উইশলিস্ট ও লগইনের মতো পছন্দ মনে রাখতে আপনার ব্রাউজারে ছোট কিছু তথ্য সংরক্ষণ করা হয়। ব্রাউজারের সেটিংস থেকে যেকোনো সময় এগুলো মুছে ফেলতে পারেন; তবে তখন কিছু সুবিধা ঠিকমতো কাজ নাও করতে পারে।"
+        ],
+        [
+          "তথ্য শেয়ার",
+          "আমরা আপনার তথ্য কারও কাছে বিক্রি করি না। শুধু পেমেন্ট সেবাদাতা, ক্লাসের প্ল্যাটফর্ম বা আইনি প্রয়োজনে যতটুকু দরকার, ততটুকুই শেয়ার করা হয়।"
+        ],
+        [
+          "তথ্যের নিরাপত্তা",
+          "আপনার তথ্য সুরক্ষিত রাখতে আমরা প্রয়োজনীয় প্রযুক্তিগত ও প্রশাসনিক ব্যবস্থা নিই, এবং শুধু দায়িত্বপ্রাপ্ত কর্মীরাই তা দেখতে পারেন।"
+        ],
+        [
+          "আপনার অধিকার",
+          "নিজের তথ্য দেখা, সংশোধন বা মুছে ফেলার অনুরোধ করতে পারেন, এবং যেকোনো সময় প্রচারমূলক মেসেজ বন্ধ করতে পারেন। এজন্য নিচের ইমেইল বা ফোনে যোগাযোগ করুন।"
+        ]
+      ]
+    },
+    "en": {
+      "nav": "Privacy & Cookies",
+      "title": [
+        "Privacy",
+        "& Cookies Policy"
+      ],
+      "intro": "The privacy of your personal information matters to us. This page explains what we collect, why we collect it and how we keep it safe.",
+      "sections": [
+        [
+          "What we collect",
+          [
+            "Your name, mobile number, email and, when needed, your address.",
+            "Payment reference numbers (we never store card numbers or PINs).",
+            "Course progress, assignments and class attendance.",
+            "General website usage, such as device and browser type."
+          ]
+        ],
+        [
+          "How we use it",
+          [
+            "To handle enrolment, class updates and support.",
+            "To issue and verify certificates.",
+            "With your consent, to tell you about new courses and offers.",
+            "To improve the website and our classes."
+          ]
+        ],
+        [
+          "Cookies and data saved in your browser",
+          "Small pieces of data are saved in your browser to remember choices such as language, wishlist and sign-in. You can clear them from your browser settings at any time, though some features may then not work properly."
+        ],
+        [
+          "Sharing",
+          "We never sell your information. We share only what is needed with payment providers, class platforms or where the law requires it."
+        ],
+        [
+          "Keeping it safe",
+          "We take the technical and administrative steps needed to protect your information, and only authorised staff can see it."
+        ],
+        [
+          "Your rights",
+          "You can ask to see, correct or delete your information, and you can stop promotional messages at any time. Contact us by the email or phone below."
+        ]
+      ]
+    }
+  },
+  "refund": {
+    "icon": "fa-rotate-left",
+    "bn": {
+      "nav": "রিফান্ড পলিসি",
+      "title": [
+        "রিফান্ড",
+        "পলিসি"
+      ],
+      "intro": "আমরা চাই প্রতিটি শিক্ষার্থী বুঝে-শুনে ভর্তি হোক। তাই ভর্তির আগে ফ্রি সেমিনার ও কাউন্সেলিংয়ের সুযোগ রাখা হয়েছে। এরপরও কোনো কারণে কোর্স চালিয়ে যেতে না পারলে নিচের নিয়মে ফি ফেরত বা ব্যাচ পরিবর্তনের সুযোগ আছে।",
+      "sections": [
+        [
+          "কখন ফি ফেরত পাবেন",
+          [
+            "ব্যাচের প্রথম ক্লাস শুরুর আগে বাতিল করলে সম্পূর্ণ ফি ফেরত দেওয়া হবে।",
+            "প্রথম দুটি ক্লাসের মধ্যে আবেদন করলে পরিশোধিত ফি-র ৫০% ফেরত দেওয়া হবে।",
+            "আমাদের কারণে কোর্স বা ব্যাচ বাতিল হলে সম্পূর্ণ ফি ফেরত দেওয়া হবে।"
+          ]
+        ],
+        [
+          "কখন ফি ফেরত হবে না",
+          [
+            "তৃতীয় ক্লাস শুরু হওয়ার পর।",
+            "রেকর্ডেড কোর্সের কনটেন্ট দেখা শুরু করার পর।",
+            "ফ্রি কোর্স বা অফারের সাথে পাওয়া গিফট কোর্সের ক্ষেত্রে।",
+            "আচরণবিধি ভাঙার কারণে ভর্তি বাতিল হলে।"
+          ]
+        ],
+        [
+          "ব্যাচ পরিবর্তন",
+          "ব্যক্তিগত কারণে ক্লাস চালিয়ে যেতে না পারলে কোর্স চলাকালীন একবার পরের যেকোনো ব্যাচে ফ্রি ট্রান্সফার নিতে পারবেন।"
+        ],
+        [
+          "আবেদনের নিয়ম",
+          "ভর্তির নাম, মোবাইল নম্বর ও পেমেন্টের রেফারেন্স নম্বরসহ নিচের ইমেইলে বা ফোনে আবেদন করুন। অনুমোদনের পর ৭–১০ কার্যদিবসের মধ্যে যে মাধ্যমে পেমেন্ট করেছিলেন, সেই মাধ্যমেই টাকা ফেরত দেওয়া হবে।"
+        ],
+        [
+          "চার্জ",
+          "মোবাইল ব্যাংকিং বা ব্যাংকের লেনদেন খরচ ফেরতের পরিমাণ থেকে বাদ যেতে পারে।"
+        ]
+      ]
+    },
+    "en": {
+      "nav": "Refund Policy",
+      "title": [
+        "Refund",
+        "Policy"
+      ],
+      "intro": "We want every learner to enrol knowing exactly what they are joining, which is why there are free seminars and counselling before you enrol. If you still cannot continue a course, you can get a refund or change batch under the rules below.",
+      "sections": [
+        [
+          "When you get a refund",
+          [
+            "Cancel before the batch's first class and the full fee is refunded.",
+            "Apply within the first two classes and 50% of the fee paid is refunded.",
+            "If we cancel a course or batch, the full fee is refunded."
+          ]
+        ],
+        [
+          "When there is no refund",
+          [
+            "After the third class has started.",
+            "Once you have started watching a recorded course.",
+            "For free courses and gift courses that come with an offer.",
+            "When enrolment is cancelled for breaking the code of conduct."
+          ]
+        ],
+        [
+          "Changing batch",
+          "If personal reasons stop you from continuing, you can move once, free of charge, to any later batch while the course is running."
+        ],
+        [
+          "How to apply",
+          "Write to the email below or call us with the name you enrolled under, your mobile number and the payment reference. Once approved, the money is returned within 7–10 working days, by the same method you paid with."
+        ],
+        [
+          "Charges",
+          "Mobile banking or bank transfer charges may be deducted from the refund."
+        ]
+      ]
+    }
+  },
+  "disclaimer": {
+    "icon": "fa-circle-exclamation",
+    "bn": {
+      "nav": "ডিসক্লেইমার",
+      "title": [
+        "ডিসক্লেইমার",
+        ""
+      ],
+      "intro": "এই ওয়েবসাইটের তথ্য সাধারণ ধারণা দেওয়ার জন্য। তথ্যগুলো সঠিক ও হালনাগাদ রাখতে আমরা সবসময় চেষ্টা করি, তবে কোর্সের বিষয়বস্তু, ফি ও সময়সূচি পরিবর্তন হতে পারে।",
+      "sections": [
+        [
+          "আয় বা চাকরির নিশ্চয়তা নয়",
+          "সাফল্যের গল্প ও রিভিউগুলো আমাদের শিক্ষার্থীদের নিজস্ব অভিজ্ঞতা। কোর্স করলেই নির্দিষ্ট আয় বা চাকরির নিশ্চয়তা দেওয়া হয় না; ফলাফল নির্ভর করে শিক্ষার্থীর নিজের চেষ্টা, অনুশীলন আর বাজারের চাহিদার ওপর।"
+        ],
+        [
+          "তৃতীয় পক্ষের প্ল্যাটফর্ম",
+          "Fiverr, Upwork, Facebook, Google-এর মতো প্ল্যাটফর্মের নিয়ম ও সিদ্ধান্ত তাদের নিজস্ব। সেসব প্ল্যাটফর্মে অ্যাকাউন্ট বন্ধ হওয়া বা পেমেন্ট আটকে যাওয়ার দায় আমাদের নয়।"
+        ],
+        [
+          "বাইরের লিংক",
+          "ওয়েবসাইটে অন্য সাইটের লিংক থাকতে পারে। সেসব সাইটের বিষয়বস্তু ও প্রাইভেসি নীতির দায় সংশ্লিষ্ট সাইটের।"
+        ],
+        [
+          "ট্রেডমার্ক",
+          "ওয়েবসাইটে উল্লেখ করা টুল, সফটওয়্যার ও প্ল্যাটফর্মের নাম ও লোগো তাদের নিজ নিজ মালিকের। শুধু কোর্সের বিষয়বস্তু বোঝাতে এগুলো ব্যবহার করা হয়েছে।"
+        ],
+        [
+          "ছবি ও উদাহরণ",
+          "ওয়েবসাইটের কিছু ছবি ও উদাহরণ বোঝানোর সুবিধার জন্য ব্যবহার করা হয়েছে, এবং বাস্তব ক্লাস বা ক্যাম্পাসের সাথে হুবহু নাও মিলতে পারে।"
+        ]
+      ]
+    },
+    "en": {
+      "nav": "Disclaimer",
+      "title": [
+        "Disclaimer",
+        ""
+      ],
+      "intro": "The information on this website is for general guidance. We always try to keep it accurate and up to date, but course content, fees and schedules can change.",
+      "sections": [
+        [
+          "No guarantee of income or a job",
+          "Success stories and reviews are our learners' own experiences. Taking a course does not guarantee any particular income or job; results depend on each learner's effort, practice and market demand."
+        ],
+        [
+          "Third-party platforms",
+          "Platforms such as Fiverr, Upwork, Facebook and Google make their own rules and decisions. We are not responsible for accounts closed or payments held on those platforms."
+        ],
+        [
+          "Outside links",
+          "This website may link to other sites. Those sites are responsible for their own content and privacy practices."
+        ],
+        [
+          "Trademarks",
+          "Names and logos of tools, software and platforms mentioned on this website belong to their owners and are used only to describe course content."
+        ],
+        [
+          "Images and examples",
+          "Some images and examples on this website are used for illustration and may not match the actual classes or campus exactly."
+        ]
+      ]
+    }
+  }
+};
+(function initLegalPage() {
+    const doc = document.getElementById('lgDoc');
+    if (!doc) return;
+    const keys = Object.keys(LEGAL);
+    const want = new URLSearchParams(location.search).get('p');
+    const p = keys.includes(want) ? want : keys[0];
+    const T = {
+        bn: { updated: 'সর্বশেষ হালনাগাদ', ask: 'কোনো প্রশ্ন থাকলে যোগাযোগ করুন', site: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট' },
+        en: { updated: 'Last updated', ask: 'Questions? Get in touch', site: 'Projuktir Pathshala Institute' },
+    };
+    const render = () => {
+        const t = T[currentLang], L = LEGAL[p][currentLang];
+        document.title = `${L.nav} | ${t.site}`;
+        document.getElementById('lgHead').innerHTML = `<h1>${L.title[0]} <span>${L.title[1]}</span></h1>`;
+        document.getElementById('lgNav').innerHTML = keys.map(k => `
+            <a href="legal.html?p=${k}" class="${k === p ? 'active' : ''}"${k === p ? ' aria-current="page"' : ''}><i class="fa-solid ${LEGAL[k].icon}"></i> ${LEGAL[k][currentLang].nav}</a>`).join('');
+        doc.innerHTML = `
+            <p class="lg-updated"><i class="fa-regular fa-calendar"></i> ${t.updated}: ${blogDate('2026-12-15')}</p>
+            <p class="lg-intro">${L.intro}</p>
+            ${L.sections.map(([h, body], i) => `
+            <section>
+                <h2><span>${digits(i + 1)}</span>${h}</h2>
+                ${Array.isArray(body) ? `<ul>${body.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${body}</p>`}
+            </section>`).join('')}
+            <div class="lg-contact">
+                <b>${t.ask}</b>
+                <a href="tel:+8801733662435"><i class="fa-solid fa-phone"></i> ${digits('01733-662435')}</a>
+                <a href="mailto:enroll@projuktirpathshalabd.com"><i class="fa-regular fa-envelope"></i> enroll@projuktirpathshalabd.com</a>
+            </div>`;
+    };
+    document.addEventListener('langchange', render);
+    render();
 })();

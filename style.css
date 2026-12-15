@@ -3013,3 +3013,20 @@ html[lang="en"] .sr-tab { font-size: 13.5px; }
     .lg-nav a { flex-shrink: 0; white-space: nowrap; }
 }
 @media (max-width: 560px) { .lg-doc { padding: 28px 20px; } .lg-nav a { padding: 8px 12px 8px 8px; } .lg-nav a i { width: 30px; height: 30px; } }
+
+/* ---------- logo: name on two lines and INSTITUTE in capitals, on every screen ---------- */
+.brand-text strong { line-height: 1.05; }
+.brand-text strong em { display: block; }
+.brand-text small { text-transform: uppercase; letter-spacing: .05em; }
+@media (min-width: 1281px) { .brand-text strong { font-size: 22px; } }
+
+/* ---------- home: who we are, text 60% + photo 40% ---------- */
+.wa-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 60px; align-items: center; }
+.wa-text h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.25; color: var(--ink); margin-bottom: 18px; }
+.wa-text h2 span { color: var(--blue); }
+.wa-text > p:not(.ab-lead) { color: var(--muted); line-height: 1.8; margin-bottom: 26px; }
+.wa-img img { display: block; width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 60% center; border-radius: 26px; box-shadow: 0 24px 50px rgba(11,20,36,.16); }
+@media (max-width: 900px) {
+    .wa-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .wa-img img { aspect-ratio: 16 / 10; }
+}

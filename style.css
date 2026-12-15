@@ -3017,7 +3017,8 @@ html[lang="en"] .sr-tab { font-size: 13.5px; }
 /* ---------- logo: name on two lines and INSTITUTE in capitals, on every screen ---------- */
 .brand-text strong { line-height: 1.05; }
 .brand-text strong em { display: block; }
-.brand-text small { text-transform: uppercase; letter-spacing: .05em; }
+.site-header.scrolled .brand-text strong { font-size: 19px; }
+.site-header.scrolled .brand-text small { font-size: 11px; margin-top: 2px; }
 @media (min-width: 1281px) { .brand-text strong { font-size: 22px; } }
 
 /* ---------- home: who we are, text 60% + photo 40% ---------- */
@@ -3030,3 +3031,6 @@ html[lang="en"] .sr-tab { font-size: 13.5px; }
     .wa-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .wa-img img { aspect-ratio: 16 / 10; }
 }
+
+/* the learning-app section now sits on the light background: white feature cards */
+.app-sec.light .app-feats li { background: #fff; }

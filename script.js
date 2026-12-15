@@ -15,7 +15,7 @@ const EN = {
     // Brand + header
     'প্রযুক্তির': 'Projuktir',
     'পাঠশালা': 'Pathshala',
-    'ইনস্টিটিউট': 'INSTITUTE',
+    'ইনস্টিটিউট': 'Institute',
     'সকল কোর্স': 'All Courses',
     'আইটি লাইভ কোর্স': 'IT Live Courses',
     'রেকর্ডেড কোর্স': 'Recorded Courses',

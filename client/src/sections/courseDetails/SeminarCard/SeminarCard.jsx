@@ -6,6 +6,7 @@ import { findCategory } from '../../../utils/courses';
 import { getClock, getShortMonth, twoDigits } from '../../../utils/dates';
 import { getCourseSeminar } from '../../../utils/seminars';
 import Button from '../../../components/Button/Button';
+import SeminarButton from '../../../components/SeminarButton/SeminarButton';
 import './SeminarCard.css';
 
 const TIMER_UNITS = ['days', 'hours', 'minutes'];
@@ -88,9 +89,15 @@ export default function SeminarCard({ course }) {
                     </div>
                 </div>
 
-                <Button link="#" color="red" icon="fa-solid fa-arrow-right">
-                    {t(text.register)}
-                </Button>
+                {seminar.id ? (
+                    <SeminarButton seminar={seminar} color="red" icon="fa-solid fa-arrow-right">
+                        {t(text.register)}
+                    </SeminarButton>
+                ) : (
+                    <Button link="#" color="red" icon="fa-solid fa-arrow-right">
+                        {t(text.register)}
+                    </Button>
+                )}
             </div>
         </article>
     );

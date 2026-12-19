@@ -12,6 +12,7 @@ export const mentors = [];
 export const studentReviews = [];
 export const studentStories = [];
 export const seasonalOffers = [];
+export const seminars = [];
 
 export async function loadSiteData() {
     const data = await callApi('GET', '/content');
@@ -22,4 +23,5 @@ export async function loadSiteData() {
     studentReviews.push(...data.reviews);
     studentStories.push(...data.stories);
     seasonalOffers.push(...data.offers);
+    seminars.push(...data.seminars);
 }

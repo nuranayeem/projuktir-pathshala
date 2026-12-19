@@ -4,6 +4,7 @@ import { Mentor } from '../models/Mentor.js';
 import { Offer } from '../models/Offer.js';
 import { Post } from '../models/Post.js';
 import { Review } from '../models/Review.js';
+import { Seminar } from '../models/Seminar.js';
 import { Story } from '../models/Story.js';
 import { sampleComments } from './data/comments.js';
 import { courses } from './data/courses.js';
@@ -11,6 +12,7 @@ import { mentors } from './data/mentors.js';
 import { seasonalOffers } from './data/offers.js';
 import { blogPosts } from './data/posts.js';
 import { studentReviews } from './data/reviews.js';
+import { seminars } from './data/seminars.js';
 import { studentStories } from './data/stories.js';
 
 const ONE_HOUR = 60 * 60 * 1000;
@@ -35,6 +37,7 @@ export async function fillDatabase() {
         [Review, () => toDocuments(studentReviews)],
         [Story, () => toDocuments(studentStories)],
         [Offer, () => toDocuments(seasonalOffers)],
+        [Seminar, () => toDocuments(seminars)],
         [Comment, makeSampleComments],
     ];
     const results = [];

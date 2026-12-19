@@ -1,4 +1,4 @@
-/* Home page > Free seminars. "venue" is online or offline */
+/* Texts of Home page > Free seminars. The seminars are in the database */
 
 export const seminars = {
     title: {
@@ -21,50 +21,7 @@ export const seminars = {
         offline: { bn: 'অফলাইন', en: 'Offline' },
     },
     registerText: { bn: 'রেজিস্ট্রেশন করুন', en: 'Register Now' },
-    rows: [
-        {
-            course: { bn: 'গ্রাফিক ডিজাইন', en: 'Graphic Design' },
-            date: { bn: 'শনিবার, ১২ই ডিসেম্বর', en: 'Saturday, 12 December' },
-            time: { bn: 'বিকাল ৪:০০ টা', en: '4:00 PM' },
-            venue: 'offline',
-            link: '#',
-        },
-        {
-            course: { bn: 'ওয়েব ডেভেলপমেন্ট', en: 'Web Development' },
-            date: { bn: 'সোমবার, ১৪ই ডিসেম্বর', en: 'Monday, 14 December' },
-            time: { bn: 'রাত ৮:০০ টা', en: '8:00 PM' },
-            venue: 'online',
-            link: '#',
-        },
-        {
-            course: { bn: 'ডিজিটাল মার্কেটিং', en: 'Digital Marketing' },
-            date: { bn: 'বৃহস্পতিবার, ১৭ই ডিসেম্বর', en: 'Thursday, 17 December' },
-            time: { bn: 'রাত ৭:৩০ টা', en: '7:30 PM' },
-            venue: 'online',
-            link: '#',
-        },
-        {
-            course: { bn: 'ভিডিও এডিটিং', en: 'Video Editing' },
-            date: { bn: 'শনিবার, ১৯শে ডিসেম্বর', en: 'Saturday, 19 December' },
-            time: { bn: 'বিকাল ৩:০০ টা', en: '3:00 PM' },
-            venue: 'offline',
-            link: '#',
-        },
-        {
-            course: { bn: 'এআই ও অটোমেশন', en: 'AI & Automation' },
-            date: { bn: 'সোমবার, ২১শে ডিসেম্বর', en: 'Monday, 21 December' },
-            time: { bn: 'রাত ৮:৩০ টা', en: '8:30 PM' },
-            venue: 'online',
-            link: '#',
-        },
-        {
-            course: { bn: 'স্পোকেন ইংলিশ', en: 'Spoken English' },
-            date: { bn: 'বৃহস্পতিবার, ২৪শে ডিসেম্বর', en: 'Thursday, 24 December' },
-            time: { bn: 'সন্ধ্যা ৬:০০ টা', en: '6:00 PM' },
-            venue: 'offline',
-            link: '#',
-        },
-    ],
+    detailsText: { bn: 'বিস্তারিত দেখুন', en: 'See Details' }, // when registration is closed
     allButton: {
         text: { bn: 'সকল সেমিনার দেখুন', en: 'View All Seminars' },
         link: '#',

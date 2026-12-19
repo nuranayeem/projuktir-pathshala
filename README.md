@@ -44,22 +44,33 @@ This starts the server and the website together. Open http://localhost:5173
 
 ## Pages
 
-| Address            | File in `client/src/pages/` |
-| ------------------ | --------------------------- |
-| `/`                | `HomePage.jsx`              |
-| `/courses`         | `CoursesPage.jsx`           |
-| `/courses/3`       | `CourseDetailsPage.jsx`     |
-| `/offers`          | `OffersPage.jsx`            |
-| `/about`           | `AboutPage.jsx`             |
-| `/contact`         | `ContactPage.jsx`           |
-| `/blog`            | `BlogPage.jsx`              |
-| `/blog/ai-future`  | `PostPage.jsx`              |
-| `/mentors`         | `MentorsPage.jsx`           |
-| `/mentors/nipa`    | `MentorPage.jsx`            |
-| `/reviews`         | `ReviewsPage.jsx`           |
-| `/success-stories` | `StoriesPage.jsx`           |
-| `/legal/privacy`   | `LegalPage.jsx`             |
-| `/sign-in`         | `SignInPage.jsx`            |
+| Address                     | File in `client/src/pages/` |
+| --------------------------- | --------------------------- |
+| `/`                         | `HomePage.jsx`              |
+| `/courses`                  | `CoursesPage.jsx`           |
+| `/courses/3`                | `CourseDetailsPage.jsx`     |
+| `/offers`                   | `OffersPage.jsx`            |
+| `/about`                    | `AboutPage.jsx`             |
+| `/contact`                  | `ContactPage.jsx`           |
+| `/blog`                     | `BlogPage.jsx`              |
+| `/blog/ai-future`           | `PostPage.jsx`              |
+| `/mentors`                  | `MentorsPage.jsx`           |
+| `/mentors/nipa`             | `MentorPage.jsx`            |
+| `/reviews`                  | `ReviewsPage.jsx`           |
+| `/success-stories`          | `StoriesPage.jsx`           |
+| `/legal/privacy`            | `LegalPage.jsx`             |
+| `/seminars/web-development` | `SeminarPage.jsx`           |
+| `/sign-in`                  | `SignInPage.jsx`            |
+
+A seminar opens as a popup when a visitor clicks its button. The same address opened from Google
+or a shared link shows the whole page.
+
+## Google
+
+- `server/src/controllers/seoController.js` puts the title, text and date of a seminar into its page.
+- `/sitemap.xml` lists all pages, also new ones from the database. `/robots.txt` points to it.
+- `SITE_URL` in `server/.env` must be the address of the real website.
+- When the website is online, add `/sitemap.xml` in Google Search Console.
 
 ## Folders
 
@@ -100,19 +111,20 @@ server/
 
 ## API
 
-| Address                         | What it does                                                   |
-| ------------------------------- | -------------------------------------------------------------- |
-| `GET /api/content`              | courses, posts, mentors, reviews, stories, offers               |
-| `GET /api/account`              | who is signed in                                               |
-| `POST /api/account/sign-up`     | opens an account. Teachers stay "pending" until we check them   |
-| `POST /api/account/sign-in`     | by email or mobile number                                      |
-| `POST /api/account/sign-out`    |                                                                |
-| `GET /api/comments?post=<id>`   | comments under a blog post                                     |
-| `POST /api/comments`            | writes a comment                                               |
-| `PUT /api/comments/<id>/like`   | likes it, or takes the like back                               |
-| `DELETE /api/comments/<id>`     | only by the visitor who wrote it                               |
-| `POST /api/messages`            | the form on the contact page                                   |
-| `POST /api/subscribers`         | the newsletter form                                            |
+| Address                       | What it does                                                  |
+| ----------------------------- | ------------------------------------------------------------- |
+| `GET /api/content`            | courses, posts, mentors, reviews, stories, offers, seminars   |
+| `GET /api/account`            | who is signed in                                              |
+| `POST /api/account/sign-up`   | opens an account. Teachers stay "pending" until we check them |
+| `POST /api/account/sign-in`   | by email or mobile number                                     |
+| `POST /api/account/sign-out`  |                                                               |
+| `GET /api/comments?post=<id>` | comments under a blog post                                    |
+| `POST /api/comments`          | writes a comment                                              |
+| `PUT /api/comments/<id>/like` | likes it, or takes the like back                              |
+| `DELETE /api/comments/<id>`   | only by the visitor who wrote it                              |
+| `POST /api/messages`          | the form on the contact page                                  |
+| `POST /api/registrations`     | registration for a free seminar, until it starts              |
+| `POST /api/subscribers`       | the newsletter form                                           |
 
 ## How a section is made
 
@@ -142,7 +154,7 @@ It works like Elementor: take a Section, put a Container in it, then Columns, th
 
 ## Common changes
 
-Courses, blog posts, mentors, reviews, stories and offers are in the **database**.
+Courses, blog posts, mentors, reviews, stories, offers and seminars are in the **database**.
 Until the dashboard is ready, change them with MongoDB Compass (database `projuktir-pathshala`).
 The files in `server/src/seed/data/` are only for an empty database.
 
@@ -198,7 +210,7 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 - Password reset by email, and sign in with Google or Facebook.
 - Online payment and course enrollment.
 - The wishlist and the offer reminders are saved only in the visitor's own browser.
-- Messages, subscribers and teacher applications can be seen only in MongoDB Compass.
+- Messages, subscribers, seminar registrations and teacher applications can be seen only in MongoDB Compass.
 
 ## Next steps
 

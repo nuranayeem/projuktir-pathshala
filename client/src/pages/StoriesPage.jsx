@@ -1,5 +1,6 @@
 import { useLanguage } from '../context/LanguageContext';
-import { storiesPage, studentStories } from '../content/studentStories';
+import { storiesPage } from '../content/studentStories';
+import { studentStories } from '../content/siteData';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Section from '../blocks/Section/Section';
 import Container from '../blocks/Container/Container';

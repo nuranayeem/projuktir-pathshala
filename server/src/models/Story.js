@@ -1,0 +1,12 @@
+import { model, Schema } from 'mongoose';
+import { order, required, twoLanguages } from './parts.js';
+
+/* Success story of a student, with a video */
+const storySchema = new Schema({
+    order,
+    courseId: { type: Number, ref: 'Course', required: true },
+    title: required(twoLanguages),
+    image: required(String),
+});
+
+export const Story = model('Story', storySchema);

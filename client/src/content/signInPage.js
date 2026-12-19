@@ -161,9 +161,9 @@ export const forgotPasswordForm = {
     },
     email: { bn: 'ইমেইল', en: 'Email' },
     button: { bn: 'রিসেট লিংক পাঠান', en: 'Send reset link' },
-    sent: {
-        bn: 'পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে',
-        en: 'A password reset link has been sent to your email',
+    soon: {
+        bn: 'ইমেইলে রিসেট লিংক শীঘ্রই চালু হবে, এখন ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন',
+        en: 'Reset links by email are coming soon, please call 01733-662435 for now',
     },
     needHelp: { bn: 'সাহায্য দরকার?', en: 'Need help?' },
     contact: { bn: 'আমাদের সাথে যোগাযোগ করুন', en: 'Contact us' },
@@ -186,7 +186,10 @@ export const signedIn = {
         bn: 'আপনার আবেদন আমরা পেয়েছি। যাচাইয়ের পর ২৪ ঘণ্টার মধ্যে আমাদের টিম আপনার সাথে যোগাযোগ করবে।',
         en: 'We have your application. After a quick check our team will contact you within 24 hours.',
     },
-    defaultName: { bn: 'শিক্ষার্থী', en: 'Student' },
+    activeTeacherText: {
+        bn: 'আপনার শিক্ষক অ্যাকাউন্ট চালু হয়েছে। আমাদের সাথে থাকার জন্য ধন্যবাদ।',
+        en: 'Your teacher account is active. Thank you for being with us.',
+    },
     links: [
         { icon: 'fa-solid fa-book-open', text: { bn: 'আমার কোর্স', en: 'My courses' }, link: '/courses' },
         { icon: 'fa-solid fa-tags', text: { bn: 'অফার', en: 'Offers' }, link: '/offers' },

@@ -1,5 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { mentors } from '../../../content/home/mentors';
+import { mentors as text } from '../../../content/home/mentors';
+import { mentors } from '../../../content/siteData';
+import { mentorLink } from '../../../utils/mentors';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import Columns from '../../../blocks/Columns/Columns';
@@ -15,27 +17,27 @@ export default function Mentors() {
     return (
         <Section>
             <Container>
-                <SectionTitle title={t(mentors.title)} text={t(mentors.text)} />
+                <SectionTitle title={t(text.title)} text={t(text.text)} />
 
                 <Columns count={4}>
-                    {mentors.cards.map((mentor, index) => (
-                        <Reveal key={mentor.link} order={index}>
+                    {mentors.slice(0, 4).map((mentor, index) => (
+                        <Reveal key={mentor.id} order={index}>
                             <MentorCard
                                 name={t(mentor.name)}
-                                role={mentor.role}
+                                role={mentor.role.en}
                                 subject={t(mentor.subject)}
                                 image={mentor.image}
                                 color={mentor.color}
-                                link={mentor.link}
-                                linkText={t(mentors.linkText)}
+                                link={mentorLink(mentor)}
+                                linkText={t(text.linkText)}
                             />
                         </Reveal>
                     ))}
                 </Columns>
 
                 <ButtonRow>
-                    <Button link={mentors.button.link} color="outline" icon="fa-solid fa-arrow-right">
-                        {t(mentors.button.text)}
+                    <Button link={text.button.link} color="outline" icon="fa-solid fa-arrow-right">
+                        {t(text.button.text)}
                     </Button>
                 </ButtonRow>
             </Container>

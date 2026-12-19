@@ -69,15 +69,15 @@ export default function SignUpForm({ startRole, onSignUp, onModeChange, onWrong,
         ...text.experiences.map((experience) => ({ value: experience.en, text: t(experience) })),
     ];
 
-    // The password is never saved
     function signUp(values) {
-        onSignUp({
+        return onSignUp({
             name: values.name.trim(),
             email: values.email.trim(),
             phone: values.phone.trim(),
             role,
             subject: isTeacher ? values.subject : '',
             experience: isTeacher ? values.experience : '',
+            password: values.password,
         });
     }
 

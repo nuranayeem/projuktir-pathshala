@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { loginForm as text, signedIn, signInPage } from '../../../content/signInPage';
+import { loginForm as text, signInPage } from '../../../content/signInPage';
 import { useForm } from '../../../hooks/useForm';
-import { readAccount } from '../../../utils/account';
-import { isEmail, isPhoneNumber, toEnglishDigits } from '../../../utils/validation';
+import { isEmail, isPhoneNumber } from '../../../utils/validation';
 import Button from '../../../blocks/Button/Button';
 import FormField from '../../../blocks/FormField/FormField';
 import Checkbox from '../../../blocks/FormField/Checkbox';
@@ -23,37 +22,13 @@ const rules = {
     },
 };
 
-/* Last 10 digits, so 01733… and +8801733… are the same number */
-function getShortNumber(phone) {
-    return toEnglishDigits(phone).replace(/\D/g, '').slice(-10);
-}
-
-/* nur.nayeem@example.com gives "Nur Nayeem" */
-function getNameFromEmail(email) {
-    const words = email.split('@')[0].split(/[._-]+/);
-    return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-}
-
-/* The account of this browser when the email or the phone is the same, otherwise a new user */
-function findUser(login, defaultName) {
-    const account = readAccount();
-
-    if (isEmail(login)) {
-        const isSame = account?.email.toLowerCase() === login.toLowerCase();
-        return isSame ? account : { name: getNameFromEmail(login), email: login, phone: '', role: 'student' };
-    }
-
-    const isSame = account && getShortNumber(account.phone) === getShortNumber(login);
-    return isSame ? account : { name: defaultName, email: '', phone: login, role: 'student' };
-}
-
 export default function LoginForm({ onLogIn, onModeChange, onWrong, onSocialClick }) {
     const { t } = useLanguage();
     const [isRemembered, setIsRemembered] = useState(true);
     const form = useForm({ login: '', password: '' }, rules);
 
     function logIn(values) {
-        onLogIn(findUser(values.login.trim(), t(signedIn.defaultName)), isRemembered);
+        return onLogIn({ ...values, isRemembered });
     }
 
     return (

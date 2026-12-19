@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 /* Keeps what is typed in a form and checks it.
 
@@ -12,10 +12,15 @@ import { useState } from 'react';
    </form>
 
    rules: for every field a function that gives the error message, or null when it is correct.
-   It gets the value of the field and the values of all fields. */
+   It gets the value of the field and the values of all fields.
+
+   handleSubmit(onCorrect, onWrong)
+   onCorrect gets the values. It may send them to the server: when the server says no,
+   its messages are shown under the fields and onWrong gets the error. */
 export function useForm(startValues, rules) {
     const [values, setValues] = useState(startValues);
     const [errors, setErrors] = useState({});
+    const isSending = useRef(false);
 
     function changeValue(name, value) {
         const newValues = { ...values, [name]: value };
@@ -41,8 +46,11 @@ export function useForm(startValues, rules) {
     }
 
     function handleSubmit(onCorrect, onWrong) {
-        return (event) => {
+        return async (event) => {
             event.preventDefault();
+            if (isSending.current) return; // a second click
+
+            const formElement = event.target;
 
             const newErrors = {};
             for (const name of Object.keys(rules)) {
@@ -53,10 +61,20 @@ export function useForm(startValues, rules) {
 
             const firstWrongField = Object.keys(newErrors)[0];
             if (firstWrongField) {
-                event.target.elements[firstWrongField].focus();
+                formElement.elements[firstWrongField].focus();
                 onWrong?.();
-            } else {
-                onCorrect(values);
+                return;
+            }
+
+            isSending.current = true;
+            try {
+                await onCorrect(values);
+            } catch (error) {
+                if (!error.text) throw error; // a mistake in our code
+                setErrors(error.fields || {});
+                onWrong?.(error);
+            } finally {
+                isSending.current = false;
             }
         };
     }

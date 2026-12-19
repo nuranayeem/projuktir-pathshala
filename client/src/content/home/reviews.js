@@ -1,4 +1,4 @@
-/* Home page > Student reviews. The reviews are in content/studentReviews.js */
+/* Home page > Student reviews. The reviews are in the database: server/src/models/Review.js */
 
 export const reviews = {
     label: { bn: 'শিক্ষার্থীদের রিভিউ', en: 'Student Reviews' },

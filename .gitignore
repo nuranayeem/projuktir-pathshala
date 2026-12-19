@@ -10,3 +10,7 @@ desktop.ini
 
 # Vercel local settings
 .vercel
+
+# Packages and secrets
+node_modules
+.env

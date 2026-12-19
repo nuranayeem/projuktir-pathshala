@@ -1,4 +1,4 @@
-import { courses } from '../content/courses';
+import { courses } from '../content/siteData';
 import { matchesSearch } from './courseSearch';
 
 /* The courses that fit all chosen filters (see hooks/useCourseFilters.js) */

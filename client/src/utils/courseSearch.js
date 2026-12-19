@@ -1,4 +1,5 @@
-import { courses, courseCategories } from '../content/courses';
+import { courseCategories } from '../content/courses';
+import { courses } from '../content/siteData';
 import { findCategory, findType } from './courses';
 
 /* Finds courses for the search box. Small spelling mistakes are allowed,

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseCategories, courses } from '../../../content/courses';
+import { courseCategories } from '../../../content/courses';
+import { courses } from '../../../content/siteData';
 import { coursesPage } from '../../../content/coursesPage';
 import { countCourses } from '../../../utils/courses';
 import Container from '../../../blocks/Container/Container';

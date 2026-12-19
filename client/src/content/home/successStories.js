@@ -1,4 +1,4 @@
-/* Home page > Success stories. The stories are in content/studentStories.js */
+/* Home page > Success stories. The stories are in the database: server/src/models/Story.js */
 
 export const successStories = {
     title: { bn: 'ছোট শুরু থেকে বড় স্বপ্নের গল্প', en: 'From Small Beginnings to Big Dreams' },

@@ -1,4 +1,5 @@
-import { blogCategories, blogPosts, popularPosts } from '../content/blog/posts';
+import { blogCategories, popularPosts } from '../content/blog/posts';
+import { blogPosts } from '../content/siteData';
 import { findMentor } from './mentors';
 
 /* All posts, the newest one first */
@@ -49,8 +50,9 @@ export function filterPosts(categoryId, search) {
 export function getPopularPosts(openPostId) {
     return popularPosts
         .filter((id) => id !== openPostId)
-        .slice(0, 4)
-        .map(findPost);
+        .map(findPost)
+        .filter(Boolean) // a post can be deleted from the database
+        .slice(0, 4);
 }
 
 /* Three more posts: first from the same category */

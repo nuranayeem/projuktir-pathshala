@@ -1,4 +1,4 @@
-import { studentReviews } from '../content/studentReviews';
+import { studentReviews } from '../content/siteData';
 
 export const ALL_COURSES = 0;
 

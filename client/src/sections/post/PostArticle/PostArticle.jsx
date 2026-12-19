@@ -35,7 +35,8 @@ export default function PostArticle({ post, commentCount }) {
                     <i className="fa-regular fa-clock"></i> {toDigits(post.minutes)} {t(blogPage.minutes)}
                 </span>
                 <a href="#comments" className="post-details-comments" onClick={scrollToId}>
-                    <i className="fa-regular fa-comments"></i> {toDigits(commentCount)}
+                    <i className="fa-regular fa-comments"></i>{' '}
+                    {commentCount === undefined ? '…' : toDigits(commentCount)}
                     {t(commentText.count)}
                 </a>
                 <SmartLink link={categoryLink(category.id)} className="post-details-category">

@@ -1,5 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { blogCategories, blogPosts } from '../../../content/blog/posts';
+import { blogCategories } from '../../../content/blog/posts';
+import { blogPosts } from '../../../content/siteData';
 import { blogPage } from '../../../content/blog/pageText';
 import { countPosts } from '../../../utils/blog';
 import './BlogCategories.css';

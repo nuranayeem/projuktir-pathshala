@@ -1,11 +1,10 @@
-import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { postPage } from '../content/blog/pageText';
+import { useComments } from '../hooks/useComments';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { findPost, newestPosts } from '../utils/blog';
-import { countComments, readOwnComments, saveOwnComments } from '../utils/comments';
 import Section from '../blocks/Section/Section';
 import Container from '../blocks/Container/Container';
 import PostArticle from '../sections/post/PostArticle/PostArticle';
@@ -44,7 +43,7 @@ export default function PostPage() {
 
 function Post({ post }) {
     const { t } = useLanguage();
-    const [ownComments, setOwnComments] = useState(() => readOwnComments(post.id));
+    const postComments = useComments(post.id);
     const [toast, showToast] = useToast();
 
     usePageTitle({
@@ -52,27 +51,17 @@ function Post({ post }) {
         en: `${post.title.en} | ${postPage.siteName.en}`,
     });
 
-    function changeComments(comments) {
-        setOwnComments(comments);
-        saveOwnComments(post.id, comments);
-    }
-
     return (
         <>
             <Section>
                 <Container className="post-layout">
                     {/* Left: the post and the comments */}
                     <div id="post">
-                        <PostArticle post={post} commentCount={countComments(ownComments)} />
+                        <PostArticle post={post} commentCount={postComments.comments?.length} />
                         <ShareLinks post={post} onCopy={() => showToast(t(postPage.linkCopied))} />
                         <AuthorBox post={post} />
                         <PostNavigation post={post} />
-                        <Comments
-                            post={post}
-                            ownComments={ownComments}
-                            onChange={changeComments}
-                            showToast={showToast}
-                        />
+                        <Comments postComments={postComments} showToast={showToast} />
                     </div>
 
                     {/* Right: contents, courses and more */}

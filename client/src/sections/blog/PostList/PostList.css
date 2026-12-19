@@ -1,0 +1,30 @@
+/* =========================================================
+   Blog: the list of posts
+   ========================================================= */
+
+.blog-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.blog-count b {
+    color: var(--ink);
+}
+
+.blog-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+}
+
+.blog-empty i {
+    font-size: 40px;
+}
+
+.blog-empty p {
+    margin: 12px 0 20px;
+}

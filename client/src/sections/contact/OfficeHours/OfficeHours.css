@@ -1,0 +1,87 @@
+/* =========================================================
+   Contact page > office hours
+   ========================================================= */
+
+.office-hours {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+}
+
+.office-hours-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.office-hours h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.office-hours h4 i {
+    color: var(--red);
+}
+
+.office-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.office-status i {
+    font-size: 8px;
+}
+
+.office-status.open {
+    background: rgba(34, 168, 97, 0.12);
+    color: #18864c;
+}
+
+.office-status.open i {
+    animation: office-status-blink 1.6s infinite;
+}
+
+.office-status.closed {
+    background: rgba(227, 36, 43, 0.1);
+    color: var(--red);
+}
+
+.office-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 15px;
+}
+
+.office-hours li span {
+    color: var(--muted);
+}
+
+.office-hours li b {
+    color: var(--ink);
+    text-align: right;
+}
+
+.office-hours li b.closed {
+    color: var(--red);
+}
+
+@keyframes office-status-blink {
+    50% {
+        opacity: 0.3;
+    }
+}

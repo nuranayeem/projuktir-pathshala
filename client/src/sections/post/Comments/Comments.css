@@ -1,0 +1,243 @@
+/* =========================================================
+   Comments under a post
+   ========================================================= */
+
+.comments {
+    margin-top: 44px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+}
+
+.comments-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 24px;
+}
+
+.comments-title i {
+    color: var(--blue);
+}
+
+.comments-title span {
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--blue);
+    color: #fff;
+    padding: 2px 11px;
+    border-radius: 50px;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.comment-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comment {
+    display: flex;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.comment:hover {
+    border-color: rgba(15, 95, 180, 0.25);
+    box-shadow: 0 10px 26px rgba(11, 20, 36, 0.06);
+}
+
+.comment.reply {
+    margin-left: 64px;
+    background: var(--light);
+    border-color: transparent;
+    position: relative;
+}
+
+.comment.reply::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: -12px;
+    width: 24px;
+    height: 44px;
+    border-left: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+    border-bottom-left-radius: 14px;
+}
+
+.comment.mine {
+    border-color: rgba(34, 168, 97, 0.35);
+}
+
+.comment.new {
+    animation: comment-new 2.4s ease;
+}
+
+.comment-photo {
+    flex-shrink: 0;
+}
+
+.comment-photo img,
+.comment-photo span {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    object-fit: cover;
+    object-position: top;
+    color: #fff;
+    font-weight: 700;
+    font-size: 19px;
+    background: var(--light);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(11, 20, 36, 0.12);
+}
+
+.comment-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.comment-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.comment-top b {
+    color: var(--ink);
+    font-size: 16px;
+}
+
+.comment-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.1);
+    padding: 2px 9px;
+    border-radius: 50px;
+}
+
+.comment.mine .comment-badge {
+    color: #18864c;
+    background: rgba(34, 168, 97, 0.12);
+}
+
+.comment-top time {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.comment-top time::before {
+    content: "•";
+    margin-right: 8px;
+    opacity: 0.5;
+}
+
+.comment-body p {
+    margin: 6px 0 10px;
+    color: var(--text);
+    font-size: 15.5px;
+    line-height: 1.75;
+    word-break: break-word;
+}
+
+.comment-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.comment-buttons button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.comment-buttons button:hover {
+    background: var(--light);
+    color: var(--blue);
+}
+
+.comment.reply .comment-buttons button:hover {
+    background: #fff;
+}
+
+.comment-buttons button.active {
+    color: var(--blue);
+}
+
+.comment-buttons em {
+    font-style: normal;
+    background: rgba(15, 95, 180, 0.1);
+    color: var(--blue);
+    padding: 0 7px;
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+.comment-buttons .comment-remove:hover {
+    color: var(--red);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .comment {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .comment-photo img,
+    .comment-photo span {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .comment.reply {
+        margin-left: 26px;
+    }
+
+    .comment.reply::before {
+        left: -18px;
+        width: 12px;
+    }
+}
+
+@keyframes comment-new {
+    0%,
+    30% {
+        background: rgba(34, 168, 97, 0.12);
+        border-color: #22a861;
+    }
+    100% {
+        background: #fff;
+    }
+}

@@ -1,0 +1,85 @@
+/* =========================================================
+   Course details page > upcoming batches
+   ========================================================= */
+
+/* batches */
+.batches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.batch {
+    position: relative;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.batch:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow);
+}
+
+.batch .course-type {
+    position: static;
+    display: inline-flex;
+    margin-bottom: 12px;
+}
+
+.batch h3 {
+    color: var(--ink);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.batch ul {
+    display: grid;
+    gap: 8px;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.batch li i {
+    width: 20px;
+    color: var(--sky);
+}
+
+.batch-seats {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.batch-seats b {
+    color: var(--red);
+}
+
+.batch-seats-bar {
+    height: 8px;
+    border-radius: 8px;
+    background: var(--light);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.batch-seats-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--sky), var(--red));
+}
+
+.batch .button {
+    width: 100%;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .batches {
+        grid-template-columns: 1fr;
+    }
+}

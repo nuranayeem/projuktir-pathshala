@@ -1,0 +1,41 @@
+/* =========================================================
+   Contact page > social media
+   ========================================================= */
+
+.contact-social {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+}
+
+.contact-social h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 16px;
+}
+
+.contact-social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.contact-social-links a {
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    transition: 0.2s;
+    background: var(--light);
+    color: var(--ink);
+    width: 44px;
+    height: 44px;
+}
+
+.contact-social-links a:hover {
+    transform: translateY(-3px);
+    background: var(--blue);
+    color: #fff;
+}

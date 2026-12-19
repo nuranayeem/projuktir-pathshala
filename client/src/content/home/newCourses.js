@@ -44,6 +44,6 @@ export const newCourses = {
     ],
     button: {
         text: { bn: 'সকল কোর্স দেখুন', en: 'View All Courses' },
-        link: 'courses.html',
+        link: '/courses',
     },
 };

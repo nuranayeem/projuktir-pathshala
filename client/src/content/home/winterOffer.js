@@ -73,6 +73,6 @@ export const winterOffer = {
     copiedMessage: { bn: 'কুপন কোড কপি হয়েছে!', en: 'Coupon code copied!' },
     button: {
         text: { bn: 'অফারের বিস্তারিত দেখুন', en: 'See Offer Details' },
-        link: 'offers.html',
+        link: '/offers',
     },
 };

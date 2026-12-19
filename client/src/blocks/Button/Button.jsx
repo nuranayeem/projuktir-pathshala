@@ -1,18 +1,20 @@
 import SmartLink from '../SmartLink/SmartLink';
 import './Button.css';
 
-/* <Button link="courses.html" color="red" icon="fa-solid fa-arrow-right">See courses</Button>
+/* <Button link="/courses" color="red" icon="fa-solid fa-arrow-right">See courses</Button>
    <Button onClick={showMore}>Show more</Button>
 
    link       where it goes
    onClick    what it does, for a button that is not a link
-   color      "primary", "red", "outline" or "white"
+   type       "submit" sends the form it is in (optional)
+   color      "primary", "red", "outline", "white" or "soft"
    size       "small" (optional)
    icon       icon after the text (optional)
    iconFirst  icon before the text (optional) */
 export default function Button({
     link,
     onClick,
+    type = 'button',
     color = 'primary',
     size,
     icon,
@@ -33,7 +35,7 @@ export default function Button({
 
     if (!link) {
         return (
-            <button type="button" className={buttonClass} onClick={onClick}>
+            <button type={type} className={buttonClass} onClick={onClick}>
                 {content}
             </button>
         );

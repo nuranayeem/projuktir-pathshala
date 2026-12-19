@@ -1,0 +1,340 @@
+/* =========================================================
+   Offers page > tabs and offer cards
+   ========================================================= */
+
+/* filter tabs */
+.season-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -14px 0 36px;
+}
+
+.season-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.season-tabs button span {
+    min-width: 26px;
+    padding: 1px 8px;
+    border-radius: 50px;
+    background: var(--light);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.season-tabs button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.season-tabs button.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(15, 95, 180, 0.25);
+}
+
+.season-tabs button.active span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* offer cards */
+.season-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.season-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.35s;
+    animation: card-in 0.5s both;
+    scroll-margin-top: 36px;
+}
+
+.season-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.season-photo {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    padding: 22px 24px 24px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(
+        130deg,
+        var(--color-1),
+        var(--color-2)
+    ); /* shows only while the photo loads */
+}
+
+/* clean photo, nothing on top of it */
+.season-photo-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.season-card:hover .season-photo-image {
+    transform: scale(1.07);
+}
+
+/* keeps the moon in view */
+.season-photo-top,
+.season-date {
+    position: relative;
+}
+
+.season-photo-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.season-photo .season-status.soon {
+    background: rgba(255, 255, 255, 0.92);
+}
+
+.season-discount {
+    text-align: right;
+    line-height: 1;
+    font-family: var(--font-text);
+    background: rgba(11, 20, 36, 0.55);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 8px 12px 7px;
+}
+
+.season-discount b {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.season-discount b sup {
+    font-size: 20px;
+    top: -0.9em;
+    margin-left: 2px;
+}
+
+.season-discount small {
+    display: block;
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 4px;
+}
+
+.season-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(11, 20, 36, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 5px 12px;
+    border-radius: 50px;
+    align-self: flex-start;
+    margin-top: 18px;
+}
+
+.season-body {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.season-body h3 {
+    font-size: 21px;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.season-body .season-text {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 6px 0 14px;
+}
+
+.season-body .tick-list {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.season-body .tick-list li {
+    margin-bottom: 8px;
+}
+
+.season-body .tick-list li::before {
+    background: var(--color-1);
+}
+
+.season-timer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: auto 0 16px;
+    padding-top: 10px;
+}
+
+.season-timer .season-timer-label {
+    width: 100%;
+    font-weight: 600;
+    color: var(--ink);
+    background: none;
+    padding: 0;
+}
+
+.season-timer span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    background: var(--light);
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+
+.season-timer b {
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.season-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+}
+
+.season-bottom .coupon-button {
+    color: var(--color-1);
+    padding: 7px 12px;
+    font-size: 14px;
+}
+
+.season-bottom .coupon-button:hover {
+    background: color-mix(in srgb, var(--color-1) 8%, transparent);
+}
+
+.season-bottom .button {
+    margin-left: auto;
+    padding: 10px 16px;
+    font-size: 14.5px;
+}
+
+.season-bottom .season-note {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.season-card.ended .season-photo {
+    filter: grayscale(0.85) brightness(0.9);
+}
+
+.season-card.ended {
+    opacity: 0.85;
+}
+
+.season-card.ended:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.season-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 0;
+}
+
+/* Small laptops (1280px and below) */
+@media (max-width: 1280px) {
+    .season-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .season-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .season-tabs {
+        margin-top: -10px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+    }
+
+    .season-tabs button {
+        flex-shrink: 0;
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+
+/* "Coupon expired" on the left, "Back next year" on the right */
+.season-bottom .season-note + .season-note {
+    margin-left: auto;
+}
+
+.season-timer small {
+    font-size: inherit;
+}
+
+.button-soft.reminder-button.active {
+    background: #16a34a;
+    color: #fff;
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .season-bottom {
+        flex-wrap: wrap;
+    }
+}

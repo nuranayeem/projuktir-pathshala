@@ -1,8 +1,6 @@
-import { useLanguage } from '../../context/LanguageContext';
-import { homeLinkText } from '../../content/site';
+import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Container from '../Container/Container';
 import Glow from '../Glow/Glow';
-import SmartLink from '../SmartLink/SmartLink';
 import './PageHero.css';
 
 /* Dark top part of every page except the home page.
@@ -13,20 +11,12 @@ import './PageHero.css';
    text            line under the title
    children        anything under the text, such as a search box */
 export default function PageHero({ pageName, title, titleHighlight, text, children }) {
-    const { t } = useLanguage();
-
     return (
         <section className="page-hero">
             <Glow />
 
             <Container className="page-hero-container">
-                <nav className="breadcrumb" aria-label="breadcrumb">
-                    <SmartLink link="index.html">
-                        <i className="fa-solid fa-house"></i> {t(homeLinkText)}
-                    </SmartLink>
-                    <i className="fa-solid fa-chevron-right"></i>
-                    <span>{pageName}</span>
-                </nav>
+                <Breadcrumb pageName={pageName} />
 
                 <h1>
                     {title} <span className="highlight">{titleHighlight}</span>

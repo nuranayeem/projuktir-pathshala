@@ -1,0 +1,167 @@
+/* =========================================================
+   Log in page: things the three forms share
+   ========================================================= */
+
+.account-form {
+    animation: account-form-in 0.45s ease both;
+}
+
+.account-form h1 {
+    font-size: clamp(26px, 2.4vw, 32px);
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.account-form-text {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 6px 0 24px;
+}
+
+.social-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.social-login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.2s;
+}
+
+.social-login-button i {
+    font-size: 20px;
+}
+
+.social-login-button:hover {
+    border-color: rgba(15, 95, 180, 0.35);
+    box-shadow: 0 8px 20px rgba(11, 20, 36, 0.07);
+    transform: translateY(-1px);
+}
+
+.form-or {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 22px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-or::before,
+.form-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: -2px 0 20px;
+}
+
+.forgot-link {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.form-switch {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.form-switch a,
+.form-switch button {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.form-switch a:hover,
+.form-switch button:hover {
+    text-decoration: underline;
+}
+
+.form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 26px;
+}
+
+.form-back:hover {
+    color: var(--blue);
+}
+
+.form-badge {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.1);
+    margin-bottom: 18px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .social-login-button {
+        font-size: 14.5px;
+        padding: 11px 8px;
+    }
+}
+
+@keyframes account-form-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.social-login-button .fa-facebook {
+    color: #1877f2;
+}
+
+.terms-field .checkbox {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.terms-field {
+    margin-bottom: 18px;
+}

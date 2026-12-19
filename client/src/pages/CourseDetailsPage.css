@@ -1,0 +1,106 @@
+/* =========================================================
+   Course details page: content on the left, enroll card on the right
+   ========================================================= */
+
+.course-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 34px;
+    align-items: start;
+}
+
+.course-details-main {
+    min-width: 0;
+    padding-top: 30px;
+}
+
+/* sidebar: the enroll card sticks while most of the page scrolls by, then the seminar card and videos follow */
+.course-details-side {
+    margin-top: -330px;
+    position: relative;
+    z-index: 6;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.course-details-enroll {
+    flex: 1 0 auto;
+}
+
+.course-details-enroll .enroll-card {
+    position: sticky;
+    top: 92px;
+}
+
+.course-details-extra {
+    padding-bottom: 24px;
+}
+
+/* lines up with the last block's 24px margin */
+.side-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+}
+
+.side-title i {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    background: rgba(15, 95, 180, 0.1);
+    color: var(--blue);
+}
+
+.course-details-extra .seminar-card {
+    margin-bottom: 30px;
+}
+
+/* related */
+.course-details {
+    padding-bottom: calc(var(--section-space) - 24px);
+}
+
+/* Small laptops (1200px and below) */
+@media (max-width: 1200px) {
+    .course-details {
+        grid-template-columns: minmax(0, 1fr) 360px;
+    }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .course-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .course-details-side {
+        display: contents;
+    }
+
+    .course-details-enroll {
+        order: -1;
+        margin-top: 24px;
+    }
+
+    .course-details-enroll .enroll-card {
+        position: static;
+    }
+
+    .course-details-extra {
+        order: 1;
+        padding-bottom: 24px;
+    }
+
+    .course-details-main {
+        padding-top: 0;
+    }
+}

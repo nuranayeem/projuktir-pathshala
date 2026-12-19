@@ -1,0 +1,156 @@
+/* =========================================================
+   Free counselling box in the column next to the blog posts
+   ========================================================= */
+
+.counselling-box {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius);
+    padding: 26px 24px 22px;
+    color: #fff;
+    background:
+        radial-gradient(260px 200px at 100% 0%, rgba(27, 163, 224, 0.55), transparent 70%),
+        radial-gradient(240px 180px at 0% 100%, rgba(227, 36, 43, 0.35), transparent 70%),
+        linear-gradient(155deg, var(--blue-dark), var(--blue));
+}
+
+.counselling-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.counselling-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+    animation: counselling-dot 1.8s infinite;
+}
+
+.counselling-photos {
+    display: flex;
+    align-items: center;
+    margin: 18px 0 14px;
+}
+
+.counselling-photos img,
+.counselling-photos span {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    object-position: top;
+    background: #fff;
+    margin-left: -10px;
+}
+
+.counselling-photos img:first-child {
+    margin-left: 0;
+}
+
+.counselling-photos span {
+    display: grid;
+    place-items: center;
+    background: var(--red);
+    color: #fff;
+    font-size: 17px;
+}
+
+.counselling-box h4 {
+    font-size: 21px;
+    line-height: 1.35;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.counselling-box p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+.counselling-box-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.counselling-box-buttons .button {
+    justify-content: center;
+    padding: 11px 10px;
+    font-size: 14.5px;
+}
+
+.counselling-whatsapp {
+    background: #fff;
+    color: #128c4a;
+}
+
+.counselling-whatsapp:hover {
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.counselling-whatsapp i {
+    color: #25d366;
+    font-size: 17px;
+}
+
+.counselling-hours {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.counselling-numbers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+}
+
+.counselling-numbers span {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.counselling-numbers span + span {
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.counselling-numbers b {
+    display: block;
+    font-size: 18px;
+    color: #fff;
+}
+
+@keyframes counselling-dot {
+    70% {
+        box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .counselling-box-buttons .button {
+        padding: 11px 6px;
+        font-size: 13.5px;
+    }
+}

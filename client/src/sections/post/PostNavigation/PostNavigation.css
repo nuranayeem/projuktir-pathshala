@@ -1,0 +1,55 @@
+/* =========================================================
+   Links to the previous and the next post
+   ========================================================= */
+
+.post-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.post-navigation a {
+    display: block;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    transition: 0.25s;
+}
+
+.post-navigation a:hover {
+    border-color: var(--blue);
+    box-shadow: var(--shadow);
+}
+
+.post-navigation small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.post-navigation b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+.next-post {
+    text-align: right;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .post-navigation {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .next-post {
+        text-align: left;
+    }
+}

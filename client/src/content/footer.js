@@ -15,43 +15,43 @@ export const footer = {
             links: [
                 {
                     text: { bn: 'হোম', en: 'Home' },
-                    link: 'index.html',
+                    link: '/',
                 },
                 {
                     text: { bn: 'সকল কোর্স', en: 'All Courses' },
-                    link: 'courses.html',
+                    link: '/courses',
                 },
                 {
                     text: { bn: 'সিজনাল অফার', en: 'Seasonal Offers' },
-                    link: 'offers.html',
+                    link: '/offers',
                 },
                 {
                     text: { bn: 'আমাদের সম্পর্কে', en: 'About Us' },
-                    link: 'about.html',
+                    link: '/about',
                 },
                 {
                     text: { bn: 'ব্লগ', en: 'Blog' },
-                    link: 'blog.html',
+                    link: '/blog',
                 },
                 {
                     text: { bn: 'যোগাযোগ', en: 'Contact' },
-                    link: 'contact.html',
+                    link: '/contact',
                 },
                 {
                     text: { bn: 'শিক্ষার্থীদের রিভিউ', en: 'Student Reviews' },
-                    link: 'reviews.html',
+                    link: '/reviews',
                 },
                 {
                     text: { bn: 'ফিডব্যাক', en: 'Feedback' },
-                    link: 'feedback.html',
+                    link: '/success-stories',
                 },
                 {
                     text: { bn: 'আমাদের মেন্টর', en: 'Our Mentors' },
-                    link: 'mentors.html',
+                    link: '/mentors',
                 },
                 {
                     text: { bn: 'প্রাইভেসি পলিসি', en: 'Privacy Policy' },
-                    link: 'legal.html?p=privacy',
+                    link: '/legal/privacy',
                 },
             ],
         },
@@ -60,27 +60,27 @@ export const footer = {
             links: [
                 {
                     text: { bn: 'কম্পিউটার ও অফিস অ্যাপ্লিকেশন', en: 'Computer & Office Application' },
-                    link: 'courses.html?cat=it',
+                    link: '/courses?cat=it',
                 },
                 {
                     text: { bn: 'অ্যাডভান্সড এক্সেল', en: 'Advanced Excel' },
-                    link: 'courses.html?q=Excel',
+                    link: '/courses?q=Excel',
                 },
                 {
                     text: { bn: 'ডিজিটাল মার্কেটিং', en: 'Digital Marketing' },
-                    link: 'courses.html?cat=marketing',
+                    link: '/courses?cat=marketing',
                 },
                 {
                     text: { bn: 'গ্রাফিক্স ডিজাইন', en: 'Graphics Design' },
-                    link: 'courses.html?cat=design',
+                    link: '/courses?cat=design',
                 },
                 {
                     text: { bn: 'ফুল স্ট্যাক MERN', en: 'Full Stack MERN' },
-                    link: 'course.html?id=3',
+                    link: '/courses/3',
                 },
                 {
                     text: { bn: 'UI/UX মাস্টারি', en: 'UI/UX Mastery' },
-                    link: 'course.html?id=13',
+                    link: '/courses/13',
                 },
             ],
         },
@@ -123,19 +123,19 @@ export const footer = {
     policyLinks: [
         {
             text: 'Terms And Condition',
-            link: 'legal.html?p=terms',
+            link: '/legal/terms',
         },
         {
             text: 'Privacy And Cookies',
-            link: 'legal.html?p=privacy',
+            link: '/legal/privacy',
         },
         {
             text: 'Refund Policy',
-            link: 'legal.html?p=refund',
+            link: '/legal/refund',
         },
         {
             text: 'Disclaimer',
-            link: 'legal.html?p=disclaimer',
+            link: '/legal/disclaimer',
         },
     ],
     copyright: { bn: '© ২০২৬ প্রযুক্তির পাঠশালা ইনস্টিটিউট —', en: '© 2026 Projuktir Pathshala Institute —' },

@@ -1,0 +1,49 @@
+/* =========================================================
+   Contact page > form
+   ========================================================= */
+
+.contact-form {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 44px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+}
+
+.contact-form-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--red);
+    font-weight: 600;
+    font-size: 14px;
+    background: rgba(227, 36, 43, 0.08);
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+.contact-form h2 {
+    font-size: clamp(24px, 2.4vw, 32px);
+    color: var(--ink);
+    margin: 14px 0 6px;
+}
+
+.contact-form-text {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+/* Wide screens (1025px and up) */
+@media (min-width: 1025px) {
+    .contact-form {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .contact-form {
+        padding: 28px 20px;
+    }
+}

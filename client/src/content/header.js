@@ -25,28 +25,28 @@ export const tickerItems = [
 export const menuItems = [
     {
         text: { bn: 'হোম', en: 'Home' },
-        link: 'index.html',
+        link: '/',
     },
     {
         text: { bn: 'সকল কোর্স', en: 'All Courses' },
-        link: 'courses.html',
+        link: '/courses',
         submenu: [
             {
                 text: { bn: 'সকল কোর্স', en: 'All Courses' },
-                link: 'courses.html',
+                link: '/courses',
                 icon: 'fa-solid fa-layer-group',
             },
             {
                 text: { bn: 'আইটি লাইভ কোর্স', en: 'IT Live Courses' },
-                link: 'courses.html?type=live',
+                link: '/courses?type=live',
             },
             {
                 text: { bn: 'রেকর্ডেড কোর্স', en: 'Recorded Courses' },
-                link: 'courses.html?type=video',
+                link: '/courses?type=video',
             },
             {
                 text: { bn: 'ফ্রি কোর্স', en: 'Free Courses' },
-                link: 'courses.html?type=free',
+                link: '/courses?type=free',
             },
             {
                 text: { bn: 'ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট', en: 'Industrial Attachment' },
@@ -56,7 +56,7 @@ export const menuItems = [
     },
     {
         text: { bn: 'অফার', en: 'Offers' },
-        link: 'offers.html',
+        link: '/offers',
     },
     {
         text: { bn: 'আপকামিং', en: 'Upcoming' },
@@ -68,17 +68,17 @@ export const menuItems = [
             },
             {
                 text: { bn: 'আপকামিং সেমিনার', en: 'Upcoming Seminars' },
-                link: 'index.html#seminar',
+                link: '/#seminar',
             },
         ],
     },
     {
         text: { bn: 'আমাদের সম্পর্কে', en: 'About Us' },
-        link: 'about.html',
+        link: '/about',
     },
     {
         text: { bn: 'যোগাযোগ', en: 'Contact' },
-        link: 'contact.html',
+        link: '/contact',
     },
 ];
 
@@ -97,7 +97,7 @@ export const languages = [
 
 export const headerText = {
     signIn: { bn: 'সাইন ইন', en: 'Sign In' },
-    signInLink: 'auth.html',
+    signInLink: '/sign-in',
     cart: { bn: 'কার্ট', en: 'Cart' },
     account: { bn: 'অ্যাকাউন্ট', en: 'Account' },
     menu: { bn: 'মেনু', en: 'Menu' },

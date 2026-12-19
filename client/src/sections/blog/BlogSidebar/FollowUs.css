@@ -1,0 +1,100 @@
+/* =========================================================
+   Links to the social media pages
+   ========================================================= */
+
+.follow-us p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: -4px 0 16px;
+}
+
+.follow-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.follow-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--light);
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+}
+
+.follow-links a i {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 14px;
+}
+
+.follow-links .facebook i {
+    background: #1877f2;
+}
+
+.follow-links .youtube i {
+    background: #ff0000;
+}
+
+.follow-links .linkedin i {
+    background: #0a66c2;
+}
+
+.follow-links .whatsapp i {
+    background: #25d366;
+}
+
+.follow-links a:hover {
+    transform: translateY(-2px);
+}
+
+.follow-links .facebook:hover {
+    background: #1877f2;
+    color: #fff;
+}
+
+.follow-links .youtube:hover {
+    background: #ff0000;
+    color: #fff;
+}
+
+.follow-links .linkedin:hover {
+    background: #0a66c2;
+    color: #fff;
+}
+
+.follow-links .whatsapp:hover {
+    background: #25d366;
+    color: #fff;
+}
+
+.follow-links a:hover i {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .follow-links a {
+        padding: 9px 7px;
+        gap: 6px;
+        font-size: 12.5px;
+    }
+    .follow-links a i {
+        width: 24px;
+        height: 24px;
+    }
+}

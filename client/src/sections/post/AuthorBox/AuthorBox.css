@@ -1,0 +1,61 @@
+/* =========================================================
+   The author of a post
+   ========================================================= */
+
+.author-box {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-top: 34px;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--light);
+    border: 1px solid var(--line);
+}
+
+.author-box img {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    flex-shrink: 0;
+    border: 4px solid #fff;
+    box-shadow: var(--shadow);
+    background: #fff;
+}
+
+.author-box small {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.author-box h4 {
+    font-size: 20px;
+    color: var(--ink);
+    margin: 2px 0;
+}
+
+.author-box .author-role {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.author-box p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .author-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+    }
+}

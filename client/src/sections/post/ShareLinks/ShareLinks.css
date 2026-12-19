@@ -1,0 +1,65 @@
+/* =========================================================
+   Tags of a post and buttons to share it
+   ========================================================= */
+
+.tags-and-share {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 34px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.share-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.share-links span {
+    font-weight: 600;
+    color: var(--ink);
+    margin-right: 4px;
+}
+
+.share-links a,
+.share-links button {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        opacity 0.2s;
+    font-size: 15px;
+}
+
+.share-links a:hover,
+.share-links button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.share-facebook {
+    background: #1877f2;
+}
+
+.share-linkedin {
+    background: #0a66c2;
+}
+
+.share-whatsapp {
+    background: #25d366;
+}
+
+.share-copy {
+    background: var(--ink);
+}

@@ -14,7 +14,7 @@ export const mentors = {
             subject: { bn: 'বেসিক কম্পিউটার', en: 'Basic Computer' },
             image: '/images/mentors/hasanul-islam-khan.webp',
             color: 'blue',
-            link: 'mentor.html?id=hasan',
+            link: '/mentors/hasan',
         },
         {
             name: { bn: 'নিপা মানদা', en: 'Nipa Manda' },
@@ -22,7 +22,7 @@ export const mentors = {
             subject: { bn: 'ব্র্যান্ডিং ও UI/UX ডিজাইন', en: 'Branding & UI/UX design' },
             image: '/images/mentors/nipa-manda.png',
             color: 'red',
-            link: 'mentor.html?id=nipa',
+            link: '/mentors/nipa',
         },
         {
             name: { bn: 'সোভন সিনহা', en: 'Shovon Sinha' },
@@ -30,7 +30,7 @@ export const mentors = {
             subject: { bn: 'ওয়ার্ডপ্রেস ওয়েবসাইট ডিজাইন', en: 'WordPress website design' },
             image: '/images/mentors/shovon-sinha.webp',
             color: 'dark',
-            link: 'mentor.html?id=shovon',
+            link: '/mentors/shovon',
         },
         {
             name: { bn: 'বেলাল হোসেন', en: 'Belal Hossain' },
@@ -38,11 +38,11 @@ export const mentors = {
             subject: { bn: 'ডিজিটাল মার্কেটিং', en: 'Digital Marketing' },
             image: '/images/mentors/belal-hossain.webp',
             color: 'dark-red',
-            link: 'mentor.html?id=belal',
+            link: '/mentors/belal',
         },
     ],
     button: {
         text: { bn: 'সকল ইন্সট্রাক্টর দেখুন', en: 'View All Instructors' },
-        link: 'mentors.html',
+        link: '/mentors',
     },
 };

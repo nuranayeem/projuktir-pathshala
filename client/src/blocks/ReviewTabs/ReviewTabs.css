@@ -1,0 +1,84 @@
+/* =========================================================
+   Buttons to see the reviews of one course
+   ========================================================= */
+
+.review-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 36px;
+}
+
+.review-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 9px 8px 14px;
+    border-radius: 50px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font: inherit;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        color 0.25s;
+}
+
+.review-tab span {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    background: var(--light);
+    color: var(--blue);
+}
+
+html[lang="en"] .review-tab {
+    font-size: 13.5px;
+}
+
+.review-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.review-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+.review-tab.active span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .review-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-bottom: 26px;
+        padding-bottom: 4px;
+    }
+
+    .review-tab {
+        flex-shrink: 0;
+        font-size: 14px;
+        padding: 8px 10px 8px 14px;
+    }
+
+    .review-tabs::-webkit-scrollbar {
+        display: none;
+    }
+}

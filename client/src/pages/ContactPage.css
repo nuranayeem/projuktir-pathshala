@@ -1,0 +1,91 @@
+/* =========================================================
+   Contact page: form on the left, photo and office hours on the right
+   ========================================================= */
+
+.contact-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: stretch;
+}
+
+.contact-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.contact-side {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-side-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Wide screens (1025px and up) */
+@media (min-width: 1025px) {
+    .contact-columns {
+        grid-template-rows: auto auto;
+        gap: 24px 36px;
+        align-items: start;
+    }
+
+    .contact-columns .contact-main,
+    .contact-columns .contact-side {
+        display: contents;
+    }
+
+    .contact-columns .support-photo {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: stretch;
+        aspect-ratio: auto;
+        min-height: 0;
+    }
+
+    .contact-side-cards {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: stretch;
+    }
+
+    /* the office-hours card grows so both columns end level */
+    .contact-side-cards .office-hours {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-side-cards .office-hours ul {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+    }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .contact-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-side {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .contact-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

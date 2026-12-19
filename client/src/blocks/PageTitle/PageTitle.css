@@ -1,0 +1,28 @@
+/* =========================================================
+   Title at the top of a page without a dark top part
+   ========================================================= */
+
+.page-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Removes the empty space a font keeps above its letters, so the gap above the title is exact */
+.page-title h1 {
+    font-size: clamp(32px, 3.2vw, 46px);
+    color: var(--ink);
+    line-height: 1.2;
+    text-box: trim-start cap alphabetic;
+}
+
+.page-title h1 span {
+    color: var(--blue);
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 720px;
+    margin: 14px auto 0;
+}

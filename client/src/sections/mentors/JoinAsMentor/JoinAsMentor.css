@@ -1,0 +1,49 @@
+/* =========================================================
+   Mentors page: dark box for teachers
+   ========================================================= */
+
+.join-mentor {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 40px;
+    padding: 30px 34px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--ink), #1f3a68);
+    color: #fff;
+}
+
+.join-mentor-icon {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.join-mentor > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.join-mentor h2 {
+    font-size: 23px;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.join-mentor p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .join-mentor {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px 22px;
+    }
+}

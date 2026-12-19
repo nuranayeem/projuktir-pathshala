@@ -1,0 +1,306 @@
+/* =========================================================
+   Column next to the blog posts
+   ========================================================= */
+
+/* sidebar */
+.blog-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sidebar-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.sidebar-box h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.sidebar-box h4 i {
+    color: var(--red);
+}
+
+.sidebar-categories li + li {
+    margin-top: 4px;
+}
+
+.sidebar-categories a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--text);
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.sidebar-categories a i {
+    width: 18px;
+    text-align: center;
+    color: var(--blue);
+}
+
+.sidebar-categories a span {
+    margin-left: auto;
+    font-size: 13px;
+    background: var(--light);
+    color: var(--muted);
+    padding: 1px 9px;
+    border-radius: 50px;
+}
+
+.sidebar-categories a:hover,
+.sidebar-categories a.active {
+    background: var(--light);
+    color: var(--blue);
+}
+
+.sidebar-categories a.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+.sidebar-categories a.active i {
+    color: #fff;
+}
+
+.sidebar-categories a.active span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.sidebar-posts li + li {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.sidebar-posts a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.sidebar-posts img {
+    width: 78px;
+    height: 62px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sidebar-posts b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+    transition: color 0.2s;
+}
+
+.sidebar-posts a:hover b {
+    color: var(--blue);
+}
+
+.sidebar-posts small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.sidebar-posts small i {
+    color: var(--red);
+    margin-right: 4px;
+}
+
+.course-promo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    color: #fff;
+    background:
+        radial-gradient(300px 200px at 100% 0%, rgba(227, 36, 43, 0.45), transparent 70%),
+        linear-gradient(150deg, var(--ink), var(--blue-dark));
+}
+
+.course-promo::after {
+    content: "\f19d";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: -14px;
+    bottom: -24px;
+    font-size: 120px;
+    opacity: 0.07;
+}
+
+.course-promo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 5px 12px;
+    border-radius: 50px;
+}
+
+.course-promo h4 {
+    font-size: 22px;
+    margin: 14px 0 8px;
+    color: #fff;
+}
+
+.course-promo p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.sidebar-courses li + li {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.sidebar-courses a {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.sidebar-courses img {
+    width: 78px;
+    height: 62px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+}
+
+.sidebar-courses a:hover img {
+    transform: scale(1.04);
+}
+
+.sidebar-courses span {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sidebar-courses b {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+    transition: color 0.2s;
+}
+
+.sidebar-courses a:hover b {
+    color: var(--blue);
+}
+
+.sidebar-courses small {
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.sidebar-courses small i {
+    color: #ffb400;
+}
+
+.sidebar-courses small em {
+    font-style: normal;
+    margin: 0 3px;
+}
+
+.sidebar-courses strong {
+    font-size: 15px;
+    color: var(--red);
+}
+
+.sidebar-courses del {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-left: 4px;
+}
+
+.sidebar-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px;
+    border-radius: 10px;
+    background: var(--light);
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 15px;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.sidebar-more:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+.sidebar-sticky {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Wide screens (1025px and up) */
+@media (min-width: 1025px) {
+    .blog-sidebar {
+        align-self: stretch;
+    }
+
+    .sidebar-sticky {
+        position: sticky;
+        top: 92px;
+    }
+}
+
+/* Small laptops (1100px and below) */
+@media (max-width: 1100px) {
+    .blog-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .blog-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

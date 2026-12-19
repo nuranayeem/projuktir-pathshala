@@ -1,0 +1,41 @@
+/* =========================================================
+   Course details page > tabs that stay on top
+   ========================================================= */
+
+.section-tabs {
+    position: sticky;
+    top: 66px;
+    z-index: 5;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px;
+    margin-bottom: 26px;
+    scrollbar-width: none;
+}
+
+.section-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.section-tabs a {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: 0.2s;
+}
+
+.section-tabs a:hover {
+    color: var(--blue);
+}
+
+.section-tabs a.active {
+    background: var(--blue);
+    color: #fff;
+}

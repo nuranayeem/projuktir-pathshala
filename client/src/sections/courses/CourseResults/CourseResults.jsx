@@ -1,22 +1,17 @@
-import { useRef, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { coursesPage } from '../../../content/coursesPage';
+import { useToast } from '../../../hooks/useToast';
 import CourseCard from '../../../blocks/CourseCard/CourseCard';
 import Button from '../../../blocks/Button/Button';
-import Toast from '../../../blocks/Toast/Toast';
+import EmptyMessage from '../../../blocks/EmptyMessage/EmptyMessage';
 import './CourseResults.css';
 
 export default function CourseResults({ browser }) {
     const { t } = useLanguage();
-    const [message, setMessage] = useState('');
-    const [isMessageVisible, setIsMessageVisible] = useState(false);
-    const timer = useRef(null);
+    const [toast, showToast] = useToast();
 
     function showWishlistMessage(isSaved) {
-        setMessage(t(isSaved ? coursesPage.addedToWishlist : coursesPage.removedFromWishlist));
-        setIsMessageVisible(true);
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setIsMessageVisible(false), 2000);
+        showToast(t(isSaved ? coursesPage.addedToWishlist : coursesPage.removedFromWishlist));
     }
 
     return (
@@ -33,14 +28,13 @@ export default function CourseResults({ browser }) {
             </div>
 
             {browser.foundCount === 0 && (
-                <div className="nothing-found">
-                    <div className="nothing-found-icon">
-                        <i className="fa-solid fa-magnifying-glass"></i>
-                    </div>
-                    <h3>{t(coursesPage.nothingFound.title)}</h3>
-                    <p>{t(coursesPage.nothingFound.text)}</p>
+                <EmptyMessage
+                    icon="fa-solid fa-magnifying-glass"
+                    title={t(coursesPage.nothingFound.title)}
+                    text={t(coursesPage.nothingFound.text)}
+                >
                     <Button onClick={browser.resetFilters}>{t(coursesPage.nothingFound.button)}</Button>
-                </div>
+                </EmptyMessage>
             )}
 
             {browser.hasMore && (
@@ -51,7 +45,7 @@ export default function CourseResults({ browser }) {
                 </div>
             )}
 
-            <Toast message={message} isVisible={isMessageVisible} />
+            {toast}
         </>
     );
 }

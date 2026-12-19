@@ -1,0 +1,42 @@
+/* =========================================================
+   The course on the topic of a post
+   ========================================================= */
+
+.topic-course-link {
+    display: block;
+    margin-bottom: 16px;
+}
+
+.topic-course-link img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.topic-course-link b {
+    display: block;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+.topic-course-price {
+    display: block;
+    margin-top: 6px;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.topic-course-price del {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+.topic-course .button {
+    width: 100%;
+    justify-content: center;
+}

@@ -4,6 +4,7 @@ import { faq } from '../../../content/home/faq';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
+import FaqItem from '../../../blocks/FaqItem/FaqItem';
 import './Faq.css';
 
 const half = Math.ceil(faq.items.length / 2);
@@ -29,7 +30,8 @@ export default function Faq() {
                             {items.map((item) => (
                                 <FaqItem
                                     key={t(item.question)}
-                                    item={item}
+                                    question={t(item.question)}
+                                    answer={t(item.answer)}
                                     isOpen={item === openItem}
                                     onClick={() => toggleItem(item)}
                                 />
@@ -39,23 +41,5 @@ export default function Faq() {
                 </div>
             </Container>
         </Section>
-    );
-}
-
-function FaqItem({ item, isOpen, onClick }) {
-    const { t } = useLanguage();
-
-    return (
-        <div className={isOpen ? 'faq-item open' : 'faq-item'}>
-            <button type="button" className="faq-question" aria-expanded={isOpen} onClick={onClick}>
-                {t(item.question)}
-                <i className="fa-solid fa-plus"></i>
-            </button>
-            <div className="faq-answer">
-                <div>
-                    <p>{t(item.answer)}</p>
-                </div>
-            </div>
-        </div>
     );
 }

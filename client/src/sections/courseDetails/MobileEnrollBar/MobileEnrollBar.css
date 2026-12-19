@@ -1,0 +1,57 @@
+/* =========================================================
+   Course details page > price and button at the bottom (tablets and phones)
+   ========================================================= */
+
+.mobile-enroll {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    background: #fff;
+    box-shadow: 0 -10px 30px rgba(11, 20, 36, 0.12);
+    border-top: 1px solid var(--line);
+}
+
+.mobile-enroll .course-price {
+    flex: 1;
+}
+
+.mobile-enroll .button {
+    padding: 12px 22px;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .mobile-enroll {
+        display: flex;
+    }
+
+    body:has(.mobile-enroll) .back-to-top {
+        bottom: 84px;
+    }
+
+    body:has(.mobile-enroll) .footer {
+        padding-bottom: 70px;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    /* The floating buttons sit above the bar */
+    body:has(.mobile-enroll) .floating-social {
+        bottom: 84px;
+    }
+
+    html body:has(.mobile-enroll) .back-to-top {
+        bottom: 148px;
+    }
+
+    body:has(.mobile-enroll) .footer-copyright {
+        padding-bottom: 76px;
+    }
+}

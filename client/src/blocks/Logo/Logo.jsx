@@ -7,7 +7,7 @@ export default function Logo({ className = '' }) {
     const { t } = useLanguage();
 
     return (
-        <SmartLink link="index.html" className={`logo ${className}`}>
+        <SmartLink link="/" className={`logo ${className}`}>
             <img src={logo.image} alt={t(logo.imageText)} />
             <span className="logo-text">
                 <strong>

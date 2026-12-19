@@ -1,0 +1,40 @@
+/* =========================================================
+   Course details page > more courses
+   ========================================================= */
+
+/* trim the font's own space above the first line so the letters start exactly at the section spacing */
+.related-courses > .container > h2:first-child {
+    text-box: trim-start cap alphabetic;
+}
+
+/* the last block keeps a 24px margin */
+.related-courses {
+    padding: var(--section-space) 0;
+    background: var(--light);
+}
+
+.related-courses h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: var(--ink);
+    margin-bottom: 22px;
+}
+
+.related-courses .related-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .related-courses .related-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .related-courses .related-grid {
+        grid-template-columns: 1fr;
+    }
+}

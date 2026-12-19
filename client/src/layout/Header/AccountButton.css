@@ -1,0 +1,63 @@
+/* =========================================================
+   Header: sign in button, or the name of the visitor who is signed in
+   ========================================================= */
+
+.button.sign-in-button.signed-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 6px;
+    background: #fff;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    box-shadow: none;
+}
+
+.button.sign-in-button.signed-in:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.account-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.icon-button.account-icon {
+    display: none;
+}
+
+.icon-button.account-icon.signed-in {
+    background: transparent;
+}
+
+.icon-button.account-icon .account-letter {
+    width: 34px;
+    height: 34px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .icon-button.account-icon {
+        display: grid;
+    }
+    .button.sign-in-button,
+    .button.sign-in-button.signed-in {
+        display: none;
+    }
+}
+
+/* Small phones (420px and below) */
+@media (max-width: 420px) {
+    .icon-button.account-icon .account-letter {
+        width: 30px;
+        height: 30px;
+    }
+}

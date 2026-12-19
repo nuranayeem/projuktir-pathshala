@@ -1,4 +1,4 @@
-import { closeDatabase, connectDatabase } from '../database.js';
+import { closeDatabase, connectDatabase } from '../config/database.js';
 import { fillDatabase } from './fillDatabase.js';
 
 /* npm run seed: puts the first courses, posts, mentors … into an empty database.

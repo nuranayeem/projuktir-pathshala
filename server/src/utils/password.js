@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { messages } from '../messages.js';
+import { messages } from '../constants/messages.js';
 
 const MAX_BYTES = 72; // bcrypt does not read more
 

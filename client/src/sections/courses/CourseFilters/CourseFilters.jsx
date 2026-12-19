@@ -2,7 +2,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { courseCategories, courseTypes } from '../../../content/courses';
 import { coursesPage } from '../../../content/coursesPage';
 import { countCourses } from '../../../utils/courses';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import CheckOption from './CheckOption';
 import './CourseFilters.css';
 

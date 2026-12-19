@@ -1,9 +1,9 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { learningApp } from '../../../content/home/learningApp';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Reveal from '../../../components/Reveal/Reveal';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './LearningApp.css';
 
 export default function LearningApp() {

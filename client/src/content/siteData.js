@@ -1,9 +1,9 @@
-import { callApi } from '../utils/api';
+import { callApi } from '../services/api';
 
 /* The lists that come from the database. main.jsx fills them once, before the website opens,
    so every page can use them like a normal list:
 
-   import { courses } from '../content/siteData';
+   import { courses } from './siteData';
 
    What a course, a post … has in it: server/src/models */
 export const courses = [];

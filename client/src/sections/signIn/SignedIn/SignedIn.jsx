@@ -2,8 +2,8 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { signedIn } from '../../../content/signInPage';
 import { getFirstLetter } from '../../../utils/account';
 import { findCategory } from '../../../utils/courses';
-import Button from '../../../blocks/Button/Button';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import Button from '../../../components/Button/Button';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './SignedIn.css';
 
 /* message  "You are logged in", "Your account is ready" … */

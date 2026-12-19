@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { winterOffer } from '../../../content/home/winterOffer';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Columns from '../../../blocks/Columns/Columns';
-import TickList from '../../../blocks/TickList/TickList';
-import Button from '../../../blocks/Button/Button';
-import Toast from '../../../blocks/Toast/Toast';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Columns from '../../../components/Columns/Columns';
+import TickList from '../../../components/TickList/TickList';
+import Button from '../../../components/Button/Button';
+import Toast from '../../../components/Toast/Toast';
 import './WinterOffer.css';
 
 export default function WinterOffer() {

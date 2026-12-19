@@ -1,5 +1,5 @@
 import { rateLimit } from 'express-rate-limit';
-import { messages } from '../messages.js';
+import { messages } from '../constants/messages.js';
 
 /* Stops robots: limit(10, 15) allows 10 requests in 15 minutes from one visitor */
 export function limit(requests, minutes) {

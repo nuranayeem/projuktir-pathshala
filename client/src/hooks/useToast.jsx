@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import Toast from '../blocks/Toast/Toast';
+import Toast from '../components/Toast/Toast';
 
 /* Small message at the bottom of the screen for a moment:
 

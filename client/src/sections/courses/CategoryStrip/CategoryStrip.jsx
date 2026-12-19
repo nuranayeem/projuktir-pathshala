@@ -4,7 +4,7 @@ import { courseCategories } from '../../../content/courses';
 import { courses } from '../../../content/siteData';
 import { coursesPage } from '../../../content/coursesPage';
 import { countCourses } from '../../../utils/courses';
-import Container from '../../../blocks/Container/Container';
+import Container from '../../../components/Container/Container';
 import './CategoryStrip.css';
 
 const SMALLEST_BUTTON = 210;

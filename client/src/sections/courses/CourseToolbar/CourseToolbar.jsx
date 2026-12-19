@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { coursesPage } from '../../../content/coursesPage';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import './CourseToolbar.css';
 
 /* Bar above the courses: how many were found, the order, grid or list */

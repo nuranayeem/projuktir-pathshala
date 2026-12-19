@@ -1,9 +1,9 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { blogPage } from '../../../content/blog/pageText';
 import { findAuthor, findPostCategory, postLink } from '../../../utils/blog';
-import Button from '../../../blocks/Button/Button';
-import PostInfo from '../../../blocks/PostCard/PostInfo';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import Button from '../../../components/Button/Button';
+import PostInfo from '../../../components/PostCard/PostInfo';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './FeaturedPost.css';
 
 export default function FeaturedPost({ post }) {

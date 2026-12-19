@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { socialLinks } from '../../../content/site';
 import { socialMediaTitle } from '../../../content/contactPage';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './SocialMedia.css';
 
 export default function SocialMedia() {

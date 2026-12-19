@@ -2,12 +2,12 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { offersPage } from '../../../content/offersPage';
 import { coursesPage } from '../../../content/coursesPage';
 import { getPopularCourses } from '../../../utils/courses';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import CourseCard from '../../../blocks/CourseCard/CourseCard';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import CourseCard from '../../../components/CourseCard/CourseCard';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 import './OfferCourses.css';
 
 const NUMBER_OF_COURSES = 8;

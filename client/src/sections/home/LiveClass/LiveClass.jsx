@@ -1,10 +1,10 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { liveClass } from '../../../content/home/liveClass';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import Chips from '../../../blocks/Chips/Chips';
-import Button from '../../../blocks/Button/Button';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Reveal from '../../../components/Reveal/Reveal';
+import Chips from '../../../components/Chips/Chips';
+import Button from '../../../components/Button/Button';
 import './LiveClass.css';
 
 export default function LiveClass() {

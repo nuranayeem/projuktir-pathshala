@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { blogPage } from '../../../content/blog/pageText';
-import Button from '../../../blocks/Button/Button';
-import PostCard from '../../../blocks/PostCard/PostCard';
+import Button from '../../../components/Button/Button';
+import PostCard from '../../../components/PostCard/PostCard';
 import './PostList.css';
 
 /* count      how many posts were found, together with the featured one

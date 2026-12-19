@@ -1,4 +1,4 @@
-import { callApi } from './api';
+import { callApi } from '../services/api';
 
 /* user: { id, name, email, phone, role, status, subject }, or null when nobody is signed in.
    The browser keeps a secret cookie that only the server can read. */

@@ -1,6 +1,6 @@
 import { app } from './app.js';
-import { config } from './config.js';
-import { connectDatabase } from './database.js';
+import { config } from './config/env.js';
+import { connectDatabase } from './config/database.js';
 
 /* Starts the server: first the database, then the website */
 try {

@@ -2,8 +2,8 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { postPage } from '../../../content/blog/pageText';
 import { courseCardText } from '../../../content/courseCardText';
 import { courseLink, findCourse } from '../../../utils/courses';
-import Button from '../../../blocks/Button/Button';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import Button from '../../../components/Button/Button';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from '../../blog/BlogSidebar/SidebarBox';
 import './TopicCourse.css';
 

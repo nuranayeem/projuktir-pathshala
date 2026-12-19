@@ -1,10 +1,10 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { overview } from '../../../content/courseDetails/pageText';
 import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
-import IconBox from '../../../blocks/IconBox/IconBox';
-import ToolLogo from '../../../blocks/ToolLogo/ToolLogo';
-import VideoPlayer from '../../../blocks/VideoPlayer/VideoPlayer';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
+import IconBox from '../../../components/IconBox/IconBox';
+import ToolLogo from '../../../components/ToolLogo/ToolLogo';
+import VideoPlayer from '../../../components/VideoPlayer/VideoPlayer';
 import './Overview.css';
 
 export default function Overview({ course }) {

@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { blogSidebar } from '../../../content/blog/pageText';
 import { getPopularTags } from '../../../utils/blog';
-import PostTags from '../../../blocks/PostTags/PostTags';
+import PostTags from '../../../components/PostTags/PostTags';
 import SidebarBox from './SidebarBox';
 
 export default function PopularTags() {

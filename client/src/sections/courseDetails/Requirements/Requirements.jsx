@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { requirements } from '../../../content/courseDetails/pageText';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Requirements.css';
 
 /* Who the course is for, and what you need to start */

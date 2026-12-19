@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { postPage } from '../../../content/blog/pageText';
 import { newestPosts, postLink } from '../../../utils/blog';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './PostNavigation.css';
 
 export default function PostNavigation({ post }) {

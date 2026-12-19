@@ -2,9 +2,9 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { useInView } from '../../../hooks/useInView';
 import { numbers } from '../../../content/shared/numbers';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Reveal from '../../../blocks/Reveal/Reveal';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Reveal from '../../../components/Reveal/Reveal';
 import './Numbers.css';
 
 export default function Numbers({ background = 'light' }) {

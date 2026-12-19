@@ -2,7 +2,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { career } from '../../../content/courseDetails/pageText';
 import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
 import { logo } from '../../../content/site';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Career.css';
 
 /* Jobs after the course, and the certificate */

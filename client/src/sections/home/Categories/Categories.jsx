@@ -1,12 +1,12 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { categories } from '../../../content/home/categories';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Columns from '../../../blocks/Columns/Columns';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import IconBox from '../../../blocks/IconBox/IconBox';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Columns from '../../../components/Columns/Columns';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import SmartLink from '../../../components/SmartLink/SmartLink';
+import Reveal from '../../../components/Reveal/Reveal';
+import IconBox from '../../../components/IconBox/IconBox';
 import './Categories.css';
 
 export default function Categories() {

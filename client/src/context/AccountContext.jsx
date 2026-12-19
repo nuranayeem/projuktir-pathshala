@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { callApi } from '../utils/api';
+import { callApi } from '../services/api';
 
 const AccountContext = createContext();
 

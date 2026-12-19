@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { courseReviews } from '../../../content/courseDetails/pageText';
 import { getRatingShares } from '../../../utils/courses';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
-import Stars from '../../../blocks/Stars/Stars';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
+import Stars from '../../../components/Stars/Stars';
 import './CourseReviews.css';
 
 export default function CourseReviews({ course }) {

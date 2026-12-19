@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useTypingText } from '../../../hooks/useTypingText';
 import { hero } from '../../../content/home/hero';
-import Container from '../../../blocks/Container/Container';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
-import Glow from '../../../blocks/Glow/Glow';
-import SearchBox from '../../../blocks/SearchBox/SearchBox';
+import Container from '../../../components/Container/Container';
+import SmartLink from '../../../components/SmartLink/SmartLink';
+import Glow from '../../../components/Glow/Glow';
+import SearchBox from '../../../components/SearchBox/SearchBox';
 import './Hero.css';
 
 export default function Hero() {

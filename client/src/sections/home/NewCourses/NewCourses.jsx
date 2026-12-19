@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { courses } from '../../../content/siteData';
 import { newCourses } from '../../../content/home/newCourses';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import CourseCard from '../../../blocks/CourseCard/CourseCard';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import CourseCard from '../../../components/CourseCard/CourseCard';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 import './NewCourses.css';
 
 const newestFirst = [...courses].sort((a, b) => b.addedOrder - a.addedOrder);

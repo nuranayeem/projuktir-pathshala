@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { offersPage } from '../../../content/offersPage';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
 import OfferCard from './OfferCard';
 import './OfferList.css';
 

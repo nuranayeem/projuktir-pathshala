@@ -1,7 +1,7 @@
 const BANGLA_DIGITS = '০১২৩৪৫৬৭৮৯';
 
 /* ০১৭ becomes 017, so visitors can type numbers in Bangla too */
-export function toEnglishDigits(text) {
+function toEnglishDigits(text) {
     return text.replace(/[০-৯]/g, (digit) => BANGLA_DIGITS.indexOf(digit));
 }
 

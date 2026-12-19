@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { coursePromo } from '../../../content/blog/pageText';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 
 export default function CoursePromo() {
     const { t } = useLanguage();

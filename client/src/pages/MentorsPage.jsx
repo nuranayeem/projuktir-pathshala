@@ -3,11 +3,11 @@ import { mentorsPage } from '../content/mentors';
 import { mentors } from '../content/siteData';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { mentorLink } from '../utils/mentors';
-import Section from '../blocks/Section/Section';
-import Container from '../blocks/Container/Container';
-import Columns from '../blocks/Columns/Columns';
-import PageTitle from '../blocks/PageTitle/PageTitle';
-import MentorCard from '../blocks/MentorCard/MentorCard';
+import Section from '../components/Section/Section';
+import Container from '../components/Container/Container';
+import Columns from '../components/Columns/Columns';
+import PageTitle from '../components/PageTitle/PageTitle';
+import MentorCard from '../components/MentorCard/MentorCard';
 import JoinAsMentor from '../sections/mentors/JoinAsMentor/JoinAsMentor';
 
 export default function MentorsPage() {

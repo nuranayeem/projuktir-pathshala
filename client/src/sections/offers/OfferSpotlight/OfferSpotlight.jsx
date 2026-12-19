@@ -1,10 +1,10 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { offersPage } from '../../../content/offersPage';
 import { getPeriodText } from '../../../utils/dates';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import TickList from '../../../blocks/TickList/TickList';
-import Button from '../../../blocks/Button/Button';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import TickList from '../../../components/TickList/TickList';
+import Button from '../../../components/Button/Button';
 import StatusTag from '../parts/StatusTag';
 import CouponButton from '../parts/CouponButton';
 import ReminderButton from '../parts/ReminderButton';

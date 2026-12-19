@@ -2,8 +2,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAccount } from '../../context/AccountContext';
 import { headerText } from '../../content/header';
 import { getFirstLetter } from '../../utils/account';
-import Button from '../../blocks/Button/Button';
-import SmartLink from '../../blocks/SmartLink/SmartLink';
+import Button from '../../components/Button/Button';
+import SmartLink from '../../components/SmartLink/SmartLink';
 import './AccountButton.css';
 
 /* "Sign in", or the name of the visitor who is signed in.

@@ -5,7 +5,7 @@ import { useCountdown } from '../../../hooks/useCountdown';
 import { findCategory } from '../../../utils/courses';
 import { getClock, getShortMonth, twoDigits } from '../../../utils/dates';
 import { getCourseSeminar } from '../../../utils/seminars';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import './SeminarCard.css';
 
 const TIMER_UNITS = ['days', 'hours', 'minutes'];

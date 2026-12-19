@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { legalPages } from '../../../content/legalPages';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './LegalMenu.css';
 
 export default function LegalMenu({ openPage }) {

@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { blogSidebar } from '../../../content/blog/pageText';
 import { courseLink, getPopularCourses } from '../../../utils/courses';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';
 
 export default function PopularCourses() {

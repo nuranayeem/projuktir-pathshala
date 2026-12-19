@@ -3,9 +3,9 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { commentText } from '../../../content/blog/comments';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail } from '../../../utils/validation';
-import Button from '../../../blocks/Button/Button';
-import FormField from '../../../blocks/FormField/FormField';
-import FormRow from '../../../blocks/FormField/FormRow';
+import Button from '../../../components/Button/Button';
+import FormField from '../../../components/FormField/FormField';
+import FormRow from '../../../components/FormField/FormRow';
 import './CommentForm.css';
 
 const emptyForm = { name: '', email: '', message: '' };

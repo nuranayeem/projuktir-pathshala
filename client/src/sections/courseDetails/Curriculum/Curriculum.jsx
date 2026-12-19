@@ -4,8 +4,8 @@ import { curriculum, pageText } from '../../../content/courseDetails/pageText';
 import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
 import { pauseOtherVideos } from '../../../utils/pauseOtherVideos';
 import { twoDigits } from '../../../utils/dates';
-import Collapse from '../../../blocks/Collapse/Collapse';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
+import Collapse from '../../../components/Collapse/Collapse';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import Lesson from './Lesson';
 import './Curriculum.css';
 

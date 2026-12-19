@@ -71,8 +71,9 @@ client/
     pages/         one file for each page. It lists the sections in order
     sections/      the sections, one folder for each page (home, courses, blog ...)
     sections/shared/  sections used on more than one page: Partners, PaymentMethods ...
-    blocks/        small parts used again and again: Section, Container, Columns, Button ...
+    components/    small parts used again and again: Section, Container, Columns, Button ...
     layout/        parts on every page: TopTicker, Header, Footer ...
+    services/      api.js talks to the server
     content/       all texts, links and pictures (Bangla and English)
     styles/        fonts, colours, spacing and basic rules
     context/       the chosen language and the visitor who is signed in
@@ -86,11 +87,13 @@ server/
   src/
     index.js       starts the server
     app.js         one line for each part of the API
-    models/        what a course, a post, a user ... has in the database
+    config/        settings from .env, the connection to MongoDB
     routes/        the addresses of the API
-    middleware/    sign in cookie, limits against robots, errors
-    utils/         checks what visitors send, passwords
-    messages.js    error messages in Bangla and English
+    controllers/   what happens at every address
+    models/        what a course, a post, a user ... has in the database
+    middleware/    limits against robots, errors
+    utils/         checks what visitors send, passwords, sign in cookie
+    constants/     error messages in Bangla and English
     seed/          the first content of the database
   test/            tests of the API
 ```

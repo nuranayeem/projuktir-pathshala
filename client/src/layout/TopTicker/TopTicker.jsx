@@ -31,12 +31,14 @@ export default function TopTicker() {
 
     return (
         <div className="ticker">
-            <div className="ticker-track" style={{ animationDuration: `${seconds}s` }}>
-                <div className="ticker-group" ref={groupRef}>
-                    {items}
-                </div>
-                <div className="ticker-group" aria-hidden="true">
-                    {items}
+            <div className="ticker-fade">
+                <div className="ticker-track" style={{ animationDuration: `${seconds}s` }}>
+                    <div className="ticker-group" ref={groupRef}>
+                        {items}
+                    </div>
+                    <div className="ticker-group" aria-hidden="true">
+                        {items}
+                    </div>
                 </div>
             </div>
         </div>

@@ -13,6 +13,20 @@
     align-items: center;
 }
 
+/* The items fade out at the left and the right end; the background of the strip stays */
+.ticker-fade {
+    --fade: clamp(48px, 9vw, 160px);
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--fade),
+        #000 calc(100% - var(--fade)),
+        transparent
+    );
+}
+
 /* The items are shown twice, so moving the strip by half its width makes an endless loop */
 .ticker-track {
     display: flex;

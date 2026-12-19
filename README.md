@@ -2,8 +2,6 @@
 
 Website of Projuktir Pathshala Institute, built with the MERN stack.
 
-বাংলায় ব্যবহার নির্দেশিকা: [docs/guide-bn.md](docs/guide-bn.md)
-
 | Part                       | Folder    | State                                                         |
 | -------------------------- | --------- | ------------------------------------------------------------- |
 | Frontend (React, Vite)     | `client/` | ready                                                         |
@@ -105,6 +103,7 @@ server/
     config/        settings from .env, the connection to MongoDB
     routes/        the addresses of the API
     controllers/   what happens at every address
+    docs/          the description of the API for /api/docs
     content/       the first texts, links and pictures of every section (Bangla and English)
     models/        what a course, a post, a user ... has in the database
     middleware/    limits against robots, errors
@@ -133,7 +132,9 @@ server/
 | `POST /api/registrations`     | registration for a free seminar, until it starts                          |
 | `POST /api/subscribers`       | the newsletter form                                                       |
 
-The API of the dashboard (`/api/admin/...`) is in [docs/dashboard-api.md](docs/dashboard-api.md).
+**http://localhost:5000/api/docs** shows every address of the dashboard API and can try it in the browser.
+It works only on the computer of a developer, not online. The rules and examples are in
+[docs/dashboard-api.md](docs/dashboard-api.md).
 
 ## How a section is made
 

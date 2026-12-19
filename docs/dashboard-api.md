@@ -5,6 +5,9 @@ content of the website only through this API. The design stays in the code of th
 
 A change is on the website as soon as a visitor opens or reloads a page.
 
+**See and try every request in the browser: http://localhost:5000/api/docs**
+Postman and code generators can read http://localhost:5000/api/docs/openapi.json
+
 ## Start
 
 1. Start the website: see [README](../README.md). The API runs at `http://localhost:5000/api`.

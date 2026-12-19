@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { catalog } from '../src/content/catalog.js';
 import { checkContent } from '../src/content/checkContent.js';
 import * as defaults from '../src/content/defaults.js';
+import { openApi } from '../src/docs/openapi.js';
 import { startServer } from './helpers/startServer.js';
 
 /* Tests of the API of the dashboard */
@@ -289,4 +290,41 @@ test('only the dashboard may use the API from another website', async () => {
     assert.equal(dashboard.headers.get('access-control-allow-origin'), 'http://dashboard.test');
     assert.equal(dashboard.headers.get('access-control-allow-credentials'), 'true');
     assert.equal((await ask('http://other.test')).headers.get('access-control-allow-origin'), null);
+});
+
+test('the API page has every address of the dashboard', async () => {
+    const { adminRoutes } = await import('../src/routes/adminRoutes.js');
+    const toText = (method, path) => `${method} ${path}`;
+    const described = Object.entries(openApi.paths)
+        .filter(([path]) => path.startsWith('/admin'))
+        .flatMap(([path, methods]) => Object.keys(methods).map((method) => toText(method, path)));
+
+    const lists = ['courses', 'posts', 'mentors', 'reviews', 'stories', 'offers', 'seminars'];
+    const real = adminRoutes.stack
+        .filter((layer) => layer.route)
+        .flatMap(({ route }) =>
+            Object.keys(route.methods)
+                .filter((method) => method !== '_all')
+                .map((method) => toText(method, `/admin${route.path.replace(':id', '{id}')}`))
+        )
+        .flatMap((text) =>
+            text.includes(':list') ? lists.map((list) => text.replace(':list', list)) : text
+        );
+
+    assert.deepEqual(described.sort(), real.sort());
+    assert.equal((await openBrowser()('GET', '/docs/openapi.json')).data.openapi, '3.1.0');
+    assert.match(await (await fetch(`${address}/api/docs/`)).text(), /swagger-ui/);
+});
+
+test('the examples of the API page work', async () => {
+    for (const list of ['courses', 'mentors', 'posts', 'reviews', 'stories', 'offers', 'seminars']) {
+        const getExample = (path, method) =>
+            openApi.paths[path][method].requestBody.content['application/json'].example;
+
+        const added = await admin('POST', `/admin/${list}`, getExample(`/admin/${list}`, 'post'));
+        assert.equal(added.status, 201, list);
+        const path = `/admin/${list}/${added.data.item.id}`;
+        assert.equal((await admin('PUT', path, getExample(`/admin/${list}/{id}`, 'put'))).status, 200, list);
+        assert.equal((await admin('DELETE', path)).status, 200, list);
+    }
 });

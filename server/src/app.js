@@ -10,6 +10,7 @@ import { accountRoutes } from './routes/accountRoutes.js';
 import { adminRoutes } from './routes/adminRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
 import { contentRoutes } from './routes/contentRoutes.js';
+import { docsRoutes } from './routes/docsRoutes.js';
 import { messageRoutes } from './routes/messageRoutes.js';
 import { registrationRoutes } from './routes/registrationRoutes.js';
 import { seoRoutes } from './routes/seoRoutes.js';
@@ -33,6 +34,7 @@ app.use(cookieParser());
 /* The API of the dashboard: docs/dashboard-api.md */
 app.use('/api', allowDashboard);
 app.use('/api/admin', adminRoutes, notFound);
+if (!config.isOnline) app.use('/api/docs', docsRoutes);
 
 app.use(express.json({ limit: '50kb' }));
 

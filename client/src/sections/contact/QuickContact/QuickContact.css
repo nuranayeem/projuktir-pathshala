@@ -1,0 +1,309 @@
+/* =========================================================
+   Contact page > phone, WhatsApp, e-mail and address
+   ========================================================= */
+
+.quick-contact {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 34px 36px;
+    box-shadow: var(--shadow);
+}
+
+.quick-contact-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.quick-contact-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #18864c;
+    background: rgba(34, 168, 97, 0.1);
+    padding: 5px 13px;
+    border-radius: 50px;
+}
+
+.quick-contact-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22a861;
+    animation: quick-contact-blink 1.8s infinite;
+}
+
+.quick-contact-top h3 {
+    font-size: clamp(20px, 1.7vw, 25px);
+    line-height: 1.35;
+    margin-top: 12px;
+    color: var(--ink);
+}
+
+.quick-contact-call {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    color: #fff;
+    background: var(--red);
+    transition: background 0.3s;
+    animation: quick-contact-ring 2.6s infinite;
+}
+
+.quick-contact-call:hover {
+    background: var(--red-dark);
+}
+
+.quick-contact-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* each item uses the real brand colour of its icon */
+.quick-contact-item {
+    --ic: #1a73e8;
+    --rgb: 26, 115, 232;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px 52px 20px 20px;
+    border-radius: 18px;
+    background: var(--light);
+    border: 1px solid transparent;
+    transition:
+        transform 0.3s,
+        background 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.quick-contact-item.green {
+    --ic: #25d366;
+    --rgb: 37, 211, 102;
+}
+
+.quick-contact-item.red {
+    --ic: #ea4335;
+    --rgb: 234, 67, 53;
+}
+
+.quick-contact-item.orange {
+    --ic: #f57c00;
+    --rgb: 245, 124, 0;
+}
+
+.quick-contact-item:hover {
+    transform: translateY(-4px);
+    background: #fff;
+    border-color: rgba(var(--rgb), 0.45);
+    box-shadow: 0 14px 30px rgba(11, 20, 36, 0.08);
+}
+
+.quick-contact-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    color: var(--ic);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: transform 0.3s;
+}
+
+.quick-contact-item:hover .quick-contact-icon {
+    transform: scale(1.08);
+}
+
+.quick-contact-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.quick-contact-text small {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.quick-contact-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.4;
+    transition: color 0.2s;
+}
+
+.quick-contact-value:hover {
+    color: var(--ic);
+}
+
+.long {
+    font-size: 15px;
+    word-break: break-all;
+}
+
+.quick-contact-note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.quick-contact-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin-top: 4px;
+}
+
+.quick-contact-more a {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.quick-contact-more a:hover {
+    color: var(--ic);
+}
+
+.quick-contact-go {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+
+.quick-contact-go i {
+    transform: rotate(-45deg);
+    transition: transform 0.3s;
+}
+
+.quick-contact-item:hover .quick-contact-go {
+    background: var(--ic);
+    border-color: var(--ic);
+    color: #fff;
+}
+
+.quick-contact-item:hover .quick-contact-go i {
+    transform: rotate(0);
+}
+
+/* Wide screens (1025px and up) */
+@media (min-width: 1025px) {
+    .quick-contact {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .quick-contact {
+        flex: none;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .quick-contact {
+        padding: 26px 20px;
+        gap: 22px;
+    }
+
+    .quick-contact-call {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+    }
+
+    .quick-contact-items {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .quick-contact-item {
+        padding: 16px 48px 16px 16px;
+        gap: 14px;
+    }
+
+    .quick-contact-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 26px;
+        border-radius: 12px;
+    }
+}
+
+@keyframes quick-contact-blink {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes quick-contact-ring {
+    0%,
+    60%,
+    100% {
+        transform: rotate(0);
+    }
+    64% {
+        transform: rotate(-14deg);
+    }
+    68% {
+        transform: rotate(14deg);
+    }
+    72% {
+        transform: rotate(-10deg);
+    }
+    76% {
+        transform: rotate(8deg);
+    }
+    80% {
+        transform: rotate(0);
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .quick-contact-item {
+        gap: 10px;
+        padding: 14px 36px 14px 12px;
+    }
+
+    .quick-contact-value {
+        font-size: 15px;
+    }
+}

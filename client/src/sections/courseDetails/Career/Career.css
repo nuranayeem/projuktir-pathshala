@@ -1,0 +1,95 @@
+/* =========================================================
+   Course details page > jobs and certificate
+   ========================================================= */
+
+/* career */
+.career-jobs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.career-jobs span {
+    padding: 9px 16px;
+    border-radius: 50px;
+    background: var(--light);
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.career-jobs span i {
+    color: var(--blue);
+    margin-right: 6px;
+}
+
+.certificate {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 22px;
+    align-items: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(15, 95, 180, 0.06), rgba(227, 36, 43, 0.06));
+}
+
+.certificate-paper {
+    aspect-ratio: 1.41;
+    border-radius: 10px;
+    background: #fff;
+    border: 6px double var(--blue);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 10px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.certificate-paper img {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 4px;
+}
+
+.certificate-paper b {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 1px;
+    font-family: var(--font-text);
+}
+
+.certificate-paper small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.certificate-paper::after {
+    content: "\f5f3";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 10px;
+    bottom: 6px;
+    color: var(--red);
+    font-size: 20px;
+}
+
+.certificate h3 {
+    color: var(--ink);
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.certificate p {
+    color: var(--muted);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .certificate {
+        grid-template-columns: 1fr;
+    }
+}

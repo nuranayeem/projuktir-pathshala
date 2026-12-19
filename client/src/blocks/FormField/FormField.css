@@ -1,0 +1,146 @@
+/* =========================================================
+   One field of a form. "wrong" is added when something is wrong in it
+   ========================================================= */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.form-field label b {
+    color: var(--red);
+}
+
+.form-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--light);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 0 16px;
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.form-input i {
+    color: var(--muted);
+    width: 16px;
+    text-align: center;
+}
+
+.form-input input,
+.form-input select,
+.form-input textarea {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 15.5px;
+    color: var(--text);
+    padding: 14px 0;
+}
+
+.form-input select {
+    cursor: pointer;
+}
+
+.form-textarea textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-input:focus-within {
+    background: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(15, 95, 180, 0.1);
+}
+
+.form-input:focus-within i {
+    color: var(--blue);
+}
+
+.form-error {
+    display: block;
+    min-height: 0;
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.form-error:empty {
+    display: none;
+}
+
+.form-field.wrong .form-input {
+    border-color: var(--red);
+    background: #fff;
+}
+
+.form-field.wrong .form-input i {
+    color: var(--red);
+}
+
+.form-submit {
+    width: 100%;
+    justify-content: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-size: 16.5px;
+    margin-top: 6px;
+}
+
+.form-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+.form-note i {
+    color: #22a861;
+    margin-right: 4px;
+}
+
+.show-password {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 6px;
+    margin-right: -6px;
+    font-size: 16px;
+}
+
+.show-password:hover {
+    color: var(--blue);
+}
+
+.show-password i {
+    color: inherit !important;
+    width: auto;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

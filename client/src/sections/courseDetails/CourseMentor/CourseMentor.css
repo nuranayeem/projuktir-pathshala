@@ -1,0 +1,67 @@
+/* =========================================================
+   Course details page > mentor
+   ========================================================= */
+
+/* mentor */
+.course-teacher {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.course-teacher-letter {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    border: 4px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--line);
+}
+
+.course-teacher-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+.course-teacher h3 {
+    color: var(--ink);
+    font-size: 20px;
+}
+
+.course-teacher p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.course-teacher-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.course-teacher-info i {
+    color: #f5a623;
+    margin-right: 4px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .course-teacher {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .course-teacher-info {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,58 @@
+/* =========================================================
+   About page > dark box with a phone number
+   ========================================================= */
+
+.counselling {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 50px 56px;
+    border-radius: 28px;
+    color: #fff;
+    background:
+        radial-gradient(400px 260px at 100% 0%, rgba(27, 163, 224, 0.45), transparent 70%),
+        radial-gradient(360px 240px at 0% 100%, rgba(227, 36, 43, 0.35), transparent 70%),
+        linear-gradient(135deg, #0b1424, #13223f);
+}
+
+.counselling h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.counselling p {
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+.counselling-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .counselling {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 36px;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .counselling {
+        padding: 32px 24px;
+    }
+
+    .counselling-buttons,
+    .counselling-buttons .button {
+        width: 100%;
+        justify-content: center;
+    }
+}

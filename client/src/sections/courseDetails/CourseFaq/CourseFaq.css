@@ -1,0 +1,17 @@
+/* =========================================================
+   Course details page > questions and answers
+   ========================================================= */
+
+.course-faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    align-items: start;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .course-faq {
+        grid-template-columns: 1fr;
+    }
+}

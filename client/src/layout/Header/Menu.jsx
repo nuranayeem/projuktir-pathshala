@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { menuItems } from '../../content/header';
-import { pageUrl } from '../../utils/pageUrl';
 import SmartLink from '../../blocks/SmartLink/SmartLink';
 import './Menu.css';
 
@@ -33,9 +32,14 @@ export default function Menu({ isOpen, onClose }) {
         }
     }
 
+    // /courses is also blue on the page of one course, /courses/3
+    function isOpenPage(link) {
+        return pathname === link || (link !== '/' && pathname.startsWith(`${link}/`));
+    }
+
     function getItemClass(item, index) {
         const classes = [];
-        if (pageUrl(item.link) === pathname) classes.push('active');
+        if (isOpenPage(item.link)) classes.push('active');
         if (item.submenu) classes.push('has-submenu');
         if (openSubmenus.includes(index)) classes.push('open');
         return classes.join(' ');
@@ -58,9 +62,7 @@ export default function Menu({ isOpen, onClose }) {
                                         <li key={subIndex}>
                                             <SmartLink
                                                 link={subItem.link}
-                                                className={
-                                                    pageUrl(subItem.link) === pathname ? 'current' : ''
-                                                }
+                                                className={subItem.link === pathname ? 'current' : ''}
                                                 onClick={() => handleLinkClick(subItem.link)}
                                             >
                                                 {subItem.icon && <i className={subItem.icon}></i>}{' '}

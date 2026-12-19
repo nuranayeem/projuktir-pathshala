@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 
 /* A new page starts at the top, a link such as /#seminar goes to that section.
-   With the back button (POP) the browser itself returns to the old place. */
+   With the back button (POP) the browser itself returns to the old place,
+   and a filter that only changes the address (REPLACE) does not move the page. */
 export default function ScrollToPlace() {
     const location = useLocation();
     const navigationType = useNavigationType();
@@ -10,7 +11,7 @@ export default function ScrollToPlace() {
     useEffect(() => {
         if (location.hash) {
             document.getElementById(location.hash.slice(1))?.scrollIntoView();
-        } else if (navigationType !== 'POP') {
+        } else if (navigationType === 'PUSH') {
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
     }, [location.key]);

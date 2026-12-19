@@ -1,0 +1,22 @@
+/* =========================================================
+   Blog page
+   ========================================================= */
+
+.blog-page .page-title {
+    margin-bottom: 30px;
+}
+
+/* list + sidebar layout */
+.blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Small laptops (1100px and below) */
+@media (max-width: 1100px) {
+    .blog-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

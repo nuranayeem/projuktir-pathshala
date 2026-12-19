@@ -1,8 +1,8 @@
 import { usePageTitle } from '../hooks/usePageTitle';
 import { siteTitle } from '../content/site';
 import Hero from '../sections/home/Hero/Hero';
-import AboutUs from '../sections/home/AboutUs/AboutUs';
-import Numbers from '../sections/home/Numbers/Numbers';
+import AboutUs from '../sections/shared/AboutUs/AboutUs';
+import Numbers from '../sections/shared/Numbers/Numbers';
 import WinterOffer from '../sections/home/WinterOffer/WinterOffer';
 import CourseFeatures from '../sections/home/CourseFeatures/CourseFeatures';
 import Categories from '../sections/home/Categories/Categories';

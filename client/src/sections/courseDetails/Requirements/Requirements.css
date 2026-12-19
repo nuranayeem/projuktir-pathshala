@@ -1,0 +1,40 @@
+/* =========================================================
+   Course details page > who it is for and what you need
+   ========================================================= */
+
+/* who / requirements */
+.requirements {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.requirements h3 {
+    color: var(--ink);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.dot-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 9px;
+}
+
+.dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .requirements {
+        grid-template-columns: 1fr;
+    }
+}

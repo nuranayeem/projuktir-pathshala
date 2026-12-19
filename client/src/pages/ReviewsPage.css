@@ -1,0 +1,35 @@
+/* =========================================================
+   Reviews page
+   ========================================================= */
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.review-grid .review-card {
+    animation: review-grid-in 0.45s ease both;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .review-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .review-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+@keyframes review-grid-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}

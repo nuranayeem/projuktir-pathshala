@@ -1,0 +1,82 @@
+/* =========================================================
+   Contact page > photo
+   ========================================================= */
+
+.support-photo {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    box-shadow: var(--shadow);
+}
+
+.support-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+    transition: transform 0.7s;
+}
+
+.support-photo:hover img {
+    transform: scale(1.05);
+}
+
+.support-photo-tag {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    padding: 10px 16px 10px 10px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+}
+
+.support-photo-tag i {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: #fff;
+}
+
+.support-photo-tag b {
+    display: block;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.support-photo-tag small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Wide screens (1025px and up) */
+@media (min-width: 1025px) {
+    .support-photo img {
+        position: absolute;
+        inset: 0;
+    }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .support-photo {
+        aspect-ratio: auto;
+        min-height: 300px;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .support-photo {
+        grid-row: auto;
+        aspect-ratio: 4 / 3;
+        min-height: 0;
+    }
+}

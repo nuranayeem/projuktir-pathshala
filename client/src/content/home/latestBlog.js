@@ -15,7 +15,7 @@ export const latestBlog = {
             date: { bn: '০৩ ডিসেম্বর ২০২৬', en: '03 December 2026' },
             image: '/images/blog/ai-future.jpg',
             color: 'blue',
-            link: 'post.html?id=ai-future',
+            link: '/blog/ai-future',
         },
         {
             title: {
@@ -29,7 +29,7 @@ export const latestBlog = {
             date: { bn: '২৮ নভেম্বর ২০২৬', en: '28 November 2026' },
             image: '/images/blog/remote-job.jpg',
             color: 'red',
-            link: 'post.html?id=remote-job',
+            link: '/blog/remote-job',
         },
         {
             title: { bn: 'SEO-তে ব্যাকলিংক অডিট কেন জরুরি?', en: 'Why Does a Backlink Audit Matter for SEO?' },
@@ -40,11 +40,11 @@ export const latestBlog = {
             date: { bn: '২০ নভেম্বর ২০২৬', en: '20 November 2026' },
             image: '/images/blog/seo-backlink.jpg',
             color: 'dark',
-            link: 'post.html?id=seo-backlink',
+            link: '/blog/seo-backlink',
         },
     ],
     button: {
         text: { bn: 'সব লেখা পড়ুন', en: 'Read all posts' },
-        link: 'blog.html',
+        link: '/blog',
     },
 };

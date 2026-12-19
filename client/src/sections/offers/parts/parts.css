@@ -1,0 +1,61 @@
+/* =========================================================
+   Offers page > small parts used in the big box and in the cards
+   ========================================================= */
+
+/* Running, coming or ended */
+.season-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    line-height: 1.3;
+}
+
+.season-status.live {
+    background: #16a34a;
+    color: #fff;
+}
+
+.season-status.live::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    animation: status-pulse 1.4s infinite;
+}
+
+.season-status.soon {
+    background: #fff4d6;
+    color: #9a6500;
+}
+
+.season-status.ended {
+    background: #e9edf3;
+    color: var(--muted);
+}
+
+.coupon-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    padding: 9px 16px;
+    border: 2px dashed currentColor;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: 0.2s;
+    font-family: var(--font-text);
+}
+
+@keyframes status-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
+    }
+    100% {
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+    }
+}

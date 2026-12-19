@@ -1,0 +1,121 @@
+/* =========================================================
+   Policies: the text
+   ========================================================= */
+
+.legal-document {
+    min-width: 0;
+    background: #fff;
+    border-radius: 24px;
+    padding: 42px 48px;
+    border: 1px solid rgba(11, 20, 36, 0.06);
+    box-shadow:
+        0 2px 6px rgba(11, 20, 36, 0.05),
+        0 18px 40px rgba(11, 20, 36, 0.08);
+}
+
+.legal-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    background: rgba(15, 95, 180, 0.08);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.legal-intro {
+    font-size: 17.5px;
+    line-height: 1.85;
+    color: var(--text);
+    padding-bottom: 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+}
+
+.legal-document section + section {
+    margin-top: 28px;
+}
+
+.legal-document h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.legal-document h2 span {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    background: rgba(15, 95, 180, 0.1);
+    color: var(--blue);
+}
+
+.legal-document p,
+.legal-document li {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.legal-document ul {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.legal-document li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.legal-document li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.78em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.legal-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 26px;
+    margin-top: 34px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: var(--light);
+}
+
+.legal-contact b {
+    color: var(--ink);
+    width: 100%;
+}
+
+.legal-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Phones (560px and below) */
+@media (max-width: 560px) {
+    .legal-document {
+        padding: 28px 20px;
+    }
+}

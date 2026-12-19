@@ -1,0 +1,165 @@
+/* =========================================================
+   Log in page after log in: the account
+   ========================================================= */
+
+/* signed in */
+.my-account {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.my-account h1 {
+    font-size: clamp(26px, 2.4vw, 32px);
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.my-account-letter {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    box-shadow: 0 0 0 8px rgba(15, 95, 180, 0.1);
+}
+
+.my-account-letter i {
+    position: absolute;
+    right: -2px;
+    bottom: 2px;
+    font-size: 26px;
+    color: #16a34a;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.my-account-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.1);
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.my-account-text {
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.my-account-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin: -8px 0 24px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.my-account-info i {
+    color: var(--blue);
+    margin-right: 4px;
+}
+
+.my-account-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.my-account-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border-radius: 14px;
+    background: var(--light);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14.5px;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        transform 0.2s;
+}
+
+.my-account-links a i {
+    font-size: 20px;
+    color: var(--blue);
+}
+
+.my-account-links a:hover {
+    background: var(--blue);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.my-account-links a:hover i {
+    color: #fff;
+}
+
+.log-out-button {
+    margin-top: 14px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.log-out-button:hover {
+    color: var(--red);
+    background: rgba(227, 36, 43, 0.07);
+}
+
+.my-account-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 12px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.1);
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.my-account-role.teacher {
+    color: var(--red);
+    background: rgba(227, 36, 43, 0.08);
+}
+
+.my-account-role em {
+    font-style: normal;
+    font-size: 12px;
+    color: #8a5a00;
+    background: #fff3cd;
+    padding: 1px 8px;
+    border-radius: 50px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .my-account-links {
+        grid-template-columns: 1fr 1fr;
+    }
+}

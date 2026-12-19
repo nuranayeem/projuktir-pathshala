@@ -1,0 +1,145 @@
+/* =========================================================
+   Course details page > reviews
+   ========================================================= */
+
+/* reviews */
+.rating-summary {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 26px;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.rating-score {
+    text-align: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--light);
+}
+
+.rating-score b {
+    display: block;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--ink);
+    font-family: var(--font-text);
+}
+
+.rating-score .stars {
+    font-size: 14px;
+    display: block;
+    margin: 8px 0 4px;
+}
+
+.rating-score small {
+    color: var(--muted);
+}
+
+.rating-bars li {
+    display: grid;
+    grid-template-columns: 50px 1fr 46px;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 7px;
+    color: var(--muted);
+}
+
+.rating-bars li i {
+    color: #f5a623;
+}
+
+.rating-bars .rating-bar {
+    height: 8px;
+    border-radius: 8px;
+    background: var(--light);
+    overflow: hidden;
+}
+
+.rating-bars .rating-bar span {
+    display: block;
+    height: 100%;
+    background: #f5a623;
+    border-radius: 8px;
+}
+
+.course-reviews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.course-review {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.course-review-person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.course-review-person .letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 700;
+}
+
+.course-review-person b {
+    display: block;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.course-review-person small {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.course-review .stars {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.course-review p {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.course-review-person .red {
+    background: linear-gradient(135deg, var(--red), #ff7a7f);
+}
+
+.course-review-person .blue {
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+}
+
+.course-review-person .sky {
+    background: linear-gradient(135deg, var(--sky), #7fd3f5);
+}
+
+/* Small laptops (1200px and below) */
+@media (max-width: 1200px) {
+    .course-reviews {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .course-reviews {
+        grid-template-columns: 1fr;
+    }
+
+    .rating-summary {
+        grid-template-columns: 1fr;
+    }
+}

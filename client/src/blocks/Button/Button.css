@@ -77,6 +77,16 @@ button {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
+.button-soft {
+    background: var(--light);
+    color: var(--blue);
+}
+
+.button-soft:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
 .button-row {
     display: flex;
     justify-content: center;

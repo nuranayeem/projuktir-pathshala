@@ -1,0 +1,105 @@
+/* =========================================================
+   About page > how we teach
+   ========================================================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
+    counter-reset: abstep;
+    position: relative;
+}
+
+.steps::before {
+    content: "";
+    position: absolute;
+    top: 38px;
+    left: 12.5%;
+    right: 12.5%;
+    border-top: 2px dashed rgba(15, 95, 180, 0.25);
+}
+
+.steps li {
+    position: relative;
+    text-align: center;
+    counter-increment: abstep;
+}
+
+.step-icon {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    color: var(--blue);
+    background: #fff;
+    border: 2px solid rgba(15, 95, 180, 0.15);
+    box-shadow: 0 10px 24px rgba(15, 95, 180, 0.12);
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+.step-icon::after {
+    content: counter(abstep, bengali);
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--red);
+    border: 2px solid #fff;
+}
+
+.steps li:hover .step-icon {
+    background: var(--blue);
+    color: #fff;
+}
+
+.steps b {
+    display: block;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.steps p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+html[lang="en"] .step-icon::after {
+    content: counter(abstep, decimal);
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 40px;
+    }
+
+    .steps::before {
+        display: none;
+    }
+}
+
+/* Phones (560px and below) */
+@media (max-width: 560px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+}

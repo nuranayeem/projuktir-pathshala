@@ -1,0 +1,60 @@
+/* =========================================================
+   Log in / Sign up page: two parts next to each other
+   ========================================================= */
+
+.sign-in-section {
+    background: var(--light);
+    padding: 60px 0;
+}
+
+.sign-in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+
+/* right panel */
+.sign-in-main {
+    padding: 46px 54px 42px;
+}
+
+.sign-in .form-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.sign-in .form-input {
+    min-width: 0;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .sign-in {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 680px;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .sign-in-section {
+        padding: 28px 0 48px;
+    }
+
+    .sign-in {
+        border-radius: 22px;
+    }
+
+    .sign-in-main {
+        padding: 26px 18px 30px;
+    }
+
+    .sign-in .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

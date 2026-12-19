@@ -1,18 +1,21 @@
 import { useState } from 'react';
+import { useMatch } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useScrolledPast } from '../../hooks/useScrolledPast';
 import { headerPhones } from '../../content/site';
 import { headerText } from '../../content/header';
 import Container from '../../blocks/Container/Container';
 import Logo from '../../blocks/Logo/Logo';
-import Button from '../../blocks/Button/Button';
 import SmartLink from '../../blocks/SmartLink/SmartLink';
+import AccountButton from './AccountButton';
 import Menu from './Menu';
 import LanguageSwitcher from './LanguageSwitcher';
+import ReadingProgress from './ReadingProgress';
 import './Header.css';
 
 export default function Header() {
     const { t } = useLanguage();
+    const isPostPage = useMatch('/blog/:id');
     const isScrolled = useScrolledPast(10);
     const [isMenuOpen, setIsMenuOpen] = useState(false); // tablets and phones only
 
@@ -39,17 +42,7 @@ export default function Header() {
                         <span className="cart-count">0</span>
                     </SmartLink>
 
-                    {/* Phones show the person icon, bigger screens show the button */}
-                    <SmartLink
-                        link={headerText.signInLink}
-                        className="icon-button account-icon"
-                        aria-label={t(headerText.account)}
-                    >
-                        <i className="fa-regular fa-user"></i>
-                    </SmartLink>
-                    <Button link={headerText.signInLink} size="small" className="sign-in-button">
-                        {t(headerText.signIn)}
-                    </Button>
+                    <AccountButton />
 
                     <button
                         type="button"
@@ -64,6 +57,8 @@ export default function Header() {
                     </button>
                 </div>
             </Container>
+
+            {isPostPage && <ReadingProgress />}
         </header>
     );
 }

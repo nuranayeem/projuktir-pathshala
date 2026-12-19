@@ -1,0 +1,63 @@
+/* =========================================================
+   Log in page: tabs for log in and sign up
+   ========================================================= */
+
+.sign-in-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6px;
+    border-radius: 16px;
+    background: var(--light);
+    margin-bottom: 30px;
+}
+
+.sign-in-tabs[hidden] {
+    display: none;
+}
+
+.sign-in-tabs button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--muted);
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.sign-in-tabs button.active {
+    color: var(--blue);
+}
+
+.sign-in-tabs-slider {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc(50% - 6px);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(11, 20, 36, 0.08);
+    transition: transform 0.35s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.sign-in-tabs.on-sign-up .sign-in-tabs-slider {
+    transform: translateX(100%);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .sign-in-tabs button {
+        font-size: 15px;
+    }
+}

@@ -79,7 +79,7 @@ export default function SearchDropdown({ dropdownRef, formRef, query, search, ac
                 <div className="search-categories">
                     <span>{t(searchText.categories)}:</span>
                     {search.categories.map((category) => (
-                        <SmartLink key={category.id} link={`courses.html?cat=${category.id}`}>
+                        <SmartLink key={category.id} link={`/courses?cat=${category.id}`}>
                             <i className={category.icon}></i>
                             {t(category.name)}
                         </SmartLink>

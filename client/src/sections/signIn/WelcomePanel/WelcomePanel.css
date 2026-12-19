@@ -1,0 +1,207 @@
+/* =========================================================
+   Log in page: blue part with the advantages
+   ========================================================= */
+
+/* left panel */
+.welcome {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 54px 50px;
+    color: #fff;
+    background: linear-gradient(155deg, #0a3f7a 0%, #0f5fb4 52%, #1ba3e0 100%);
+    overflow: hidden;
+}
+
+.welcome::before,
+.welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.welcome::before {
+    width: 420px;
+    height: 420px;
+    right: -170px;
+    top: -150px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 70%);
+}
+
+.welcome::after {
+    width: 340px;
+    height: 340px;
+    left: -140px;
+    bottom: -150px;
+    background: radial-gradient(circle, rgba(227, 36, 43, 0.35), rgba(227, 36, 43, 0) 70%);
+}
+
+.welcome-label {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 15px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.welcome-label i {
+    color: #ffd36b;
+}
+
+.welcome h2 {
+    font-size: clamp(32px, 3vw, 44px);
+    line-height: 1.25;
+    margin: 22px 0 14px;
+    color: #fff;
+}
+
+.welcome h2 span {
+    position: relative;
+    z-index: 0;
+}
+
+.welcome h2 span::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -2px;
+    right: -2px;
+    bottom: 4px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--red);
+    opacity: 0.9;
+}
+
+.welcome-text {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 16.5px;
+    line-height: 1.75;
+    max-width: 440px;
+}
+
+.welcome-points {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    margin: 30px 0 34px;
+}
+
+.welcome-points li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.welcome-points li > span {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcome-points b {
+    display: block;
+    font-size: 16.5px;
+}
+
+.welcome-points small {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+.welcome-rating {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+}
+
+.welcome-photos {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.welcome-photos img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+    border: 2px solid #fff;
+    background: #fff;
+    margin-left: -12px;
+}
+
+.welcome-photos img:first-child {
+    margin-left: 0;
+}
+
+.welcome-stars {
+    color: #ffc531;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.welcome-stars b {
+    color: #fff;
+    font-size: 15px;
+    margin-left: 6px;
+}
+
+.welcome-rating small {
+    display: block;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .welcome {
+        order: 2;
+        padding: 40px 36px;
+    }
+
+    .welcome-points {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .welcome {
+        padding: 32px 20px;
+    }
+
+    .welcome-points {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .welcome-rating {
+        flex-wrap: wrap;
+    }
+}

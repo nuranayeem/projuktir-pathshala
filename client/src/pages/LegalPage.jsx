@@ -1,0 +1,35 @@
+import { useParams } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
+import { legalPages, legalText } from '../content/legalPages';
+import { usePageTitle } from '../hooks/usePageTitle';
+import Section from '../blocks/Section/Section';
+import Container from '../blocks/Container/Container';
+import PageTitle from '../blocks/PageTitle/PageTitle';
+import LegalMenu from '../sections/legal/LegalMenu/LegalMenu';
+import LegalDocument from '../sections/legal/LegalDocument/LegalDocument';
+import './LegalPage.css';
+
+/* /legal/terms, /legal/privacy, /legal/refund and /legal/disclaimer.
+   An unknown address shows the first one. */
+export default function LegalPage() {
+    const { id } = useParams();
+    const { t } = useLanguage();
+    const page = legalPages.find((item) => item.id === id) || legalPages[0];
+
+    usePageTitle({
+        bn: `${page.name.bn} | ${legalText.siteName.bn}`,
+        en: `${page.name.en} | ${legalText.siteName.en}`,
+    });
+
+    return (
+        <Section background="light">
+            <Container>
+                <PageTitle title={t(page.title)} highlight={t(page.titleHighlight)} />
+                <div className="legal-layout">
+                    <LegalMenu openPage={page} />
+                    <LegalDocument page={page} />
+                </div>
+            </Container>
+        </Section>
+    );
+}

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useTypingText } from '../../../hooks/useTypingText';
 import { hero } from '../../../content/home/hero';
-import { pageUrl } from '../../../utils/pageUrl';
 import Container from '../../../blocks/Container/Container';
 import SmartLink from '../../../blocks/SmartLink/SmartLink';
 import Glow from '../../../blocks/Glow/Glow';
@@ -17,7 +16,7 @@ export default function Hero() {
     const [query, setQuery] = useState('');
 
     function showResults() {
-        navigate(pageUrl(`courses.html?q=${encodeURIComponent(query)}`));
+        navigate(`/courses?q=${encodeURIComponent(query)}`);
     }
 
     return (

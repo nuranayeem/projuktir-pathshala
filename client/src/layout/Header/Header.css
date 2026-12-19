@@ -102,10 +102,6 @@
     place-items: center;
 }
 
-.account-icon {
-    display: none;
-}
-
 .header.scrolled .logo-text strong,
 .header.scrolled .logo-text small {
     font-size: 19px;
@@ -146,14 +142,6 @@
     }
 
     .header-actions .button-small {
-        display: none;
-    }
-
-    .account-icon {
-        display: grid;
-    }
-
-    .sign-in-button {
         display: none;
     }
 

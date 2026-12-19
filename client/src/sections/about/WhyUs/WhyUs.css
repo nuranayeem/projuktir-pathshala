@@ -1,0 +1,82 @@
+/* =========================================================
+   About page > why us
+   ========================================================= */
+
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.reason {
+    position: relative;
+    padding: 30px 28px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.reason:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.reason .reason-number {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: var(--font-text);
+    font-size: 34px;
+    font-weight: 700;
+    color: rgba(15, 95, 180, 0.1);
+}
+
+.reason > i {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--sky), var(--blue));
+    margin-bottom: 18px;
+    transition: transform 0.3s;
+}
+
+.reason:hover > i {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.reason:nth-child(even) > i {
+    background: linear-gradient(135deg, #ff5a5f, var(--red));
+}
+
+.reason h3 {
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.reason p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .reasons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .reasons {
+        grid-template-columns: 1fr;
+    }
+}

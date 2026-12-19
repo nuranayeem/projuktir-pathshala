@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 import { courseLink } from '../../utils/courses';
 import { searchCourses } from '../../utils/courseSearch';
-import { pageUrl } from '../../utils/pageUrl';
 import SearchDropdown from './SearchDropdown';
 import './SearchBox.css';
 
@@ -13,6 +13,7 @@ import './SearchBox.css';
    onQueryChange  gets the new text while typing
    onSearch       runs when the visitor wants to see all results */
 export default function SearchBox({ placeholder, buttonText, query, onQueryChange, onSearch }) {
+    const navigate = useNavigate();
     const formRef = useRef(null);
     const dropdownRef = useRef(null);
 
@@ -68,7 +69,7 @@ export default function SearchBox({ placeholder, buttonText, query, onQueryChang
             setActiveIndex(activeIndex <= 0 ? count - 1 : activeIndex - 1);
         } else if (event.key === 'Enter' && isOpen && activeIndex >= 0) {
             event.preventDefault();
-            window.location.href = pageUrl(courseLink(search.courses[activeIndex]));
+            navigate(courseLink(search.courses[activeIndex]));
         }
     }
 

@@ -1,0 +1,19 @@
+/* =========================================================
+   Part that opens and closes smoothly
+   ========================================================= */
+
+/* Closed it has no height, open it gets the height of its content */
+.collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+.collapse.open {
+    grid-template-rows: 1fr;
+}
+
+.collapse > div {
+    min-width: 0;
+    overflow: hidden;
+}

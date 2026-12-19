@@ -1,0 +1,23 @@
+/* =========================================================
+   Tags of the blog posts
+   ========================================================= */
+
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.post-tags a {
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--light);
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.post-tags a:hover {
+    background: var(--blue);
+    color: #fff;
+}

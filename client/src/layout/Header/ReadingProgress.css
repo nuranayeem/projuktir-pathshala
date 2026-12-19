@@ -1,0 +1,15 @@
+/* =========================================================
+   Line under the header that shows how much of the post is read
+   ========================================================= */
+
+.reading-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--sky));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}

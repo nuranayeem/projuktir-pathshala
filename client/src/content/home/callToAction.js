@@ -8,7 +8,7 @@ export const callToAction = {
     },
     courseButton: {
         text: { bn: 'সকল কোর্স দেখুন', en: 'View All Courses' },
-        link: 'courses.html',
+        link: '/courses',
     },
     phoneButton: {
         text: { bn: 'ফ্রি কাউন্সেলিং: ০১৭৩৩-৬৬২৪৩৫', en: 'Free Counselling: 01733-662435' },

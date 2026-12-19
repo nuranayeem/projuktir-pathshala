@@ -1,0 +1,110 @@
+/* =========================================================
+   Blog: category buttons under the title
+   ========================================================= */
+
+.blog-category {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    scroll-snap-align: start;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--light);
+    border: 1px solid transparent;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.blog-category .blog-category-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.blog-category i {
+    color: var(--blue);
+}
+
+.blog-category .blog-category-count {
+    font-size: 12px;
+    background: #fff;
+    color: var(--muted);
+    padding: 1px 8px;
+    border-radius: 50px;
+}
+
+.blog-category:hover {
+    border-color: var(--blue);
+}
+
+.blog-category.active {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: none;
+}
+
+.blog-category.active i {
+    color: #fff;
+}
+
+.blog-category.active .blog-category-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* category pills */
+.blog-categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.blog-categories .blog-category {
+    flex: 0 0 auto;
+    background: #fff;
+    border-color: var(--line);
+    box-shadow: 0 4px 14px rgba(11, 20, 36, 0.04);
+}
+
+.blog-categories .blog-category .blog-category-count {
+    background: var(--light);
+}
+
+.blog-categories .blog-category:hover {
+    border-color: var(--blue);
+}
+
+.blog-categories .blog-category.active {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.blog-categories .blog-category.active .blog-category-count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .blog-categories {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: 0 -20px 30px;
+        padding: 0 20px 4px;
+    }
+
+    .blog-categories::-webkit-scrollbar {
+        display: none;
+    }
+}

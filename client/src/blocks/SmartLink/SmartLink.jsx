@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
-import { pageUrl } from '../../utils/pageUrl';
 
 /* Use this for every link.
-   "#"                 the page does not exist yet: nothing happens
-   pages of this site  open without loading the whole website again
-   other websites      open in a new tab */
+   "/courses"      a page of this site, opens without loading the whole website again
+   "/#seminar"     a section of a page
+   "https://..."   another website, opens in a new tab
+   "tel:..."       a phone number or e-mail address
+   "#"             the page does not exist yet: nothing happens */
 export default function SmartLink({ link, children, onClick, ...rest }) {
-    const url = pageUrl(link);
-
     if (link === '#') {
         function handleClick(event) {
             event.preventDefault();
@@ -21,9 +20,9 @@ export default function SmartLink({ link, children, onClick, ...rest }) {
         );
     }
 
-    if (url.startsWith('/')) {
+    if (link.startsWith('/')) {
         return (
-            <Link to={url} onClick={onClick} {...rest}>
+            <Link to={link} onClick={onClick} {...rest}>
                 {children}
             </Link>
         );
@@ -33,7 +32,7 @@ export default function SmartLink({ link, children, onClick, ...rest }) {
 
     return (
         <a
-            href={url}
+            href={link}
             target={isOtherWebsite ? '_blank' : undefined}
             rel={isOtherWebsite ? 'noopener' : undefined}
             onClick={onClick}

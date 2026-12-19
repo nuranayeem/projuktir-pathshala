@@ -55,19 +55,19 @@ export const hero = {
     popularLinks: [
         {
             text: { bn: 'ডিজিটাল মার্কেটিং', en: 'Digital Marketing' },
-            link: 'courses.html?cat=marketing',
+            link: '/courses?cat=marketing',
         },
         {
             text: { bn: 'গ্রাফিক ডিজাইন', en: 'Graphic Design' },
-            link: 'courses.html?cat=design',
+            link: '/courses?cat=design',
         },
         {
             text: { bn: 'ওয়ার্ডপ্রেস', en: 'WordPress' },
-            link: 'courses.html?q=WordPress',
+            link: '/courses?q=WordPress',
         },
         {
             text: { bn: 'কম্পিউটার বেসিক', en: 'Computer Basic' },
-            link: 'courses.html?cat=it',
+            link: '/courses?cat=it',
         },
     ],
 };

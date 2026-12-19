@@ -1,0 +1,41 @@
+/* =========================================================
+   Course details page > videos of students
+   ========================================================= */
+
+.student-videos {
+    display: grid;
+    gap: 16px;
+}
+
+.student-video {
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(11, 20, 36, 0.16);
+}
+
+.student-video .video-play {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+    padding-left: 4px;
+    box-shadow: 0 0 0 8px rgba(227, 36, 43, 0.25);
+}
+
+.student-video-text {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 12px;
+    text-align: left;
+    color: #fff;
+    line-height: 1.35;
+}
+
+.student-video-text b {
+    display: block;
+    font-size: 15px;
+}
+
+.student-video-text small {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.85);
+}

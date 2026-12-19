@@ -1,0 +1,53 @@
+/* =========================================================
+   Form to write a comment
+   ========================================================= */
+
+.comment-form {
+    margin-top: 30px;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    background: var(--light);
+    border: 1px solid var(--line);
+}
+
+.comment-form h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: var(--ink);
+}
+
+.comment-form h4 i {
+    color: var(--red);
+}
+
+.comment-form-note {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 4px 0 20px;
+}
+
+.comment-form .form-input {
+    background: #fff;
+}
+
+.comment-form .form-textarea textarea {
+    min-height: 110px;
+}
+
+.comment-form .button {
+    margin-top: 4px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .comment-form {
+        padding: 22px 16px;
+    }
+
+    .comment-form .button {
+        width: 100%;
+        justify-content: center;
+    }
+}

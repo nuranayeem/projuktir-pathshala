@@ -2,6 +2,8 @@
 
 Website of Projuktir Pathshala Institute, built with the MERN stack.
 
+বাংলায় ব্যবহার নির্দেশিকা: [docs/guide-bn.md](docs/guide-bn.md)
+
 | Part                       | Folder    | State                                                         |
 | -------------------------- | --------- | ------------------------------------------------------------- |
 | Frontend (React, Vite)     | `client/` | ready                                                         |

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { config } from '../config/env.js';
+import { legalPages } from '../constants/legalPages.js';
 import { Course } from '../models/Course.js';
 import { Mentor } from '../models/Mentor.js';
 import { Post } from '../models/Post.js';
@@ -20,10 +21,7 @@ const PAGES = [
     '/mentors',
     '/reviews',
     '/success-stories',
-    '/legal/terms',
-    '/legal/privacy',
-    '/legal/refund',
-    '/legal/disclaimer',
+    ...Object.keys(legalPages).map((id) => `/legal/${id}`),
 ];
 
 /* GET /robots.txt: tells Google where the list of pages is */
@@ -52,10 +50,42 @@ export async function getSitemap(request, response) {
         );
 }
 
+function readIndexHtml() {
+    return readFile(`${config.clientFolder}/index.html`, 'utf8');
+}
+
+/* GET /legal/:id on the real website: index.html with the title and the text of the policy in it */
+export async function showLegalPage(request, response) {
+    const html = await readIndexHtml();
+    const { id } = request.params;
+    if (!Object.hasOwn(legalPages, id)) return response.status(404).send(html);
+
+    const { title, description } = legalPages[id];
+    const link = `${config.siteUrl}/legal/${id}`;
+
+    response.send(
+        addPageInfo(html, {
+            title: `${title} | ${SITE_NAME}`,
+            description,
+            link,
+            image: `${config.siteUrl}/images/logo.png`,
+            data: {
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: title,
+                description,
+                url: link,
+                inLanguage: 'bn',
+                publisher: { '@type': 'Organization', name: SITE_NAME, url: config.siteUrl },
+            },
+        })
+    );
+}
+
 /* GET /seminars/:id on the real website: index.html with the title, the text and the date of the
    seminar in it, so Google and Facebook can read them without running the website */
 export async function showSeminarPage(request, response) {
-    const html = await readFile(`${config.clientFolder}/index.html`, 'utf8');
+    const html = await readIndexHtml();
     const seminar = await Seminar.findById(request.params.id).lean();
     if (!seminar) return response.status(404).send(html);
 

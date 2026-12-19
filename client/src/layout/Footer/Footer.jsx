@@ -56,9 +56,10 @@ export default function Footer() {
                 </div>
             </Container>
 
+            {/* Every policy opens in a new tab */}
             <Container className="footer-policies">
                 {footer.policyLinks.map((item) => (
-                    <SmartLink key={item.link} link={item.link}>
+                    <SmartLink key={item.link} link={item.link} target="_blank">
                         {t(item.text)}
                     </SmartLink>
                 ))}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNow } from '../context/BrowserContext';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
@@ -8,9 +9,10 @@ const DAY = 24 * HOUR;
 /* Time left until a date, new every second:
    { days: 3, hours: 5, minutes: 20, seconds: 9, isOver: false } */
 export function useCountdown(date) {
-    const [now, setNow] = useState(Date.now());
+    const [now, setNow] = useState(useNow());
 
     useEffect(() => {
+        setNow(Date.now()); // the first draw had the time of the visit
         const timer = setInterval(() => setNow(Date.now()), SECOND);
         return () => clearInterval(timer);
     }, []);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useMatch } from 'react-router-dom';
+import { useMatch } from '../../router/router';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
 import { useScrolledPast } from '../../hooks/useScrolledPast';

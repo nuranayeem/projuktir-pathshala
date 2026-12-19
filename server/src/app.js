@@ -1,9 +1,7 @@
-import { existsSync } from 'node:fs';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { config } from './config/env.js';
-import { showHomePage, showLegalPage, showSeminarPage } from './controllers/seoController.js';
 import { allowDashboard } from './middleware/allowDashboard.js';
 import { handleErrors, notFound } from './middleware/errorHandler.js';
 import { accountRoutes } from './routes/accountRoutes.js';
@@ -55,15 +53,13 @@ app.use('/uploads', express.static(config.uploadsFolder, { maxAge: '30d', immuta
 /* robots.txt and sitemap.xml for Google */
 app.use(seoRoutes);
 
-/* Online the same server also shows the React website, after "npm run build" */
-if (config.isOnline && existsSync(config.clientFolder)) {
-    app.get('/', showHomePage);
-    app.use(express.static(config.clientFolder));
-    app.get('/legal/:id', showLegalPage);
-    app.get('/seminars/:id', showSeminarPage);
-    app.get('/{*path}', (request, response) => {
-        response.sendFile('index.html', { root: config.clientFolder });
-    });
+/* Online the same server also shows the website (Next.js), after "npm run build": see website.js */
+let showWebsite = null;
+
+export function setWebsite(handler) {
+    showWebsite = handler;
 }
+
+app.use((request, response, next) => (showWebsite ? showWebsite(request, response) : next()));
 
 app.use(handleErrors);

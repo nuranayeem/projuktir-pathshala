@@ -1,12 +1,15 @@
 /* The wishlist is kept in the visitor's browser: a list of course ids */
+import { saveItem } from '../context/BrowserContext';
+
 const KEY = 'pp-wish';
 
-function readWishlist() {
-    return JSON.parse(localStorage.getItem(KEY) || '[]');
+function readWishlist(storage = localStorage) {
+    return JSON.parse(storage.getItem(KEY) || '[]');
 }
 
-export function isInWishlist(courseId) {
-    return readWishlist().includes(courseId);
+/* storage: where the list is read, see context/BrowserContext.jsx */
+export function isInWishlist(courseId, storage) {
+    return readWishlist(storage).includes(courseId);
 }
 
 export function toggleWishlist(courseId) {
@@ -15,5 +18,5 @@ export function toggleWishlist(courseId) {
         ? wishlist.filter((id) => id !== courseId)
         : [...wishlist, courseId];
 
-    localStorage.setItem(KEY, JSON.stringify(newWishlist));
+    saveItem(KEY, JSON.stringify(newWishlist));
 }

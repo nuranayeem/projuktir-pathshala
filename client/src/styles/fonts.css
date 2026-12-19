@@ -6,7 +6,7 @@
 
    English letters use Google Sans in both. It comes first in the list,
    and it has no Bangla letters, so Bangla goes on to the next font.
-   Google Sans and Noto Serif Bengali are loaded in index.html.
+   Google Sans and Noto Serif Bengali are loaded in app/layout.jsx.
    ========================================================= */
 
 /* Ekush has one thickness. "400 700" tells the browser to use it for bold too,

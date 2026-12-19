@@ -4,7 +4,7 @@ Website of Projuktir Pathshala Institute, built with the MERN stack.
 
 | Part                       | Folder    | State                                                         |
 | -------------------------- | --------- | ------------------------------------------------------------- |
-| Frontend (React, Vite)     | `client/` | ready                                                         |
+| Frontend (Next.js, React)  | `client/` | ready                                                         |
 | Backend (Express, MongoDB) | `server/` | ready                                                         |
 | Dashboard                  |           | API ready, see [docs/dashboard-api.md](docs/dashboard-api.md) |
 
@@ -34,18 +34,18 @@ npm run dev
 
 This starts the server and the website together. Open http://localhost:5173
 
-| Command                         | What it does                                                             |
-| ------------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`                   | starts the server (5000) and the website (5173)                          |
-| `npm run seed`                  | fills empty collections. What is already in the database is not changed  |
-| `npm run make-admin -- <email>` | lets this account use the dashboard API                                  |
-| `npm test`                      | tests the API with its own test database                                 |
-| `npm run build`                 | makes the final website in `client/dist`                                 |
-| `npm start`                     | online (`NODE_ENV=production`): one server for the API and `client/dist` |
+| Command                         | What it does                                                            |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`                   | starts the server (5000) and the website (5173)                         |
+| `npm run seed`                  | fills empty collections. What is already in the database is not changed |
+| `npm run make-admin -- <email>` | lets this account use the dashboard API                                 |
+| `npm test`                      | tests the API with its own test database                                |
+| `npm run build`                 | makes the final website in `client/.next`                               |
+| `npm start`                     | online (`NODE_ENV=production`): one server for the API and the website  |
 
 ## Pages
 
-| Address                     | File in `client/src/pages/` |
+| Address                     | File in `client/src/views/` |
 | --------------------------- | --------------------------- |
 | `/`                         | `HomePage.jsx`              |
 | `/courses`                  | `CoursesPage.jsx`           |
@@ -66,8 +66,12 @@ This starts the server and the website together. Open http://localhost:5173
 | `/orders`                   | `OrdersPage.jsx`            |
 | `/sign-in`                  | `SignInPage.jsx`            |
 
-A seminar opens as a popup when a visitor clicks its button. The same address opened from Google
-or a shared link shows the whole page.
+Next.js finds the page of an address in `client/src/app/`: `app/courses/[id]/page.jsx` shows
+`CourseDetailsPage.jsx` for `/courses/3`. The server draws every page first, with its title and text
+for Google, then the page works in the browser as before.
+
+A seminar opens as a popup when a visitor clicks its button (`app/@popup/(.)seminars/[id]`). The same
+address opened from Google or a shared link shows the whole page.
 
 ## Buying a course
 
@@ -81,8 +85,9 @@ Course page (online, offline or recorded) > cart > checkout > `/orders`.
 
 ## Google
 
-- `server/src/controllers/seoController.js` puts the title and text of every seminar and policy
-  (`/legal/...`) into its page.
+- Every page comes from the server with its title and text, in the language of the visitor:
+  `client/src/server/pageInfo.js`. The home page, every seminar and every policy (`/legal/...`) also
+  have the photo for Facebook and details for Google (schema.org).
 - `/sitemap.xml` lists all pages, also new ones from the database. `/robots.txt` points to it.
 - `SITE_URL` in `server/.env` must be the address of the real website.
 - When the website is online, add `/sitemap.xml` in Google Search Console.
@@ -91,10 +96,14 @@ Course page (online, offline or recorded) > cart > checkout > `/orders`.
 
 ```
 client/
+  next.config.mjs  settings of Next.js. /api and /uploads go to the server
   public/images/   all pictures
   public/fonts/    the Ekush font and its licence
   src/
-    pages/         one file for each page. It lists the sections in order
+    app/           the addresses of the website (Next.js): which page each one shows
+    server/        what the server does before a page is drawn: the content, the title for Google
+    router/        links and addresses for the pages (Link, useNavigate, useParams ...)
+    views/         one file for each page. It lists the sections in order
     sections/      the sections, one folder for each page (home, courses, blog ...)
     sections/shared/  sections used on more than one page: Partners, PaymentMethods ...
     components/    small parts used again and again: Section, Container, Columns, Button ...
@@ -113,6 +122,7 @@ server/
   src/
     index.js       starts the server
     app.js         one line for each part of the API
+    website.js     online the same server also shows the website (client/)
     config/        settings from .env, the connection to MongoDB
     routes/        the addresses of the API
     controllers/   what happens at every address
@@ -188,7 +198,7 @@ first content: a section that was never changed in the dashboard shows its file.
 | --------------------------------- | ------------------------------------------------------------------ |
 | change a text, picture or video   | the dashboard, or the first content in `server/src/content/`       |
 | change a course, post, mentor ... | the dashboard, or MongoDB Compass (database `projuktir-pathshala`) |
-| move or hide a section            | the page in `client/src/pages/` (move or remove a line)            |
+| move or hide a section            | the page in `client/src/views/` (move or remove a line)            |
 | change the design of a section    | the CSS file next to the section                                   |
 | change a colour everywhere        | `client/src/styles/variables.css`                                  |
 | change the space of all sections  | `--section-space` in `client/src/styles/variables.css`             |
@@ -206,13 +216,14 @@ first content: a section that was never changed in the dashboard shows its file.
 | Titles (h1 - h4) | Ekush              | Google Sans |
 | All other text   | Noto Serif Bengali | Google Sans |
 
-Ekush is in `client/public/fonts`, the other two are loaded from Google Fonts in `client/index.html`.
+Ekush is in `client/public/fonts`, the other two are loaded from Google Fonts in `client/src/app/layout.jsx`.
 
 ## A new page
 
-1. Make `pages/<Name>Page.jsx` and its sections in `sections/<name>/`.
-2. Add a `<Route>` in `App.jsx`.
-3. Add its link to the `menuItems` or `footer` section.
+1. Make `views/<Name>Page.jsx` and its sections in `sections/<name>/`. It starts with `'use client';`.
+2. Make `app/<address>/page.jsx` that shows it, with its title (see `app/about/page.jsx`).
+3. Import it in `layout/Website/Website.jsx` too, so its CSS is always there, like the other pages.
+4. Add its link to the `menuItems` or `footer` section.
 
 ## Two languages
 
@@ -245,6 +256,8 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 
 When the website goes online it needs a hosting for Node.js and an online database (MongoDB Atlas),
 with its own `MONGODB_URI`, `JWT_SECRET`, `DASHBOARD_URL` and `NODE_ENV=production`.
+On the hosting: `npm run setup`, `npm run build`, then `npm start`. One Node.js server shows the API
+and the website (Next.js) at the same address.
 
 The pictures from the dashboard are files in `server/uploads`. The hosting needs a disk that keeps its files
 after a new deploy (VPS, cPanel, or a hosting with a persistent disk). `UPLOADS_FOLDER` can point to it.

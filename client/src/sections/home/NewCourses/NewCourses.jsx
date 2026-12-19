@@ -10,10 +10,10 @@ import Button from '../../../components/Button/Button';
 import ButtonRow from '../../../components/Button/ButtonRow';
 import './NewCourses.css';
 
-const newestFirst = [...courses].sort((a, b) => b.addedOrder - a.addedOrder);
-
 /* The courses of one tab */
 function getTabCourses(tab) {
+    const newestFirst = [...courses].sort((a, b) => b.addedOrder - a.addedOrder);
+
     if (tab.category) {
         return newestFirst.filter((course) => course.category === tab.category);
     }

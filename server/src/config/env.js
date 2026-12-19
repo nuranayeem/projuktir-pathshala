@@ -18,7 +18,7 @@ export const config = {
     mongoUri: readRequired('MONGODB_URI'),
     jwtSecret: readRequired('JWT_SECRET'),
     siteUrl: (process.env.SITE_URL || 'https://www.projuktirpathshalabd.com').replace(/\/+$/, ''), // for Google
-    clientFolder: fileURLToPath(new URL('../../../client/dist', import.meta.url)), // after "npm run build"
+    clientFolder: fileURLToPath(new URL('../../../client', import.meta.url)), // the website (Next.js)
     uploadsFolder: process.env.UPLOADS_FOLDER || fileURLToPath(new URL('../../uploads', import.meta.url)),
     dashboardUrls: dashboardUrls.split(',').map((url) => url.trim().replace(/\/+$/, '')), // may use the API
     isOnline,

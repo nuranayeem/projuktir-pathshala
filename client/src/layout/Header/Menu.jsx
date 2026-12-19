@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from '../../router/router';
 import { useLanguage } from '../../context/LanguageContext';
 import { menuItems } from '../../content/sections';
 import SmartLink from '../../components/SmartLink/SmartLink';

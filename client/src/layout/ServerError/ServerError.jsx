@@ -1,3 +1,5 @@
+'use client';
+
 import './ServerError.css';
 
 /* Shown in place of the website when the server does not answer */

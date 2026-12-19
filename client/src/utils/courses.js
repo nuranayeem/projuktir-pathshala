@@ -1,5 +1,5 @@
 import { batches, categoryDetails, courseCategories, courseTypes } from '../content/sections';
-import { courses } from '../content/siteData';
+import { courses, whenFilled } from '../content/siteData';
 
 export function findCourse(id) {
     return courses.find((course) => course.id === id);
@@ -43,10 +43,15 @@ export function isSelfPaced(course) {
 }
 
 /* The ways to learn: { id, name, start } */
-const modes = [
-    ...batches.list.map(({ id, name, startDate }) => ({ id, name, start: startDate })),
-    { id: 'recorded', name: batches.recorded.name, start: batches.selfPaced.start },
-];
+const modes = [];
+whenFilled(() => {
+    modes.splice(
+        0,
+        modes.length,
+        ...batches.list.map(({ id, name, startDate }) => ({ id, name, start: startDate })),
+        { id: 'recorded', name: batches.recorded.name, start: batches.selfPaced.start }
+    );
+});
 
 export function findMode(id) {
     return modes.find((mode) => mode.id === id);

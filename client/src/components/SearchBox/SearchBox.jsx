@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../../router/router';
 import { courseLink } from '../../utils/courses';
 import { searchCourses } from '../../utils/courseSearch';
 import SearchDropdown from './SearchDropdown';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { saveItem, useBrowserState } from '../context/BrowserContext';
+import { useSearchParams } from '../router/router';
 import { filterCourses, sortCourses } from '../utils/courseFilters';
 
 const COURSES_AT_ONCE = 9;
@@ -34,7 +35,7 @@ export function useCourseFilters() {
     const [params] = useSearchParams();
     const [filters, setFilters] = useState(() => readAddress(params));
     const [sort, setSort] = useState('popular');
-    const [view, setView] = useState(localStorage.getItem(VIEW_KEY) || 'grid'); // or 'list'
+    const [view, setView] = useBrowserState((storage) => storage.getItem(VIEW_KEY) || 'grid'); // or 'list'
     const [visibleCount, setVisibleCount] = useState(COURSES_AT_ONCE);
 
     const foundCourses = sortCourses(filterCourses(filters), sort);
@@ -59,7 +60,7 @@ export function useCourseFilters() {
 
     function changeView(newView) {
         setView(newView);
-        localStorage.setItem(VIEW_KEY, newView);
+        saveItem(VIEW_KEY, newView);
     }
 
     return {

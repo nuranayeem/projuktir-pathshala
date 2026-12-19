@@ -5,30 +5,31 @@ import { useLanguage } from '../context/LanguageContext';
 
    description  the text under the link on Google (optional)
 
-   When a popup closes, the title of the page behind it comes back. */
+   Next.js already writes both for every page, popups too, from src/server/pageInfo.js,
+   in the language of the visitor. This keeps them right when the visitor changes the language,
+   and when Next.js shows a page again from its memory (back and forward).
+   It only changes the text: the tags belong to Next.js, which takes the one of the page
+   behind back when a popup closes. */
 export function usePageTitle(title, description) {
     const { t } = useLanguage();
     const titleText = t(title);
     const descriptionText = t(description);
 
     useEffect(() => {
-        const oldTitle = document.title;
-        document.title = titleText;
+        // Between two pages Next.js may have no <title> yet: then it writes this one itself.
+        // (document.title would make a second <title> that stays.)
+        const tag = document.querySelector('title');
 
-        return () => {
-            document.title = oldTitle;
-        };
+        if (tag && tag.textContent !== titleText) {
+            tag.textContent = titleText;
+        }
     }, [titleText]);
 
     useEffect(() => {
-        if (!descriptionText) return;
-
         const tag = document.querySelector('meta[name="description"]');
-        const oldDescription = tag.content;
-        tag.content = descriptionText;
 
-        return () => {
-            tag.content = oldDescription;
-        };
+        if (descriptionText && tag && tag.content !== descriptionText) {
+            tag.content = descriptionText;
+        }
     }, [descriptionText]);
 }

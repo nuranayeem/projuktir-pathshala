@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useBrowserState } from '../../../context/BrowserContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { enrollCard, pageText } from '../../../content/sections';
 import { getDiscount, isSelfPaced } from '../../../utils/courses';
@@ -19,7 +20,7 @@ export default function EnrollCard({ course, prices, mode, onModeChange, onEnrol
     const { t, formatNumber } = useLanguage();
     const cardRef = useRef(null);
     const [top, setTop] = useState(SPACE_ON_TOP);
-    const [isSaved, setIsSaved] = useState(isInWishlist(course.id));
+    const [isSaved, setIsSaved] = useBrowserState((storage) => isInWishlist(course.id, storage));
 
     const isFree = course.price === 0;
     const discount = getDiscount(prices);

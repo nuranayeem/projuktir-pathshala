@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useLocation, useNavigationType } from '../../router/router';
 
 /* A new page starts at the top, a link such as /#seminar goes to that section.
    With the back button (POP) the browser itself returns to the old place,

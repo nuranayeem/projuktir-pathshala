@@ -34,10 +34,10 @@ export default function Header() {
 
                     <LanguageSwitcher />
 
-                    <a href="#" className="icon-button" aria-label={t(headerText.cart)}>
+                    <SmartLink link="#" className="icon-button" aria-label={t(headerText.cart)}>
                         <i className="fa-solid fa-cart-shopping"></i>
                         <span className="cart-count">0</span>
-                    </a>
+                    </SmartLink>
 
                     {/* Phones show the person icon, bigger screens show the button */}
                     <SmartLink

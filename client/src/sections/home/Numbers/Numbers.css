@@ -110,7 +110,7 @@
 }
 
 .number-card b {
-    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-family: var(--font-text);
     font-size: clamp(28px, 2.6vw, 38px);
     font-weight: 700;
     color: var(--ink);

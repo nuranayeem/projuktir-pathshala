@@ -1,0 +1,105 @@
+/* =========================================================
+   Bar above the courses
+   ========================================================= */
+
+.course-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 10px 10px 10px 18px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+/* Only where the filters are a side panel */
+.course-toolbar .open-filters-button {
+    display: none;
+}
+
+.found-count {
+    color: var(--muted);
+}
+
+.found-count b {
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.course-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.sort-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 12px;
+    background: var(--light);
+    border-radius: 10px;
+}
+
+.sort-box i {
+    color: var(--blue);
+}
+
+.sort-box select {
+    height: 100%;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+}
+
+.view-buttons {
+    display: flex;
+    padding: 4px;
+    background: var(--light);
+    border-radius: 10px;
+}
+
+.view-buttons button {
+    width: 36px;
+    height: 34px;
+    color: var(--muted);
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.view-buttons button.active {
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 3px 10px rgba(11, 20, 36, 0.08);
+}
+
+/* Tablets and phones (1024px and below) */
+@media (max-width: 1024px) {
+    .course-toolbar .open-filters-button {
+        display: inline-flex;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .course-toolbar-right {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .sort-box {
+        flex: 1;
+    }
+
+    .sort-box select {
+        width: 100%;
+    }
+}

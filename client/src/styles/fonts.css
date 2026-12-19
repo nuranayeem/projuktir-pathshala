@@ -1,0 +1,25 @@
+/* =========================================================
+   Fonts of the whole website
+
+   --font-title   all headings: Ekush
+   --font-text    everything else: Noto Serif Bengali
+
+   English letters use Google Sans in both. It comes first in the list,
+   and it has no Bangla letters, so Bangla goes on to the next font.
+   Google Sans and Noto Serif Bengali are loaded in index.html.
+   ========================================================= */
+
+/* Ekush has one thickness. "400 700" tells the browser to use it for bold too,
+   and not to make a fake bold. */
+@font-face {
+    font-family: "Ekush";
+    src: url("/fonts/ekush.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --font-title: "Google Sans", "Ekush", "Noto Serif Bengali", serif;
+    --font-text: "Google Sans", "Noto Serif Bengali", serif;
+}

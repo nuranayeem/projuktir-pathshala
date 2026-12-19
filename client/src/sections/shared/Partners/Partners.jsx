@@ -1,12 +1,12 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { partners } from '../../../content/home/partners';
+import { partners } from '../../../content/shared/partners';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
 import Reveal from '../../../blocks/Reveal/Reveal';
 import './Partners.css';
 
-export default function Partners() {
+export default function Partners({ background = 'white' }) {
     const { t } = useLanguage();
 
     const logos = partners.logos.map((partner, index) => (
@@ -20,7 +20,7 @@ export default function Partners() {
     ));
 
     return (
-        <Section id="partners">
+        <Section background={background} id="partners">
             <Container>
                 <Reveal>
                     <SectionTitle title={t(partners.title)} text={t(partners.text)} />

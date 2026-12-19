@@ -1,0 +1,34 @@
+/* =========================================================
+   All courses page: search box and badges in the dark top part
+   ========================================================= */
+
+.courses-hero-search {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 22px;
+}
+
+.courses-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.courses-hero-badges span {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.courses-hero-badges i {
+    color: var(--sky);
+    margin-right: 4px;
+}
+
+.courses-hero-badges span:nth-child(even) i {
+    color: #ff6b70;
+}

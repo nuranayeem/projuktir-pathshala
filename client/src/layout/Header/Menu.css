@@ -65,6 +65,11 @@
     font-weight: 500;
 }
 
+.submenu a.current {
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.08);
+}
+
 .submenu a:hover {
     background: var(--light);
     color: var(--blue);

@@ -1,20 +1,28 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useTypingText } from '../../../hooks/useTypingText';
 import { hero } from '../../../content/home/hero';
+import { pageUrl } from '../../../utils/pageUrl';
 import Container from '../../../blocks/Container/Container';
 import SmartLink from '../../../blocks/SmartLink/SmartLink';
-import SearchBox from './SearchBox';
+import Glow from '../../../blocks/Glow/Glow';
+import SearchBox from '../../../blocks/SearchBox/SearchBox';
 import './Hero.css';
 
 export default function Hero() {
     const { t } = useLanguage();
+    const navigate = useNavigate();
     const typingText = useTypingText(t(hero.typingWords));
+    const [query, setQuery] = useState('');
+
+    function showResults() {
+        navigate(pageUrl(`courses.html?q=${encodeURIComponent(query)}`));
+    }
 
     return (
         <section className="hero">
-            {/* Two soft coloured lights in the background */}
-            <div className="hero-glow hero-glow-red"></div>
-            <div className="hero-glow hero-glow-blue"></div>
+            <Glow />
 
             <Container className="hero-container">
                 {/* Left: small cards */}
@@ -42,7 +50,13 @@ export default function Hero() {
                     <p className="hero-subtitle">{t(hero.subtitle)}</p>
 
                     <div className="hero-search-area">
-                        <SearchBox />
+                        <SearchBox
+                            placeholder={t(hero.search.placeholder)}
+                            buttonText={t(hero.search.button)}
+                            query={query}
+                            onQueryChange={setQuery}
+                            onSearch={showResults}
+                        />
 
                         <div className="hero-popular">
                             <span>{t(hero.popularLabel)}</span>

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useLanguage } from '../../../context/LanguageContext';
-import { searchText } from '../../../content/searchText';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import { useLanguage } from '../../context/LanguageContext';
+import { searchText } from '../../content/searchText';
+import SmartLink from '../SmartLink/SmartLink';
 import SearchItem from './SearchItem';
 import './SearchDropdown.css';
 
@@ -10,7 +10,7 @@ const SPACE_UNDER_FORM = 10;
 
 /* Course suggestions under the search field.
    "search" is the answer of searchCourses() in utils/courseSearch.js */
-export default function SearchDropdown({ dropdownRef, formRef, query, search, activeIndex }) {
+export default function SearchDropdown({ dropdownRef, formRef, query, search, activeIndex, onShowAll }) {
     const { t, toDigits } = useLanguage();
     const listRef = useRef(null);
     const [place, setPlace] = useState({});
@@ -110,13 +110,10 @@ export default function SearchDropdown({ dropdownRef, formRef, query, search, ac
             <div className="search-footer">
                 <span>{t(searchText.keyboardHint)}</span>
                 {query && (
-                    <SmartLink
-                        link={`courses.html?q=${encodeURIComponent(query)}`}
-                        className="search-all-link"
-                    >
+                    <button type="button" className="search-all-link" onClick={onShowAll}>
                         {t(searchText.allResults)}
                         <i className="fa-solid fa-arrow-right"></i>
-                    </SmartLink>
+                    </button>
                 )}
             </div>
         </div>

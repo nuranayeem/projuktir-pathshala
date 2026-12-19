@@ -123,7 +123,7 @@
 }
 
 .search-item-text b {
-    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-family: var(--font-text);
     font-size: 14.5px;
     font-weight: 600;
     line-height: 1.35;

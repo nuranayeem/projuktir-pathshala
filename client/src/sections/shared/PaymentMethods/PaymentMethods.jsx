@@ -1,15 +1,15 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { paymentMethods } from '../../../content/home/paymentMethods';
+import { paymentMethods } from '../../../content/shared/paymentMethods';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
 import './PaymentMethods.css';
 
-export default function PaymentMethods() {
+export default function PaymentMethods({ background = 'white' }) {
     const { t } = useLanguage();
 
     return (
-        <Section id="payment">
+        <Section background={background} id="payment">
             <Container>
                 <SectionTitle title={t(paymentMethods.title)} text={t(paymentMethods.text)} />
 

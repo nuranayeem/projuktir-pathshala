@@ -1,0 +1,21 @@
+/* =========================================================
+   All courses page: filters on the left, courses on the right
+   ========================================================= */
+
+.course-browser {
+    padding-top: 28px;
+}
+
+.course-browser-container {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Tablets and phones (1024px and below): the filters become a side panel */
+@media (max-width: 1024px) {
+    .course-browser-container {
+        grid-template-columns: 1fr;
+    }
+}

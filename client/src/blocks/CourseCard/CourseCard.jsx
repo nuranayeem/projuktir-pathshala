@@ -7,8 +7,9 @@ import SmartLink from '../SmartLink/SmartLink';
 import Stars from '../Stars/Stars';
 import './CourseCard.css';
 
-/* order: number of the card in the list, the cards appear one after another */
-export default function CourseCard({ course, order = 0 }) {
+/* order             number of the card in the list, the cards appear one after another
+   onWishlistChange  gets true or false when the heart is clicked (optional) */
+export default function CourseCard({ course, order = 0, onWishlistChange }) {
     const { t, formatNumber } = useLanguage();
     const [isSaved, setIsSaved] = useState(isInWishlist(course.id));
 
@@ -22,6 +23,7 @@ export default function CourseCard({ course, order = 0 }) {
     function handleWishlistClick() {
         toggleWishlist(course.id);
         setIsSaved(!isSaved);
+        onWishlistChange?.(!isSaved);
     }
 
     return (

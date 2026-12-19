@@ -1,15 +1,15 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { sisterConcerns } from '../../../content/home/sisterConcerns';
+import { sisterConcerns } from '../../../content/shared/sisterConcerns';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
 import './SisterConcerns.css';
 
-export default function SisterConcerns() {
+export default function SisterConcerns({ background = 'light' }) {
     const { t } = useLanguage();
 
     return (
-        <Section background="light">
+        <Section background={background}>
             <Container>
                 <SectionTitle title={t(sisterConcerns.title)} />
 

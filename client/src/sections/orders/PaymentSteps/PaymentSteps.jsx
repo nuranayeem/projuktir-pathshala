@@ -41,6 +41,7 @@ export default function PaymentSteps({ method, onChange, total }) {
                         style={{ '--method': item.color }}
                         onClick={() => choose(item)}
                     >
+                        <img src={item.logo} alt="" />
                         {t(item.name)}
                     </button>
                 ))}

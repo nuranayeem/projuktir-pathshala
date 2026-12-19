@@ -16,6 +16,11 @@
 }
 
 .payment-choice button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
     border: 2px solid var(--line);
     border-radius: 12px;
     padding: 13px 10px;
@@ -23,6 +28,12 @@
     font-size: 17px;
     color: var(--method);
     transition: 0.2s;
+}
+
+.payment-choice img {
+    height: 40px;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .payment-choice button.active {

@@ -1,0 +1,137 @@
+/* =========================================================
+   Language switcher: flag button and dropdown
+   ========================================================= */
+
+.language {
+    position: relative;
+}
+
+.language-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--light);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.language-button:hover {
+    background: #e3edf8;
+}
+
+.language-button .language-flag {
+    width: 28px;
+    height: 28px;
+}
+
+.language-button .fa-chevron-down {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.language.open .language-button .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.language-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 170px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: var(--shadow-lg);
+    z-index: 120;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: 0.2s;
+}
+
+.language.open .language-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.language-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+}
+
+.language-menu button:hover {
+    background: var(--light);
+}
+
+.language-menu button.active {
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.08);
+}
+
+.language-menu button.active::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 12px;
+}
+
+.language-flag {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 0 3px rgba(11, 20, 36, 0.12),
+        0 3px 8px rgba(11, 20, 36, 0.18);
+}
+
+/* Keeps the stars inside the round flag */
+.language-flag[src$="us.svg"] {
+    object-position: 22% center;
+}
+
+/* Keeps the red circle in the middle of the round flag */
+.language-flag[src$="bd.svg"] {
+    object-position: 37.5% center;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .language-button .fa-chevron-down {
+        display: none;
+    }
+}
+
+/* Small phones (420px and below) */
+@media (max-width: 420px) {
+    .language-button {
+        height: 38px;
+        padding: 0 8px;
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .language-button {
+        height: 34px;
+        padding: 0 6px;
+    }
+}

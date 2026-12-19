@@ -1,0 +1,31 @@
+/* =========================================================
+   Course features: eight small cards
+   ========================================================= */
+
+.feature-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition:
+        box-shadow 0.3s,
+        border-color 0.3s;
+    position: relative;
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    color: var(--ink);
+    margin: 16px 0 6px;
+    line-height: 1.35;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 15.5px;
+}

@@ -1,0 +1,16 @@
+/* =========================================================
+   Section: the outer box of every part of a page
+   ========================================================= */
+
+.section {
+    padding: var(--section-space) 0;
+}
+
+.section.light {
+    background: var(--light);
+}
+
+/* Two white sections in a row would show a double gap, so the second one has no top space */
+.section:not(.light) + .section:not(.light) {
+    padding-top: 0;
+}

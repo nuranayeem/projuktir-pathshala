@@ -1,0 +1,73 @@
+import { useLanguage } from '../../context/LanguageContext';
+import { footer } from '../../content/footer';
+import { socialLinks } from '../../content/site';
+import Container from '../../blocks/Container/Container';
+import Logo from '../../blocks/Logo/Logo';
+import SmartLink from '../../blocks/SmartLink/SmartLink';
+import './Footer.css';
+
+export default function Footer() {
+    const { t } = useLanguage();
+
+    return (
+        <footer className="footer" id="contact">
+            <Container className="footer-columns">
+                <div>
+                    <Logo className="footer-logo" />
+                    <p className="footer-text">{t(footer.text)}</p>
+                    <p className="footer-text footer-text-more">{t(footer.moreText)}</p>
+
+                    <div className="footer-social">
+                        {socialLinks.map((social) => (
+                            <SmartLink key={social.name} link={social.link} aria-label={social.name}>
+                                <i className={social.icon}></i>
+                            </SmartLink>
+                        ))}
+                    </div>
+                </div>
+
+                {footer.linkColumns.map((column, index) => (
+                    <div key={index}>
+                        <h4>{t(column.title)}</h4>
+                        <ul className="footer-links">
+                            {column.links.map((item) => (
+                                <li key={item.link}>
+                                    <SmartLink link={item.link}>{t(item.text)}</SmartLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+
+                <div>
+                    <h4>{t(footer.contactTitle)}</h4>
+                    <ul className="footer-contact">
+                        {footer.contactItems.map((item, index) => (
+                            <li key={index}>
+                                <i className={item.icon}></i>
+                                {item.link ? (
+                                    <SmartLink link={item.link}>{t(item.text)}</SmartLink>
+                                ) : (
+                                    t(item.text)
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </Container>
+
+            <Container className="footer-policies">
+                {footer.policyLinks.map((item) => (
+                    <SmartLink key={item.link} link={item.link}>
+                        {t(item.text)}
+                    </SmartLink>
+                ))}
+            </Container>
+
+            <Container className="footer-copyright">
+                {t(footer.copyright)} {footer.madeBy.text}{' '}
+                <SmartLink link={footer.madeBy.link}>{footer.madeBy.name}</SmartLink>
+            </Container>
+        </footer>
+    );
+}

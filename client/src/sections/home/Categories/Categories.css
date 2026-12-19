@@ -1,0 +1,94 @@
+/* =========================================================
+   Course categories: twelve cards
+   ========================================================= */
+
+.category-card {
+    background: #fff;
+    border: 1px solid rgba(15, 95, 180, 0.12);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition:
+        box-shadow 0.3s,
+        border-color 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate;
+    --tint: rgba(15, 95, 180, 0.1);
+    box-shadow: 0 10px 30px rgba(11, 20, 36, 0.07);
+}
+
+.category-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(15, 95, 180, 0.2);
+}
+
+.category-card h3 {
+    font-size: 20px;
+    color: var(--ink);
+    margin: 16px 0 6px;
+    line-height: 1.35;
+}
+
+.category-card.red {
+    --tint: rgba(227, 36, 43, 0.09);
+}
+
+.category-card.sky {
+    --tint: rgba(27, 163, 224, 0.13);
+}
+
+.category-card.dark {
+    --tint: rgba(11, 20, 36, 0.07);
+}
+
+/* Coloured circle in the top right corner */
+.category-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -55px;
+    right: -55px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--tint);
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover::before {
+    transform: scale(1.25);
+}
+
+.category-count {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    background: #fff;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(11, 20, 36, 0.08);
+}
+
+.category-link {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: auto;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.category-link i {
+    transition: transform 0.2s;
+    font-size: 13px;
+}
+
+.category-card:hover .category-link i {
+    transform: translateX(4px);
+}

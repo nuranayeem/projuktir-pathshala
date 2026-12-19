@@ -1,0 +1,213 @@
+/* =========================================================
+   Main menu and its dropdowns (a side panel on tablets and phones)
+   ========================================================= */
+
+.menu > ul {
+    display: flex;
+    gap: 6px;
+}
+
+.menu > ul > li {
+    position: relative;
+}
+
+.menu > ul > li > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: 0.2s;
+}
+
+.menu > ul > li > a i {
+    font-size: 11px;
+    transition: transform 0.2s;
+}
+
+.menu > ul > li > a:hover {
+    color: var(--blue);
+    background: var(--light);
+}
+
+.has-submenu:hover > a i {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.25s;
+}
+
+.has-submenu:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.submenu a {
+    display: block;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.submenu a:hover {
+    background: var(--light);
+    color: var(--blue);
+    padding-left: 18px;
+}
+
+.menu-button {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--light);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-button span {
+    width: 20px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.menu-button.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu > ul > li.active > a {
+    color: var(--blue);
+    background: var(--light);
+}
+
+.submenu a i {
+    margin-right: 6px;
+    font-size: 13px;
+}
+
+/* Wide screens (1281px and up) */
+@media (min-width: 1281px) {
+    .menu > ul {
+        gap: 5px;
+    }
+
+    .menu > ul > li > a {
+        font-size: 17px;
+        padding: 10px 11px;
+    }
+}
+
+/* Small laptops (1025px to 1200px) */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .menu > ul {
+        gap: 0;
+    }
+
+    .menu > ul > li > a {
+        padding: 10px 8px;
+    }
+}
+
+/* Small laptops (1025px to 1100px) */
+@media (min-width: 1025px) and (max-width: 1100px) {
+    .menu > ul > li > a {
+        padding: 10px 6px;
+        font-size: 15px;
+    }
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .menu > ul {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .submenu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: 0;
+        padding: 0 0 0 14px;
+        display: none;
+    }
+
+    .menu-button {
+        display: flex;
+        position: relative;
+        z-index: 101;
+    }
+
+    .menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: min(320px, 85vw);
+        background: #fff;
+        box-shadow: var(--shadow-lg);
+        padding: 90px 20px 20px;
+        clip-path: inset(0 0 0 100%);
+        transition:
+            clip-path 0.35s ease,
+            visibility 0.35s;
+        z-index: 99;
+        overflow-y: auto;
+        visibility: hidden;
+    }
+
+    .menu.open {
+        clip-path: inset(0 0 0 0);
+        visibility: visible;
+    }
+
+    .has-submenu.open .submenu {
+        display: block;
+    }
+}
+
+/* Small phones (420px and below) */
+@media (max-width: 420px) {
+    .menu-button {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 360px) {
+    .menu-button {
+        width: 34px;
+        height: 34px;
+    }
+}

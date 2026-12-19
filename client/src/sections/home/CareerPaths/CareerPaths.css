@@ -1,0 +1,75 @@
+/* =========================================================
+   Career paths and free courses: six cards
+   ========================================================= */
+
+.career-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    transition:
+        box-shadow 0.3s,
+        border-color 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.career-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.career-card h3 {
+    font-size: 20px;
+    color: var(--ink);
+    margin: 16px 0 6px;
+    line-height: 1.35;
+}
+
+.career-card p {
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.career-link {
+    color: var(--red);
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: auto;
+    padding-top: 14px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.career-link i {
+    transition: transform 0.2s;
+    font-size: 13px;
+}
+
+.career-link:hover i {
+    transform: translateX(4px);
+}
+
+.career-number {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--light);
+    line-height: 1;
+}
+
+.free-label {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    background: var(--sky);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+}

@@ -1,0 +1,33 @@
+/* =========================================================
+   Round-corner button that scrolls back to the top
+   ========================================================= */
+
+.back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 90;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--blue);
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    body .back-to-top {
+        bottom: 84px;
+        right: 16px;
+    }
+}

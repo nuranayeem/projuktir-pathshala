@@ -1,0 +1,171 @@
+/* =========================================================
+   Numbers: five cards that count up
+   ========================================================= */
+
+.number-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    list-style: none;
+}
+
+.number-card {
+    --card-color: #0f5fb4;
+    --card-tint: rgba(15, 95, 180, 0.09);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 34px 18px 30px;
+    background: #fff;
+    border-radius: 22px;
+    border: 1px solid rgba(11, 20, 36, 0.08);
+    box-shadow:
+        0 2px 6px rgba(11, 20, 36, 0.06),
+        0 18px 40px rgba(11, 20, 36, 0.13);
+    transition:
+        transform 0.35s,
+        box-shadow 0.35s,
+        border-color 0.35s;
+}
+
+/* Soft circles in two corners of the card */
+.number-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 170px;
+    height: 170px;
+    right: -70px;
+    bottom: -80px;
+    border-radius: 50%;
+    background: var(--card-tint);
+    transition: transform 0.5s;
+}
+
+.number-card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 90px;
+    height: 90px;
+    left: -40px;
+    top: -40px;
+    border-radius: 50%;
+    background: var(--card-tint);
+    opacity: 0.7;
+}
+
+.number-card:hover {
+    transform: translateY(-8px);
+    border-color: color-mix(in srgb, var(--card-color) 35%, transparent);
+    box-shadow:
+        0 4px 10px rgba(11, 20, 36, 0.07),
+        0 28px 56px rgba(11, 20, 36, 0.18);
+}
+
+.number-card:hover::before {
+    transform: scale(1.35);
+}
+
+.number-card.red {
+    --card-color: #e3242b;
+    --card-tint: rgba(227, 36, 43, 0.08);
+}
+
+.number-card.green {
+    --card-color: #14915f;
+    --card-tint: rgba(20, 145, 95, 0.09);
+}
+
+.number-card.purple {
+    --card-color: #6d3fc4;
+    --card-tint: rgba(109, 63, 196, 0.09);
+}
+
+.number-card.yellow {
+    --card-color: #e09a00;
+    --card-tint: rgba(245, 179, 1, 0.13);
+}
+
+.number-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    color: #fff;
+    background: var(--card-color);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--card-color) 35%, transparent);
+    margin-bottom: 18px;
+    transition: transform 0.35s;
+}
+
+.number-card:hover .number-icon {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.number-card b {
+    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-size: clamp(28px, 2.6vw, 38px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.number-card > span:last-child {
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 15px;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .number-cards {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .number-card {
+        grid-column: span 2;
+    }
+
+    .number-card:nth-child(n + 4) {
+        grid-column: span 3;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .number-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .number-card {
+        grid-column: auto;
+        padding: 26px 12px 22px;
+    }
+
+    .number-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 21px;
+        border-radius: 16px;
+        margin-bottom: 14px;
+    }
+
+    .number-card:nth-child(n + 4) {
+        grid-column: auto;
+        padding: 26px 12px 22px;
+    }
+
+    .number-card:last-child {
+        grid-column: 1 / -1;
+    }
+}

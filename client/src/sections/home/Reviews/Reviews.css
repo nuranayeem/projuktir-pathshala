@@ -1,0 +1,253 @@
+/* =========================================================
+   Student reviews: course tabs and a carousel
+   ========================================================= */
+
+.review-label {
+    display: flex;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+    gap: 12px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    line-height: 1;
+    margin-top: -2px;
+}
+
+.review-label::before,
+.review-label::after {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    opacity: 0.6;
+}
+
+/* --cards-visible: how many cards are seen at once */
+.review-carousel {
+    --cards-visible: 3;
+    --cards-gap: 24px;
+    column-gap: 26px;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    padding: 34px 32px 30px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    transition: border-color 0.3s;
+}
+
+.review-card:hover {
+    border-color: rgba(15, 95, 180, 0.35);
+}
+
+.review-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.review-quote {
+    color: var(--blue);
+    font-size: 30px;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+.review-card .stars {
+    color: #f5b301;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.review-text {
+    flex: 1;
+    color: var(--text);
+    font-size: 16.5px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.review-person {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.review-person > div {
+    min-width: 0;
+}
+
+.review-photo {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 0 4px var(--line);
+}
+
+.review-person b {
+    display: block;
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.review-result {
+    display: block;
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.review-course {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.review-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 36px;
+}
+
+.review-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 9px 8px 14px;
+    border-radius: 50px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font: inherit;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        color 0.25s;
+}
+
+.review-tab span {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 12.5px;
+    background: var(--light);
+    color: var(--blue);
+}
+
+html[lang="en"] .review-tab {
+    font-size: 13.5px;
+}
+
+.review-tab:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.review-tab.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+.review-tab.active span {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.review-carousel.static .review-card {
+    animation: review-card-in 0.45s ease both;
+}
+
+.review-letter {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    box-shadow:
+        0 0 0 3px #fff,
+        0 0 0 4px var(--line);
+}
+
+/* Laptops (1280px and below) */
+@media (max-width: 1280px) {
+    .review-carousel {
+        --cards-visible: 2;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .review-carousel {
+        --cards-visible: 1;
+        --cards-gap: 16px;
+        column-gap: 10px;
+    }
+
+    .review-card {
+        padding: 28px 22px 24px;
+    }
+
+    .review-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-bottom: 26px;
+        padding-bottom: 4px;
+    }
+
+    .review-tab {
+        flex-shrink: 0;
+        font-size: 14px;
+        padding: 8px 10px 8px 14px;
+    }
+
+    .review-tabs::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@keyframes review-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}

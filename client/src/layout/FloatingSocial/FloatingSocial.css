@@ -1,0 +1,101 @@
+/* =========================================================
+   Social icons: right edge on desktop, bottom of the screen on phones
+   ========================================================= */
+
+/* Stays inside the 50px space at the right edge */
+.floating-social {
+    position: fixed;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.floating-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    font-size: 17px;
+    border: 1px solid rgba(15, 95, 180, 0.12);
+    box-shadow: 0 8px 20px rgba(11, 20, 36, 0.14);
+    transition:
+        transform 0.25s,
+        background 0.25s,
+        color 0.25s;
+}
+
+.floating-social .facebook {
+    color: #1877f2;
+}
+
+.floating-social .youtube {
+    color: #ff0000;
+}
+
+.floating-social .linkedin {
+    color: #0a66c2;
+}
+
+.floating-social .behance {
+    color: #1769ff;
+}
+
+.floating-social .whatsapp {
+    color: #25d366;
+}
+
+.floating-social a:hover {
+    transform: translateX(-4px);
+    color: #fff;
+}
+
+.floating-social .facebook:hover {
+    background: #1877f2;
+}
+
+.floating-social .youtube:hover {
+    background: #ff0000;
+}
+
+.floating-social .linkedin:hover {
+    background: #0a66c2;
+}
+
+.floating-social .behance:hover {
+    background: #1769ff;
+}
+
+.floating-social .whatsapp:hover {
+    background: #25d366;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .floating-social {
+        top: auto;
+        right: auto;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .floating-social a {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 18px;
+        box-shadow: 0 6px 16px rgba(11, 20, 36, 0.2);
+    }
+
+    .floating-social a:hover {
+        transform: translateY(-3px);
+    }
+}

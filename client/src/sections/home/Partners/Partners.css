@@ -1,0 +1,103 @@
+/* =========================================================
+   Industry partners: logos that keep scrolling
+   ========================================================= */
+
+.partner-slider {
+    overflow: hidden;
+    padding: 14px 0;
+    margin: -14px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* The logos are shown twice, so moving by half the width makes an endless loop */
+.partner-track {
+    display: flex;
+    width: max-content;
+    animation: partner-move 32s linear infinite;
+}
+
+.partner-slider:hover .partner-track {
+    animation-play-state: paused;
+}
+
+.partner-group {
+    display: flex;
+    gap: 20px;
+    padding-right: 20px;
+    list-style: none;
+    flex-shrink: 0;
+}
+
+.partner-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 228px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        border-color 0.25s;
+}
+
+.partner-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(27, 163, 224, 0.55);
+    box-shadow: var(--shadow);
+}
+
+.partner-logo {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.partner-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+
+.partner-name b {
+    color: var(--ink);
+    font-size: 16.5px;
+}
+
+.partner-name small {
+    color: var(--muted);
+    font-size: 13.5px;
+}
+
+/* Phones (560px and below) */
+@media (max-width: 560px) {
+    .partner-track {
+        animation-duration: 24s;
+    }
+
+    .partner-card {
+        width: 196px;
+        padding: 16px 18px;
+        gap: 12px;
+    }
+}
+
+/* Visitors who turned animations off */
+@media (prefers-reduced-motion: reduce) {
+    .partner-slider {
+        overflow-x: auto;
+    }
+
+    .partner-track {
+        animation: none;
+    }
+}
+
+@keyframes partner-move {
+    to {
+        transform: translateX(-50%);
+    }
+}

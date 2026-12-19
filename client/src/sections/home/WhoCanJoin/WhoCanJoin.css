@@ -1,0 +1,62 @@
+/* =========================================================
+   Who can join: text on the left, white box on the right
+   ========================================================= */
+
+.join-title:first-child {
+    text-box: trim-start cap alphabetic;
+}
+
+.join-title {
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.3;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.join-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 50px;
+    align-items: center;
+}
+
+.join-text {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 14px 0 24px;
+}
+
+.requirements-box {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 34px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--red);
+}
+
+.requirements-box h3 {
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 18px;
+}
+
+.requirements-box h3 i {
+    color: var(--red);
+    margin-right: 6px;
+}
+
+.requirements-box .button {
+    margin-top: 12px;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .join-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+}

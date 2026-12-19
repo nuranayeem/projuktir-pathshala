@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { legalPages } from '../../../content/legalPages';
+import { legalPages } from '../../../content/sections';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './LegalMenu.css';
 

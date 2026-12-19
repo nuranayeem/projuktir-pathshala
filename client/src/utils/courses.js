@@ -1,4 +1,4 @@
-import { courseCategories, courseTypes } from '../content/courses';
+import { categoryDetails, courseCategories, courseTypes } from '../content/sections';
 import { courses } from '../content/siteData';
 
 export function findCourse(id) {
@@ -11,6 +11,13 @@ export function findCategory(id) {
 
 export function findType(id) {
     return courseTypes.find((type) => type.id === id);
+}
+
+/* What the course teaches: { description, learn, tools, modules, jobs }.
+   What the course does not have itself comes from its category. */
+export function getCourseDetails(course) {
+    const details = categoryDetails.find((item) => item.id === course.category);
+    return { ...details, ...course.details };
 }
 
 export function courseLink(course) {

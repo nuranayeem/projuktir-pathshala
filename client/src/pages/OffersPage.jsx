@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { offersPage } from '../content/offersPage';
+import { offersPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { getCurrentOffers } from '../utils/offers';

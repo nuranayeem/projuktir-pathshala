@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { careerPaths } from '../../../content/home/careerPaths';
+import { careerPaths } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Columns from '../../../components/Columns/Columns';

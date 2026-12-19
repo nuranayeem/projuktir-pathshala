@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { commentText } from '../../../content/blog/comments';
-import { blogPage, postPage } from '../../../content/blog/pageText';
+import { commentText, blogPage, postPage } from '../../../content/sections';
 import { categoryLink, findAuthor, findPostCategory } from '../../../utils/blog';
 import { getDateText } from '../../../utils/dates';
 import { scrollToId } from '../../../utils/scrollToId';

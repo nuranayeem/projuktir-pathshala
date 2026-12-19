@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { contactForm } from '../../../content/contactPage';
-import { seminarForm as text } from '../../../content/seminarPage';
+import { contactForm, seminarForm as text } from '../../../content/sections';
 import { useForm } from '../../../hooks/useForm';
 import { callApi } from '../../../services/api';
 import { isSeminarOver } from '../../../utils/seminars';

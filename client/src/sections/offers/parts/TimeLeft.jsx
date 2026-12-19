@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { offersPage } from '../../../content/offersPage';
+import { offersPage } from '../../../content/sections';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { twoDigits } from '../../../utils/dates';
 

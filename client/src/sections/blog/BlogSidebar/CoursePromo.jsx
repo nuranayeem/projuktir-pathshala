@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { coursePromo } from '../../../content/blog/pageText';
+import { coursePromo } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 
 export default function CoursePromo() {

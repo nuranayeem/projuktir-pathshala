@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { blogPage } from '../../content/blog/pageText';
+import { blogPage } from '../../content/sections';
 import { getDateText } from '../../utils/dates';
 
 /* Date of a post and how long it takes to read */

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { searchText } from '../../content/searchText';
+import { searchText } from '../../content/sections';
 import SmartLink from '../SmartLink/SmartLink';
 import SearchItem from './SearchItem';
 import './SearchDropdown.css';

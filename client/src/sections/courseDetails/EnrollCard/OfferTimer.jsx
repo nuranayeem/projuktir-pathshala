@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { enrollCard } from '../../../content/courseDetails/pageText';
+import { enrollCard } from '../../../content/sections';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { twoDigits } from '../../../utils/dates';
 

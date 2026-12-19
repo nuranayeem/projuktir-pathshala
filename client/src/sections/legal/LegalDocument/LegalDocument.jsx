@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { legalText } from '../../../content/legalPages';
+import { legalText } from '../../../content/sections';
 import { getDateText } from '../../../utils/dates';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './LegalDocument.css';

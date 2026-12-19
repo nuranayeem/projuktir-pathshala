@@ -1,6 +1,6 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { seminarPage } from '../content/seminarPage';
+import { seminarPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { findSeminar } from '../utils/seminars';
 import Breadcrumb from '../components/Breadcrumb/Breadcrumb';

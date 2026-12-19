@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { officeHours } from '../../../content/contactPage';
+import { officeHours } from '../../../content/sections';
 import { getBangladeshTime } from '../../../utils/dates';
 import './OfficeHours.css';
 

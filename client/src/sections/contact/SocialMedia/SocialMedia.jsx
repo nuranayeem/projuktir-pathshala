@@ -1,6 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { socialLinks } from '../../../content/site';
-import { socialMediaTitle } from '../../../content/contactPage';
+import { socialLinks, socialMediaTitle } from '../../../content/sections';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './SocialMedia.css';
 

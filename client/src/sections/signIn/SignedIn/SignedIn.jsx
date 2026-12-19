@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { signedIn } from '../../../content/signInPage';
+import { signedIn } from '../../../content/sections';
 import { getFirstLetter } from '../../../utils/account';
 import { findCategory } from '../../../utils/courses';
 import Button from '../../../components/Button/Button';

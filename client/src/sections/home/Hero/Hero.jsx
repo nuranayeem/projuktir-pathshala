@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useTypingText } from '../../../hooks/useTypingText';
-import { hero } from '../../../content/home/hero';
+import { hero } from '../../../content/sections';
 import Container from '../../../components/Container/Container';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import Glow from '../../../components/Glow/Glow';

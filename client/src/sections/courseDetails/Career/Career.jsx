@@ -1,7 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { career } from '../../../content/courseDetails/pageText';
-import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
-import { logo } from '../../../content/site';
+import { career, logo } from '../../../content/sections';
+import { getCourseDetails } from '../../../utils/courses';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Career.css';
 
@@ -12,7 +11,7 @@ export default function Career({ course }) {
     return (
         <ContentBlock icon="fa-solid fa-briefcase" title={t(career.title)} text={t(career.text)}>
             <div className="career-jobs">
-                {categoryDetails[course.category].jobs.map((job, index) => (
+                {getCourseDetails(course).jobs.map((job, index) => (
                     <span key={index}>
                         <i className="fa-solid fa-user-tie"></i>
                         {t(job)}
@@ -24,7 +23,7 @@ export default function Career({ course }) {
                 <div className="certificate-paper">
                     <div>
                         <img src={logo.image} alt="" />
-                        <b>CERTIFICATE</b>
+                        <b>{t(career.certificateLabel)}</b>
                         <small>{course.title}</small>
                     </div>
                 </div>

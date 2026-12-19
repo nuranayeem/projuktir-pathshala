@@ -1,4 +1,4 @@
-import { aboutPage } from '../content/aboutPage';
+import { aboutPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import AboutUs from '../sections/shared/AboutUs/AboutUs';
 import Numbers from '../sections/shared/Numbers/Numbers';

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { whyUs } from '../../../content/aboutPage';
+import { whyUs } from '../../../content/sections';
 import { twoDigits } from '../../../utils/dates';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';

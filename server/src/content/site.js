@@ -5,6 +5,12 @@ export const siteTitle = {
     en: 'Projuktir Pathshala Institute | Freelancing & IT Training',
 };
 
+/* The text under the link on Google */
+export const siteDescription = {
+    bn: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট — অনলাইন ও অফলাইনে ফ্রিল্যান্সিং ও আইটি প্রশিক্ষণ।',
+    en: 'Projuktir Pathshala Institute: freelancing and IT training, online and offline.',
+};
+
 export const homeLinkText = { bn: 'হোম', en: 'Home' };
 
 export const logo = {

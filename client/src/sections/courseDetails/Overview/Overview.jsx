@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { overview } from '../../../content/courseDetails/pageText';
-import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
+import { overview } from '../../../content/sections';
+import { getCourseDetails } from '../../../utils/courses';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import IconBox from '../../../components/IconBox/IconBox';
 import ToolLogo from '../../../components/ToolLogo/ToolLogo';
@@ -9,13 +9,13 @@ import './Overview.css';
 
 export default function Overview({ course }) {
     const { t } = useLanguage();
-    const details = categoryDetails[course.category];
+    const details = getCourseDetails(course);
 
     return (
         <ContentBlock id="overview" icon="fa-solid fa-circle-play" title={t(overview.title)}>
             <VideoPlayer
                 className="overview-video"
-                video={overview.video}
+                video={course.video || overview.video}
                 photo={course.image}
                 title={t(overview.title)}
                 tag={t(overview.videoTag)}

@@ -1,60 +1,11 @@
 import assert from 'node:assert/strict';
-import { after, before, test } from 'node:test';
+import { test } from 'node:test';
 import mongoose from 'mongoose';
+import { fillDatabase } from '../src/seed/fillDatabase.js';
+import { startServer } from './helpers/startServer.js';
 
-/* Tests of the API. They use their own database, which is emptied at the start and at the end. */
-const TEST_DATABASE = 'projuktir-pathshala-test';
-process.env.NODE_ENV = 'test';
-process.env.MONGODB_URI = process.env.TEST_MONGODB_URI || `mongodb://127.0.0.1:27017/${TEST_DATABASE}`;
-process.env.JWT_SECRET = 'only for the tests';
-
-const { app } = await import('../src/app.js');
-const { closeDatabase, connectDatabase } = await import('../src/config/database.js');
-const { fillDatabase } = await import('../src/seed/fillDatabase.js');
-
-let server;
-let address;
-
-async function emptyDatabase() {
-    assert.equal(mongoose.connection.name, TEST_DATABASE); // never another database
-    await Promise.all(Object.values(mongoose.models).map((model) => model.deleteMany({})));
-}
-
-before(async () => {
-    await connectDatabase();
-    await emptyDatabase();
-    await fillDatabase();
-    server = app.listen(0);
-    await new Promise((resolve) => server.once('listening', resolve));
-    address = `http://127.0.0.1:${server.address().port}/api`;
-});
-
-after(async () => {
-    await new Promise((resolve) => server.close(resolve));
-    await emptyDatabase();
-    await closeDatabase();
-});
-
-/* A browser that remembers its cookies */
-function openBrowser() {
-    const cookies = new Map();
-
-    return async function send(method, path, body) {
-        const response = await fetch(address + path, {
-            method,
-            headers: {
-                'Content-Type': 'application/json',
-                Cookie: [...cookies].map(([name, value]) => `${name}=${value}`).join('; '),
-            },
-            body: body && JSON.stringify(body),
-        });
-        for (const cookie of response.headers.getSetCookie()) {
-            const [name, value] = cookie.split(';')[0].split('=');
-            cookies.set(name, value);
-        }
-        return { status: response.status, data: await response.json(), headers: response.headers };
-    };
-}
+/* Tests of the API of the website */
+const { address, openBrowser } = await startServer('projuktir-pathshala-test');
 
 const student = {
     role: 'student',
@@ -66,11 +17,21 @@ const student = {
 
 test('content has everything the pages show', async () => {
     const { status, data } = await openBrowser()('GET', '/content');
+    const { sections, ...lists } = data;
 
     assert.equal(status, 200);
+    assert.equal(sections.footer.linkColumns.length, 2);
     assert.deepEqual(
-        Object.entries(data).map(([name, list]) => [name, list.length]),
-        [['courses', 20], ['posts', 9], ['mentors', 4], ['reviews', 18], ['stories', 12], ['offers', 14], ['seminars', 6]]
+        Object.entries(lists).map(([name, list]) => [name, list.length]),
+        [
+            ['courses', 20],
+            ['posts', 9],
+            ['mentors', 4],
+            ['reviews', 18],
+            ['stories', 12],
+            ['offers', 14],
+            ['seminars', 6],
+        ]
     );
     assert.equal(data.courses[2].id, 3);
     assert.equal('_id' in data.courses[2], false);
@@ -109,8 +70,14 @@ test('the password is saved only as a hash', async () => {
 
 test('a wrong password and an unknown email give the same answer', async () => {
     const send = openBrowser();
-    const wrong = await send('POST', '/account/sign-in', { login: 'student@example.com', password: 'wrong-one' });
-    const unknown = await send('POST', '/account/sign-in', { login: 'nobody@example.com', password: 'wrong-one' });
+    const wrong = await send('POST', '/account/sign-in', {
+        login: 'student@example.com',
+        password: 'wrong-one',
+    });
+    const unknown = await send('POST', '/account/sign-in', {
+        login: 'nobody@example.com',
+        password: 'wrong-one',
+    });
 
     assert.equal(wrong.status, 401);
     assert.deepEqual(wrong.data, unknown.data);
@@ -156,7 +123,9 @@ test('a teacher waits for our team', async () => {
 });
 
 test('a false account cookie does not work', async () => {
-    const response = await fetch(`${address}/account`, { headers: { Cookie: 'account=abc.def.ghi' } });
+    const response = await fetch(`${address}/api/account`, {
+        headers: { Cookie: 'account=abc.def.ghi' },
+    });
     assert.deepEqual(await response.json(), { user: null });
 });
 
@@ -205,7 +174,13 @@ test('wrong comments are not saved', async () => {
 
 test('contact messages and subscribers are saved', async () => {
     const send = openBrowser();
-    const form = { name: 'Rahim', phone: '০১৭৩৩৬৬২৪৩৫', email: '', subject: 'Free seminar', message: 'Hello there' };
+    const form = {
+        name: 'Rahim',
+        phone: '০১৭৩৩৬৬২৪৩৫',
+        email: '',
+        subject: 'Free seminar',
+        message: 'Hello there',
+    };
     assert.equal((await send('POST', '/messages', form)).status, 201);
     const saved = await mongoose.models.Message.findOne();
     assert.equal(saved.phone, '01733662435');
@@ -235,16 +210,15 @@ test('seminar registrations are saved until the seminar starts', async () => {
 });
 
 test('Google finds every seminar in the sitemap', async () => {
-    const site = address.replace('/api', '');
-    const sitemap = await (await fetch(`${site}/sitemap.xml`)).text();
+    const sitemap = await (await fetch(`${address}/sitemap.xml`)).text();
     assert.equal(sitemap.match(/\/seminars\//g).length, 6);
-    assert.match(await (await fetch(`${site}/robots.txt`)).text(), /Sitemap: https?:.*\/sitemap\.xml/);
+    assert.match(await (await fetch(`${address}/robots.txt`)).text(), /Sitemap: https?:.*\/sitemap\.xml/);
 });
 
 test('unknown addresses and wrong JSON give a clean answer', async () => {
     assert.equal((await openBrowser()('GET', '/nothing')).status, 404);
 
-    const response = await fetch(`${address}/messages`, {
+    const response = await fetch(`${address}/api/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: '{wrong',

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { reviewsPage } from '../../content/studentReviews';
+import { reviewsPage } from '../../content/sections';
 import { findCourse } from '../../utils/courses';
 import { ALL_COURSES, getReviews, reviewedCourseIds } from '../../utils/reviews';
 import './ReviewTabs.css';

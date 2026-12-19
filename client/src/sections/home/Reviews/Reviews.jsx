@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { reviews } from '../../../content/home/reviews';
+import { reviews } from '../../../content/sections';
 import { ALL_COURSES, getReviews } from '../../../utils/reviews';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';

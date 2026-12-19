@@ -23,6 +23,60 @@ export const messages = {
     // Seminars
     seminarOver: { bn: 'এই সেমিনারের রেজিস্ট্রেশন শেষ', en: 'Registration for this seminar is closed' },
 
+    // Dashboard
+    notSignedIn: { bn: 'আগে সাইন ইন করুন', en: 'Please sign in first' },
+    onlyAdmin: { bn: 'শুধু অ্যাডমিন এটি করতে পারেন', en: 'Only an admin can do this' },
+    wrongKind: { bn: 'এই ঘরের তথ্যের ধরন ঠিক নেই', en: 'This field has a wrong kind of value' },
+    wrongValue: { bn: 'এই ঘরের তথ্য ঠিক নেই', en: 'This value is not right' },
+    unknownField: { bn: 'এই নামে কোনো ঘর নেই', en: 'There is no field with this name' },
+    emptyList: { bn: 'তালিকায় অন্তত একটি থাকতে হবে', en: 'The list needs at least one item' },
+    fixedLength: {
+        bn: 'ডিজাইন অনুযায়ী এই তালিকার সংখ্যা বদলানো যাবে না',
+        en: 'The design has a fixed number of items here',
+    },
+    fixedIds: {
+        bn: 'এই তালিকার id বদলানো, বাড়ানো বা কমানো যাবে না',
+        en: 'The ids of this list can not be changed, added or removed',
+    },
+    wrongIds: {
+        bn: 'আলাদা একটি id দিন: ছোট হাতের ইংরেজি অক্ষর, সংখ্যা ও হাইফেন',
+        en: 'Use a different id: small English letters, digits and hyphens',
+    },
+    wrongColor: { bn: 'এই রং এখানে ব্যবহার করা যাবে না', en: 'This colour can not be used here' },
+    wrongIcon: {
+        bn: 'আইকন এভাবে লিখুন: fa-solid fa-phone',
+        en: 'Write the icon like this: fa-solid fa-phone',
+    },
+    wrongLink: {
+        bn: 'লিংক শুরু হবে /, #, https://, tel: বা mailto: দিয়ে',
+        en: 'A link starts with /, #, https://, tel: or mailto:',
+    },
+    wrongFile: {
+        bn: 'ছবি বা ভিডিওর ঠিকানা শুরু হবে / বা https:// দিয়ে',
+        en: 'The address of a picture or a video starts with / or https://',
+    },
+    wrongDate: { bn: 'সঠিক তারিখ দিন', en: 'Enter a valid date' },
+    idUsed: { bn: 'এই id আগে থেকেই আছে', en: 'This id is already used' },
+    inUse: {
+        bn: 'এটি অন্য জায়গায় ব্যবহার হচ্ছে, তাই মোছা যাবে না',
+        en: 'This is used somewhere else, so it can not be deleted',
+    },
+    lastOne: { bn: 'শেষটি মোছা যাবে না', en: 'The last one can not be deleted' },
+    unknownChoice: { bn: 'এটি খুঁজে পাওয়া যায়নি, আগে এটি যোগ করুন', en: 'Not found, please add it first' },
+    needsDetails: {
+        bn: 'আগে categoryDetails সেকশনে এই ক্যাটাগরির তথ্য দিন',
+        en: 'First add this category to the categoryDetails section',
+    },
+    noFile: { bn: 'একটি ছবি বা ভিডিও দিন', en: 'Choose a picture or a video' },
+    wrongFileType: {
+        bn: 'শুধু JPG, PNG, WebP, GIF, MP4 ও WebM ফাইল দেওয়া যাবে',
+        en: 'Only JPG, PNG, WebP, GIF, MP4 and WebM files are allowed',
+    },
+    bigFile: {
+        bn: 'ফাইলটি বেশি বড়: ছবি ৫ MB, ভিডিও ১০০ MB পর্যন্ত',
+        en: 'The file is too big: up to 5 MB for a picture and 100 MB for a video',
+    },
+
     // Everything else
     notFound: { bn: 'খুঁজে পাওয়া যায়নি', en: 'Not found' },
     tooMany: {

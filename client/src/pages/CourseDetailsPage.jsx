@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { batches, pageText, studentVideos } from '../content/courseDetails/pageText';
-import { seminarText } from '../content/courseDetails/courseSeminars';
+import { batches, pageText, studentVideos, seminarText } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { findCourse } from '../utils/courses';

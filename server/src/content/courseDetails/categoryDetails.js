@@ -1,8 +1,10 @@
 /* What a course teaches. Every course shows the details of its category.
+   id: the id in courseCategories
    modules: the curriculum, every module has its own lessons */
 
-export const categoryDetails = {
-    marketing: {
+export const categoryDetails = [
+    {
+        id: 'marketing',
         description: {
             bn: 'AI টুলস ব্যবহার করে সোশ্যাল মিডিয়া, SEO, গুগল অ্যাডস আর ইমেইল মার্কেটিং হাতে-কলমে শিখুন। কোর্স শেষে নিজের ব্যবসা, চাকরি কিংবা ফ্রিল্যান্সিং — যেকোনো জায়গায় কাজ করার মতো দক্ষ হয়ে উঠবেন।',
             en: 'Learn social media, SEO, Google Ads and email marketing hands-on, powered by AI tools. By the end you will be ready to work for your own business, a company or freelance clients.',
@@ -67,7 +69,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    design: {
+    {
+        id: 'design',
         description: {
             bn: 'ফটোশপ, ইলাস্ট্রেটর, ফিগমা আর AI ডিজাইন টুলস দিয়ে লোগো, ব্র্যান্ডিং, সোশ্যাল মিডিয়া পোস্ট ও UI ডিজাইন শিখুন। প্রতিটি মডিউলে বাস্তব প্রজেক্ট করে পোর্টফোলিও তৈরি হবে।',
             en: 'Learn logos, branding, social media posts and UI design with Photoshop, Illustrator, Figma and AI design tools. Every module includes a real project for your portfolio.',
@@ -103,7 +106,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    web: {
+    {
+        id: 'web',
         description: {
             bn: 'HTML, CSS, JavaScript থেকে শুরু করে React, Node.js আর ডাটাবেস — একটি পূর্ণাঙ্গ ওয়েবসাইট বা ওয়েব অ্যাপ নিজে বানানোর সব ধাপ শিখুন। কোর্সে একাধিক লাইভ প্রজেক্ট ডিপ্লয় করবেন।',
             en: 'From HTML, CSS and JavaScript to React, Node.js and databases — learn every step of building a complete website or web app yourself, and deploy several live projects.',
@@ -139,7 +143,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    program: {
+    {
+        id: 'program',
         description: {
             bn: 'প্রোগ্রামিংয়ের ভিত্তি থেকে শুরু করে বাস্তব প্রজেক্ট পর্যন্ত — সমস্যা সমাধানের চিন্তা আর পরিষ্কার কোড লেখার অভ্যাস তৈরি হবে ধাপে ধাপে।',
             en: 'From programming basics to real projects — build problem-solving skills and the habit of writing clean code, step by step.',
@@ -171,7 +176,8 @@ export const categoryDetails = {
             { bn: 'অটোমেশন ইঞ্জিনিয়ার', en: 'Automation Engineer' },
         ],
     },
-    video: {
+    {
+        id: 'video',
         description: {
             bn: 'ইউটিউব, ফেসবুক ও রিলসের জন্য প্রফেশনাল ভিডিও এডিটিং, কালার গ্রেডিং আর মোশন গ্রাফিক্স শিখুন। ক্লায়েন্টের রিয়েল ফুটেজ দিয়ে প্র্যাকটিস করবেন।',
             en: 'Learn professional video editing, colour grading and motion graphics for YouTube, Facebook and Reels — practising with real client footage.',
@@ -206,7 +212,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    ai: {
+    {
+        id: 'ai',
         description: {
             bn: 'AI টুলস আর অটোমেশন দিয়ে দৈনন্দিন কাজ কয়েকগুণ দ্রুত করার উপায় শিখুন — প্রম্পট ইঞ্জিনিয়ারিং থেকে শুরু করে নিজের AI এজেন্ট তৈরি পর্যন্ত।',
             en: 'Learn to do everyday work many times faster with AI tools and automation — from prompt engineering to building your own AI agents.',
@@ -238,7 +245,8 @@ export const categoryDetails = {
             { bn: 'AI কনসালট্যান্ট', en: 'AI Consultant' },
         ],
     },
-    it: {
+    {
+        id: 'it',
         description: {
             bn: 'অফিস আর অনলাইন কাজের জন্য জরুরি আইটি দক্ষতা — ডেটা এন্ট্রি, এক্সেল, রিসার্চ থেকে ক্লাউড টুলস পর্যন্ত — হাতে-কলমে শিখুন।',
             en: 'Hands-on IT skills every office and online job needs — from data entry, Excel and research to cloud tools.',
@@ -270,7 +278,8 @@ export const categoryDetails = {
             { bn: 'আইটি সাপোর্ট', en: 'IT Support' },
         ],
     },
-    cyber: {
+    {
+        id: 'cyber',
         description: {
             bn: 'নেটওয়ার্ক, লিনাক্স আর ওয়েব সিকিউরিটির ভিত্তি থেকে শুরু করে পেনিট্রেশন টেস্টিং — নৈতিকভাবে সিস্টেমের দুর্বলতা খুঁজে বের করা ও সুরক্ষা দেওয়া শিখুন।',
             en: 'From networking, Linux and web security basics to penetration testing — learn to find and fix weaknesses in systems, ethically.',
@@ -299,7 +308,8 @@ export const categoryDetails = {
             { bn: 'বাগ বাউন্টি হান্টার', en: 'Bug Bounty Hunter' },
         ],
     },
-    english: {
+    {
+        id: 'english',
         description: {
             bn: 'দৈনন্দিন আর প্রফেশনাল জীবনে আত্মবিশ্বাসের সাথে ইংরেজিতে কথা বলা, শোনা ও লেখা শিখুন — প্রতিটি ক্লাসেই থাকছে স্পিকিং প্র্যাকটিস।',
             en: 'Speak, listen and write English with confidence in daily and professional life — every class includes speaking practice.',
@@ -331,7 +341,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    app: {
+    {
+        id: 'app',
         description: {
             bn: 'Flutter দিয়ে একটি কোড থেকেই অ্যান্ড্রয়েড ও iOS অ্যাপ বানানো শিখুন — ডিজাইন থেকে শুরু করে প্লে স্টোরে পাবলিশ পর্যন্ত।',
             en: 'Build Android and iOS apps from a single codebase with Flutter — from design all the way to publishing on the Play Store.',
@@ -359,7 +370,8 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্সার', en: 'Freelancer' },
         ],
     },
-    cad: {
+    {
+        id: 'cad',
         description: {
             bn: 'ইঞ্জিনিয়ারিং ও আর্কিটেকচারাল ড্রয়িংয়ের জন্য AutoCAD-এর 2D ড্রাফটিং থেকে 3D মডেলিং পর্যন্ত হাতে-কলমে শিখুন।',
             en: 'Learn AutoCAD hands-on for engineering and architectural drawings — from 2D drafting to 3D modelling.',
@@ -387,4 +399,4 @@ export const categoryDetails = {
             { bn: 'ফ্রিল্যান্স CAD ডিজাইনার', en: 'Freelance CAD Designer' },
         ],
     },
-};
+];

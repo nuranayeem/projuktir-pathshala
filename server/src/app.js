@@ -3,9 +3,11 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { config } from './config/env.js';
-import { showLegalPage, showSeminarPage } from './controllers/seoController.js';
+import { showHomePage, showLegalPage, showSeminarPage } from './controllers/seoController.js';
+import { allowDashboard } from './middleware/allowDashboard.js';
 import { handleErrors, notFound } from './middleware/errorHandler.js';
 import { accountRoutes } from './routes/accountRoutes.js';
+import { adminRoutes } from './routes/adminRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
 import { contentRoutes } from './routes/contentRoutes.js';
 import { messageRoutes } from './routes/messageRoutes.js';
@@ -22,11 +24,17 @@ if (config.isOnline) app.set('trust proxy', 1);
 app.use(
     helmet({
         contentSecurityPolicy: false, // photos, fonts and videos come from other websites
+        crossOriginResourcePolicy: { policy: 'cross-origin' }, // the dashboard shows our pictures
         referrerPolicy: { policy: 'strict-origin-when-cross-origin' }, // YouTube and the map need it
     })
 );
-app.use(express.json({ limit: '50kb' }));
 app.use(cookieParser());
+
+/* The API of the dashboard: docs/dashboard-api.md */
+app.use('/api', allowDashboard);
+app.use('/api/admin', adminRoutes, notFound);
+
+app.use(express.json({ limit: '50kb' }));
 
 /* One line for each part of the API */
 app.use('/api/content', contentRoutes);
@@ -37,11 +45,15 @@ app.use('/api/registrations', registrationRoutes);
 app.use('/api/subscribers', subscriberRoutes);
 app.use('/api', notFound);
 
+/* Pictures and videos from the dashboard. A file never changes, a new one gets a new name */
+app.use('/uploads', express.static(config.uploadsFolder, { maxAge: '30d', immutable: true }), notFound);
+
 /* robots.txt and sitemap.xml for Google */
 app.use(seoRoutes);
 
 /* Online the same server also shows the React website, after "npm run build" */
 if (config.isOnline && existsSync(config.clientFolder)) {
+    app.get('/', showHomePage);
     app.use(express.static(config.clientFolder));
     app.get('/legal/:id', showLegalPage);
     app.get('/seminars/:id', showSeminarPage);

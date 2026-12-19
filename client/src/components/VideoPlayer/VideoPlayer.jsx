@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { pauseOtherVideos } from '../../utils/pauseOtherVideos';
+import { useState } from 'react';
+import Video from '../Video/Video';
 import './VideoPlayer.css';
 
 /* Video with a photo and a play button over it.
@@ -8,31 +8,17 @@ import './VideoPlayer.css';
    tag       small label in the corner (optional)
    children  anything more on the photo, such as the title (optional) */
 export default function VideoPlayer({ video, photo, title, tag, className = '', children }) {
-    const videoRef = useRef(null);
     const [isStarted, setIsStarted] = useState(false);
-
-    function handlePlay() {
-        setIsStarted(true);
-        pauseOtherVideos(videoRef.current);
-    }
 
     return (
         <div className={`video-player ${isStarted ? 'playing' : ''} ${className}`}>
-            <video
-                ref={videoRef}
-                src={video}
-                poster={photo}
-                controls
-                playsInline
-                preload="none"
-                onPlay={handlePlay}
-            ></video>
+            {isStarted && <Video video={video} poster={photo} title={title} autoPlay />}
 
             <button
                 type="button"
                 className="video-cover"
                 aria-label={title}
-                onClick={() => videoRef.current.play()}
+                onClick={() => setIsStarted(true)}
             >
                 <img src={photo} alt="" loading="lazy" />
                 {tag && (

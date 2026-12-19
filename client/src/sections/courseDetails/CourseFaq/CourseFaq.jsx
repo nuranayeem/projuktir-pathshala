@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseFaq } from '../../../content/courseDetails/pageText';
+import { courseFaq } from '../../../content/sections';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import FaqItem from '../../../components/FaqItem/FaqItem';
 import './CourseFaq.css';

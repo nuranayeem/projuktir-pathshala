@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { dayNames } from '../../../content/dates';
-import { seminarText } from '../../../content/courseDetails/courseSeminars';
+import { seminarText } from '../../../content/sections';
 import { useCountdown } from '../../../hooks/useCountdown';
 import { findCategory } from '../../../utils/courses';
 import { getClock, getShortMonth, twoDigits } from '../../../utils/dates';

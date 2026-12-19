@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { legalPages, legalText } from '../content/legalPages';
+import { legalPages, legalText } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Section from '../components/Section/Section';
 import Container from '../components/Container/Container';
@@ -16,10 +16,11 @@ export default function LegalPage() {
     const { t } = useLanguage();
     const page = legalPages.find((item) => item.id === id) || legalPages[0];
 
-    usePageTitle({
+    const title = {
         bn: `${page.name.bn} | ${legalText.siteName.bn}`,
         en: `${page.name.en} | ${legalText.siteName.en}`,
-    });
+    };
+    usePageTitle(title, page.googleText);
 
     return (
         <Section background="light">

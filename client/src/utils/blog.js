@@ -1,4 +1,4 @@
-import { blogCategories, popularPosts } from '../content/blog/posts';
+import { blogCategories, popularPosts } from '../content/sections';
 import { blogPosts } from '../content/siteData';
 import { findMentor } from './mentors';
 

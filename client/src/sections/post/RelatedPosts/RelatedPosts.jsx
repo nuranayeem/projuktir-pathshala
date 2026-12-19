@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
+import { postPage } from '../../../content/sections';
 import { getRelatedPosts } from '../../../utils/blog';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';

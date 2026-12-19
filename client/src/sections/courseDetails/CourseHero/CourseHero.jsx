@@ -1,7 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { pageText } from '../../../content/courseDetails/pageText';
-import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
-import { findCategory, findType } from '../../../utils/courses';
+import { pageText } from '../../../content/sections';
+import { findCategory, findType, getCourseDetails } from '../../../utils/courses';
 import Container from '../../../components/Container/Container';
 import Breadcrumb from '../../../components/Breadcrumb/Breadcrumb';
 import Stars from '../../../components/Stars/Stars';
@@ -37,7 +36,7 @@ export default function CourseHero({ course }) {
                     </div>
 
                     <h1>{course.title}</h1>
-                    <p className="course-hero-about">{t(categoryDetails[course.category].description)}</p>
+                    <p className="course-hero-about">{t(getCourseDetails(course).description)}</p>
 
                     <div className="course-hero-info">
                         <span>

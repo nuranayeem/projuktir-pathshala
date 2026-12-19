@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { commentText } from '../../../content/blog/comments';
+import { commentText } from '../../../content/sections';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';

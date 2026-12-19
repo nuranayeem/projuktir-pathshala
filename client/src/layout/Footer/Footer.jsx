@@ -1,6 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { footer } from '../../content/footer';
-import { socialLinks } from '../../content/site';
+import { footer, socialLinks } from '../../content/sections';
 import Container from '../../components/Container/Container';
 import Logo from '../../components/Logo/Logo';
 import SmartLink from '../../components/SmartLink/SmartLink';

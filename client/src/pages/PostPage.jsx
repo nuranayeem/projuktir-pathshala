@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { postPage } from '../content/blog/pageText';
+import { postPage } from '../content/sections';
 import { useComments } from '../hooks/useComments';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';

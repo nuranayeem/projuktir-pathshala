@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { latestBlog } from '../../../content/home/latestBlog';
+import { latestBlog } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Columns from '../../../components/Columns/Columns';

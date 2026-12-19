@@ -1,4 +1,5 @@
 import { usePopup } from '../../hooks/usePopup';
+import Video from '../Video/Video';
 import './VideoModal.css';
 
 /* Popup video player. Anything between the tags is shown under the video.
@@ -18,7 +19,7 @@ export default function VideoModal({ video, poster, closeText, onClose, children
                 </button>
 
                 <div className="video-modal-player">
-                    <video src={video} poster={poster} controls autoPlay playsInline></video>
+                    <Video video={video} poster={poster} autoPlay />
                 </div>
 
                 <div className="video-modal-info">{children}</div>

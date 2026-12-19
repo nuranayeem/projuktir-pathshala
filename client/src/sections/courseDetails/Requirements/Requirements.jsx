@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { requirements } from '../../../content/courseDetails/pageText';
+import { requirements } from '../../../content/sections';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Requirements.css';
 

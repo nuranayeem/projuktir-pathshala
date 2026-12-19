@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { followUs } from '../../../content/blog/pageText';
+import { followUs } from '../../../content/sections';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';
 import './FollowUs.css';

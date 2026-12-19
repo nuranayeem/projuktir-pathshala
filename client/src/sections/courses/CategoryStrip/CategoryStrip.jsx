@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseCategories } from '../../../content/courses';
+import { courseCategories, coursesPage } from '../../../content/sections';
 import { courses } from '../../../content/siteData';
-import { coursesPage } from '../../../content/coursesPage';
 import { countCourses } from '../../../utils/courses';
 import Container from '../../../components/Container/Container';
 import './CategoryStrip.css';

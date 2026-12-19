@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { welcomePanel } from '../../../content/signInPage';
+import { welcomePanel } from '../../../content/sections';
 import './WelcomePanel.css';
 
 export default function WelcomePanel() {

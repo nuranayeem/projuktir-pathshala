@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { blogPage } from '../content/blog/pageText';
+import { blogPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { filterPosts } from '../utils/blog';
 import Section from '../components/Section/Section';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { batches, enrollCard, pageText } from '../../../content/courseDetails/pageText';
+import { batches, enrollCard, pageText } from '../../../content/sections';
 import { getDiscount, isSelfPaced } from '../../../utils/courses';
 import { isInWishlist, toggleWishlist } from '../../../utils/wishlist';
 import Button from '../../../components/Button/Button';

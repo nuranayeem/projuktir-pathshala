@@ -8,7 +8,9 @@ import { getVisitor, readVisitor } from '../utils/visitor.js';
 /* GET /api/comments?post=ai-future: the oldest comment first */
 export async function getComments(request, response) {
     const visitor = readVisitor(request);
-    const comments = await Comment.find({ post: String(request.query.post) }).sort({ time: 1 }).lean();
+    const comments = await Comment.find({ post: String(request.query.post) })
+        .sort({ time: 1 })
+        .lean();
 
     response.json({ comments: comments.map((comment) => toPublic(comment, visitor)) });
 }

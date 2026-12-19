@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { commentText } from '../../../content/blog/comments';
+import { commentText } from '../../../content/sections';
 import { getFirstLetter } from '../../../utils/account';
 import { getNameColor } from '../../../utils/comments';
 import { getDateText } from '../../../utils/dates';

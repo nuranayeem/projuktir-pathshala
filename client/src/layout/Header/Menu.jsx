@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { menuItems } from '../../content/header';
+import { menuItems } from '../../content/sections';
 import SmartLink from '../../components/SmartLink/SmartLink';
 import './Menu.css';
 

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { coursesPage } from '../../../content/coursesPage';
+import { coursesPage } from '../../../content/sections';
 import PageHero from '../../../components/PageHero/PageHero';
 import SearchBox from '../../../components/SearchBox/SearchBox';
 import './CoursesHero.css';

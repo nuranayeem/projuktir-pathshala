@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { commentText } from '../../../content/blog/comments';
+import { commentText } from '../../../content/sections';
 import Comment from './Comment';
 import CommentForm from './CommentForm';
 import './Comments.css';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { tickerItems } from '../../content/header';
+import { tickerItems } from '../../content/sections';
 import './TopTicker.css';
 
 const PIXELS_PER_SECOND = 35;

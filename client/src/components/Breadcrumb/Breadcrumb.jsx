@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { homeLinkText } from '../../content/site';
+import { homeLinkText } from '../../content/sections';
 import SmartLink from '../SmartLink/SmartLink';
 import './Breadcrumb.css';
 

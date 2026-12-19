@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
+import { postPage } from '../../../content/sections';
 import { newestPosts, postLink } from '../../../utils/blog';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './PostNavigation.css';

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { seminars as text } from '../../../content/home/seminars';
+import { seminars as text } from '../../../content/sections';
 import { seminars } from '../../../content/siteData';
 import { getClock, getDayName, getDayText } from '../../../utils/dates';
 import { isSeminarOver } from '../../../utils/seminars';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { courseCardText } from '../../content/courseCardText';
+import { courseCardText } from '../../content/sections';
 import { courseLink, findCategory, findType, getDiscount } from '../../utils/courses';
 import { isInWishlist, toggleWishlist } from '../../utils/wishlist';
 import SmartLink from '../SmartLink/SmartLink';

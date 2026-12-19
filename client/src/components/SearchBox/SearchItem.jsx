@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { searchText } from '../../content/searchText';
+import { searchText } from '../../content/sections';
 import { courseLink, findCategory, findType } from '../../utils/courses';
 import { splitWords } from '../../utils/courseSearch';
 import SmartLink from '../SmartLink/SmartLink';

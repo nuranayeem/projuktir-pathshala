@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { liveClass } from '../../../content/home/liveClass';
+import { liveClass } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Reveal from '../../../components/Reveal/Reveal';

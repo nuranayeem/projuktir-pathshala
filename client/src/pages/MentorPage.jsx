@@ -1,5 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom';
-import { mentorProfile } from '../content/mentors';
+import { mentorProfile } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { findMentor } from '../utils/mentors';
 import Section from '../components/Section/Section';

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { blogSidebar } from '../../../content/blog/pageText';
+import { blogSidebar } from '../../../content/sections';
 import { getPopularPosts, postLink } from '../../../utils/blog';
 import { getDateText } from '../../../utils/dates';
 import SmartLink from '../../../components/SmartLink/SmartLink';

@@ -18,10 +18,6 @@ export const pageText = {
     new: { bn: 'নতুন', en: 'New' },
     enroll: { bn: 'এখনই ভর্তি হোন', en: 'Enroll Now' },
     enrollFree: { bn: 'ফ্রিতে শুরু করুন', en: 'Start for Free' },
-    enrollMessage: {
-        bn: 'অনলাইন পেমেন্ট শীঘ্রই চালু হবে — এখন হটলাইনে কল করে ভর্তি হোন',
-        en: 'Online payment is coming soon — please call our hotline to enrol',
-    },
     wishlistAdded: { bn: 'উইশলিস্টে যোগ হয়েছে ❤', en: 'Added to wishlist ❤' },
     wishlistRemoved: { bn: 'উইশলিস্ট থেকে সরানো হয়েছে', en: 'Removed from wishlist' },
     linkCopied: { bn: 'কোর্সের লিংক কপি হয়েছে!', en: 'Course link copied!' },
@@ -51,7 +47,7 @@ export const enrollCard = {
         minutes: { bn: 'মিনিট', en: 'm' },
         seconds: { bn: 'সেকেন্ড', en: 's' },
     },
-    chooseBatch: { bn: 'ব্যাচ বেছে নিন', en: 'Choose a batch' },
+    chooseMode: { bn: 'কীভাবে শিখবেন?', en: 'How will you learn?' },
     wishlist: { bn: 'উইশলিস্ট', en: 'Wishlist' },
     share: { bn: 'শেয়ার', en: 'Share' },
     includesTitle: { bn: 'এই কোর্সে যা পাচ্ছেন', en: 'This course includes' },
@@ -140,7 +136,8 @@ export const curriculum = {
     },
 };
 
-/* extraPrice is added to the price of the course (campus facilities) */
+/* extraPrice is added to the price of the course (campus facilities).
+   recorded.discount: how many percent the videos alone cost less than the online classes */
 export const batches = {
     title: { bn: 'আপকামিং ব্যাচ', en: 'Upcoming Batches' },
     text: {
@@ -175,6 +172,10 @@ export const batches = {
             extraPrice: 1000,
         },
     ],
+    recorded: {
+        name: { bn: 'রেকর্ডেড', en: 'Recorded' },
+        discount: 40,
+    },
     selfPaced: {
         title: { bn: 'নিজের সময়ে শিখুন', en: 'Learn at your own pace' },
         text: {

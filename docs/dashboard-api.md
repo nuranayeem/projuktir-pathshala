@@ -81,7 +81,7 @@ Words like `{number}` or `{query}` in a text are replaced by the website. Keep t
 
 ## 1. Sections: every text, link, picture and video
 
-Everything from the moving strip and the header to the footer is a section, 96 in all.
+Everything from the moving strip and the header to the footer is a section, 99 in all.
 
 | Request                      | What it does                                                       |
 | ---------------------------- | ------------------------------------------------------------------ |
@@ -96,7 +96,7 @@ content.title.bn = 'নতুন শিরোনাম';
 await callApi('PUT', '/admin/sections/hero', { content });
 ```
 
-**One form for all sections.** Build the form from `content`, not 96 forms by hand:
+**One form for all sections.** Build the form from `content`, not 99 forms by hand:
 
 | Value in `content`                                      | Field in the form                                                                         |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -116,7 +116,8 @@ Rules the server checks, so a mistake can not break the website:
   of a list have, such as `submenu` in `menuItems`, is optional.
 - A list needs at least one item.
 - The `id` and `code` values belong to the design. Show them, but do not let people change them.
-  New ids can only be added in `courseCategories`, `categoryDetails`, `blogCategories` and `legalPages`.
+  New ids can only be added in `courseCategories`, `categoryDetails`, `blogCategories`, `legalPages` and
+  `checkoutPage.paymentMethods`.
 - These lists always have the same number of items: `seminars.tableHeadings`, `learningApp.phones`,
   `aboutUs.photos`, `aboutUs.badges` and `signUpForm.passwordStrength`.
 
@@ -149,6 +150,9 @@ The fields of every list, with comments: [`server/src/models/`](../server/src/mo
   of a course. `date` is `2026-12-19`. Deleting a post also deletes its comments.
 - **offers:** either `everyYear: { start: '12-01', end: '12-31' }` or
   `dates: [{ start: '2026-12-01', end: '2026-12-31' }]`. `colors` are two colours.
+  `coupon` works in the checkout while the offer runs. It takes `discount` percent off the **regular**
+  price (`oldPrice`). With `modeDiscounts: { online: 30, offline: 10, recorded: 0 }` every way to learn
+  has its own percent.
 - **seminars:** `date` is the day and time with the time zone: `2026-12-21T20:30:00+06:00`.
   Registration closes by itself when the seminar starts.
 - **stories:** `video` is optional. Without it the sample video is shown.
@@ -174,24 +178,41 @@ content.image = item.url; // "/uploads/1a2b3c.webp": save the url as it is
   (`http://localhost:5000`) and the address of the website in front of `/images/…`
   (`http://localhost:5173`). Online both are the same.
 
-## 4. What visitors send
+## 4. Orders
+
+A student chooses online, offline or recorded, sends the money by bKash, Nagad or Rocket and writes the
+Transaction ID in the checkout. Our team looks for the payment and confirms the order.
+
+| Request                            | What it does                                          |
+| ---------------------------------- | ----------------------------------------------------- |
+| `GET /admin/orders?status=pending` | orders with the student, courses, total and `payment` |
+| `PUT /admin/orders/:id`            | `{ status }`: `confirmed`, `cancelled` or `pending`   |
+
+- Compare `payment.method`, `payment.sender`, `payment.transactionId` and `total` with the real payment
+  before `confirmed`. The website can not check it.
+- Orders can not be deleted. After `cancelled` the student can order the course again.
+- The numbers for the money are in the section `checkoutPage`, in `paymentMethods`.
+- The prices come from the course: online and offline add `extraPrice` of the section `batches`,
+  recorded is `batches.recorded.discount` percent cheaper.
+
+## 5. What visitors send
 
 Long lists come in pages of 50, the newest first: `{ items, total, page, pages }`. Use `?page=2`.
 
-| Request                                          | What it does                                         |
-| ------------------------------------------------ | ---------------------------------------------------- |
-| `GET /admin/summary`                             | numbers for the first page: new messages, students … |
-| `GET /admin/messages?isRead=false`               | from the contact form                                |
-| `PUT /admin/messages/:id`                        | `{ isRead: true }`                                   |
-| `DELETE /admin/messages/:id`                     |                                                      |
-| `GET /admin/registrations?seminar=ai-automation` | who comes to a seminar                               |
-| `DELETE /admin/registrations/:id`                |                                                      |
-| `GET /admin/subscribers`, `DELETE …/:id`         | newsletter                                           |
-| `GET /admin/comments?post=ai-future`             | comments of the blog                                 |
-| `POST /admin/comments/:id/reply`                 | `{ mentor: 'hasan', message }`: answer of a mentor   |
-| `DELETE /admin/comments/:id`                     | with its replies                                     |
-| `GET /admin/users?role=teacher&status=pending`   | accounts. Both filters are optional                  |
-| `PUT /admin/users/:id`                           | `{ status: 'active' }` accepts a teacher             |
+| Request                                          | What it does                                       |
+| ------------------------------------------------ | -------------------------------------------------- |
+| `GET /admin/summary`                             | numbers for the first page: new orders, messages … |
+| `GET /admin/messages?isRead=false`               | from the contact form                              |
+| `PUT /admin/messages/:id`                        | `{ isRead: true }`                                 |
+| `DELETE /admin/messages/:id`                     |                                                    |
+| `GET /admin/registrations?seminar=ai-automation` | who comes to a seminar                             |
+| `DELETE /admin/registrations/:id`                |                                                    |
+| `GET /admin/subscribers`, `DELETE …/:id`         | newsletter                                         |
+| `GET /admin/comments?post=ai-future`             | comments of the blog                               |
+| `POST /admin/comments/:id/reply`                 | `{ mentor: 'hasan', message }`: answer of a mentor |
+| `DELETE /admin/comments/:id`                     | with its replies                                   |
+| `GET /admin/users?role=teacher&status=pending`   | accounts. Both filters are optional                |
+| `PUT /admin/users/:id`                           | `{ status: 'active' }` accepts a teacher           |
 
 ## Not in the dashboard
 

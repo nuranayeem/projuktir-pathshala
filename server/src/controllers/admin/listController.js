@@ -4,6 +4,7 @@ import { Comment } from '../../models/Comment.js';
 import { Course } from '../../models/Course.js';
 import { Mentor } from '../../models/Mentor.js';
 import { Offer } from '../../models/Offer.js';
+import { Order } from '../../models/Order.js';
 import { Post } from '../../models/Post.js';
 import { Review } from '../../models/Review.js';
 import { Seminar } from '../../models/Seminar.js';
@@ -88,6 +89,9 @@ export async function deleteItem(request, response) {
     for (const otherModel of usedBy) {
         const [field] = getReferences(otherModel).find(([, ref]) => ref === model.modelName);
         if (await otherModel.exists({ [field]: id })) throw new ApiError(409, messages.inUse);
+    }
+    if (model === Course && (await Order.exists({ 'items.courseId': id }))) {
+        throw new ApiError(409, messages.inUse);
     }
     if (keepOne && (await model.countDocuments()) === 1) throw new ApiError(409, messages.lastOne);
 

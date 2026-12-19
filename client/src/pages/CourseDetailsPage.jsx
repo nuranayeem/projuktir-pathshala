@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { batches, pageText, studentVideos, seminarText } from '../content/sections';
+import { useCart } from '../context/CartContext';
+import { pageText, studentVideos, seminarText } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
-import { findCourse } from '../utils/courses';
+import { findCourse, getModes, getPrices } from '../utils/courses';
 import Button from '../components/Button/Button';
 import Container from '../components/Container/Container';
 import EmptyMessage from '../components/EmptyMessage/EmptyMessage';
@@ -48,7 +49,10 @@ export default function CourseDetailsPage() {
 
 function CourseDetails({ course }) {
     const { t } = useLanguage();
-    const [batch, setBatch] = useState(batches.list[0]);
+    const navigate = useNavigate();
+    const { cart, putInCart } = useCart();
+    const modeInCart = cart.find(({ courseId }) => courseId === course.id)?.mode;
+    const [mode, setMode] = useState(modeInCart || getModes(course)[0].id); // online, offline or recorded
     const [toast, showToast] = useToast();
 
     usePageTitle({
@@ -56,18 +60,11 @@ function CourseDetails({ course }) {
         en: `${course.title} | ${pageText.siteName.en}`,
     });
 
-    const prices = {
-        price: course.price + batch.extraPrice,
-        oldPrice: course.oldPrice + batch.extraPrice,
-    };
+    const prices = getPrices(course, mode);
 
-    function enroll() {
-        showToast(t(pageText.enrollMessage));
-    }
-
-    function bookSeat(newBatch) {
-        setBatch(newBatch);
-        enroll();
+    function enroll(chosenMode) {
+        putInCart(course.id, chosenMode);
+        navigate('/cart');
     }
 
     return (
@@ -79,8 +76,8 @@ function CourseDetails({ course }) {
                 <div className="course-details-main">
                     <SectionTabs />
                     <Overview course={course} />
-                    <Curriculum course={course} onEnroll={enroll} />
-                    <Batches course={course} onBook={bookSeat} onEnroll={enroll} />
+                    <Curriculum course={course} onEnroll={() => enroll(mode)} />
+                    <Batches course={course} onEnroll={enroll} />
                     <Requirements />
                     <CourseMentor course={course} />
                     <Career course={course} />
@@ -94,9 +91,9 @@ function CourseDetails({ course }) {
                         <EnrollCard
                             course={course}
                             prices={prices}
-                            batch={batch}
-                            onBatchChange={setBatch}
-                            onEnroll={enroll}
+                            mode={mode}
+                            onModeChange={setMode}
+                            onEnroll={() => enroll(mode)}
                             showToast={showToast}
                         />
                     </div>
@@ -118,7 +115,7 @@ function CourseDetails({ course }) {
             </Container>
 
             <RelatedCourses course={course} showToast={showToast} />
-            <MobileEnrollBar prices={prices} onEnroll={enroll} />
+            <MobileEnrollBar prices={prices} onEnroll={() => enroll(mode)} />
             {toast}
         </>
     );

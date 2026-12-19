@@ -1,0 +1,96 @@
+/* =========================================================
+   Cart > one course
+   ========================================================= */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item:first-child {
+    padding-top: 0;
+}
+
+.cart-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.cart-item-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.cart-item h3 {
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.cart-item h3 a:hover {
+    color: var(--blue);
+}
+
+.cart-item .mode-choice {
+    margin-top: 10px;
+}
+
+.cart-item-price {
+    text-align: right;
+}
+
+.cart-item-price b {
+    display: block;
+    font-size: 20px;
+    color: var(--red);
+}
+
+.cart-item-price del {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cart-item-remove {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: var(--muted);
+    background: var(--light);
+    transition: 0.2s;
+}
+
+.cart-item-remove:hover {
+    color: #fff;
+    background: var(--red);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .cart-item {
+        grid-template-columns: 84px minmax(0, 1fr) auto;
+        gap: 12px;
+    }
+
+    .cart-item-photo {
+        align-self: start;
+    }
+
+    .cart-item-text {
+        grid-column: 2 / -1;
+    }
+
+    .cart-item-price {
+        grid-column: 2;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        text-align: left;
+    }
+}

@@ -1,0 +1,36 @@
+/* =========================================================
+   My courses and orders
+   ========================================================= */
+
+.order-list {
+    display: grid;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.order-thanks {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 20px 24px;
+    border-radius: 18px;
+    background: rgba(22, 163, 74, 0.09);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+.order-thanks i {
+    font-size: 40px;
+    color: #16a34a;
+}
+
+.order-thanks h2 {
+    font-size: 21px;
+    color: var(--ink);
+}
+
+.order-thanks p {
+    line-height: 1.6;
+}

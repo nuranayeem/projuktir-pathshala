@@ -113,6 +113,11 @@ export const {
     storiesPage,
     storyText,
 
+    // Cart and checkout
+    cartPage,
+    checkoutPage,
+    ordersPage,
+
     // Sign in
     signInPage,
     loginForm,

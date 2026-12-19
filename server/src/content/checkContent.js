@@ -2,7 +2,13 @@ import { messages } from '../constants/messages.js';
 
 /* New items with a new "id" can be added to these lists. In the other lists the design needs
    exactly the ids of defaults.js */
-const OPEN_LISTS = ['courseCategories', 'categoryDetails', 'blogCategories', 'legalPages'];
+const OPEN_LISTS = [
+    'courseCategories',
+    'categoryDetails',
+    'blogCategories',
+    'legalPages',
+    'checkoutPage.paymentMethods',
+];
 
 /* The design has a fixed number of places for these lists */
 const FIXED_LENGTH = [

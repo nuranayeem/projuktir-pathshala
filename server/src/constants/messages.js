@@ -23,6 +23,31 @@ export const messages = {
     // Seminars
     seminarOver: { bn: 'এই সেমিনারের রেজিস্ট্রেশন শেষ', en: 'Registration for this seminar is closed' },
 
+    // Cart and orders
+    wrongCart: {
+        bn: 'কার্টের কোর্সগুলো ঠিক নেই, কার্টটি আবার দেখে নিন',
+        en: 'Something in the cart is not right, please check the cart',
+    },
+    wrongCoupon: { bn: 'এই কুপন কোডটি ঠিক নেই', en: 'This coupon code is not right' },
+    closedCoupon: { bn: 'এই কুপন এখন চালু নেই', en: 'This coupon is not running now' },
+    uselessCoupon: {
+        bn: 'এই কুপনে কার্টের কোর্সের দাম আর কমবে না',
+        en: 'This coupon does not lower the price of these courses',
+    },
+    transactionId: { bn: 'সঠিক TrxID লিখুন', en: 'Enter the correct TrxID' },
+    paymentUsed: {
+        bn: 'এই TrxID দিয়ে আগে একটি অর্ডার হয়েছে',
+        en: 'There is already an order with this TrxID',
+    },
+    priceChanged: {
+        bn: 'দাম বদলে গেছে। পেজটি রিফ্রেশ করে নতুন দাম দেখে নিন',
+        en: 'The price has changed. Please reload the page to see the new one',
+    },
+    alreadyBought: {
+        bn: 'কার্টের একটি কোর্স আপনি আগেই নিয়েছেন। "আমার কোর্স" পেজে দেখুন',
+        en: 'You already have one of these courses. See "My courses"',
+    },
+
     // Dashboard
     notSignedIn: { bn: 'আগে সাইন ইন করুন', en: 'Please sign in first' },
     onlyAdmin: { bn: 'শুধু অ্যাডমিন এটি করতে পারেন', en: 'Only an admin can do this' },

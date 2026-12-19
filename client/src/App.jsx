@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { AccountProvider } from './context/AccountContext';
+import { CartProvider } from './context/CartContext';
+import SignedInOnly from './components/SignedInOnly/SignedInOnly';
 import ScrollToPlace from './layout/ScrollToPlace/ScrollToPlace';
 import TopTicker from './layout/TopTicker/TopTicker';
 import Header from './layout/Header/Header';
@@ -18,6 +20,9 @@ import ReviewsPage from './pages/ReviewsPage';
 import StoriesPage from './pages/StoriesPage';
 import LegalPage from './pages/LegalPage';
 import SeminarPage from './pages/SeminarPage';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrdersPage from './pages/OrdersPage';
 import SignInPage from './pages/SignInPage';
 import Footer from './layout/Footer/Footer';
 import FloatingSocial from './layout/FloatingSocial/FloatingSocial';
@@ -29,17 +34,19 @@ export default function App({ user }) {
         <BrowserRouter>
             <LanguageProvider>
                 <AccountProvider startUser={user}>
-                    <ScrollToPlace />
-                    <TopTicker />
-                    <Header />
+                    <CartProvider>
+                        <ScrollToPlace />
+                        <TopTicker />
+                        <Header />
 
-                    <main>
-                        <Pages />
-                    </main>
+                        <main>
+                            <Pages />
+                        </main>
 
-                    <Footer />
-                    <FloatingSocial />
-                    <BackToTop />
+                        <Footer />
+                        <FloatingSocial />
+                        <BackToTop />
+                    </CartProvider>
                 </AccountProvider>
             </LanguageProvider>
         </BrowserRouter>
@@ -70,6 +77,23 @@ function Pages() {
                 <Route path="/success-stories" element={<StoriesPage />} />
                 <Route path="/legal/:id" element={<LegalPage />} />
                 <Route path="/seminars/:id" element={<SeminarPage />} />
+                <Route path="/cart" element={<CartPage />} />
+                <Route
+                    path="/checkout"
+                    element={
+                        <SignedInOnly>
+                            <CheckoutPage />
+                        </SignedInOnly>
+                    }
+                />
+                <Route
+                    path="/orders"
+                    element={
+                        <SignedInOnly>
+                            <OrdersPage />
+                        </SignedInOnly>
+                    }
+                />
                 <Route path="/sign-in" element={<SignInPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

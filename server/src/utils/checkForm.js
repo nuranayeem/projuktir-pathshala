@@ -50,6 +50,12 @@ export function email(sent) {
     return isCorrect ? { value: sent.toLowerCase() } : { error: messages.email };
 }
 
+/* The number of a bKash, Nagad or Rocket payment */
+export function transactionId(sent) {
+    const id = sent.toUpperCase();
+    return /^[A-Z0-9]{6,20}$/.test(id) ? { value: id } : { error: messages.transactionId };
+}
+
 /* Mobile number of Bangladesh. ০১৭…, +88017… and 017… are all saved as 017… */
 export function phone(sent) {
     const digits = sent.replace(/[০-৯]/g, (digit) => BANGLA_DIGITS.indexOf(digit)).replace(/[\s-]/g, '');

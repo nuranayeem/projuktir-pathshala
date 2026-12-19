@@ -3,7 +3,7 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { config } from './config/env.js';
-import { showSeminarPage } from './controllers/seoController.js';
+import { showLegalPage, showSeminarPage } from './controllers/seoController.js';
 import { handleErrors, notFound } from './middleware/errorHandler.js';
 import { accountRoutes } from './routes/accountRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
@@ -43,6 +43,7 @@ app.use(seoRoutes);
 /* Online the same server also shows the React website, after "npm run build" */
 if (config.isOnline && existsSync(config.clientFolder)) {
     app.use(express.static(config.clientFolder));
+    app.get('/legal/:id', showLegalPage);
     app.get('/seminars/:id', showSeminarPage);
     app.get('/{*path}', (request, response) => {
         response.sendFile('index.html', { root: config.clientFolder });

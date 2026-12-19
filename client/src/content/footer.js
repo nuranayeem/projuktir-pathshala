@@ -37,22 +37,6 @@ export const footer = {
                     text: { bn: 'যোগাযোগ', en: 'Contact' },
                     link: '/contact',
                 },
-                {
-                    text: { bn: 'শিক্ষার্থীদের রিভিউ', en: 'Student Reviews' },
-                    link: '/reviews',
-                },
-                {
-                    text: { bn: 'ফিডব্যাক', en: 'Feedback' },
-                    link: '/success-stories',
-                },
-                {
-                    text: { bn: 'আমাদের মেন্টর', en: 'Our Mentors' },
-                    link: '/mentors',
-                },
-                {
-                    text: { bn: 'প্রাইভেসি পলিসি', en: 'Privacy Policy' },
-                    link: '/legal/privacy',
-                },
             ],
         },
         {

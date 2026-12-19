@@ -67,7 +67,8 @@ or a shared link shows the whole page.
 
 ## Google
 
-- `server/src/controllers/seoController.js` puts the title, text and date of a seminar into its page.
+- `server/src/controllers/seoController.js` puts the title and text of every seminar and policy
+  (`/legal/...`) into its page.
 - `/sitemap.xml` lists all pages, also new ones from the database. `/robots.txt` points to it.
 - `SITE_URL` in `server/.env` must be the address of the real website.
 - When the website is online, add `/sitemap.xml` in Google Search Console.

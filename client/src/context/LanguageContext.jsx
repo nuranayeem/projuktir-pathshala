@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { saveItem, useBrowserState } from './BrowserContext';
 
 const LanguageContext = createContext();
 
@@ -6,10 +7,10 @@ const BANGLA_DIGITS = '০১২৩৪৫৬৭৮৯';
 
 /* Keeps the chosen language (bn or en) for the whole website */
 export function LanguageProvider({ children }) {
-    const [language, setLanguage] = useState(localStorage.getItem('pp-lang') || 'bn');
+    const [language, setLanguage] = useBrowserState((storage) => storage.getItem('pp-lang') || 'bn');
 
     useEffect(() => {
-        localStorage.setItem('pp-lang', language);
+        saveItem('pp-lang', language);
         document.documentElement.lang = language;
     }, [language]);
 

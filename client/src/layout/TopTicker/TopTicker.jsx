@@ -5,9 +5,6 @@ import './TopTicker.css';
 
 const PIXELS_PER_SECOND = 35;
 
-/* The items are repeated, so the strip is never empty on a wide screen */
-const repeatedItems = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
-
 export default function TopTicker() {
     const { t } = useLanguage();
     const groupRef = useRef(null);
@@ -23,6 +20,8 @@ export default function TopTicker() {
         return () => observer.disconnect();
     }, []);
 
+    /* The items are repeated, so the strip is never empty on a wide screen */
+    const repeatedItems = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
     const items = repeatedItems.map((item, index) => (
         <span key={index}>
             <i className={item.icon}></i> {t(item.text)}

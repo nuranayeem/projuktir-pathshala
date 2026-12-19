@@ -7,13 +7,13 @@ import SectionTitle from '../../../components/SectionTitle/SectionTitle';
 import FaqItem from '../../../components/FaqItem/FaqItem';
 import './Faq.css';
 
-const half = Math.ceil(faq.items.length / 2);
-const leftItems = faq.items.slice(0, half);
-const rightItems = faq.items.slice(half);
-
 export default function Faq() {
     const { t } = useLanguage();
     const [openItem, setOpenItem] = useState(null); // all answers are closed at the start
+
+    const half = Math.ceil(faq.items.length / 2);
+    const leftItems = faq.items.slice(0, half);
+    const rightItems = faq.items.slice(half);
 
     function toggleItem(item) {
         setOpenItem(item === openItem ? null : item);

@@ -17,4 +17,5 @@ server/uploads
 # Packages, finished website and secrets
 node_modules
 dist
+.next
 .env

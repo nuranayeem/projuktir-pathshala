@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useBrowserState } from '../../context/BrowserContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { courseCardText } from '../../content/sections';
 import { courseLink, findCategory, findType, getDiscount } from '../../utils/courses';
@@ -11,7 +11,7 @@ import './CourseCard.css';
    onWishlistChange  gets true or false when the heart is clicked (optional) */
 export default function CourseCard({ course, order = 0, onWishlistChange }) {
     const { t, formatNumber } = useLanguage();
-    const [isSaved, setIsSaved] = useState(isInWishlist(course.id));
+    const [isSaved, setIsSaved] = useBrowserState((storage) => isInWishlist(course.id, storage));
 
     const text = courseCardText;
     const category = findCategory(course.category);

@@ -1,13 +1,14 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { saveItem, useBrowserState } from './BrowserContext';
 import { findCourse, getModes, getPrices } from '../utils/courses';
 
 const CartContext = createContext();
 const KEY = 'pp-cart';
 
 /* The cart is kept in the visitor's browser: [{ courseId: 3, mode: 'online' }] */
-function readCart() {
+function readCart(storage = localStorage) {
     try {
-        const saved = JSON.parse(localStorage.getItem(KEY)) || [];
+        const saved = JSON.parse(storage.getItem(KEY)) || [];
         // A course can be deleted or changed since the last visit
         return saved.filter(({ courseId, mode }) => {
             const course = findCourse(courseId);
@@ -20,7 +21,7 @@ function readCart() {
 
 /* Keeps the cart for the whole website */
 export function CartProvider({ children }) {
-    const [cart, setCart] = useState(readCart);
+    const [cart, setCart] = useBrowserState(readCart);
 
     // Another tab of the website changed the cart
     useEffect(() => {
@@ -30,7 +31,7 @@ export function CartProvider({ children }) {
     }, []);
 
     function saveCart(newCart) {
-        localStorage.setItem(KEY, JSON.stringify(newCart));
+        saveItem(KEY, JSON.stringify(newCart));
         setCart(newCart);
     }
 

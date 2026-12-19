@@ -1,4 +1,6 @@
-import { Navigate, useLocation } from 'react-router-dom';
+'use client';
+
+import { Navigate, useLocation } from '../../router/router';
 import { useAccount } from '../../context/AccountContext';
 
 /* A page that needs an account. Others sign in first and then come back to it */

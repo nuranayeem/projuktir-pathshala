@@ -1,7 +1,7 @@
-import { callApi } from '../services/api';
+import { fillSections } from './sections';
 
-/* The content that comes from the server. main.jsx fills it once, before the website opens,
-   so every page can use it like a normal list:
+/* The content that comes from the server. The website fills it before a page is drawn
+   (layout/Website), so every page can use it like a normal list:
 
    import { courses } from './siteData';
 
@@ -16,15 +16,37 @@ export const studentStories = [];
 export const seasonalOffers = [];
 export const seminars = [];
 
-export async function loadSiteData() {
-    const data = await callApi('GET', '/content');
+let filledWith = null;
+const updates = []; // see whenFilled()
 
+/* data: the answer of GET /api/content */
+export function fillSiteData(data) {
+    if (data === filledWith) return;
+    filledWith = data;
+
+    for (const key of Object.keys(sections)) delete sections[key];
     Object.assign(sections, data.sections);
-    courses.push(...data.courses);
-    blogPosts.push(...data.posts);
-    mentors.push(...data.mentors);
-    studentReviews.push(...data.reviews);
-    studentStories.push(...data.stories);
-    seasonalOffers.push(...data.offers);
-    seminars.push(...data.seminars);
+    fillSections(sections);
+
+    replaceAll(courses, data.courses);
+    replaceAll(blogPosts, data.posts);
+    replaceAll(mentors, data.mentors);
+    replaceAll(studentReviews, data.reviews);
+    replaceAll(studentStories, data.stories);
+    replaceAll(seasonalOffers, data.offers);
+    replaceAll(seminars, data.seminars);
+
+    updates.forEach((update) => update());
+}
+
+/* For a value made from the content once, outside a component. It runs again when new content comes.
+   let errors;
+   whenFilled(() => (errors = signInPage.errors)); */
+export function whenFilled(update) {
+    updates.push(update);
+    if (filledWith) update();
+}
+
+function replaceAll(list, items) {
+    list.splice(0, list.length, ...items);
 }

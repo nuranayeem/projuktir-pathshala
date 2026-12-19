@@ -1,3 +1,4 @@
+import { useNow } from '../../../context/BrowserContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { dayNames } from '../../../content/dates';
 import { seminarText } from '../../../content/sections';
@@ -15,7 +16,7 @@ export default function SeminarCard({ course }) {
     const { t, toDigits, formatNumber } = useLanguage();
     const text = seminarText;
 
-    const seminar = getCourseSeminar(course);
+    const seminar = getCourseSeminar(course, useNow());
     const date = new Date(seminar.date);
     const timeLeft = useCountdown(seminar.date);
     const category = findCategory(course.category);

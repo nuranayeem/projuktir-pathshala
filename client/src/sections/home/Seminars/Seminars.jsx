@@ -1,3 +1,4 @@
+import { useNow } from '../../../context/BrowserContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { seminars as text } from '../../../content/sections';
 import { seminars } from '../../../content/siteData';
@@ -54,7 +55,7 @@ export default function Seminars() {
 function SeminarRow({ seminar }) {
     const { t } = useLanguage();
     const date = new Date(seminar.date);
-    const isOver = isSeminarOver(seminar);
+    const isOver = isSeminarOver(seminar, useNow());
 
     return (
         <tr>

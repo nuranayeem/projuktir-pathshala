@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { postPage } from '../../../content/sections';
 import PostTags from '../../../components/PostTags/PostTags';
@@ -6,8 +7,13 @@ import './ShareLinks.css';
 
 export default function ShareLinks({ post, onCopy }) {
     const { t } = useLanguage();
-    const address = encodeURIComponent(window.location.href);
+    const [pageLink, setPageLink] = useState(''); // the server does not know the full address
+    const address = encodeURIComponent(pageLink);
     const title = encodeURIComponent(t(post.title));
+
+    useEffect(() => {
+        setPageLink(window.location.href);
+    });
 
     function copyLink() {
         navigator.clipboard?.writeText(window.location.href);

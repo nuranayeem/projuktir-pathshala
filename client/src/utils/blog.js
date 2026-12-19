@@ -1,9 +1,13 @@
 import { blogCategories, popularPosts } from '../content/sections';
-import { blogPosts } from '../content/siteData';
+import { blogPosts, whenFilled } from '../content/siteData';
 import { findMentor } from './mentors';
 
 /* All posts, the newest one first */
-export const newestPosts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+export const newestPosts = [];
+whenFilled(() => {
+    const sorted = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date));
+    newestPosts.splice(0, newestPosts.length, ...sorted);
+});
 
 export function findPost(id) {
     return blogPosts.find((post) => post.id === id);

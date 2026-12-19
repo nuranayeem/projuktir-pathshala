@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { loginForm as text, signInPage } from '../../../content/sections';
+import { whenFilled } from '../../../content/siteData';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';
@@ -9,7 +10,8 @@ import Checkbox from '../../../components/FormField/Checkbox';
 import SocialLogin from './SocialLogin';
 import './forms.css';
 
-const errors = signInPage.errors;
+let errors; // the texts of the mistakes
+whenFilled(() => (errors = signInPage.errors));
 
 const rules = {
     login: (value) => {

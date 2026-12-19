@@ -1,4 +1,4 @@
-import { studentReviews } from '../content/siteData';
+import { studentReviews, whenFilled } from '../content/siteData';
 
 export const ALL_COURSES = 0;
 
@@ -11,6 +11,10 @@ export function getReviews(courseId) {
 }
 
 /* Ids of the courses that have reviews, the course with the most reviews first */
-export const reviewedCourseIds = [...new Set(studentReviews.map((review) => review.courseId))].sort(
-    (a, b) => getReviews(b).length - getReviews(a).length
-);
+export const reviewedCourseIds = [];
+whenFilled(() => {
+    const ids = [...new Set(studentReviews.map((review) => review.courseId))].sort(
+        (a, b) => getReviews(b).length - getReviews(a).length
+    );
+    reviewedCourseIds.splice(0, reviewedCourseIds.length, ...ids);
+});

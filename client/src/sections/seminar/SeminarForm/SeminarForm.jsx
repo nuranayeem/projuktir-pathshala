@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useNow } from '../../../context/BrowserContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { contactForm, seminarForm as text } from '../../../content/sections';
+import { whenFilled } from '../../../content/siteData';
 import { useForm } from '../../../hooks/useForm';
 import { callApi } from '../../../services/api';
 import { isSeminarOver } from '../../../utils/seminars';
@@ -9,7 +11,8 @@ import Button from '../../../components/Button/Button';
 import FormField from '../../../components/FormField/FormField';
 import './SeminarForm.css';
 
-const errors = contactForm.errors;
+let errors; // the texts of the mistakes
+whenFilled(() => (errors = contactForm.errors));
 
 const rules = {
     name: (value) => (value.trim().length >= 2 ? null : errors.empty),
@@ -22,6 +25,7 @@ export default function SeminarForm({ seminar }) {
     const form = useForm({ name: '', phone: '', email: '' }, rules);
     const [isDone, setIsDone] = useState(false);
     const [serverError, setServerError] = useState(null); // { bn, en }
+    const now = useNow();
 
     async function register(values) {
         await callApi('POST', '/registrations', { ...values, seminar: seminar.id });
@@ -32,7 +36,7 @@ export default function SeminarForm({ seminar }) {
         return <FormMessage icon="fa-solid fa-circle-check" color="green" message={text.done} />;
     }
 
-    if (isSeminarOver(seminar)) {
+    if (isSeminarOver(seminar, now)) {
         return (
             <FormMessage icon="fa-regular fa-calendar-xmark" color="red" message={text.over}>
                 <Button link={text.over.button.link}>{t(text.over.button.text)}</Button>

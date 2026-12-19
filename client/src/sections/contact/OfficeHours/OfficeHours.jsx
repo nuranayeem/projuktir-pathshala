@@ -1,11 +1,12 @@
+import { useNow } from '../../../context/BrowserContext';
 import { useLanguage } from '../../../context/LanguageContext';
 import { officeHours } from '../../../content/sections';
 import { getBangladeshTime } from '../../../utils/dates';
 import './OfficeHours.css';
 
-/* Is the office open at this moment? */
-function isOfficeOpen() {
-    const { weekday, hour } = getBangladeshTime(new Date());
+/* Is the office open at this moment? now: Date.now() */
+function isOfficeOpen(now) {
+    const { weekday, hour } = getBangladeshTime(new Date(now));
     const { openHour, closeHour, closedDay } = officeHours;
 
     return weekday !== closedDay && hour >= openHour && hour < closeHour;
@@ -13,7 +14,7 @@ function isOfficeOpen() {
 
 export default function OfficeHours() {
     const { t } = useLanguage();
-    const isOpen = isOfficeOpen();
+    const isOpen = isOfficeOpen(useNow());
 
     return (
         <div className="office-hours">

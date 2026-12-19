@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../router/router';
 
 /* Use this for every link.
    "/courses"      a page of this site, opens without loading the whole website again

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '../../../router/router';
 import { useLanguage } from '../../../context/LanguageContext';
 import { useTypingText } from '../../../hooks/useTypingText';
 import { hero } from '../../../content/sections';

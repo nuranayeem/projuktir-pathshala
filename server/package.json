@@ -18,6 +18,10 @@
         "helmet": "^9.0.0",
         "jsonwebtoken": "^9.0.3",
         "mongoose": "^9.13.6",
-        "multer": "^2.5.0"
+        "multer": "^2.5.0",
+        "swagger-ui-express": "^5.0.1"
+    },
+    "scarfSettings": {
+        "enabled": false
     }
 }

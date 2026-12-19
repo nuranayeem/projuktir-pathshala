@@ -1,16 +1,20 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { cartPage, checkoutPage, ordersPage } from '../../../content/sections';
-import { findMode } from '../../../utils/courses';
 import { getDateText } from '../../../utils/dates';
-import SmartLink from '../../../components/SmartLink/SmartLink';
+import OrderItem from './OrderItem';
 import './OrderCard.css';
+
+const statusIcons = {
+    pending: 'fa-solid fa-clock',
+    confirmed: 'fa-solid fa-circle-check',
+    cancelled: 'fa-solid fa-circle-xmark',
+};
 
 /* One order of the student */
 export default function OrderCard({ order }) {
     const { t, formatNumber } = useLanguage();
     const { number, items, coupon, discount, total, payment, status, createdAt } = order;
     const method = checkoutPage.paymentMethods.find(({ id }) => id === payment?.method);
-    const showPrice = (price) => (price === 0 ? t(cartPage.free) : `৳${formatNumber(price)}`);
 
     return (
         <article className="order-card">
@@ -21,38 +25,39 @@ export default function OrderCard({ order }) {
                     </h3>
                     <small>{t(getDateText(createdAt))}</small>
                 </div>
-                <span className={`order-status ${status}`}>{t(ordersPage[status])}</span>
+                <span className={`order-status ${status}`}>
+                    <i className={statusIcons[status]}></i> {t(ordersPage[status])}
+                </span>
             </header>
 
             <ul>
-                {items.map(({ courseId, title, mode, price }) => (
-                    <li key={courseId}>
-                        <div>
-                            <SmartLink link={`/courses/${courseId}`}>{title}</SmartLink>
-                            <small>{t(findMode(mode).name)}</small>
-                        </div>
-                        <b>{showPrice(price)}</b>
-                    </li>
+                {items.map((item) => (
+                    <OrderItem key={item.courseId} item={item} />
                 ))}
-                {discount > 0 && (
-                    <li className="order-card-coupon">
-                        <span>
-                            {t(cartPage.coupon)} {coupon}
-                        </span>
-                        <b>−৳{formatNumber(discount)}</b>
-                    </li>
-                )}
             </ul>
+
+            {discount > 0 && (
+                <p className="order-card-coupon">
+                    <span>
+                        <i className="fa-solid fa-tag"></i> {t(cartPage.coupon)} {coupon}
+                    </span>
+                    <b>−৳{formatNumber(discount)}</b>
+                </p>
+            )}
 
             <footer>
                 {payment && (
-                    <span>
-                        {method ? t(method.name) : payment.method} · TrxID {payment.transactionId}
-                    </span>
+                    <div className="order-payment">
+                        {method?.logo && <img src={method.logo} alt="" />}
+                        <div>
+                            <b>{method ? t(method.name) : payment.method}</b>
+                            <small>TrxID: {payment.transactionId}</small>
+                        </div>
+                    </div>
                 )}
-                <span>
-                    {t(cartPage.total)} <b>{showPrice(total)}</b>
-                </span>
+                <p className="order-total">
+                    {t(cartPage.total)} <b>{total === 0 ? t(cartPage.free) : `৳${formatNumber(total)}`}</b>
+                </p>
             </footer>
             {status === 'cancelled' && <p className="order-card-note">{t(ordersPage.cancelledText)}</p>}
         </article>

@@ -34,9 +34,27 @@ export const checkoutPage = {
     paymentTitle: { bn: 'পেমেন্ট', en: 'Payment' },
     chooseMethod: { bn: 'কোন মাধ্যমে টাকা পাঠাবেন?', en: 'How will you send the money?' },
     paymentMethods: [
-        { id: 'bkash', name: { bn: 'বিকাশ', en: 'bKash' }, color: '#e2136e', number: '01XXX-XXXXXX' },
-        { id: 'nagad', name: { bn: 'নগদ', en: 'Nagad' }, color: '#e8590c', number: '01XXX-XXXXXX' },
-        { id: 'rocket', name: { bn: 'রকেট', en: 'Rocket' }, color: '#8c3494', number: '01XXX-XXXXXX' },
+        {
+            id: 'bkash',
+            name: { bn: 'বিকাশ', en: 'bKash' },
+            logo: '/images/payment/bkash.png',
+            color: '#e2136e',
+            number: '01XXX-XXXXXX',
+        },
+        {
+            id: 'nagad',
+            name: { bn: 'নগদ', en: 'Nagad' },
+            logo: '/images/payment/nagad.png',
+            color: '#e8590c',
+            number: '01XXX-XXXXXX',
+        },
+        {
+            id: 'rocket',
+            name: { bn: 'রকেট', en: 'Rocket' },
+            logo: '/images/payment/rocket.png',
+            color: '#8c3494',
+            number: '01XXX-XXXXXX',
+        },
     ],
     steps: [
         {

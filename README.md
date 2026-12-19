@@ -61,10 +61,23 @@ This starts the server and the website together. Open http://localhost:5173
 | `/success-stories`          | `StoriesPage.jsx`           |
 | `/legal/privacy`            | `LegalPage.jsx`             |
 | `/seminars/web-development` | `SeminarPage.jsx`           |
+| `/cart`                     | `CartPage.jsx`              |
+| `/checkout`                 | `CheckoutPage.jsx`          |
+| `/orders`                   | `OrdersPage.jsx`            |
 | `/sign-in`                  | `SignInPage.jsx`            |
 
 A seminar opens as a popup when a visitor clicks its button. The same address opened from Google
 or a shared link shows the whole page.
+
+## Buying a course
+
+Course page (online, offline or recorded) > cart > checkout > `/orders`.
+
+- The cart is in the visitor's browser (`CartContext.jsx`). The checkout and `/orders` need an account.
+- The student sends the money by bKash, Nagad or Rocket and writes the Transaction ID. The order is
+  "pending" until our team finds the payment and confirms it with the dashboard API.
+- Only the prices of the server count: `server/src/utils/prices.js`.
+- The numbers for the money are in the section `checkoutPage` (`server/src/content/orderPages.js`).
 
 ## Google
 
@@ -89,7 +102,7 @@ client/
     services/      api.js talks to the server
     content/       gives the pages the content that comes from the server
     styles/        fonts, colours, spacing and basic rules
-    context/       the chosen language and the visitor who is signed in
+    context/       the chosen language, the visitor who is signed in and the cart
     hooks/         small helpers with state: forms, countdown, typing text ...
     utils/         small helper functions: courses, blog, dates ...
 ```
@@ -131,6 +144,9 @@ server/
 | `POST /api/messages`          | the form on the contact page                                              |
 | `POST /api/registrations`     | registration for a free seminar, until it starts                          |
 | `POST /api/subscribers`       | the newsletter form                                                       |
+| `GET /api/orders`             | the orders of the signed in student                                       |
+| `POST /api/orders`            | buys the courses of the cart                                              |
+| `POST /api/orders/coupon`     | what a coupon takes off                                                   |
 
 **http://localhost:5000/api/docs** shows every address of the dashboard API and can try it in the browser.
 It works only on the computer of a developer, not online. The rules and examples are in
@@ -218,13 +234,14 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 ## Not ready yet
 
 - Password reset by email, and sign in with Google or Facebook.
-- Online payment and course enrollment.
+- Automatic payment (SSLCommerz or bKash). Now our team checks every payment.
+- The video classes of a recorded course on the website, for the students who bought it.
 - The wishlist and the offer reminders are saved only in the visitor's own browser.
 
 ## Next steps
 
 1. The dashboard, with the API in [docs/dashboard-api.md](docs/dashboard-api.md).
-2. Enrollment and online payment.
+2. The video classes for the students, and automatic payment.
 
 When the website goes online it needs a hosting for Node.js and an online database (MongoDB Atlas),
 with its own `MONGODB_URI`, `JWT_SECRET`, `DASHBOARD_URL` and `NODE_ENV=production`.

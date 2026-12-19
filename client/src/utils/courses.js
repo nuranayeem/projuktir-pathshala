@@ -1,4 +1,4 @@
-import { categoryDetails, courseCategories, courseTypes } from '../content/sections';
+import { batches, categoryDetails, courseCategories, courseTypes } from '../content/sections';
 import { courses } from '../content/siteData';
 
 export function findCourse(id) {
@@ -40,6 +40,35 @@ export function getDiscount(course) {
 /* Recorded and free courses have no batches: they start at any time */
 export function isSelfPaced(course) {
     return course.type === 'video' || course.type === 'free';
+}
+
+/* The ways to learn: { id, name, start } */
+const modes = [
+    ...batches.list.map(({ id, name, startDate }) => ({ id, name, start: startDate })),
+    { id: 'recorded', name: batches.recorded.name, start: batches.selfPaced.start },
+];
+
+export function findMode(id) {
+    return modes.find((mode) => mode.id === id);
+}
+
+/* Online, offline and recorded, or only recorded for a course without batches */
+export function getModes(course) {
+    return isSelfPaced(course) ? [findMode('recorded')] : modes;
+}
+
+/* The price in this mode. The server counts the same (server/src/utils/prices.js) */
+export function getPrices(course, mode) {
+    const { price, oldPrice } = course;
+
+    if (isSelfPaced(course)) return { price, oldPrice };
+    if (mode === 'recorded') {
+        const reduce = (amount) => Math.round((amount * (100 - batches.recorded.discount)) / 1000) * 10;
+        return { price: reduce(price), oldPrice: reduce(oldPrice) };
+    }
+
+    const { extraPrice } = batches.list.find(({ id }) => id === mode);
+    return { price: price + extraPrice, oldPrice: oldPrice + extraPrice };
 }
 
 /* Three more courses: first from the same category, then the most popular ones */

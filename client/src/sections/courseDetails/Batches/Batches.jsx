@@ -1,11 +1,12 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { batches, pageText } from '../../../content/sections';
-import { findType, isSelfPaced } from '../../../utils/courses';
+import { findType, getPrices, isSelfPaced } from '../../../utils/courses';
 import Button from '../../../components/Button/Button';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Batches.css';
 
-export default function Batches({ course, onBook, onEnroll }) {
+/* onEnroll gets "online", "offline" or "recorded" */
+export default function Batches({ course, onEnroll }) {
     const { t } = useLanguage();
     const selfPaced = isSelfPaced(course);
 
@@ -16,12 +17,17 @@ export default function Batches({ course, onBook, onEnroll }) {
             title={t(batches.title)}
             text={t(selfPaced ? batches.selfPaced.text : batches.text)}
         >
-            <div className="batches">
-                {selfPaced && <SelfPacedBatch course={course} onEnroll={onEnroll} />}
+            <div className={selfPaced ? 'batches' : 'batches three'}>
                 {!selfPaced &&
                     batches.list.map((batch) => (
-                        <Batch key={batch.id} batch={batch} course={course} onBook={() => onBook(batch)} />
+                        <Batch
+                            key={batch.id}
+                            batch={batch}
+                            course={course}
+                            onBook={() => onEnroll(batch.id)}
+                        />
                     ))}
+                <SelfPacedBatch course={course} onEnroll={() => onEnroll('recorded')} />
             </div>
         </ContentBlock>
     );
@@ -50,7 +56,7 @@ function Batch({ batch, course, onBook }) {
                 </li>
                 <li>
                     <i className="fa-solid fa-tag"></i>
-                    <b>৳{formatNumber(course.price + batch.extraPrice)}</b>
+                    <b>৳{formatNumber(getPrices(course, batch.id).price)}</b>
                 </li>
             </ul>
 
@@ -73,15 +79,16 @@ function Batch({ batch, course, onBook }) {
     );
 }
 
-/* Recorded and free courses start at any time */
+/* Recorded classes and free courses start at any time */
 function SelfPacedBatch({ course, onEnroll }) {
     const { t, formatNumber } = useLanguage();
     const { selfPaced } = batches;
-    const type = findType(course.type);
+    const type = findType(course.type === 'free' ? 'free' : 'video');
+    const { price } = getPrices(course, 'recorded');
 
     return (
         <div className="batch">
-            <span className={`course-type ${course.type}`}>
+            <span className={`course-type ${type.id}`}>
                 <i className={type.icon}></i>
                 {t(type.name)}
             </span>
@@ -98,11 +105,11 @@ function SelfPacedBatch({ course, onEnroll }) {
                 </li>
                 <li>
                     <i className="fa-solid fa-tag"></i>
-                    <b>{course.price === 0 ? t(pageText.free) : `৳${formatNumber(course.price)}`}</b>
+                    <b>{price === 0 ? t(pageText.free) : `৳${formatNumber(price)}`}</b>
                 </li>
             </ul>
 
-            <Button color="red" onClick={onEnroll}>
+            <Button color={isSelfPaced(course) ? 'red' : 'primary'} onClick={onEnroll}>
                 {t(selfPaced.button)}
             </Button>
         </div>

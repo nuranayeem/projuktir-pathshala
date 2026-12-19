@@ -1,0 +1,110 @@
+/* =========================================================
+   My courses and orders > one order
+   ========================================================= */
+
+.order-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 24px;
+}
+
+.order-card header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+}
+
+.order-card h3 {
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.order-card small {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.order-status {
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    color: #8a5a00;
+    background: #fff3cd;
+}
+
+.order-status.confirmed {
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.1);
+}
+
+.order-status.cancelled {
+    color: var(--red);
+    background: rgba(227, 36, 43, 0.08);
+}
+
+.order-card ul {
+    margin: 16px 0;
+    border-block: 1px solid var(--line);
+    padding: 14px 0;
+    display: grid;
+    gap: 14px;
+}
+
+.order-card li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.order-card li a {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.order-card li a:hover {
+    color: var(--blue);
+}
+
+.order-card li small {
+    display: block;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.order-card li b {
+    white-space: nowrap;
+}
+
+.order-card .order-card-coupon {
+    color: #16a34a;
+}
+
+.order-card footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    font-size: 15px;
+}
+
+.order-card footer span:last-child {
+    margin-left: auto;
+}
+
+.order-card footer b {
+    font-size: 19px;
+    color: var(--red);
+}
+
+.order-card-note {
+    margin-top: 12px;
+    color: var(--red);
+    font-size: 14.5px;
+}

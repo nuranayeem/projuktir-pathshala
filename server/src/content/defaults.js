@@ -35,6 +35,7 @@ export * from './home/winterOffer.js';
 export * from './legalPages.js';
 export * from './mentors.js';
 export * from './offersPage.js';
+export * from './orderPages.js';
 export * from './searchText.js';
 export * from './seminarPage.js';
 export * from './shared/aboutUs.js';

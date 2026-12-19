@@ -6,6 +6,12 @@ function makePeriod(pattern) {
     return new Schema({ start: day, end: day }, { _id: false });
 }
 
+const percent = { type: Number, min: 0, max: 100 };
+const modeDiscountsSchema = new Schema(
+    { online: percent, offline: percent, recorded: percent },
+    { _id: false }
+);
+
 /* A seasonal offer. It has "everyYear" or "dates" */
 const offerSchema = new Schema({
     _id: String,
@@ -17,7 +23,8 @@ const offerSchema = new Schema({
     colors: { type: [String], validate: (colors) => colors.length === 2 }, // two colours
     discount: { type: Number, min: 0, max: 100, required: true },
     isUpTo: Boolean, // true: "up to 50% off"
-    coupon: required(String),
+    modeDiscounts: modeDiscountsSchema, // when online, offline and recorded do not get the same discount
+    coupon: { type: String, uppercase: true, trim: true, required: true },
     name: required(twoLanguages),
     text: required(twoLanguages),
     points: [twoLanguages],

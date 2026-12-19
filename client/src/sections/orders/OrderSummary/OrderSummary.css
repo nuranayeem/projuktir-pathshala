@@ -1,0 +1,107 @@
+/* =========================================================
+   Cart and checkout: white boxes, two columns and the total
+   ========================================================= */
+
+.order-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    align-items: start;
+}
+
+.order-box,
+.order-summary {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.order-box + .order-box {
+    margin-top: 20px;
+}
+
+.order-box h2,
+.order-summary h2 {
+    color: var(--ink);
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+.order-summary {
+    position: sticky;
+    top: 92px;
+    box-shadow: var(--shadow);
+}
+
+.order-summary dl {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.order-summary dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-summary dd {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.order-summary .order-summary-saving dt,
+.order-summary .order-summary-saving dd {
+    color: #16a34a;
+}
+
+.order-summary .order-summary-total {
+    border-top: 1px dashed var(--line);
+    padding-top: 14px;
+    align-items: baseline;
+}
+
+.order-summary-total dt {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.order-summary .order-summary-total dd {
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.order-summary .button {
+    width: 100%;
+}
+
+.order-more {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--blue);
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .order-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .order-summary {
+        position: static;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .order-box,
+    .order-summary {
+        padding: 18px;
+    }
+}

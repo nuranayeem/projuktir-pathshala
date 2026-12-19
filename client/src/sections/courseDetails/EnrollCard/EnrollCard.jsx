@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { batches, enrollCard, pageText } from '../../../content/sections';
+import { enrollCard, pageText } from '../../../content/sections';
 import { getDiscount, isSelfPaced } from '../../../utils/courses';
 import { isInWishlist, toggleWishlist } from '../../../utils/wishlist';
 import Button from '../../../components/Button/Button';
+import ModeChoice from '../../../components/ModeChoice/ModeChoice';
 import OfferTimer from './OfferTimer';
 import './EnrollCard.css';
 
@@ -12,9 +13,9 @@ const SPACE_BELOW = 16;
 
 /* White card with the price. It stays on the screen while the page scrolls.
 
-   prices  { price, oldPrice } of the chosen batch
-   batch   the chosen batch, online or offline */
-export default function EnrollCard({ course, prices, batch, onBatchChange, onEnroll, showToast }) {
+   prices  { price, oldPrice } in the chosen mode
+   mode    "online", "offline" or "recorded" */
+export default function EnrollCard({ course, prices, mode, onModeChange, onEnroll, showToast }) {
     const { t, formatNumber } = useLanguage();
     const cardRef = useRef(null);
     const [top, setTop] = useState(SPACE_ON_TOP);
@@ -86,20 +87,8 @@ export default function EnrollCard({ course, prices, batch, onBatchChange, onEnr
 
                 {!isSelfPaced(course) && (
                     <>
-                        <p className="enroll-label">{t(enrollCard.chooseBatch)}</p>
-                        <div className="enroll-batches">
-                            {batches.list.map((item) => (
-                                <button
-                                    key={item.id}
-                                    type="button"
-                                    className={item.id === batch.id ? 'active' : ''}
-                                    onClick={() => onBatchChange(item)}
-                                >
-                                    <b>{t(item.name)}</b>
-                                    <small>{t(item.startDate)}</small>
-                                </button>
-                            ))}
-                        </div>
+                        <p className="enroll-label">{t(enrollCard.chooseMode)}</p>
+                        <ModeChoice course={course} mode={mode} onChange={onModeChange} />
                     </>
                 )}
 
@@ -127,7 +116,8 @@ export default function EnrollCard({ course, prices, batch, onBatchChange, onEnr
                     <ul>
                         <li>
                             <i className="fa-solid fa-video"></i>
-                            {formatNumber(course.classes) + t(enrollCard.includedClasses)}
+                            {formatNumber(course.classes) +
+                                t(mode === 'recorded' ? pageText.classes : enrollCard.includedClasses)}
                         </li>
                         <li>
                             <i className="fa-regular fa-calendar"></i>

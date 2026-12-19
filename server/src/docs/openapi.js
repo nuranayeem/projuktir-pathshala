@@ -6,6 +6,7 @@ import { Media } from '../models/Media.js';
 import { Mentor } from '../models/Mentor.js';
 import { Message } from '../models/Message.js';
 import { Offer } from '../models/Offer.js';
+import { Order } from '../models/Order.js';
 import { Post } from '../models/Post.js';
 import { Registration } from '../models/Registration.js';
 import { Review } from '../models/Review.js';
@@ -196,6 +197,24 @@ function makeInboxPaths(name, schema, query = {}) {
     };
 }
 
+const orderStatus = { type: 'string', enum: ['pending', 'confirmed', 'cancelled'] };
+const orders = {
+    '/admin/orders': {
+        get: request('Orders', 'All orders', {
+            query: { status: orderStatus, page },
+            answer: pages(getSchema(Order)),
+        }),
+    },
+    '/admin/orders/{id}': {
+        put: request('Orders', '"confirmed" when the payment is there, "cancelled" when it is not', {
+            path: { id: objectId },
+            body: json(object({ status: orderStatus }), { status: 'confirmed' }),
+            answer: object({ item: getSchema(Order) }),
+            errors: [400, 404, 409],
+        }),
+    },
+};
+
 const inbox = {
     ...makeInboxPaths('messages', getSchema(Message), { isRead: { type: 'boolean' } }),
     ...makeInboxPaths('registrations', getSchema(Registration), { seminar: string }),
@@ -218,6 +237,7 @@ export const openApi = {
         { name: 'Sections', description: 'Texts, links, pictures and videos from the header to the footer' },
         { name: 'Media', description: 'Upload pictures and videos' },
         ...Object.keys(LISTS).map((name) => ({ name: `List: ${name}` })),
+        { name: 'Orders', description: 'Courses that students bought' },
         { name: 'Inbox', description: 'What visitors send, and the accounts' },
         { name: 'Website', description: 'What the website itself uses' },
     ],
@@ -319,9 +339,12 @@ export const openApi = {
 
         ...Object.assign({}, ...Object.keys(LISTS).map(makeListPaths)),
 
+        ...orders,
+
         '/admin/summary': {
             get: request('Inbox', 'Numbers for the first page of the dashboard', {
                 answer: object({
+                    pendingOrders: number,
                     newMessages: number,
                     pendingTeachers: number,
                     students: number,

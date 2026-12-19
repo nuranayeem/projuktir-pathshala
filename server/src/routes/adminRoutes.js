@@ -29,6 +29,10 @@ adminRoutes.get('/media', inbox.getMedia);
 adminRoutes.post('/media', uploadFile, addMedia);
 adminRoutes.delete('/media/:id', checkId, deleteMedia);
 
+/* Courses that students bought */
+adminRoutes.get('/orders', inbox.getOrders);
+adminRoutes.put('/orders/:id', checkId, inbox.changeOrder);
+
 /* What visitors send */
 adminRoutes.get('/messages', inbox.getMessages);
 adminRoutes.put('/messages/:id', checkId, inbox.changeMessage);

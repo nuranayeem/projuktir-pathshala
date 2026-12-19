@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccount } from '../context/AccountContext';
 import { forgotPasswordForm, signedIn, signInPage } from '../content/sections';
@@ -17,10 +17,13 @@ import './SignInPage.css';
 /* /sign-in                           log in
    /sign-in?mode=signup               open an account
    /sign-in?mode=signup&role=teacher  open an account as a teacher
-   /sign-in?mode=forgot               forgot password */
+   /sign-in?mode=forgot               forgot password
+
+   A link with state={{ next: '/checkout' }} goes to that page after signing in. */
 export default function SignInPage() {
     const { t } = useLanguage();
     const { user, signIn, signUp, signOut } = useAccount();
+    const { state } = useLocation();
     const [address, setAddress] = useSearchParams();
     const [message, setMessage] = useState(signedIn.loggedIn);
     const [toast, showToast] = useToast();
@@ -29,7 +32,7 @@ export default function SignInPage() {
     const mode = address.get('mode') || 'login'; // "login", "signup" or "forgot"
 
     function showMode(newMode) {
-        setAddress(newMode === 'login' ? {} : { mode: newMode }, { replace: true });
+        setAddress(newMode === 'login' ? {} : { mode: newMode }, { replace: true, state });
     }
 
     async function logIn(form) {
@@ -67,6 +70,8 @@ export default function SignInPage() {
     function showSocialMessage(name) {
         showToast(t(signInPage.socialSoon).replace('{name}', name));
     }
+
+    if (user && state?.next) return <Navigate to={state.next} replace />;
 
     const formProps = { onModeChange: showMode, onWrong: showWrongMessage, onSocialClick: showSocialMessage };
 

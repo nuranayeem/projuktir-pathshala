@@ -5,7 +5,8 @@
    everyYear  start and end: month-day. The offer comes back every year
    dates      exact dates, for days that change every year such as Eid
    colors     the two colours of the offer
-   isUpTo     true: "up to 50% off", otherwise "50% off" */
+   isUpTo     true: "up to 50% off", otherwise "50% off"
+   modeDiscounts  when online, offline and recorded do not get the same discount */
 export const seasonalOffers = [
     {
         id: 'winter',
@@ -13,6 +14,7 @@ export const seasonalOffers = [
         photo: '/images/offers/winter.jpg',
         colors: ['#0f5fb4', '#1ba3e0'],
         discount: 30,
+        modeDiscounts: { online: 30, offline: 10, recorded: 0 },
         coupon: 'PP26',
         name: { bn: 'উইন্টার মেগা অফার', en: 'Winter Mega Offer' },
         text: {

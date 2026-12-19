@@ -119,6 +119,11 @@ export const catalog = [
         storiesPage: ['সফলতার গল্প পেজের লেখা', 'Texts of the stories page'],
         storyText: ['গল্পের কার্ড ও নমুনা ভিডিও', 'Story cards and the sample video'],
     }),
+    page('orders', 'কার্ট ও চেকআউট', 'Cart and checkout', {
+        cartPage: ['কার্ট', 'Cart'],
+        checkoutPage: ['চেকআউট ও পেমেন্ট নম্বর', 'Checkout and payment numbers'],
+        ordersPage: ['আমার কোর্স ও অর্ডার', 'My courses and orders'],
+    }),
     page('signIn', 'সাইন ইন', 'Sign in', {
         signInPage: ['পেজের লেখা ও ভুলের বার্তা', 'Texts and error messages'],
         loginForm: ['লগইন ফর্ম', 'Log in form'],

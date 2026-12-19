@@ -191,7 +191,7 @@ export const signedIn = {
         en: 'Your teacher account is active. Thank you for being with us.',
     },
     links: [
-        { icon: 'fa-solid fa-book-open', text: { bn: 'আমার কোর্স', en: 'My courses' }, link: '/courses' },
+        { icon: 'fa-solid fa-book-open', text: { bn: 'আমার কোর্স', en: 'My courses' }, link: '/orders' },
         { icon: 'fa-solid fa-tags', text: { bn: 'অফার', en: 'Offers' }, link: '/offers' },
         { icon: 'fa-solid fa-newspaper', text: { bn: 'ব্লগ', en: 'Blog' }, link: '/blog' },
         { icon: 'fa-solid fa-headset', text: { bn: 'সাপোর্ট', en: 'Support' }, link: '/contact' },

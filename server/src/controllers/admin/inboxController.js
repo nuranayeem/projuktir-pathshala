@@ -3,6 +3,7 @@ import { Comment } from '../../models/Comment.js';
 import { Media } from '../../models/Media.js';
 import { Mentor } from '../../models/Mentor.js';
 import { Message } from '../../models/Message.js';
+import { Order } from '../../models/Order.js';
 import { Registration } from '../../models/Registration.js';
 import { Subscriber } from '../../models/Subscriber.js';
 import { User } from '../../models/User.js';
@@ -14,15 +15,25 @@ const PAGE_SIZE = 50;
 
 /* GET /api/admin/summary: the numbers for the first page of the dashboard */
 export async function getSummary(request, response) {
-    const [newMessages, pendingTeachers, students, registrations, subscribers, comments] = await Promise.all([
-        Message.countDocuments({ isRead: false }),
-        User.countDocuments({ role: 'teacher', status: 'pending' }),
-        User.countDocuments({ role: 'student' }),
-        Registration.countDocuments(),
-        Subscriber.countDocuments(),
-        Comment.countDocuments(),
-    ]);
-    response.json({ newMessages, pendingTeachers, students, registrations, subscribers, comments });
+    const [pendingOrders, newMessages, pendingTeachers, students, registrations, subscribers, comments] =
+        await Promise.all([
+            Order.countDocuments({ status: 'pending' }),
+            Message.countDocuments({ isRead: false }),
+            User.countDocuments({ role: 'teacher', status: 'pending' }),
+            User.countDocuments({ role: 'student' }),
+            Registration.countDocuments(),
+            Subscriber.countDocuments(),
+            Comment.countDocuments(),
+        ]);
+    response.json({
+        pendingOrders,
+        newMessages,
+        pendingTeachers,
+        students,
+        registrations,
+        subscribers,
+        comments,
+    });
 }
 
 /* A long list, the newest first: GET /api/admin/messages?isRead=false&page=2
@@ -59,6 +70,7 @@ function makeDelete(model) {
 }
 
 export const getMessages = makeList(Message, ['isRead']);
+export const getOrders = makeList(Order, ['status']);
 export const getRegistrations = makeList(Registration, ['seminar']);
 export const getSubscribers = makeList(Subscriber);
 export const getComments = makeList(Comment, ['post'], 'time');
@@ -79,6 +91,19 @@ export async function changeMessage(request, response) {
     ).lean();
     if (!message) throw new ApiError(404, messages.notFound);
     response.json({ item: toPlain(message) });
+}
+
+/* PUT /api/admin/orders/:id  { status }: "confirmed" when the payment is there */
+export async function changeOrder(request, response) {
+    const form = checkForm(request.body, { status: oneOf(['pending', 'confirmed', 'cancelled']) });
+    const order = await Order.findByIdAndUpdate(request.params.id, form, { returnDocument: 'after' })
+        .lean()
+        .catch((error) => {
+            // It was cancelled, and the student used the payment for a new order
+            throw error.code === 11000 ? new ApiError(409, messages.paymentUsed) : error;
+        });
+    if (!order) throw new ApiError(404, messages.notFound);
+    response.json({ item: toPlain(order) });
 }
 
 /* PUT /api/admin/users/:id  { status }: "active" accepts a teacher */

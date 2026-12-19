@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMatch } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import { useCart } from '../../context/CartContext';
 import { useScrolledPast } from '../../hooks/useScrolledPast';
 import { headerPhones, headerText } from '../../content/sections';
 import Container from '../../components/Container/Container';
@@ -13,7 +14,8 @@ import ReadingProgress from './ReadingProgress';
 import './Header.css';
 
 export default function Header() {
-    const { t } = useLanguage();
+    const { t, toDigits } = useLanguage();
+    const { cart } = useCart();
     const isPostPage = useMatch('/blog/:id');
     const isScrolled = useScrolledPast(10);
     const [isMenuOpen, setIsMenuOpen] = useState(false); // tablets and phones only
@@ -36,9 +38,9 @@ export default function Header() {
 
                     <LanguageSwitcher />
 
-                    <SmartLink link="#" className="icon-button" aria-label={t(headerText.cart)}>
+                    <SmartLink link="/cart" className="icon-button" aria-label={t(headerText.cart)}>
                         <i className="fa-solid fa-cart-shopping"></i>
-                        <span className="cart-count">0</span>
+                        <span className="cart-count">{toDigits(cart.length)}</span>
                     </SmartLink>
 
                     <AccountButton />

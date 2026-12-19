@@ -1,0 +1,254 @@
+/* =========================================================
+   About us: text on the left, moving photos on the right
+   ========================================================= */
+
+.about-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+}
+
+.about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.08);
+    padding: 7px 16px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+}
+
+.about-lead {
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 12px;
+}
+
+.about-text > p:not(.about-lead) {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 22px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.about-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 15.5px;
+}
+
+.about-points i {
+    color: #14915f;
+    margin-top: 4px;
+}
+
+.about-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.about-photos {
+    position: relative;
+    height: 520px;
+}
+
+/* Soft blue shape behind the photos */
+.about-photos::before {
+    content: "";
+    position: absolute;
+    inset: 8% 4% 4% 14%;
+    border-radius: 40px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        rgba(27, 163, 224, 0.22),
+        rgba(15, 95, 180, 0.08) 60%,
+        transparent 75%
+    );
+    animation: photo-glow 9s ease-in-out infinite;
+}
+
+.about-photo {
+    position: absolute;
+    object-fit: cover;
+    border-radius: 26px;
+    box-shadow: 0 24px 50px rgba(11, 20, 36, 0.18);
+}
+
+.about-photo-1 {
+    width: 66%;
+    height: 78%;
+    top: 0;
+    left: 0;
+    animation: photo-drift 8s ease-in-out infinite;
+}
+
+.about-photo-2 {
+    width: 56%;
+    height: 58%;
+    right: 0;
+    bottom: 0;
+    border: 8px solid #fff;
+    animation: photo-drift 8s ease-in-out -4s infinite;
+}
+
+.about-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px 12px 12px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(11, 20, 36, 0.16);
+    animation: badge-float 5s ease-in-out infinite;
+}
+
+.about-badge i {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    color: #fff;
+    background: var(--blue);
+}
+
+.about-badge span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.about-badge b {
+    font-size: 19px;
+    color: var(--ink);
+    font-family: "Poppins", "Hind Siliguri", sans-serif;
+}
+
+.about-badge small {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.about-badge-1 {
+    right: 6%;
+    top: 8%;
+}
+
+.about-badge-2 {
+    left: 2%;
+    bottom: 10%;
+    animation-delay: -2.5s;
+}
+
+.about-badge-2 i {
+    background: #f5b301;
+}
+
+.about h2 {
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 1.22;
+    color: var(--ink);
+    margin-bottom: 20px;
+}
+
+.about h2 span {
+    color: var(--blue);
+}
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-photos {
+        height: 480px;
+        max-width: 620px;
+        width: 100%;
+        margin: 0 auto;
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .about-points {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photos {
+        height: 360px;
+    }
+
+    .about-badge {
+        padding: 8px 12px 8px 8px;
+        gap: 9px;
+    }
+
+    .about-badge i {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .about-badge b {
+        font-size: 16px;
+    }
+
+    .about-badge small {
+        font-size: 12px;
+    }
+}
+
+/* Phones (560px and below) */
+@media (max-width: 560px) {
+    .about-buttons .button {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}
+
+/* Visitors who turned animations off */
+@media (prefers-reduced-motion: reduce) {
+    .about-photos::before,
+    .about-photo,
+    .about-badge {
+        animation: none;
+    }
+}
+
+@keyframes photo-glow {
+    50% {
+        transform: scale(1.07) rotate(4deg);
+    }
+}
+
+@keyframes photo-drift {
+    50% {
+        transform: translate(8px, -14px);
+    }
+}
+
+@keyframes badge-float {
+    50% {
+        transform: translateY(-10px);
+    }
+}

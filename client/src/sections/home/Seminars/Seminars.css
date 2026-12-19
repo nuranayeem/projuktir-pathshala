@@ -1,0 +1,187 @@
+/* =========================================================
+   Free seminars: a table on desktop, cards on tablets and phones
+   ========================================================= */
+
+/* Desktop: a normal table */
+.seminar-box {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+}
+
+.seminar-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    min-width: 720px;
+}
+
+.seminar-table th {
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    padding: 16px 20px;
+    font-weight: 600;
+}
+
+.seminar-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.seminar-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.seminar-table tbody tr {
+    transition: background 0.2s;
+}
+
+.seminar-table tbody tr:hover {
+    background: var(--light);
+}
+
+.venue {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.venue.online {
+    background: rgba(27, 163, 224, 0.12);
+    color: var(--sky);
+}
+
+.venue.offline {
+    background: rgba(227, 36, 43, 0.1);
+    color: var(--red);
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-block;
+    position: relative;
+}
+
+.live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: live-ping 1.4s infinite;
+}
+
+/* Small tablets (820px and below) */
+@media (max-width: 820px) {
+    .seminar-box {
+        overflow: visible;
+        border: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .seminar-table {
+        min-width: 0;
+        display: block;
+        background: none;
+    }
+
+    .seminar-table td {
+        padding: 0;
+        border: 0;
+    }
+
+    .seminar-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px 12px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: var(--shadow);
+    }
+
+    .seminar-table tbody tr:hover {
+        background: #fff;
+    }
+
+    .seminar-table thead {
+        display: none;
+    }
+
+    .seminar-table tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .seminar-table td:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 17px;
+    }
+
+    .seminar-table td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .seminar-table td:nth-child(2),
+    .seminar-table td:nth-child(3) {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .seminar-table td:nth-child(2)::before {
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: var(--blue);
+        margin-right: 8px;
+        display: inline-block;
+        width: 16px;
+        content: "\f073";
+    }
+
+    .seminar-table td:nth-child(3)::before {
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: var(--blue);
+        margin-right: 8px;
+        display: inline-block;
+        width: 16px;
+        content: "\f017";
+    }
+
+    .seminar-table td:nth-child(5) {
+        grid-column: 1 / -1;
+        margin-top: 6px;
+    }
+
+    .seminar-table td:nth-child(5) .button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Phones (560px and below) */
+@media (max-width: 560px) {
+    .seminar-table tbody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@keyframes live-ping {
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}

@@ -1,0 +1,42 @@
+/* =========================================================
+   Small rounded labels
+   ========================================================= */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chips span {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 9px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 15px;
+}
+
+.chips span i {
+    color: var(--blue);
+}
+
+.chips span:nth-child(even) i {
+    color: var(--red);
+}
+
+/* For dark backgrounds */
+.chips-on-dark span {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.chips-on-dark span i,
+.chips-on-dark span:nth-child(even) i {
+    color: var(--sky);
+}

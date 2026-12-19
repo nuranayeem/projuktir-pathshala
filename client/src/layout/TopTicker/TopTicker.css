@@ -1,0 +1,44 @@
+/* =========================================================
+   Thin moving strip above the header
+   ========================================================= */
+
+.ticker {
+    background: linear-gradient(90deg, var(--ink), var(--blue-dark) 50%, var(--ink));
+    color: #fff;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+/* The items are shown twice, so moving the strip by half its width makes an endless loop */
+.ticker-track {
+    display: flex;
+    white-space: nowrap;
+    width: max-content;
+    animation: ticker-move 35s linear infinite;
+}
+
+.ticker-group {
+    display: flex;
+    gap: 60px;
+    padding-right: 60px;
+    flex-shrink: 0;
+}
+
+.ticker-track i {
+    color: var(--red);
+    margin-right: 6px;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes ticker-move {
+    to {
+        transform: translateX(-50%);
+    }
+}

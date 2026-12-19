@@ -1,0 +1,107 @@
+/* =========================================================
+   Winter offer: dark box with two cards and a coupon
+   ========================================================= */
+
+.offer-box {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(600px 300px at 100% 0%, rgba(227, 36, 43, 0.35), transparent 70%),
+        radial-gradient(500px 300px at 0% 100%, rgba(27, 163, 224, 0.25), transparent 70%), var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 56px 40px;
+    color: #fff;
+}
+
+.offer-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+}
+
+.offer-label {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: var(--sky);
+}
+
+.offer-title {
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.15;
+    margin: 10px 0 12px;
+}
+
+.offer-title span {
+    color: var(--red);
+    text-shadow: 0 0 30px rgba(227, 36, 43, 0.5);
+}
+
+.offer-heading p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.offer-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.offer-card h3 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 14px 0 6px;
+}
+
+.offer-card p {
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 16px;
+}
+
+.offer-tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.offer-tag.red {
+    background: var(--red);
+}
+
+.offer-tag.sky {
+    background: var(--sky);
+}
+
+.offer-coupon-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+    text-align: center;
+}
+
+.offer-coupon {
+    color: #fff;
+    border: 2px dashed var(--sky);
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    transition: 0.2s;
+}
+
+.offer-coupon:hover {
+    background: rgba(27, 163, 224, 0.15);
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .offer-box {
+        padding: 40px 20px;
+    }
+}

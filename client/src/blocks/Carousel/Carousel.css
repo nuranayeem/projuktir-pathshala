@@ -1,0 +1,80 @@
+/* =========================================================
+   Carousel: cards that slide left and right
+   --cards-visible and --cards-gap are set in the CSS of each section
+   ========================================================= */
+
+/* Three columns: arrow, cards, arrow */
+.carousel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    margin: -2px;
+    padding: 2px;
+}
+
+.carousel-track {
+    display: flex;
+    gap: var(--cards-gap);
+    will-change: transform;
+    touch-action: pan-y;
+}
+
+.carousel-track.sliding {
+    transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+/* Every card gets the same part of the width */
+.carousel-track > *,
+.carousel-copy > * {
+    flex: 0 0 calc((100% - (var(--cards-visible) - 1) * var(--cards-gap)) / var(--cards-visible));
+    min-width: 0;
+}
+
+/* The box itself disappears, so the cards stand directly in the track */
+.carousel-copy {
+    display: contents;
+}
+
+.carousel-arrow {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        color 0.25s;
+}
+
+.carousel-arrow:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+/* All the cards fit on the screen: no arrows, cards in the middle */
+.carousel.static {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.carousel.static .carousel-track {
+    justify-content: center;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .carousel-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+}

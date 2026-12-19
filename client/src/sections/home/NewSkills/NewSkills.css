@@ -1,0 +1,34 @@
+/* =========================================================
+   New skills: two big coloured cards
+   ========================================================= */
+
+.skill-card {
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    color: #fff;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.skill-card h3 {
+    font-size: 26px;
+    margin: 18px 0 8px;
+}
+
+.skill-card p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.skill-card.blue {
+    background:
+        radial-gradient(400px 200px at 100% 0%, rgba(255, 255, 255, 0.18), transparent),
+        linear-gradient(135deg, var(--blue), var(--blue-dark));
+}
+
+.skill-card.red {
+    background:
+        radial-gradient(400px 200px at 100% 0%, rgba(255, 255, 255, 0.18), transparent),
+        linear-gradient(135deg, var(--red), var(--red-dark));
+}

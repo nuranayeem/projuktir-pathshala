@@ -1,0 +1,36 @@
+/* =========================================================
+   Small message at the bottom of the screen
+   ========================================================= */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translate(-50%, 80px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 12px;
+    z-index: 200;
+    transition:
+        transform 0.35s,
+        opacity 0.35s,
+        visibility 0.35s;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.toast.visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .toast.visible {
+        bottom: 76px;
+    }
+}

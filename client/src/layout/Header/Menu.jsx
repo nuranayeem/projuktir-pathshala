@@ -1,0 +1,78 @@
+import { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { menuItems } from '../../content/header';
+import { pageUrl } from '../../utils/pageUrl';
+import SmartLink from '../../blocks/SmartLink/SmartLink';
+import './Menu.css';
+
+const TABLET_WIDTH = 1024;
+
+/* Desktop: a row of links, the submenus open on hover.
+   Tablets and phones: a side panel, the submenus open with a tap. */
+export default function Menu({ isOpen, onClose }) {
+    const { t } = useLanguage();
+    const [openSubmenus, setOpenSubmenus] = useState([]); // numbers of the open submenus
+
+    function toggleSubmenu(event, index) {
+        if (window.innerWidth > TABLET_WIDTH) return;
+
+        event.preventDefault();
+        if (openSubmenus.includes(index)) {
+            setOpenSubmenus(openSubmenus.filter((item) => item !== index));
+        } else {
+            setOpenSubmenus([...openSubmenus, index]);
+        }
+    }
+
+    // A link to a section of this page (#seminar) closes the side panel
+    function handleLinkClick(link) {
+        if (link.startsWith('#') && link !== '#') {
+            onClose();
+        }
+    }
+
+    function getItemClass(item, index) {
+        const classes = [];
+        if (pageUrl(item.link) === window.location.pathname) classes.push('active');
+        if (item.submenu) classes.push('has-submenu');
+        if (openSubmenus.includes(index)) classes.push('open');
+        return classes.join(' ');
+    }
+
+    return (
+        <nav className={isOpen ? 'menu open' : 'menu'}>
+            <ul>
+                {menuItems.map((item, index) => (
+                    <li key={index} className={getItemClass(item, index)}>
+                        {item.submenu ? (
+                            <>
+                                <SmartLink link={item.link} onClick={(event) => toggleSubmenu(event, index)}>
+                                    {t(item.text)}
+                                    <i className="fa-solid fa-chevron-down"></i>
+                                </SmartLink>
+
+                                <ul className="submenu">
+                                    {item.submenu.map((subItem, subIndex) => (
+                                        <li key={subIndex}>
+                                            <SmartLink
+                                                link={subItem.link}
+                                                onClick={() => handleLinkClick(subItem.link)}
+                                            >
+                                                {subItem.icon && <i className={subItem.icon}></i>}{' '}
+                                                {t(subItem.text)}
+                                            </SmartLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </>
+                        ) : (
+                            <SmartLink link={item.link} onClick={() => handleLinkClick(item.link)}>
+                                {t(item.text)}
+                            </SmartLink>
+                        )}
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    );
+}

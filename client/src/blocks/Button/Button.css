@@ -1,0 +1,95 @@
+/* =========================================================
+   Buttons
+   ========================================================= */
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        background 0.2s,
+        color 0.2s;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-small {
+    padding: 9px 18px;
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+.button-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(15, 95, 180, 0.25);
+}
+
+.button-primary:hover {
+    background: var(--blue-dark);
+}
+
+.button-red {
+    background: var(--red);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(227, 36, 43, 0.28);
+}
+
+.button-red:hover {
+    background: var(--red-dark);
+}
+
+.button-outline {
+    border: 2px solid var(--blue);
+    color: var(--blue);
+}
+
+.button-outline:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+.button-white {
+    background: #fff;
+    color: var(--ink);
+}
+
+.button-white:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+/* Phones (480px and below) */
+@media (max-width: 480px) {
+    .button-row .button {
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,118 @@
+/* =========================================================
+   New courses: dark box with filter tabs and course cards
+   ========================================================= */
+
+.new-courses-box {
+    background:
+        radial-gradient(500px 300px at 100% 0%, rgba(27, 163, 224, 0.25), transparent 70%),
+        linear-gradient(160deg, var(--ink), var(--blue-dark));
+    border-radius: var(--radius-lg);
+    padding: 56px 40px;
+}
+
+/* Flex keeps one or two courses in the middle of the row */
+.new-courses-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.course-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: -6px 0 36px;
+}
+
+.course-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition:
+        background 0.25s,
+        border-color 0.25s,
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.course-tab i {
+    color: var(--sky);
+    transition: color 0.25s;
+}
+
+.course-tab:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.course-tab.active {
+    background: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 10px 24px rgba(227, 36, 43, 0.4);
+}
+
+.course-tab.active i {
+    color: #fff;
+}
+
+.new-courses-grid > * {
+    width: calc((100% - 80px) / 3);
+}
+
+.new-courses-grid .course-card {
+    border-color: transparent;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.new-courses-grid .course-card:hover {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Laptops (1280px and below) */
+@media (max-width: 1280px) {
+    .new-courses-grid > * {
+        width: calc((100% - 40px) / 2);
+    }
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    .new-courses-box {
+        padding: 40px 20px;
+    }
+
+    .course-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        margin: -6px -20px 28px;
+        padding: 4px 20px 8px;
+        scrollbar-width: none;
+    }
+
+    .course-tab {
+        flex-shrink: 0;
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .new-courses-grid > * {
+        width: 100%;
+    }
+
+    .course-tabs::-webkit-scrollbar {
+        display: none;
+    }
+}

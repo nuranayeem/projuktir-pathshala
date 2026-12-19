@@ -1,0 +1,44 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+import { tickerItems } from '../../content/header';
+import './TopTicker.css';
+
+const PIXELS_PER_SECOND = 35;
+
+/* The items are repeated, so the strip is never empty on a wide screen */
+const repeatedItems = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
+
+export default function TopTicker() {
+    const { t } = useLanguage();
+    const groupRef = useRef(null);
+    const [seconds, setSeconds] = useState(120);
+
+    // The text is longer in one language, so the time changes to keep the same speed
+    useEffect(() => {
+        const observer = new ResizeObserver(() => {
+            setSeconds(groupRef.current.offsetWidth / PIXELS_PER_SECOND);
+        });
+
+        observer.observe(groupRef.current);
+        return () => observer.disconnect();
+    }, []);
+
+    const items = repeatedItems.map((item, index) => (
+        <span key={index}>
+            <i className={item.icon}></i> {t(item.text)}
+        </span>
+    ));
+
+    return (
+        <div className="ticker">
+            <div className="ticker-track" style={{ animationDuration: `${seconds}s` }}>
+                <div className="ticker-group" ref={groupRef}>
+                    {items}
+                </div>
+                <div className="ticker-group" aria-hidden="true">
+                    {items}
+                </div>
+            </div>
+        </div>
+    );
+}

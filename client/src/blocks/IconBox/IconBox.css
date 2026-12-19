@@ -1,0 +1,38 @@
+/* =========================================================
+   Small coloured square with an icon
+   ========================================================= */
+
+.icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.icon-box-blue {
+    background: rgba(15, 95, 180, 0.1);
+    color: var(--blue);
+}
+
+.icon-box-red {
+    background: rgba(227, 36, 43, 0.1);
+    color: var(--red);
+}
+
+.icon-box-sky {
+    background: rgba(27, 163, 224, 0.12);
+    color: var(--sky);
+}
+
+.icon-box-dark {
+    background: rgba(11, 20, 36, 0.08);
+    color: var(--ink);
+}
+
+.icon-box-glass {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}

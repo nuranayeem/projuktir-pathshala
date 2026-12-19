@@ -1,0 +1,31 @@
+/* =========================================================
+   Colours, spacing and shadows used on the whole website.
+   Change a value here and it changes everywhere.
+   ========================================================= */
+
+:root {
+    --blue: #0f5fb4;
+    --blue-dark: #0a3f7a;
+    --sky: #1ba3e0;
+    --red: #e3242b;
+    --red-dark: #b8161c;
+    --ink: #0b1424;
+    --text: #2a3448;
+    --muted: #64708a;
+    --line: #e2e8f2;
+    --light: #f1f6fc;
+    --white: #ffffff;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --shadow: 0 10px 30px rgba(11, 20, 36, 0.07);
+    --shadow-lg: 0 20px 50px rgba(11, 20, 36, 0.14);
+    --page-gap: 50px;
+    --section-space: 50px;
+}
+
+/* Phones (720px and below) */
+@media (max-width: 720px) {
+    :root {
+        --page-gap: 20px;
+    }
+}

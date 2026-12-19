@@ -1,23 +1,36 @@
 import { createContext, useContext, useState } from 'react';
-import { readUser, removeUser, saveUser } from '../utils/account';
+import { callApi } from '../utils/api';
 
 const AccountContext = createContext();
 
-/* Keeps who is signed in for the whole website. "user" is null when nobody is. */
-export function AccountProvider({ children }) {
-    const [user, setUser] = useState(readUser);
+/* Keeps who is signed in for the whole website. "user" is null when nobody is.
+   startUser: who was already signed in when the website opened */
+export function AccountProvider({ startUser, children }) {
+    const [user, setUser] = useState(startUser);
 
-    function signIn(newUser, isRemembered) {
-        saveUser(newUser, isRemembered);
-        setUser(newUser);
+    /* form: { login, password, isRemembered } */
+    async function signIn(form) {
+        const answer = await callApi('POST', '/account/sign-in', form);
+        setUser(answer.user);
+        return answer.user;
     }
 
-    function signOut() {
-        removeUser();
+    async function signUp(form) {
+        const answer = await callApi('POST', '/account/sign-up', form);
+        setUser(answer.user);
+        return answer.user;
+    }
+
+    async function signOut() {
+        await callApi('POST', '/account/sign-out');
         setUser(null);
     }
 
-    return <AccountContext.Provider value={{ user, signIn, signOut }}>{children}</AccountContext.Provider>;
+    return (
+        <AccountContext.Provider value={{ user, signIn, signUp, signOut }}>
+            {children}
+        </AccountContext.Provider>
+    );
 }
 
 export function useAccount() {

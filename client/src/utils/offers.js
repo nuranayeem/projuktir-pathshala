@@ -1,4 +1,4 @@
-import { seasonalOffers } from '../content/offersPage';
+import { seasonalOffers } from '../content/siteData';
 
 const COMING_OFFERS = 6; // how many running and coming offers the page shows
 const ENDED_OFFERS = 3; // and how many that ended last

@@ -1,0 +1,16 @@
+{
+    "name": "projuktir-pathshala",
+    "private": true,
+    "version": "1.0.0",
+    "scripts": {
+        "setup": "npm install --prefix client && npm install --prefix server",
+        "dev": "concurrently --kill-others --names server,client --prefix-colors green,blue \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+        "seed": "npm run seed --prefix server",
+        "test": "npm test --prefix server",
+        "build": "npm run build --prefix client",
+        "start": "npm start --prefix server"
+    },
+    "devDependencies": {
+        "concurrently": "^10.1.0"
+    }
+}

@@ -1,5 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { contactForm as text } from '../../../content/contactPage';
+import { callApi } from '../../../utils/api';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';
 import Button from '../../../blocks/Button/Button';
@@ -26,14 +27,14 @@ export default function ContactForm({ showToast }) {
         ...text.subjects.map((subject) => ({ value: subject.en, text: t(subject) })),
     ];
 
-    // There is no server yet: the message is not sent anywhere
-    function sendMessage() {
+    async function sendMessage(values) {
+        await callApi('POST', '/messages', values);
         showToast(t(text.sentMessage));
         form.reset();
     }
 
-    function showWrongMessage() {
-        showToast(t(text.wrongMessage));
+    function showWrongMessage(error) {
+        showToast(t(error ? error.text : text.wrongMessage));
     }
 
     return (

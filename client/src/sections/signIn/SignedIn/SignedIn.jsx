@@ -10,6 +10,8 @@ import './SignedIn.css';
 export default function SignedIn({ user, message, onLogOut }) {
     const { t, toDigits } = useLanguage();
     const isTeacher = user.role === 'teacher';
+    const isPending = user.status === 'pending'; // our team has not checked this teacher yet
+    const teacherText = isPending ? signedIn.teacherText : signedIn.activeTeacherText;
 
     return (
         <div className="my-account">
@@ -23,11 +25,11 @@ export default function SignedIn({ user, message, onLogOut }) {
             <span className={isTeacher ? 'my-account-role teacher' : 'my-account-role'}>
                 <i className={isTeacher ? 'fa-solid fa-chalkboard-user' : 'fa-solid fa-user-graduate'}></i>{' '}
                 {t(isTeacher ? signedIn.teacherAccount : signedIn.studentAccount)}
-                {isTeacher && <em>{t(signedIn.underReview)}</em>}
+                {isPending && <em>{t(signedIn.underReview)}</em>}
             </span>
 
             <h1>{t(signedIn.welcome).replace('{name}', user.name)}</h1>
-            <p className="my-account-text">{t(isTeacher ? signedIn.teacherText : signedIn.studentText)}</p>
+            <p className="my-account-text">{t(isTeacher ? teacherText : signedIn.studentText)}</p>
 
             <div className="my-account-info">
                 {user.email && (

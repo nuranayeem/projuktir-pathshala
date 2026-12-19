@@ -1,79 +1,90 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { commentText } from '../../../content/blog/comments';
-import { countComments, getSampleComments, readLikes, saveLikes } from '../../../utils/comments';
 import Comment from './Comment';
 import CommentForm from './CommentForm';
 import './Comments.css';
 
-/* ownComments  the comments this visitor wrote, kept in PostPage.jsx
-   onChange     gets the new list when one is added or removed */
-export default function Comments({ post, ownComments, onChange, showToast }) {
+/* postComments  from useComments(), kept in PostPage.jsx */
+export default function Comments({ postComments, showToast }) {
     const { t, toDigits } = useLanguage();
-    const [likes, setLikes] = useState(readLikes);
     const [newId, setNewId] = useState(null); // the comment that was just written
     const [replyTo, setReplyTo] = useState(null); // whom the visitor answers
 
-    function addComment({ name, text }) {
-        const comment = { id: `u${Date.now()}`, name, text, time: Date.now() };
-        onChange([...ownComments, comment]);
+    const comments = postComments.comments || [];
+    const ownComments = comments.filter((comment) => comment.isMine).reverse();
+    const otherComments = comments.filter((comment) => !comment.isMine && !comment.replyTo);
+
+    async function addComment(form) {
+        const comment = await postComments.addComment(form);
         setNewId(comment.id);
         showToast(t(commentText.posted));
     }
 
-    function removeComment(id) {
-        onChange(ownComments.filter((comment) => comment.id !== id));
-        showToast(t(commentText.removed));
+    async function removeComment(id) {
+        try {
+            await postComments.removeComment(id);
+            showToast(t(commentText.removed));
+        } catch (error) {
+            showToast(t(error.text));
+        }
     }
 
-    function toggleLike(id) {
-        const key = `${post.id}:${id}`;
-        const newLikes = likes.includes(key) ? likes.filter((like) => like !== key) : [...likes, key];
-        setLikes(newLikes);
-        saveLikes(newLikes);
-    }
-
-    /* What every comment needs */
-    function getProps(comment) {
-        return {
-            comment,
-            isLiked: likes.includes(`${post.id}:${comment.id}`),
-            onLike: () => toggleLike(comment.id),
-        };
+    async function toggleLike(comment) {
+        try {
+            await postComments.toggleLike(comment);
+        } catch (error) {
+            showToast(t(error.text));
+        }
     }
 
     return (
         <section className="comments" id="comments">
             <h3 className="comments-title">
                 <i className="fa-regular fa-comments"></i> {t(commentText.title)}{' '}
-                <span>{toDigits(countComments(ownComments))}</span>
+                <span>{toDigits(comments.length)}</span>
             </h3>
 
             <div className="comments-list">
-                {[...ownComments].reverse().map((comment) => (
+                {ownComments.map((comment) => (
                     <div key={comment.id} className="comment-thread">
                         <Comment
-                            {...getProps(comment)}
+                            comment={comment}
                             type="mine"
                             isNew={comment.id === newId}
-                            onReply={() => setReplyTo({ name: comment.name })}
+                            onLike={() => toggleLike(comment)}
+                            onReply={() => setReplyTo({ name: t(comment.name) })}
                             onRemove={() => removeComment(comment.id)}
                         />
                     </div>
                 ))}
 
-                {getSampleComments(post).map((comment) => (
+                {otherComments.map((comment) => (
                     <div key={comment.id} className="comment-thread">
                         <Comment
-                            {...getProps(comment)}
+                            comment={comment}
+                            onLike={() => toggleLike(comment)}
                             onReply={() => setReplyTo({ name: t(comment.name) })}
                         />
-                        {comment.reply && <Comment {...getProps(comment.reply)} type="reply" />}
+                        {comments
+                            .filter((reply) => reply.replyTo === comment.id)
+                            .map((reply) => (
+                                <Comment
+                                    key={reply.id}
+                                    comment={reply}
+                                    type="reply"
+                                    onLike={() => toggleLike(reply)}
+                                />
+                            ))}
                     </div>
                 ))}
             </div>
 
-            <CommentForm replyTo={replyTo} onSend={addComment} />
+            <CommentForm
+                replyTo={replyTo}
+                onSend={addComment}
+                onWrong={(error) => error && showToast(t(error.text))}
+            />
         </section>
     );
 }

@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { successStories } from '../../../content/home/successStories';
-import { studentStories } from '../../../content/studentStories';
+import { studentStories } from '../../../content/siteData';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
 import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';

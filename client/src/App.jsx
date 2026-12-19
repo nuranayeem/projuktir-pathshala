@@ -22,11 +22,12 @@ import Footer from './layout/Footer/Footer';
 import FloatingSocial from './layout/FloatingSocial/FloatingSocial';
 import BackToTop from './layout/BackToTop/BackToTop';
 
-export default function App() {
+/* user: who was signed in when the website opened, or null */
+export default function App({ user }) {
     return (
         <BrowserRouter>
             <LanguageProvider>
-                <AccountProvider>
+                <AccountProvider startUser={user}>
                     <ScrollToPlace />
                     <TopTicker />
                     <Header />

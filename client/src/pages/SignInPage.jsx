@@ -5,7 +5,6 @@ import { useAccount } from '../context/AccountContext';
 import { forgotPasswordForm, signedIn, signInPage } from '../content/signInPage';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
-import { saveAccount } from '../utils/account';
 import Container from '../blocks/Container/Container';
 import WelcomePanel from '../sections/signIn/WelcomePanel/WelcomePanel';
 import SignInTabs from '../sections/signIn/SignInTabs/SignInTabs';
@@ -18,12 +17,10 @@ import './SignInPage.css';
 /* /sign-in                           log in
    /sign-in?mode=signup               open an account
    /sign-in?mode=signup&role=teacher  open an account as a teacher
-   /sign-in?mode=forgot               forgot password
-
-   There is no server yet: the forms work, but only in the visitor's own browser. */
+   /sign-in?mode=forgot               forgot password */
 export default function SignInPage() {
     const { t } = useLanguage();
-    const { user, signIn, signOut } = useAccount();
+    const { user, signIn, signUp, signOut } = useAccount();
     const [address, setAddress] = useSearchParams();
     const [message, setMessage] = useState(signedIn.loggedIn);
     const [toast, showToast] = useToast();
@@ -35,33 +32,36 @@ export default function SignInPage() {
         setAddress(newMode === 'login' ? {} : { mode: newMode }, { replace: true });
     }
 
-    function logIn(newUser, isRemembered) {
-        signIn(newUser, isRemembered);
+    async function logIn(form) {
+        const newUser = await signIn(form);
         setMessage(signedIn.loggedIn);
         showToast(t(signedIn.welcome).replace('{name}', newUser.name));
     }
 
-    function openAccount(newUser) {
+    async function openAccount(form) {
+        const newUser = await signUp(form);
         const newMessage = newUser.role === 'teacher' ? signedIn.teacherApplied : signedIn.accountCreated;
-        saveAccount(newUser);
-        signIn(newUser, true);
         setMessage(newMessage);
         showToast(t(newMessage));
     }
 
-    function logOut() {
-        signOut();
-        showMode('login');
-        showToast(t(signedIn.loggedOut));
+    async function logOut() {
+        try {
+            await signOut();
+            showMode('login');
+            showToast(t(signedIn.loggedOut));
+        } catch (error) {
+            showToast(t(error.text));
+        }
     }
 
-    function sendResetLink() {
-        showMode('login');
-        showToast(t(forgotPasswordForm.sent));
+    // The server can not send emails yet
+    function showResetMessage() {
+        showToast(t(forgotPasswordForm.soon));
     }
 
-    function showWrongMessage() {
-        showToast(t(signInPage.wrongMessage));
+    function showWrongMessage(error) {
+        showToast(t(error ? error.text : signInPage.wrongMessage));
     }
 
     function showSocialMessage(name) {
@@ -89,7 +89,7 @@ export default function SignInPage() {
                             />
                         )}
                         {!user && mode === 'forgot' && (
-                            <ForgotPasswordForm {...formProps} onSend={sendResetLink} />
+                            <ForgotPasswordForm {...formProps} onSend={showResetMessage} />
                         )}
                     </div>
                 </div>

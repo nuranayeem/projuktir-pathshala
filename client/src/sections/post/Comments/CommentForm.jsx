@@ -16,8 +16,10 @@ const rules = {
     message: (value) => (value.trim().length >= 3 ? null : commentText.errors.message),
 };
 
-/* replyTo  { name } of the person the visitor answers: the message starts with @name */
-export default function CommentForm({ replyTo, onSend }) {
+/* replyTo  { name } of the person the visitor answers: the message starts with @name
+   onSend   gets { name, email, message }
+   onWrong  gets the error when the server says no */
+export default function CommentForm({ replyTo, onSend, onWrong }) {
     const { t } = useLanguage();
     const form = useForm(emptyForm, rules);
     const formRef = useRef(null);
@@ -33,13 +35,13 @@ export default function CommentForm({ replyTo, onSend }) {
         messageField.focus({ preventScroll: true });
     }, [replyTo]);
 
-    function send(values) {
-        onSend({ name: values.name.trim(), text: values.message.trim() });
+    async function send(values) {
+        await onSend(values);
         form.reset();
     }
 
     return (
-        <form ref={formRef} className="comment-form" onSubmit={form.handleSubmit(send)} noValidate>
+        <form ref={formRef} className="comment-form" onSubmit={form.handleSubmit(send, onWrong)} noValidate>
             <h4>
                 <i className="fa-regular fa-pen-to-square"></i> {t(commentText.formTitle)}
             </h4>

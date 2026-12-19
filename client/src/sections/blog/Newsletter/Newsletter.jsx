@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { newsletter } from '../../../content/blog/pageText';
 import { useToast } from '../../../hooks/useToast';
+import { callApi } from '../../../utils/api';
 import { isEmail } from '../../../utils/validation';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';
@@ -14,17 +15,21 @@ export default function Newsletter() {
     const [isWrong, setIsWrong] = useState(false);
     const [toast, showToast] = useToast();
 
-    // There is no server yet: the email is not saved anywhere
-    function subscribe(event) {
+    async function subscribe(event) {
         event.preventDefault();
+        setIsWrong(!isEmail(email));
 
-        if (isEmail(email)) {
-            setIsWrong(false);
+        if (!isEmail(email)) {
+            showToast(t(newsletter.wrongEmail));
+            return;
+        }
+
+        try {
+            await callApi('POST', '/subscribers', { email });
             setEmail('');
             showToast(t(newsletter.subscribed));
-        } else {
-            setIsWrong(true);
-            showToast(t(newsletter.wrongEmail));
+        } catch (error) {
+            showToast(t(error.text));
         }
     }
 

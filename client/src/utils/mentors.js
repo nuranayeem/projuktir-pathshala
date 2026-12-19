@@ -1,4 +1,4 @@
-import { mentors } from '../content/mentors';
+import { mentors } from '../content/siteData';
 
 export function findMentor(id) {
     return mentors.find((mentor) => mentor.id === id);

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { courses } from '../../../content/courses';
+import { courses } from '../../../content/siteData';
 import { newCourses } from '../../../content/home/newCourses';
 import Section from '../../../blocks/Section/Section';
 import Container from '../../../blocks/Container/Container';

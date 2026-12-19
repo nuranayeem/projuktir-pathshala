@@ -1,4 +1,5 @@
-import { courses, courseCategories, courseTypes } from '../content/courses';
+import { courseCategories, courseTypes } from '../content/courses';
+import { courses } from '../content/siteData';
 
 export function findCourse(id) {
     return courses.find((course) => course.id === id);

@@ -70,7 +70,7 @@ test('content has everything the pages show', async () => {
     assert.equal(status, 200);
     assert.deepEqual(
         Object.entries(data).map(([name, list]) => [name, list.length]),
-        [['courses', 20], ['posts', 9], ['mentors', 4], ['reviews', 18], ['stories', 12], ['offers', 14]]
+        [['courses', 20], ['posts', 9], ['mentors', 4], ['reviews', 18], ['stories', 12], ['offers', 14], ['seminars', 6]]
     );
     assert.equal(data.courses[2].id, 3);
     assert.equal('_id' in data.courses[2], false);
@@ -215,6 +215,30 @@ test('contact messages and subscribers are saved', async () => {
     }
     assert.equal(await mongoose.models.Subscriber.countDocuments(), 1);
     assert.equal((await send('POST', '/subscribers', { email: 'wrong' })).status, 400);
+});
+
+test('seminar registrations are saved until the seminar starts', async () => {
+    const send = openBrowser();
+    const { Seminar, Registration } = mongoose.models;
+    await Seminar.updateOne({ _id: 'web-development' }, { date: new Date(Date.now() + 60_000) });
+    await Seminar.updateOne({ _id: 'video-editing' }, { date: new Date(Date.now() - 60_000) });
+
+    const form = { seminar: 'web-development', name: 'Rahim', phone: '০১৭৩৩৬৬২৪৩৫', email: '' };
+    assert.equal((await send('POST', '/registrations', form)).status, 201);
+    assert.equal((await send('POST', '/registrations', { ...form, phone: '+8801733662435' })).status, 201);
+    assert.equal(await Registration.countDocuments(), 1);
+
+    const wrong = await send('POST', '/registrations', { ...form, name: '', phone: '123' });
+    assert.deepEqual(Object.keys(wrong.data.fields), ['name', 'phone']);
+    assert.equal((await send('POST', '/registrations', { ...form, seminar: 'video-editing' })).status, 409);
+    assert.equal((await send('POST', '/registrations', { ...form, seminar: 'nothing' })).status, 404);
+});
+
+test('Google finds every seminar in the sitemap', async () => {
+    const site = address.replace('/api', '');
+    const sitemap = await (await fetch(`${site}/sitemap.xml`)).text();
+    assert.equal(sitemap.match(/\/seminars\//g).length, 6);
+    assert.match(await (await fetch(`${site}/robots.txt`)).text(), /Sitemap: https?:.*\/sitemap\.xml/);
 });
 
 test('unknown addresses and wrong JSON give a clean answer', async () => {

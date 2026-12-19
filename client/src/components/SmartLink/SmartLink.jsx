@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
    "https://..."   another website, opens in a new tab
    "tel:..."       a phone number or e-mail address
    "#"             the page does not exist yet: nothing happens */
-export default function SmartLink({ link, children, onClick, ...rest }) {
+export default function SmartLink({ link, state, children, onClick, ...rest }) {
     if (link === '#') {
         function handleClick(event) {
             event.preventDefault();
@@ -22,7 +22,7 @@ export default function SmartLink({ link, children, onClick, ...rest }) {
 
     if (link.startsWith('/')) {
         return (
-            <Link to={link} onClick={onClick} {...rest}>
+            <Link to={link} state={state} onClick={onClick} {...rest}>
                 {children}
             </Link>
         );

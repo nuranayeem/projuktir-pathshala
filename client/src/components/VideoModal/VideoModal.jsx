@@ -1,22 +1,10 @@
-import { useEffect } from 'react';
+import { usePopup } from '../../hooks/usePopup';
 import './VideoModal.css';
 
 /* Popup video player. Anything between the tags is shown under the video.
    Closes with the X button, a click outside, or the Esc key. */
 export default function VideoModal({ video, poster, closeText, onClose, children }) {
-    useEffect(() => {
-        function closeWithEsc(event) {
-            if (event.key === 'Escape') onClose();
-        }
-
-        document.addEventListener('keydown', closeWithEsc);
-        document.body.style.overflow = 'hidden'; // the page behind does not scroll
-
-        return () => {
-            document.removeEventListener('keydown', closeWithEsc);
-            document.body.style.overflow = '';
-        };
-    }, []);
+    usePopup(onClose);
 
     function closeFromOutside(event) {
         if (event.target === event.currentTarget) onClose();

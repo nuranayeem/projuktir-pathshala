@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { AccountProvider } from './context/AccountContext';
 import ScrollToPlace from './layout/ScrollToPlace/ScrollToPlace';
@@ -17,6 +17,7 @@ import MentorPage from './pages/MentorPage';
 import ReviewsPage from './pages/ReviewsPage';
 import StoriesPage from './pages/StoriesPage';
 import LegalPage from './pages/LegalPage';
+import SeminarPage from './pages/SeminarPage';
 import SignInPage from './pages/SignInPage';
 import Footer from './layout/Footer/Footer';
 import FloatingSocial from './layout/FloatingSocial/FloatingSocial';
@@ -33,24 +34,7 @@ export default function App({ user }) {
                     <Header />
 
                     <main>
-                        {/* One line for each page */}
-                        <Routes>
-                            <Route path="/" element={<HomePage />} />
-                            <Route path="/courses" element={<CoursesPage />} />
-                            <Route path="/courses/:id" element={<CourseDetailsPage />} />
-                            <Route path="/offers" element={<OffersPage />} />
-                            <Route path="/about" element={<AboutPage />} />
-                            <Route path="/contact" element={<ContactPage />} />
-                            <Route path="/blog" element={<BlogPage />} />
-                            <Route path="/blog/:id" element={<PostPage />} />
-                            <Route path="/mentors" element={<MentorsPage />} />
-                            <Route path="/mentors/:id" element={<MentorPage />} />
-                            <Route path="/reviews" element={<ReviewsPage />} />
-                            <Route path="/success-stories" element={<StoriesPage />} />
-                            <Route path="/legal/:id" element={<LegalPage />} />
-                            <Route path="/sign-in" element={<SignInPage />} />
-                            <Route path="*" element={<Navigate to="/" replace />} />
-                        </Routes>
+                        <Pages />
                     </main>
 
                     <Footer />
@@ -59,5 +43,42 @@ export default function App({ user }) {
                 </AccountProvider>
             </LanguageProvider>
         </BrowserRouter>
+    );
+}
+
+/* A link with state={{ pageBehind }} opens its page as a popup over the page the visitor is on.
+   The same address without it, for example from Google, shows the whole page. */
+function Pages() {
+    const location = useLocation();
+    const pageBehind = location.state?.pageBehind;
+
+    return (
+        <>
+            {/* One line for each page */}
+            <Routes location={pageBehind || location}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/courses" element={<CoursesPage />} />
+                <Route path="/courses/:id" element={<CourseDetailsPage />} />
+                <Route path="/offers" element={<OffersPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:id" element={<PostPage />} />
+                <Route path="/mentors" element={<MentorsPage />} />
+                <Route path="/mentors/:id" element={<MentorPage />} />
+                <Route path="/reviews" element={<ReviewsPage />} />
+                <Route path="/success-stories" element={<StoriesPage />} />
+                <Route path="/legal/:id" element={<LegalPage />} />
+                <Route path="/seminars/:id" element={<SeminarPage />} />
+                <Route path="/sign-in" element={<SignInPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+
+            {pageBehind && (
+                <Routes>
+                    <Route path="/seminars/:id" element={<SeminarPage isPopup />} />
+                </Routes>
+            )}
+        </>
     );
 }

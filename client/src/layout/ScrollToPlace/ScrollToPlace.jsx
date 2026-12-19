@@ -9,6 +9,8 @@ export default function ScrollToPlace() {
     const navigationType = useNavigationType();
 
     useEffect(() => {
+        if (location.state?.pageBehind) return; // a popup: the page behind it stays where it is
+
         if (location.hash) {
             document.getElementById(location.hash.slice(1))?.scrollIntoView();
         } else if (navigationType === 'PUSH') {

@@ -1,11 +1,15 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { seminars } from '../../../content/home/seminars';
+import { seminars as text } from '../../../content/home/seminars';
+import { seminars } from '../../../content/siteData';
+import { getClock, getDayName, getDayText } from '../../../utils/dates';
+import { isSeminarOver } from '../../../utils/seminars';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import SectionTitle from '../../../components/SectionTitle/SectionTitle';
 import Reveal from '../../../components/Reveal/Reveal';
 import Button from '../../../components/Button/Button';
 import ButtonRow from '../../../components/Button/ButtonRow';
+import SeminarButton from '../../../components/SeminarButton/SeminarButton';
 import './Seminars.css';
 
 export default function Seminars() {
@@ -14,32 +18,32 @@ export default function Seminars() {
     return (
         <Section background="light" id="seminar">
             <Container>
-                <SectionTitle title={t(seminars.title)} text={t(seminars.text)} />
+                <SectionTitle title={t(text.title)} text={t(text.text)} />
 
                 <Reveal className="seminar-box">
                     <table className="seminar-table">
                         <thead>
                             <tr>
-                                {seminars.tableHeadings.map((heading, index) => (
+                                {text.tableHeadings.map((heading, index) => (
                                     <th key={index}>{t(heading)}</th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
-                            {seminars.rows.map((row, index) => (
-                                <SeminarRow key={index} seminar={row} />
+                            {seminars.map((seminar) => (
+                                <SeminarRow key={seminar.id} seminar={seminar} />
                             ))}
                         </tbody>
                     </table>
                 </Reveal>
 
                 <ButtonRow>
-                    <Button link={seminars.allButton.link} color="outline">
-                        {t(seminars.allButton.text)}
+                    <Button link={text.allButton.link} color="outline">
+                        {t(text.allButton.text)}
                     </Button>
-                    <Button link={seminars.liveButton.link} color="red">
+                    <Button link={text.liveButton.link} color="red">
                         <span className="live-dot"></span>
-                        {t(seminars.liveButton.text)}
+                        {t(text.liveButton.text)}
                     </Button>
                 </ButtonRow>
             </Container>
@@ -49,21 +53,25 @@ export default function Seminars() {
 
 function SeminarRow({ seminar }) {
     const { t } = useLanguage();
+    const date = new Date(seminar.date);
+    const isOver = isSeminarOver(seminar);
 
     return (
         <tr>
             <td>
-                <b>{t(seminar.course)}</b>
-            </td>
-            <td>{t(seminar.date)}</td>
-            <td>{t(seminar.time)}</td>
-            <td>
-                <span className={`venue ${seminar.venue}`}>{t(seminars.venueNames[seminar.venue])}</span>
+                <b>{t(seminar.topic)}</b>
             </td>
             <td>
-                <Button link={seminar.link} size="small">
-                    {t(seminars.registerText)}
-                </Button>
+                {t(getDayName(date))}, {t(getDayText(date))}
+            </td>
+            <td>{t(getClock(date))}</td>
+            <td>
+                <span className={`venue ${seminar.venue}`}>{t(text.venueNames[seminar.venue])}</span>
+            </td>
+            <td>
+                <SeminarButton seminar={seminar} size="small" color={isOver ? 'soft' : 'primary'}>
+                    {t(isOver ? text.detailsText : text.registerText)}
+                </SeminarButton>
             </td>
         </tr>
     );

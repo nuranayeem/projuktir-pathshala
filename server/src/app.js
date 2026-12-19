@@ -1,14 +1,16 @@
 import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { config } from './config/env.js';
+import { showSeminarPage } from './controllers/seoController.js';
 import { handleErrors, notFound } from './middleware/errorHandler.js';
 import { accountRoutes } from './routes/accountRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
 import { contentRoutes } from './routes/contentRoutes.js';
 import { messageRoutes } from './routes/messageRoutes.js';
+import { registrationRoutes } from './routes/registrationRoutes.js';
+import { seoRoutes } from './routes/seoRoutes.js';
 import { subscriberRoutes } from './routes/subscriberRoutes.js';
 
 export const app = express();
@@ -31,15 +33,20 @@ app.use('/api/content', contentRoutes);
 app.use('/api/account', accountRoutes);
 app.use('/api/comments', commentRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/registrations', registrationRoutes);
 app.use('/api/subscribers', subscriberRoutes);
 app.use('/api', notFound);
 
-/* Online the same server also shows the React website, after "npm run build" */
-const clientFolder = fileURLToPath(new URL('../../client/dist', import.meta.url));
+/* robots.txt and sitemap.xml for Google */
+app.use(seoRoutes);
 
-if (config.isOnline && existsSync(clientFolder)) {
-    app.use(express.static(clientFolder));
-    app.get('/{*path}', (request, response) => response.sendFile('index.html', { root: clientFolder }));
+/* Online the same server also shows the React website, after "npm run build" */
+if (config.isOnline && existsSync(config.clientFolder)) {
+    app.use(express.static(config.clientFolder));
+    app.get('/seminars/:id', showSeminarPage);
+    app.get('/{*path}', (request, response) => {
+        response.sendFile('index.html', { root: config.clientFolder });
+    });
 }
 
 app.use(handleErrors);

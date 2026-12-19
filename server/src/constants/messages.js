@@ -20,6 +20,9 @@ export const messages = {
         en: 'The email/mobile number or the password is not correct',
     },
 
+    // Seminars
+    seminarOver: { bn: 'এই সেমিনারের রেজিস্ট্রেশন শেষ', en: 'Registration for this seminar is closed' },
+
     // Everything else
     notFound: { bn: 'খুঁজে পাওয়া যায়নি', en: 'Not found' },
     tooMany: {

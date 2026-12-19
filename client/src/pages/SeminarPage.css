@@ -1,0 +1,10 @@
+/* =========================================================
+   Page of one seminar
+   ========================================================= */
+
+.seminar-page-box {
+    margin-top: 18px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}

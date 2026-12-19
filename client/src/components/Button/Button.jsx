@@ -6,6 +6,7 @@ import './Button.css';
 
    link       where it goes
    onClick    what it does, for a button that is not a link
+   state      goes with the link, see SeminarButton (optional)
    type       "submit" sends the form it is in (optional)
    color      "primary", "red", "outline", "white" or "soft"
    size       "small" (optional)
@@ -13,6 +14,7 @@ import './Button.css';
    iconFirst  icon before the text (optional) */
 export default function Button({
     link,
+    state,
     onClick,
     type = 'button',
     color = 'primary',
@@ -42,7 +44,7 @@ export default function Button({
     }
 
     return (
-        <SmartLink link={link} className={buttonClass} onClick={onClick}>
+        <SmartLink link={link} state={state} className={buttonClass} onClick={onClick}>
             {content}
         </SmartLink>
     );

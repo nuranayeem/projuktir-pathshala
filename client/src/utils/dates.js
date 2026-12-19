@@ -1,4 +1,4 @@
-import { monthNames } from '../content/dates';
+import { dayNames, monthNames } from '../content/dates';
 
 const BANGLA_DIGITS = '০১২৩৪৫৬৭৮৯';
 const SIX_HOURS = 6 * 60 * 60 * 1000; // Bangladesh is 6 hours ahead of UTC
@@ -22,6 +22,7 @@ export function getBangladeshTime(date) {
         day: time.getUTCDate(),
         weekday: time.getUTCDay(), // 0 = Sunday
         hour: time.getUTCHours(),
+        minutes: time.getUTCMinutes(),
     };
 }
 
@@ -29,6 +30,23 @@ export function getBangladeshTime(date) {
 export function getShortMonth(date) {
     const month = monthNames[date.getMonth()];
     return { bn: month.bn, en: month.en.slice(0, 3) };
+}
+
+/* শনিবার and Saturday */
+export function getDayName(date) {
+    return dayNames[getBangladeshTime(date).weekday];
+}
+
+/* ১লা, ২রা, ৩রা, ৪ঠা, ৫ই … ১৮ই, ১৯শে … ৩১শে */
+function getBanglaDay(day) {
+    const endings = { 1: 'লা', 2: 'রা', 3: 'রা', 4: 'ঠা' };
+    return toBanglaDigits(day) + (endings[day] || (day < 19 ? 'ই' : 'শে'));
+}
+
+/* ১২ই ডিসেম্বর and 12 December */
+export function getDayText(date) {
+    const { day, month } = getBangladeshTime(date);
+    return { bn: `${getBanglaDay(day)} ${monthNames[month].bn}`, en: `${day} ${monthNames[month].en}` };
 }
 
 /* ১৫ ডিসেম্বর ২০২৬ and 15 December 2026 */
@@ -73,13 +91,13 @@ function getPartOfDay(hour) {
     return 'রাত';
 }
 
-/* রাত ৭:০০ in Bangla, 7:00 PM in English */
+/* রাত ৭:০০ টা in Bangla, 7:00 PM in English */
 export function getClock(date) {
-    const hour = date.getHours();
-    const time = `${hour % 12 || 12}:${twoDigits(date.getMinutes())}`;
+    const { hour, minutes } = getBangladeshTime(date);
+    const time = `${hour % 12 || 12}:${twoDigits(minutes)}`;
 
     return {
-        bn: `${getPartOfDay(hour)} ${toBanglaDigits(time)}`,
+        bn: `${getPartOfDay(hour)} ${toBanglaDigits(time)} টা`,
         en: `${time} ${hour < 12 ? 'AM' : 'PM'}`,
     };
 }

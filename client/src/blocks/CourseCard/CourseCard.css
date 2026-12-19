@@ -170,7 +170,7 @@
 }
 
 .course-card h3 {
-    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-family: var(--font-text);
     font-size: 17px;
     line-height: 1.4;
     color: var(--ink);
@@ -261,7 +261,7 @@
 .course-price b {
     font-size: 22px;
     color: var(--red);
-    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-family: var(--font-text);
 }
 
 .course-price .course-price-free {

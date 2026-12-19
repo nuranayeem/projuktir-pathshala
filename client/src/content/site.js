@@ -5,6 +5,8 @@ export const siteTitle = {
     en: 'Projuktir Pathshala Institute | Freelancing & IT Training',
 };
 
+export const homeLinkText = { bn: 'হোম', en: 'Home' };
+
 export const logo = {
     image: '/images/logo.png',
     imageText: { bn: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট লোগো', en: 'Projuktir Pathshala Institute logo' },

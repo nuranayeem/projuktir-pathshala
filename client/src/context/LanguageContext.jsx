@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { siteTitle } from '../content/site';
 
 const LanguageContext = createContext();
 
@@ -12,7 +11,6 @@ export function LanguageProvider({ children }) {
     useEffect(() => {
         localStorage.setItem('pp-lang', language);
         document.documentElement.lang = language;
-        document.title = siteTitle[language];
     }, [language]);
 
     /* t({ bn: 'হোম', en: 'Home' }) gives the text in the chosen language.

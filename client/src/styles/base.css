@@ -12,19 +12,23 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 74px; /* a link to a section stops below the fixed header */
     overflow-x: clip;
 }
 
 body {
-    font-family: "Hind Siliguri", system-ui, sans-serif;
+    font-family: var(--font-text);
     color: var(--text);
     background: var(--white);
     line-height: 1.65;
     font-size: 16px;
 }
 
-html[lang="en"] body {
-    font-family: "Poppins", "Hind Siliguri", system-ui, sans-serif;
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-title);
 }
 
 img {

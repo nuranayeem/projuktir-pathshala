@@ -1,0 +1,112 @@
+/* =========================================================
+   Row of category buttons, half over the dark top part
+   ========================================================= */
+
+.category-strip {
+    position: relative;
+    z-index: 5;
+    margin-top: -34px;
+}
+
+.category-strip-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-lg);
+}
+
+.category-strip-arrow {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--light);
+    color: var(--ink);
+    transition: 0.2s;
+}
+
+.category-strip-arrow:hover:not(:disabled) {
+    background: var(--blue);
+    color: #fff;
+}
+
+.category-strip-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* CategoryStrip.jsx counts how many buttons fit (--visible-buttons) */
+.category-strip-list {
+    --gap: 10px;
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visible-buttons) - 1) * var(--gap)) / var(--visible-buttons));
+    gap: var(--gap);
+    padding: 4px 0 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.category-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink);
+    background: var(--light);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.category-button:hover {
+    border-color: var(--blue);
+}
+
+.category-button i {
+    color: var(--blue);
+}
+
+.category-button-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.category-button-count {
+    font-size: 12px;
+    color: var(--muted);
+    background: #fff;
+    padding: 1px 8px;
+    border-radius: 50px;
+}
+
+.category-button.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+.category-button.active i {
+    color: #fff;
+}
+
+.category-button.active .category-button-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}

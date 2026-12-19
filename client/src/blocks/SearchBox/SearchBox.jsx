@@ -1,20 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useLanguage } from '../../../context/LanguageContext';
-import { hero } from '../../../content/home/hero';
-import { courseLink } from '../../../utils/courses';
-import { searchCourses } from '../../../utils/courseSearch';
-import { pageUrl } from '../../../utils/pageUrl';
+import { courseLink } from '../../utils/courses';
+import { searchCourses } from '../../utils/courseSearch';
+import { pageUrl } from '../../utils/pageUrl';
 import SearchDropdown from './SearchDropdown';
+import './SearchBox.css';
 
-/* Search field of the hero. Course suggestions open under it while typing.
-   Keyboard: up and down arrows choose a course, Enter opens it, Esc closes. */
-export default function SearchBox() {
-    const { t } = useLanguage();
+/* Search field. Course suggestions open under it while typing.
+   Keyboard: up and down arrows choose a course, Enter opens it, Esc closes.
+
+   query          typed text
+   onQueryChange  gets the new text while typing
+   onSearch       runs when the visitor wants to see all results */
+export default function SearchBox({ placeholder, buttonText, query, onQueryChange, onSearch }) {
     const formRef = useRef(null);
     const dropdownRef = useRef(null);
 
-    const [query, setQuery] = useState('');
     const [isOpen, setIsOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1); // course chosen with the arrow keys, -1 = none
 
@@ -43,8 +44,14 @@ export default function SearchBox() {
     }
 
     function handleChange(event) {
-        setQuery(event.target.value);
+        onQueryChange(event.target.value);
         open();
+    }
+
+    function showAllResults(event) {
+        event.preventDefault();
+        close();
+        onSearch();
     }
 
     function handleKeyDown(event) {
@@ -67,22 +74,21 @@ export default function SearchBox() {
 
     return (
         <>
-            <form ref={formRef} className="hero-search" action={pageUrl('courses.html')} method="get">
+            <form ref={formRef} className="search-box" onSubmit={showAllResults}>
                 <i className="fa-solid fa-magnifying-glass"></i>
                 <input
                     type="text"
-                    name="q"
                     autoComplete="off"
                     role="combobox"
                     aria-expanded={isOpen}
-                    placeholder={t(hero.search.placeholder)}
+                    placeholder={placeholder}
                     value={query}
                     onChange={handleChange}
                     onFocus={open}
                     onKeyDown={handleKeyDown}
                 />
                 <button type="submit" className="button button-red">
-                    {t(hero.search.button)}
+                    {buttonText}
                 </button>
             </form>
 
@@ -95,6 +101,7 @@ export default function SearchBox() {
                         query={query.trim()}
                         search={search}
                         activeIndex={activeIndex}
+                        onShowAll={showAllResults}
                     />,
                     document.body
                 )}

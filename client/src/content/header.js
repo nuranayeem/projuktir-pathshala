@@ -68,7 +68,7 @@ export const menuItems = [
             },
             {
                 text: { bn: 'আপকামিং সেমিনার', en: 'Upcoming Seminars' },
-                link: '#seminar',
+                link: 'index.html#seminar',
             },
         ],
     },

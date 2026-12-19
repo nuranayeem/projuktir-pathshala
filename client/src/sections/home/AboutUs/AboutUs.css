@@ -139,7 +139,7 @@
 .about-badge b {
     font-size: 19px;
     color: var(--ink);
-    font-family: "Poppins", "Hind Siliguri", sans-serif;
+    font-family: var(--font-text);
 }
 
 .about-badge small {

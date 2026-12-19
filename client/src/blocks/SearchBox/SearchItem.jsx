@@ -1,8 +1,8 @@
-import { useLanguage } from '../../../context/LanguageContext';
-import { searchText } from '../../../content/searchText';
-import { courseLink, findCategory, findType } from '../../../utils/courses';
-import { splitWords } from '../../../utils/courseSearch';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import { useLanguage } from '../../context/LanguageContext';
+import { searchText } from '../../content/searchText';
+import { courseLink, findCategory, findType } from '../../utils/courses';
+import { splitWords } from '../../utils/courseSearch';
+import SmartLink from '../SmartLink/SmartLink';
 
 /* One course in the search suggestions */
 export default function SearchItem({ course, query, isActive }) {

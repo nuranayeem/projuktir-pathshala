@@ -162,3 +162,25 @@ export function searchCourses(query) {
     }
     return { result: 'nothing', courses: popularCourses, categories };
 }
+
+/* Does the typed text fit this course? Used by the all courses page. */
+export function matchesSearch(course, query) {
+    const typedText = query.trim().toLowerCase();
+    if (typedText === '') return true;
+
+    const category = findCategory(course.category);
+    const type = findType(course.type);
+    const courseText = [
+        course.title,
+        category.name.bn,
+        category.name.en,
+        course.mentor.bn,
+        course.mentor.en,
+        type.name.bn,
+        type.name.en,
+    ]
+        .join(' ')
+        .toLowerCase();
+
+    return courseText.includes(typedText) || scoreCourse(course, splitWords(query)) >= LOWEST_SCORE;
+}

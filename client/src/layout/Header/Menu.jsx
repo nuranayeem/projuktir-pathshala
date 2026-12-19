@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { menuItems } from '../../content/header';
 import { pageUrl } from '../../utils/pageUrl';
@@ -11,6 +12,7 @@ const TABLET_WIDTH = 1024;
    Tablets and phones: a side panel, the submenus open with a tap. */
 export default function Menu({ isOpen, onClose }) {
     const { t } = useLanguage();
+    const { pathname } = useLocation(); // address of the open page, for example /courses
     const [openSubmenus, setOpenSubmenus] = useState([]); // numbers of the open submenus
 
     function toggleSubmenu(event, index) {
@@ -24,16 +26,16 @@ export default function Menu({ isOpen, onClose }) {
         }
     }
 
-    // A link to a section of this page (#seminar) closes the side panel
+    // Opening a page closes the side panel
     function handleLinkClick(link) {
-        if (link.startsWith('#') && link !== '#') {
+        if (link !== '#') {
             onClose();
         }
     }
 
     function getItemClass(item, index) {
         const classes = [];
-        if (pageUrl(item.link) === window.location.pathname) classes.push('active');
+        if (pageUrl(item.link) === pathname) classes.push('active');
         if (item.submenu) classes.push('has-submenu');
         if (openSubmenus.includes(index)) classes.push('open');
         return classes.join(' ');
@@ -56,6 +58,9 @@ export default function Menu({ isOpen, onClose }) {
                                         <li key={subIndex}>
                                             <SmartLink
                                                 link={subItem.link}
+                                                className={
+                                                    pageUrl(subItem.link) === pathname ? 'current' : ''
+                                                }
                                                 onClick={() => handleLinkClick(subItem.link)}
                                             >
                                                 {subItem.icon && <i className={subItem.icon}></i>}{' '}

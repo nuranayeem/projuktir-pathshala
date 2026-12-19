@@ -1,0 +1,47 @@
+/* =========================================================
+   Small labels of the chosen filters
+   ========================================================= */
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.active-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px 5px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.08);
+    border-radius: 50px;
+}
+
+.active-filter button {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    color: var(--blue);
+    background: rgba(15, 95, 180, 0.15);
+    border-radius: 50%;
+}
+
+.active-filter button:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+.clear-filters {
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red);
+    background: rgba(227, 36, 43, 0.08);
+    border-radius: 50px;
+}

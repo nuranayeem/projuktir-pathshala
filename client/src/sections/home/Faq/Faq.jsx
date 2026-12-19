@@ -13,7 +13,7 @@ const rightItems = faq.items.slice(half);
 
 export default function Faq() {
     const { t } = useLanguage();
-    const [openItem, setOpenItem] = useState(faq.items[0]); // the first answer is open at the start
+    const [openItem, setOpenItem] = useState(null); // all answers are closed at the start
 
     function toggleItem(item) {
         setOpenItem(item === openItem ? null : item);

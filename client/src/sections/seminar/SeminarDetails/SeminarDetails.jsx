@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { seminarPage as text } from '../../../content/seminarPage';
+import { seminarPage as text } from '../../../content/sections';
 import { courseLink, findCourse } from '../../../utils/courses';
 import { getClock, getDateText, getDayName } from '../../../utils/dates';
 import SmartLink from '../../../components/SmartLink/SmartLink';

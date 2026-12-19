@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { mentors as text } from '../../../content/home/mentors';
+import { mentors as text } from '../../../content/sections';
 import { mentors } from '../../../content/siteData';
 import { mentorLink } from '../../../utils/mentors';
 import Section from '../../../components/Section/Section';

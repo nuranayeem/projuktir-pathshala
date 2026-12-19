@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { studentVideos } from '../../../content/courseDetails/pageText';
+import { studentVideos } from '../../../content/sections';
 import VideoPlayer from '../../../components/VideoPlayer/VideoPlayer';
 import './StudentVideos.css';
 
@@ -8,11 +8,11 @@ export default function StudentVideos() {
 
     return (
         <div className="student-videos">
-            {studentVideos.list.map((item) => (
+            {studentVideos.list.map((item, index) => (
                 <VideoPlayer
-                    key={item.image}
+                    key={index}
                     className="student-video"
-                    video={studentVideos.video}
+                    video={item.video}
                     photo={item.image}
                     title={t(item.title)}
                 >

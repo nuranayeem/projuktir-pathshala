@@ -1,5 +1,5 @@
 import { useLanguage } from '../context/LanguageContext';
-import { mentorsPage } from '../content/mentors';
+import { mentorsPage } from '../content/sections';
 import { mentors } from '../content/siteData';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { mentorLink } from '../utils/mentors';

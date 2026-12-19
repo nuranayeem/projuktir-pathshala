@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { quickContact } from '../../../content/contactPage';
+import { quickContact } from '../../../content/sections';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './QuickContact.css';
 

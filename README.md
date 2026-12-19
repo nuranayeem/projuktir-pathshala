@@ -2,11 +2,11 @@
 
 Website of Projuktir Pathshala Institute, built with the MERN stack.
 
-| Part                       | Folder    | State        |
-| -------------------------- | --------- | ------------ |
-| Frontend (React, Vite)     | `client/` | ready        |
-| Backend (Express, MongoDB) | `server/` | first part   |
-| Dashboard                  |           | not made yet |
+| Part                       | Folder    | State                                                         |
+| -------------------------- | --------- | ------------------------------------------------------------- |
+| Frontend (React, Vite)     | `client/` | ready                                                         |
+| Backend (Express, MongoDB) | `server/` | ready                                                         |
+| Dashboard                  |           | API ready, see [docs/dashboard-api.md](docs/dashboard-api.md) |
 
 ## Start
 
@@ -34,13 +34,14 @@ npm run dev
 
 This starts the server and the website together. Open http://localhost:5173
 
-| Command         | What it does                                                             |
-| --------------- | ------------------------------------------------------------------------ |
-| `npm run dev`   | starts the server (5000) and the website (5173)                          |
-| `npm run seed`  | fills empty collections. What is already in the database is not changed  |
-| `npm test`      | tests the API with its own test database                                 |
-| `npm run build` | makes the final website in `client/dist`                                 |
-| `npm start`     | online (`NODE_ENV=production`): one server for the API and `client/dist` |
+| Command                         | What it does                                                             |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`                   | starts the server (5000) and the website (5173)                          |
+| `npm run seed`                  | fills empty collections. What is already in the database is not changed  |
+| `npm run make-admin -- <email>` | lets this account use the dashboard API                                  |
+| `npm test`                      | tests the API with its own test database                                 |
+| `npm run build`                 | makes the final website in `client/dist`                                 |
+| `npm start`                     | online (`NODE_ENV=production`): one server for the API and `client/dist` |
 
 ## Pages
 
@@ -86,7 +87,7 @@ client/
     components/    small parts used again and again: Section, Container, Columns, Button ...
     layout/        parts on every page: TopTicker, Header, Footer ...
     services/      api.js talks to the server
-    content/       all texts, links and pictures (Bangla and English)
+    content/       gives the pages the content that comes from the server
     styles/        fonts, colours, spacing and basic rules
     context/       the chosen language and the visitor who is signed in
     hooks/         small helpers with state: forms, countdown, typing text ...
@@ -102,30 +103,35 @@ server/
     config/        settings from .env, the connection to MongoDB
     routes/        the addresses of the API
     controllers/   what happens at every address
+    content/       the first texts, links and pictures of every section (Bangla and English)
     models/        what a course, a post, a user ... has in the database
     middleware/    limits against robots, errors
     utils/         checks what visitors send, passwords, sign in cookie
     constants/     error messages in Bangla and English
+    scripts/       makes an account an admin
     seed/          the first content of the database
   test/            tests of the API
+  uploads/         pictures and videos from the dashboard. Not on GitHub
 ```
 
 ## API
 
-| Address                       | What it does                                                  |
-| ----------------------------- | ------------------------------------------------------------- |
-| `GET /api/content`            | courses, posts, mentors, reviews, stories, offers, seminars   |
-| `GET /api/account`            | who is signed in                                              |
-| `POST /api/account/sign-up`   | opens an account. Teachers stay "pending" until we check them |
-| `POST /api/account/sign-in`   | by email or mobile number                                     |
-| `POST /api/account/sign-out`  |                                                               |
-| `GET /api/comments?post=<id>` | comments under a blog post                                    |
-| `POST /api/comments`          | writes a comment                                              |
-| `PUT /api/comments/<id>/like` | likes it, or takes the like back                              |
-| `DELETE /api/comments/<id>`   | only by the visitor who wrote it                              |
-| `POST /api/messages`          | the form on the contact page                                  |
-| `POST /api/registrations`     | registration for a free seminar, until it starts              |
-| `POST /api/subscribers`       | the newsletter form                                           |
+| Address                       | What it does                                                              |
+| ----------------------------- | ------------------------------------------------------------------------- |
+| `GET /api/content`            | all sections, courses, posts, mentors, reviews, stories, offers, seminars |
+| `GET /api/account`            | who is signed in                                                          |
+| `POST /api/account/sign-up`   | opens an account. Teachers stay "pending" until we check them             |
+| `POST /api/account/sign-in`   | by email or mobile number                                                 |
+| `POST /api/account/sign-out`  |                                                                           |
+| `GET /api/comments?post=<id>` | comments under a blog post                                                |
+| `POST /api/comments`          | writes a comment                                                          |
+| `PUT /api/comments/<id>/like` | likes it, or takes the like back                                          |
+| `DELETE /api/comments/<id>`   | only by the visitor who wrote it                                          |
+| `POST /api/messages`          | the form on the contact page                                              |
+| `POST /api/registrations`     | registration for a free seminar, until it starts                          |
+| `POST /api/subscribers`       | the newsletter form                                                       |
+
+The API of the dashboard (`/api/admin/...`) is in [docs/dashboard-api.md](docs/dashboard-api.md).
 
 ## How a section is made
 
@@ -155,24 +161,24 @@ It works like Elementor: take a Section, put a Container in it, then Columns, th
 
 ## Common changes
 
-Courses, blog posts, mentors, reviews, stories, offers and seminars are in the **database**.
-Until the dashboard is ready, change them with MongoDB Compass (database `projuktir-pathshala`).
-The files in `server/src/seed/data/` are only for an empty database.
+All texts, links, pictures and videos can be changed with the dashboard API. What the dashboard
+saves is in the **database**. The files in `server/src/content/` and `server/src/seed/data/` are the
+first content: a section that was never changed in the dashboard shows its file.
 
-The other paths start in `client/src/`.
+| I want to ...                     | Open this                                                          |
+| --------------------------------- | ------------------------------------------------------------------ |
+| change a text, picture or video   | the dashboard, or the first content in `server/src/content/`       |
+| change a course, post, mentor ... | the dashboard, or MongoDB Compass (database `projuktir-pathshala`) |
+| move or hide a section            | the page in `client/src/pages/` (move or remove a line)            |
+| change the design of a section    | the CSS file next to the section                                   |
+| change a colour everywhere        | `client/src/styles/variables.css`                                  |
+| change the space of all sections  | `--section-space` in `client/src/styles/variables.css`             |
+| change the fonts                  | `client/src/styles/fonts.css`                                      |
 
-| I want to ...                    | Open this                                    |
-| -------------------------------- | -------------------------------------------- |
-| change a text of the home page   | `content/home/<section>.js`                  |
-| change the course details page   | `content/courseDetails/`                     |
-| change the policies              | `content/legalPages.js`                      |
-| change the menu                  | `content/header.js`                          |
-| change the phone or social links | `content/site.js`, `content/footer.js`       |
-| move or hide a section           | the page in `pages/` (move or remove a line) |
-| change the design of a section   | the CSS file next to the section             |
-| change a colour everywhere       | `styles/variables.css`                       |
-| change the space of all sections | `--section-space` in `styles/variables.css`  |
-| change the fonts                 | `styles/fonts.css`                           |
+### A new section
+
+1. Write its first content in `server/src/content/` and add the file to `defaults.js`.
+2. Add its name to `server/src/content/catalog.js` and to `client/src/content/sections.js`.
 
 ## Fonts
 
@@ -187,7 +193,7 @@ Ekush is in `client/public/fonts`, the other two are loaded from Google Fonts in
 
 1. Make `pages/<Name>Page.jsx` and its sections in `sections/<name>/`.
 2. Add a `<Route>` in `App.jsx`.
-3. Add its link in `content/header.js` or `content/footer.js`.
+3. Add its link to the `menuItems` or `footer` section.
 
 ## Two languages
 
@@ -211,12 +217,14 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 - Password reset by email, and sign in with Google or Facebook.
 - Online payment and course enrollment.
 - The wishlist and the offer reminders are saved only in the visitor's own browser.
-- Messages, subscribers, seminar registrations and teacher applications can be seen only in MongoDB Compass.
 
 ## Next steps
 
-1. A dashboard for the admin: content, messages, comments, teachers and students.
+1. The dashboard, with the API in [docs/dashboard-api.md](docs/dashboard-api.md).
 2. Enrollment and online payment.
 
 When the website goes online it needs a hosting for Node.js and an online database (MongoDB Atlas),
-with its own `MONGODB_URI`, `JWT_SECRET` and `NODE_ENV=production`.
+with its own `MONGODB_URI`, `JWT_SECRET`, `DASHBOARD_URL` and `NODE_ENV=production`.
+
+The pictures from the dashboard are files in `server/uploads`. The hosting needs a disk that keeps its files
+after a new deploy (VPS, cPanel, or a hosting with a persistent disk). `UPLOADS_FOLDER` can point to it.

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { signUpForm } from '../../../content/signInPage';
+import { signUpForm } from '../../../content/sections';
 import './PasswordStrength.css';
 
 /* 1 = weak, 4 = strong. One point for every rule the password follows. */

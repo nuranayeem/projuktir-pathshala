@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { joinAsMentor } from '../../../content/mentors';
+import { joinAsMentor } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 import './JoinAsMentor.css';
 

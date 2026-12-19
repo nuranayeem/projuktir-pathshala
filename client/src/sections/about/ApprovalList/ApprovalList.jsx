@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { approvalList } from '../../../content/aboutPage';
+import { approvalList } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import SectionTitle from '../../../components/SectionTitle/SectionTitle';

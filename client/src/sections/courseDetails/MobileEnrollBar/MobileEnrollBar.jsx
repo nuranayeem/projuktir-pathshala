@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { pageText } from '../../../content/courseDetails/pageText';
+import { pageText } from '../../../content/sections';
 import { getDiscount } from '../../../utils/courses';
 import Button from '../../../components/Button/Button';
 import './MobileEnrollBar.css';

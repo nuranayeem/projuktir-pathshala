@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
+import { postPage } from '../../../content/sections';
 import { useActiveId } from '../../../hooks/useActiveId';
 import { scrollToId } from '../../../utils/scrollToId';
 import SidebarBox from '../../blog/BlogSidebar/SidebarBox';

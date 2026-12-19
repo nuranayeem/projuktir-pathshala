@@ -11,6 +11,9 @@ desktop.ini
 # Vercel local settings
 .vercel
 
+# Pictures and videos from the dashboard
+server/uploads
+
 # Packages, finished website and secrets
 node_modules
 dist

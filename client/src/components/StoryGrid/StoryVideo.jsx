@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { storyText } from '../../content/studentStories';
+import { storyText } from '../../content/sections';
 import { courseLink, findCategory, findCourse } from '../../utils/courses';
 import Button from '../Button/Button';
 import VideoModal from '../VideoModal/VideoModal';
@@ -12,7 +12,7 @@ export default function StoryVideo({ story, onClose }) {
 
     return (
         <VideoModal
-            video={storyText.sampleVideo}
+            video={story.video || storyText.sampleVideo}
             poster={story.image}
             closeText={t(storyText.close)}
             onClose={onClose}

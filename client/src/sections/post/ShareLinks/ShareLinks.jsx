@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
+import { postPage } from '../../../content/sections';
 import PostTags from '../../../components/PostTags/PostTags';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import './ShareLinks.css';

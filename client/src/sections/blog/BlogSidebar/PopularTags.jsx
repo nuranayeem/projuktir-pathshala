@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { blogSidebar } from '../../../content/blog/pageText';
+import { blogSidebar } from '../../../content/sections';
 import { getPopularTags } from '../../../utils/blog';
 import PostTags from '../../../components/PostTags/PostTags';
 import SidebarBox from './SidebarBox';

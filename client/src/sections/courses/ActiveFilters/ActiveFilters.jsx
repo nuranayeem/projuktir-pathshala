@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { coursesPage } from '../../../content/coursesPage';
+import { coursesPage } from '../../../content/sections';
 import { findCategory, findType } from '../../../utils/courses';
 import './ActiveFilters.css';
 

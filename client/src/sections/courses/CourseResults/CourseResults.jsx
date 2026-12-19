@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { coursesPage } from '../../../content/coursesPage';
+import { coursesPage } from '../../../content/sections';
 import { useToast } from '../../../hooks/useToast';
 import CourseCard from '../../../components/CourseCard/CourseCard';
 import Button from '../../../components/Button/Button';

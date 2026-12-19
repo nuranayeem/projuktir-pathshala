@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { blogPage } from '../../../content/blog/pageText';
+import { blogPage } from '../../../content/sections';
 import { findAuthor, findPostCategory, postLink } from '../../../utils/blog';
 import Button from '../../../components/Button/Button';
 import PostInfo from '../../../components/PostCard/PostInfo';

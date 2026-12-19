@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { offersPage } from '../../../content/offersPage';
+import { offersPage } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 
 export default function ReminderButton({ color, isOn, onClick }) {

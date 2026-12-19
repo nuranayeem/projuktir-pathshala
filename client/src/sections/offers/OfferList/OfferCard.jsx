@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { offersPage } from '../../../content/offersPage';
+import { offersPage } from '../../../content/sections';
 import { getPeriodText } from '../../../utils/dates';
 import TickList from '../../../components/TickList/TickList';
 import Button from '../../../components/Button/Button';

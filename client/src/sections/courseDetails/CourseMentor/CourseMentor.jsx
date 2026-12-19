@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseMentor } from '../../../content/courseDetails/pageText';
+import { courseMentor } from '../../../content/sections';
 import { findCategory } from '../../../utils/courses';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './CourseMentor.css';

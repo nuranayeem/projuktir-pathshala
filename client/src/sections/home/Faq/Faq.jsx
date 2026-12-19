@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { faq } from '../../../content/home/faq';
+import { faq } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import SectionTitle from '../../../components/SectionTitle/SectionTitle';

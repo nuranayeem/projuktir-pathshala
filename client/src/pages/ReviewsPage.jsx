@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { reviewsPage } from '../content/studentReviews';
+import { reviewsPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { ALL_COURSES, getReviews, reviewedCourseIds } from '../utils/reviews';
 import Section from '../components/Section/Section';

@@ -1,14 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { config } from '../config/env.js';
-import { legalPages } from '../constants/legalPages.js';
+import { getSection } from '../content/sections.js';
 import { Course } from '../models/Course.js';
 import { Mentor } from '../models/Mentor.js';
 import { Post } from '../models/Post.js';
 import { Seminar } from '../models/Seminar.js';
 import { addPageInfo } from '../utils/pageInfo.js';
-
-const SITE_NAME = 'প্রযুক্তির পাঠশালা ইনস্টিটিউট';
-const CAMPUS = 'ফ্ল্যাট ৬/এ, লেভেল ৭, বাড়ি ১০, রোড ০২, সেক্টর ০৬, উত্তরা, ঢাকা ১২৩০';
 
 /* Pages that are not in the database */
 const PAGES = [
@@ -21,7 +18,6 @@ const PAGES = [
     '/mentors',
     '/reviews',
     '/success-stories',
-    ...Object.keys(legalPages).map((id) => `/legal/${id}`),
 ];
 
 /* GET /robots.txt: tells Google where the list of pages is */
@@ -31,11 +27,13 @@ export function getRobots(request, response) {
 
 /* GET /sitemap.xml: all pages of the website, for Google */
 export async function getSitemap(request, response) {
-    const [seminars, courses, posts, mentors] = await Promise.all(
-        [Seminar, Course, Post, Mentor].map((model) => model.distinct('_id'))
-    );
+    const [legalPages, seminars, courses, posts, mentors] = await Promise.all([
+        getSection('legalPages'),
+        ...[Seminar, Course, Post, Mentor].map((model) => model.distinct('_id')),
+    ]);
     const paths = [
         ...PAGES,
+        ...legalPages.map(({ id }) => `/legal/${id}`),
         ...seminars.map((id) => `/seminars/${id}`),
         ...courses.map((id) => `/courses/${id}`),
         ...posts.map((id) => `/blog/${id}`),
@@ -54,21 +52,63 @@ function readIndexHtml() {
     return readFile(`${config.clientFolder}/index.html`, 'utf8');
 }
 
-/* GET /legal/:id on the real website: index.html with the title and the text of the policy in it */
-export async function showLegalPage(request, response) {
-    const html = await readIndexHtml();
-    const { id } = request.params;
-    if (!Object.hasOwn(legalPages, id)) return response.status(404).send(html);
+async function getSiteName() {
+    const { siteName } = await getSection('legalText');
+    return siteName.bn;
+}
 
-    const { title, description } = legalPages[id];
-    const link = `${config.siteUrl}/legal/${id}`;
+async function getLogo() {
+    const { image } = await getSection('logo');
+    return new URL(image, config.siteUrl).href;
+}
+
+/* GET / on the real website: the title and the text from the dashboard */
+export async function showHomePage(request, response) {
+    const [html, title, description, siteName, image] = await Promise.all([
+        readIndexHtml(),
+        getSection('siteTitle'),
+        getSection('siteDescription'),
+        getSiteName(),
+        getLogo(),
+    ]);
+    const link = `${config.siteUrl}/`;
 
     response.send(
         addPageInfo(html, {
-            title: `${title} | ${SITE_NAME}`,
+            title: title.bn,
+            description: description.bn,
+            link,
+            image,
+            data: {
+                '@context': 'https://schema.org',
+                '@type': 'EducationalOrganization',
+                name: siteName,
+                description: description.bn,
+                url: link,
+                logo: image,
+            },
+        })
+    );
+}
+
+/* GET /legal/:id on the real website: index.html with the title and the text of the policy in it */
+export async function showLegalPage(request, response) {
+    const html = await readIndexHtml();
+    const legalPages = await getSection('legalPages');
+    const page = legalPages.find(({ id }) => id === request.params.id);
+    if (!page) return response.status(404).send(html);
+
+    const siteName = await getSiteName();
+    const title = page.name.bn;
+    const description = page.googleText.bn;
+    const link = `${config.siteUrl}/legal/${page.id}`;
+
+    response.send(
+        addPageInfo(html, {
+            title: `${title} | ${siteName}`,
             description,
             link,
-            image: `${config.siteUrl}/images/logo.png`,
+            image: await getLogo(),
             data: {
                 '@context': 'https://schema.org',
                 '@type': 'WebPage',
@@ -76,7 +116,7 @@ export async function showLegalPage(request, response) {
                 description,
                 url: link,
                 inLanguage: 'bn',
-                publisher: { '@type': 'Organization', name: SITE_NAME, url: config.siteUrl },
+                publisher: { '@type': 'Organization', name: siteName, url: config.siteUrl },
             },
         })
     );
@@ -91,12 +131,14 @@ export async function showSeminarPage(request, response) {
 
     const course = await Course.findById(seminar.courseId).lean();
     const link = `${config.siteUrl}/seminars/${seminar._id}`;
-    const image = new URL(course?.image || '/images/logo.png', config.siteUrl).href;
+    const image = course ? new URL(course.image, config.siteUrl).href : await getLogo();
+    const siteName = await getSiteName();
+    const campus = await getSection('campusMap');
     const isOnline = seminar.venue === 'online';
 
     response.send(
         addPageInfo(html, {
-            title: `${seminar.title.bn} | ফ্রি সেমিনার | ${SITE_NAME}`,
+            title: `${seminar.title.bn} | ফ্রি সেমিনার | ${siteName}`,
             description: seminar.about.bn,
             link,
             image,
@@ -110,10 +152,10 @@ export async function showSeminarPage(request, response) {
                 eventAttendanceMode: `https://schema.org/${isOnline ? 'Online' : 'Offline'}EventAttendanceMode`,
                 location: isOnline
                     ? { '@type': 'VirtualLocation', url: link }
-                    : { '@type': 'Place', name: SITE_NAME, address: CAMPUS },
+                    : { '@type': 'Place', name: siteName, address: campus.address.bn },
                 image,
                 isAccessibleForFree: true,
-                organizer: { '@type': 'Organization', name: SITE_NAME, url: config.siteUrl },
+                organizer: { '@type': 'Organization', name: siteName, url: config.siteUrl },
             },
         })
     );

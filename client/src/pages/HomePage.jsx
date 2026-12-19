@@ -1,5 +1,5 @@
 import { usePageTitle } from '../hooks/usePageTitle';
-import { siteTitle } from '../content/site';
+import { siteDescription, siteTitle } from '../content/sections';
 import Hero from '../sections/home/Hero/Hero';
 import AboutUs from '../sections/shared/AboutUs/AboutUs';
 import Numbers from '../sections/shared/Numbers/Numbers';
@@ -27,7 +27,7 @@ import LatestBlog from '../sections/home/LatestBlog/LatestBlog';
 /* The home page from top to bottom.
    To move a section, move its line. To hide a section, remove its line. */
 export default function HomePage() {
-    usePageTitle(siteTitle);
+    usePageTitle(siteTitle, siteDescription);
 
     return (
         <>

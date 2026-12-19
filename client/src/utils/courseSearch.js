@@ -1,4 +1,4 @@
-import { courseCategories } from '../content/courses';
+import { courseCategories } from '../content/sections';
 import { courses } from '../content/siteData';
 import { findCategory, findType } from './courses';
 

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { storyText } from '../../content/studentStories';
+import { storyText } from '../../content/sections';
 import { findCategory, findCourse } from '../../utils/courses';
 
 export default function StoryCard({ story, onClick }) {

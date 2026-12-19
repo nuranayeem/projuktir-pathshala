@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { successStories } from '../../../content/home/successStories';
+import { successStories } from '../../../content/sections';
 import { studentStories } from '../../../content/siteData';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';

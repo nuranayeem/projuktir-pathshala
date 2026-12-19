@@ -1,4 +1,4 @@
-import { socialLinks } from '../../content/site';
+import { socialLinks } from '../../content/sections';
 import SmartLink from '../../components/SmartLink/SmartLink';
 import './FloatingSocial.css';
 

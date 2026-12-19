@@ -233,6 +233,7 @@ export const courseMentor = {
 export const career = {
     title: { bn: 'ক্যারিয়ার ও সার্টিফিকেট', en: 'Career & Certificate' },
     text: { bn: 'কোর্স শেষে যেসব পদে কাজ করতে পারবেন', en: 'Roles you can work in after this course' },
+    certificateLabel: 'CERTIFICATE',
     certificateTitle: { bn: 'ভেরিফাইড সার্টিফিকেট', en: 'Verified Certificate' },
     certificateText: {
         bn: 'সব ক্লাস, অ্যাসাইনমেন্ট ও ফাইনাল প্রজেক্ট শেষ করলে পাবেন অনলাইনে যাচাইযোগ্য সার্টিফিকেট — সিভি আর লিংকডইনে যোগ করতে পারবেন।',
@@ -318,10 +319,10 @@ export const courseFaq = {
 
 export const studentVideos = {
     title: { bn: 'সফল শিক্ষার্থীদের ভিডিও রিভিউ', en: 'Successful Student Video Reviews' },
-    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     list: [
         {
             image: '/images/stories/first-dollar.jpg',
+            video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             title: {
                 bn: 'সাদিয়া রহমান — কোর্স শেষে প্রথম ক্লায়েন্ট',
                 en: 'Sadia Rahman — first client after the course',
@@ -330,11 +331,13 @@ export const studentVideos = {
         },
         {
             image: '/images/stories/marketing-agency.jpg',
+            video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             title: { bn: 'আরিফ হোসেন — এখন এজেন্সিতে চাকরি', en: 'Arif Hossain — now working at an agency' },
             length: { bn: '৩:৪০', en: '3:40' },
         },
         {
             image: '/images/stories/homemaker-freelancer.jpg',
+            video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
             title: { bn: 'মিম আক্তার — ঘরে বসেই আয়', en: 'Mim Akter — earning from home' },
             length: { bn: '৪:০৫', en: '4:05' },
         },

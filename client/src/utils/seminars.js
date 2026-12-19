@@ -1,4 +1,4 @@
-import { sampleSeminarTitle } from '../content/courseDetails/courseSeminars';
+import { sampleSeminarTitle } from '../content/sections';
 import { seminars } from '../content/siteData';
 
 export function findSeminar(id) {

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { counselling } from '../../../content/blog/pageText';
+import { counselling } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 import './CounsellingBox.css';
 

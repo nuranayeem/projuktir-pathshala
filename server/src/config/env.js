@@ -10,11 +10,16 @@ function readRequired(name) {
     return value;
 }
 
+const isOnline = process.env.NODE_ENV === 'production'; // true on the real website
+const dashboardUrls = process.env.DASHBOARD_URL || (isOnline ? '' : 'http://localhost:5174');
+
 export const config = {
     port: Number(process.env.PORT) || 5000,
     mongoUri: readRequired('MONGODB_URI'),
     jwtSecret: readRequired('JWT_SECRET'),
     siteUrl: (process.env.SITE_URL || 'https://www.projuktirpathshalabd.com').replace(/\/+$/, ''), // for Google
     clientFolder: fileURLToPath(new URL('../../../client/dist', import.meta.url)), // after "npm run build"
-    isOnline: process.env.NODE_ENV === 'production', // true on the real website
+    uploadsFolder: process.env.UPLOADS_FOLDER || fileURLToPath(new URL('../../uploads', import.meta.url)),
+    dashboardUrls: dashboardUrls.split(',').map((url) => url.trim().replace(/\/+$/, '')), // may use the API
+    isOnline,
 };

@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { offersPage } from '../../../content/offersPage';
+import { offersPage } from '../../../content/sections';
 
 /* Copies the coupon code */
 export default function CouponButton({ code, showToast }) {

@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { useCountUp } from '../../../hooks/useCountUp';
 import { useInView } from '../../../hooks/useInView';
-import { numbers } from '../../../content/shared/numbers';
+import { numbers } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Reveal from '../../../components/Reveal/Reveal';

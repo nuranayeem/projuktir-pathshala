@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
+import { postPage } from '../../../content/sections';
 import { findAuthor } from '../../../utils/blog';
 import './AuthorBox.css';
 

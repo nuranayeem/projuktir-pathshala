@@ -5,6 +5,7 @@ export default defineConfig({
     plugins: [react()],
     server: {
         port: 5173,
-        proxy: { '/api': 'http://localhost:5000' }, // the "server" folder
+        // The "server" folder: the API and the pictures from the dashboard
+        proxy: { '/api': 'http://localhost:5000', '/uploads': 'http://localhost:5000' },
     },
 });

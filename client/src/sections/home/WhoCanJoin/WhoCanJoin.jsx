@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { whoCanJoin } from '../../../content/home/whoCanJoin';
+import { whoCanJoin } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Chips from '../../../components/Chips/Chips';

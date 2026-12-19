@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { newsletter } from '../../../content/blog/pageText';
+import { newsletter } from '../../../content/sections';
 import { useToast } from '../../../hooks/useToast';
 import { callApi } from '../../../services/api';
 import { isEmail } from '../../../utils/validation';

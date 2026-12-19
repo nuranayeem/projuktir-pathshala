@@ -10,10 +10,15 @@ export const legalText = {
 };
 
 /* id     the address of the page: /legal/terms
+   googleText  the text under the link on Google
    parts  every part has a title and a text, or a list of points */
 export const legalPages = [
     {
         id: 'terms',
+        googleText: {
+            bn: 'প্রযুক্তির পাঠশালা ইনস্টিটিউটে ভর্তি, কোর্স ফি, ক্লাস ও সার্টিফিকেটের শর্তাবলি। ভর্তির আগে নিয়মগুলো পড়ে নিন।',
+            en: 'The terms for enrolment, course fees, classes and certificates at Projuktir Pathshala Institute. Please read them before you enrol.',
+        },
         icon: 'fa-solid fa-file-contract',
         name: { bn: 'শর্তাবলি', en: 'Terms & Conditions' },
         title: { bn: 'শর্তাবলি', en: 'Terms' },
@@ -106,6 +111,10 @@ export const legalPages = [
     },
     {
         id: 'privacy',
+        googleText: {
+            bn: 'আমরা আপনার কোন তথ্য সংগ্রহ করি, কেন করি এবং কীভাবে সুরক্ষিত রাখি — প্রযুক্তির পাঠশালা ইনস্টিটিউটের প্রাইভেসি ও কুকিজ পলিসি।',
+            en: 'What information we collect, why we collect it and how we keep it safe: the privacy and cookies policy of Projuktir Pathshala Institute.',
+        },
         icon: 'fa-solid fa-user-shield',
         name: { bn: 'প্রাইভেসি ও কুকিজ', en: 'Privacy & Cookies' },
         title: { bn: 'প্রাইভেসি', en: 'Privacy' },
@@ -183,6 +192,10 @@ export const legalPages = [
     },
     {
         id: 'refund',
+        googleText: {
+            bn: 'কোর্স ফি কখন ও কীভাবে ফেরত পাওয়া যায় এবং আবেদনের নিয়ম — প্রযুক্তির পাঠশালা ইনস্টিটিউটের রিফান্ড পলিসি।',
+            en: 'When and how a course fee is refunded, and how to apply: the refund policy of Projuktir Pathshala Institute.',
+        },
         icon: 'fa-solid fa-rotate-left',
         name: { bn: 'রিফান্ড পলিসি', en: 'Refund Policy' },
         title: { bn: 'রিফান্ড', en: 'Refund' },
@@ -252,6 +265,10 @@ export const legalPages = [
     },
     {
         id: 'disclaimer',
+        googleText: {
+            bn: 'ওয়েবসাইটের তথ্য, আয় ও ক্যারিয়ারের ফলাফল নিয়ে প্রযুক্তির পাঠশালা ইনস্টিটিউটের ডিসক্লেইমার। ভর্তির সিদ্ধান্তের আগে পড়ে নিন।',
+            en: 'The disclaimer of Projuktir Pathshala Institute about the information on this website, income and career results. Please read it before you enrol.',
+        },
         icon: 'fa-solid fa-circle-exclamation',
         name: { bn: 'ডিসক্লেইমার', en: 'Disclaimer' },
         title: { bn: 'ডিসক্লেইমার', en: 'Disclaimer' },

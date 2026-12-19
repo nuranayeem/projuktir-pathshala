@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseReviews } from '../../../content/courseDetails/pageText';
+import { courseReviews } from '../../../content/sections';
 import { getRatingShares } from '../../../utils/courses';
 import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import Stars from '../../../components/Stars/Stars';

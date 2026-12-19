@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { mentorProfile } from '../../../content/mentors';
+import { mentorProfile } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import ToolLogo from '../../../components/ToolLogo/ToolLogo';

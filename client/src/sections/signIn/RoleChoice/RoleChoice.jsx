@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { signUpForm } from '../../../content/signInPage';
+import { signUpForm } from '../../../content/sections';
 import './RoleChoice.css';
 
 export default function RoleChoice({ role, onChange }) {

@@ -1,7 +1,7 @@
 /* The blog posts */
 
 /* id        the address of the post: /blog/ai-future
-   category  id in client/src/content/blog/posts.js
+   category  id in the blogCategories section
    author    id in mentors.js
    courseId  course on the same topic, id in courses.js
    tips      shown in the "Key points" box after the second part */

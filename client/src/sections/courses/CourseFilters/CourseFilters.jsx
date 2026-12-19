@@ -1,6 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseCategories, courseTypes } from '../../../content/courses';
-import { coursesPage } from '../../../content/coursesPage';
+import { courseCategories, courseTypes, coursesPage } from '../../../content/sections';
 import { countCourses } from '../../../utils/courses';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import CheckOption from './CheckOption';

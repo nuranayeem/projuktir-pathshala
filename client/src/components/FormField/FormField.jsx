@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { formText } from '../../content/formText';
+import { formText } from '../../content/sections';
 import './FormField.css';
 
 /* One field of a form: name, icon, input and error message.

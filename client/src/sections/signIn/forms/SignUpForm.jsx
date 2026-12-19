@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { courseCategories } from '../../../content/courses';
-import { signInPage, signUpForm as text } from '../../../content/signInPage';
+import { courseCategories, signInPage, signUpForm as text } from '../../../content/sections';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';

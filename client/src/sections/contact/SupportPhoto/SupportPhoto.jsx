@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { supportPhoto } from '../../../content/contactPage';
+import { supportPhoto } from '../../../content/sections';
 import './SupportPhoto.css';
 
 export default function SupportPhoto() {

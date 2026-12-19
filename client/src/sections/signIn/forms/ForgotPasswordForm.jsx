@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { forgotPasswordForm as text, signInPage } from '../../../content/signInPage';
+import { forgotPasswordForm as text, signInPage } from '../../../content/sections';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';

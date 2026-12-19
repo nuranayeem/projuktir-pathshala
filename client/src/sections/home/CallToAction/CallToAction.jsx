@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { callToAction } from '../../../content/home/callToAction';
+import { callToAction } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Reveal from '../../../components/Reveal/Reveal';

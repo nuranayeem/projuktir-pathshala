@@ -1,5 +1,5 @@
 import { useLanguage } from '../../context/LanguageContext';
-import { logo } from '../../content/site';
+import { logo } from '../../content/sections';
 import SmartLink from '../SmartLink/SmartLink';
 import './Logo.css';
 

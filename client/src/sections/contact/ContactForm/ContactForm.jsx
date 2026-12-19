@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { contactForm as text } from '../../../content/contactPage';
+import { contactForm as text } from '../../../content/sections';
 import { callApi } from '../../../services/api';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';

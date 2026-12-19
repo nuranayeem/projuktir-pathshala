@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { winterOffer } from '../../../content/home/winterOffer';
+import { winterOffer } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Columns from '../../../components/Columns/Columns';

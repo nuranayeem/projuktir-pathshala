@@ -1,6 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { blogCategories } from '../../../content/blog/posts';
-import { blogSidebar } from '../../../content/blog/pageText';
+import { blogCategories, blogSidebar } from '../../../content/sections';
 import { categoryLink, countPosts } from '../../../utils/blog';
 import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';

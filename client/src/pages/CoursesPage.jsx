@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { coursesPage } from '../content/coursesPage';
+import { coursesPage } from '../content/sections';
 import { useCourseFilters } from '../hooks/useCourseFilters';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Section from '../components/Section/Section';

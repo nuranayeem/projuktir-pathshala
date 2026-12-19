@@ -13,9 +13,9 @@ export function handleErrors(error, request, response, next) {
         return response.status(error.status).json({ message: error.text, fields: error.fields });
     }
 
-    // Wrong JSON or a too big request
-    if (error.status >= 400 && error.status < 500) {
-        return response.status(error.status).json({ message: messages.wrongFields });
+    // Wrong JSON, a too big request or a wrong filter in the address
+    if ((error.status >= 400 && error.status < 500) || error.name === 'CastError') {
+        return response.status(error.status || 400).json({ message: messages.wrongFields });
     }
 
     // Our own mistake: the details are only for the developer

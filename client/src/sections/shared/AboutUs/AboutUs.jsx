@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { aboutUs } from '../../../content/shared/aboutUs';
+import { aboutUs } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import Reveal from '../../../components/Reveal/Reveal';

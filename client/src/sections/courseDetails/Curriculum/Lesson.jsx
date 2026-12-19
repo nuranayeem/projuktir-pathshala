@@ -1,11 +1,11 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { curriculum, pageText } from '../../../content/courseDetails/pageText';
-import { pauseOtherVideos } from '../../../utils/pauseOtherVideos';
+import { curriculum, pageText } from '../../../content/sections';
 import Button from '../../../components/Button/Button';
 import Collapse from '../../../components/Collapse/Collapse';
+import Video from '../../../components/Video/Video';
 
 /* A free lesson opens a video, a locked one asks to enroll */
-export default function Lesson({ title, number, photo, isFree, isOpen, onClick, onEnroll }) {
+export default function Lesson({ title, number, video, photo, isFree, isOpen, onClick, onEnroll }) {
     const { t, toDigits } = useLanguage();
 
     return (
@@ -29,14 +29,7 @@ export default function Lesson({ title, number, photo, isFree, isOpen, onClick, 
             <Collapse isOpen={isOpen}>
                 {isFree ? (
                     <div className="lesson-video">
-                        <video
-                            src={curriculum.video}
-                            poster={photo}
-                            controls
-                            playsInline
-                            preload="none"
-                            onPlay={(event) => pauseOtherVideos(event.target)}
-                        ></video>
+                        <Video video={video} poster={photo} title={title} />
                     </div>
                 ) : (
                     <div className="lesson-locked">

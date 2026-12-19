@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccount } from '../context/AccountContext';
-import { forgotPasswordForm, signedIn, signInPage } from '../content/signInPage';
+import { forgotPasswordForm, signedIn, signInPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import Container from '../components/Container/Container';

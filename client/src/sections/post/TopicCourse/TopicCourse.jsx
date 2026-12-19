@@ -1,6 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { postPage } from '../../../content/blog/pageText';
-import { courseCardText } from '../../../content/courseCardText';
+import { postPage, courseCardText } from '../../../content/sections';
 import { courseLink, findCourse } from '../../../utils/courses';
 import Button from '../../../components/Button/Button';
 import SmartLink from '../../../components/SmartLink/SmartLink';

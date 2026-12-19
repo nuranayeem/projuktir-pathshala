@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { paymentMethods } from '../../../content/shared/paymentMethods';
+import { paymentMethods } from '../../../content/sections';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';
 import SectionTitle from '../../../components/SectionTitle/SectionTitle';

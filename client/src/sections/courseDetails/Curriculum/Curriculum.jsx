@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
-import { curriculum, pageText } from '../../../content/courseDetails/pageText';
-import { categoryDetails } from '../../../content/courseDetails/categoryDetails';
+import { curriculum, pageText } from '../../../content/sections';
+import { getCourseDetails } from '../../../utils/courses';
 import { pauseOtherVideos } from '../../../utils/pauseOtherVideos';
 import { twoDigits } from '../../../utils/dates';
 import Collapse from '../../../components/Collapse/Collapse';
@@ -11,7 +11,7 @@ import './Curriculum.css';
 
 export default function Curriculum({ course, onEnroll }) {
     const { t, formatNumber } = useLanguage();
-    const { modules } = categoryDetails[course.category];
+    const { modules } = getCourseDetails(course);
 
     const [openModules, setOpenModules] = useState([0]); // the first module is open at the start
     const [openLesson, setOpenLesson] = useState(null); // one lesson is open at a time
@@ -68,6 +68,7 @@ export default function Curriculum({ course, onEnroll }) {
                                 key={number}
                                 title={title}
                                 number={number}
+                                video={course.freeVideos?.[lessonIndex] || curriculum.video}
                                 photo={course.image}
                                 isFree={index === 0 && lessonIndex < curriculum.freeLessons}
                                 isOpen={number === openLesson}

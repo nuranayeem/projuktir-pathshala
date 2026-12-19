@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { languages } from '../../content/header';
+import { languages } from '../../content/sections';
 import './LanguageSwitcher.css';
 
 export default function LanguageSwitcher() {

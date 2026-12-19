@@ -1,6 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { offersPage } from '../../../content/offersPage';
-import { coursesPage } from '../../../content/coursesPage';
+import { offersPage, coursesPage } from '../../../content/sections';
 import { getPopularCourses } from '../../../utils/courses';
 import Section from '../../../components/Section/Section';
 import Container from '../../../components/Container/Container';

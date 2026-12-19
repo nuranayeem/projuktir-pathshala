@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { sectionTabs } from '../../../content/courseDetails/pageText';
+import { sectionTabs } from '../../../content/sections';
 import { useActiveId } from '../../../hooks/useActiveId';
 import { scrollToId } from '../../../utils/scrollToId';
 import './SectionTabs.css';

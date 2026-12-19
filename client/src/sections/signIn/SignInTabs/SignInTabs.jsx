@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { signInPage } from '../../../content/signInPage';
+import { signInPage } from '../../../content/sections';
 import './SignInTabs.css';
 
 export default function SignInTabs({ mode, onModeChange }) {

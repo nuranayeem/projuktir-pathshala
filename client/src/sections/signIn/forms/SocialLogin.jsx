@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../context/LanguageContext';
-import { signInPage } from '../../../content/signInPage';
+import { signInPage } from '../../../content/sections';
 
 /* Google and Facebook do not work without a server: a click shows a message */
 export default function SocialLogin({ onClick }) {

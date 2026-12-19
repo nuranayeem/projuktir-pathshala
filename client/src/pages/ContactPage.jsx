@@ -1,5 +1,5 @@
 import { useLanguage } from '../context/LanguageContext';
-import { contactPage } from '../content/contactPage';
+import { contactPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import Section from '../components/Section/Section';

@@ -1,9 +1,9 @@
 import { useLanguage } from '../../context/LanguageContext';
 import { footer } from '../../content/footer';
 import { socialLinks } from '../../content/site';
-import Container from '../../blocks/Container/Container';
-import Logo from '../../blocks/Logo/Logo';
-import SmartLink from '../../blocks/SmartLink/SmartLink';
+import Container from '../../components/Container/Container';
+import Logo from '../../components/Logo/Logo';
+import SmartLink from '../../components/SmartLink/SmartLink';
 import './Footer.css';
 
 export default function Footer() {

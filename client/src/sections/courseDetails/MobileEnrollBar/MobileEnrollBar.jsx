@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { pageText } from '../../../content/courseDetails/pageText';
 import { getDiscount } from '../../../utils/courses';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import './MobileEnrollBar.css';
 
 /* Price and button at the bottom of the screen on tablets and phones */

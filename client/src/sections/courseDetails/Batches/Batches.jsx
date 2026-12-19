@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { batches, pageText } from '../../../content/courseDetails/pageText';
 import { findType, isSelfPaced } from '../../../utils/courses';
-import Button from '../../../blocks/Button/Button';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
+import Button from '../../../components/Button/Button';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './Batches.css';
 
 export default function Batches({ course, onBook, onEnroll }) {

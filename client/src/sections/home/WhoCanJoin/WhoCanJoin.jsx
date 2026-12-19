@@ -1,11 +1,11 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { whoCanJoin } from '../../../content/home/whoCanJoin';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Chips from '../../../blocks/Chips/Chips';
-import TickList from '../../../blocks/TickList/TickList';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import Button from '../../../blocks/Button/Button';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Chips from '../../../components/Chips/Chips';
+import TickList from '../../../components/TickList/TickList';
+import Reveal from '../../../components/Reveal/Reveal';
+import Button from '../../../components/Button/Button';
 import './WhoCanJoin.css';
 
 export default function WhoCanJoin() {

@@ -5,7 +5,7 @@ import { useAccount } from '../context/AccountContext';
 import { forgotPasswordForm, signedIn, signInPage } from '../content/signInPage';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
-import Container from '../blocks/Container/Container';
+import Container from '../components/Container/Container';
 import WelcomePanel from '../sections/signIn/WelcomePanel/WelcomePanel';
 import SignInTabs from '../sections/signIn/SignInTabs/SignInTabs';
 import LoginForm from '../sections/signIn/forms/LoginForm';

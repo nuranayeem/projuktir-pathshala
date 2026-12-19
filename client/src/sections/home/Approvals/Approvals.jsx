@@ -1,10 +1,10 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { approvals } from '../../../content/home/approvals';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import Carousel from '../../../blocks/Carousel/Carousel';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import Reveal from '../../../components/Reveal/Reveal';
+import Carousel from '../../../components/Carousel/Carousel';
 import './Approvals.css';
 
 export default function Approvals() {

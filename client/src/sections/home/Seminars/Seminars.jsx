@@ -1,11 +1,11 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { seminars } from '../../../content/home/seminars';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import Reveal from '../../../components/Reveal/Reveal';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 import './Seminars.css';
 
 export default function Seminars() {

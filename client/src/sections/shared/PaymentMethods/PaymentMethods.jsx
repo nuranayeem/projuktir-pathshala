@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { paymentMethods } from '../../../content/shared/paymentMethods';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
 import './PaymentMethods.css';
 
 export default function PaymentMethods({ background = 'white' }) {

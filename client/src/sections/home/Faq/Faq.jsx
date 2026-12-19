@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { faq } from '../../../content/home/faq';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import FaqItem from '../../../blocks/FaqItem/FaqItem';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import FaqItem from '../../../components/FaqItem/FaqItem';
 import './Faq.css';
 
 const half = Math.ceil(faq.items.length / 2);

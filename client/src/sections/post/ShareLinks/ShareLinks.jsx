@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { postPage } from '../../../content/blog/pageText';
-import PostTags from '../../../blocks/PostTags/PostTags';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import PostTags from '../../../components/PostTags/PostTags';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './ShareLinks.css';
 
 export default function ShareLinks({ post, onCopy }) {

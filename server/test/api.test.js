@@ -9,7 +9,7 @@ process.env.MONGODB_URI = process.env.TEST_MONGODB_URI || `mongodb://127.0.0.1:2
 process.env.JWT_SECRET = 'only for the tests';
 
 const { app } = await import('../src/app.js');
-const { closeDatabase, connectDatabase } = await import('../src/database.js');
+const { closeDatabase, connectDatabase } = await import('../src/config/database.js');
 const { fillDatabase } = await import('../src/seed/fillDatabase.js');
 
 let server;

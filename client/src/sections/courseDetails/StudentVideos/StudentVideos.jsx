@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { studentVideos } from '../../../content/courseDetails/pageText';
-import VideoPlayer from '../../../blocks/VideoPlayer/VideoPlayer';
+import VideoPlayer from '../../../components/VideoPlayer/VideoPlayer';
 import './StudentVideos.css';
 
 export default function StudentVideos() {

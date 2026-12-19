@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { safeCookie } from './account.js';
+import { safeCookie } from './session.js';
 
 const COOKIE = 'visitor';
 const ONE_YEAR = 365 * 24 * 60 * 60 * 1000;

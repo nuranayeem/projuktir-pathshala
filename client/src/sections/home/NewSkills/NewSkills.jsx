@@ -1,13 +1,13 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { newSkills } from '../../../content/home/newSkills';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Columns from '../../../blocks/Columns/Columns';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import IconBox from '../../../blocks/IconBox/IconBox';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Columns from '../../../components/Columns/Columns';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import Reveal from '../../../components/Reveal/Reveal';
+import IconBox from '../../../components/IconBox/IconBox';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 import './NewSkills.css';
 
 export default function NewSkills() {

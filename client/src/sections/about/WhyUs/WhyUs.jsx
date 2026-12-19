@@ -1,10 +1,10 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { whyUs } from '../../../content/aboutPage';
 import { twoDigits } from '../../../utils/dates';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import Reveal from '../../../blocks/Reveal/Reveal';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import Reveal from '../../../components/Reveal/Reveal';
 import './WhyUs.css';
 
 export default function WhyUs() {

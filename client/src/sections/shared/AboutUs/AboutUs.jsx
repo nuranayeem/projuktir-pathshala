@@ -1,9 +1,9 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { aboutUs } from '../../../content/shared/aboutUs';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import Button from '../../../blocks/Button/Button';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Reveal from '../../../components/Reveal/Reveal';
+import Button from '../../../components/Button/Button';
 import './AboutUs.css';
 
 /* titleTag    "h1" when this is the top of a page

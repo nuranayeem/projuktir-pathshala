@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { menuItems } from '../../content/header';
-import SmartLink from '../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../components/SmartLink/SmartLink';
 import './Menu.css';
 
 const TABLET_WIDTH = 1024;

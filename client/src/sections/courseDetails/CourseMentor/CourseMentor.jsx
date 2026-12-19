@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { courseMentor } from '../../../content/courseDetails/pageText';
 import { findCategory } from '../../../utils/courses';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
 import './CourseMentor.css';
 
 export default function CourseMentor({ course }) {

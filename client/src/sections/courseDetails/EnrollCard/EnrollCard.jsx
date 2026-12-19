@@ -3,7 +3,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { batches, enrollCard, pageText } from '../../../content/courseDetails/pageText';
 import { getDiscount, isSelfPaced } from '../../../utils/courses';
 import { isInWishlist, toggleWishlist } from '../../../utils/wishlist';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import OfferTimer from './OfferTimer';
 import './EnrollCard.css';
 

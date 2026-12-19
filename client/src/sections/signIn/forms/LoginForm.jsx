@@ -3,9 +3,9 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { loginForm as text, signInPage } from '../../../content/signInPage';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';
-import Button from '../../../blocks/Button/Button';
-import FormField from '../../../blocks/FormField/FormField';
-import Checkbox from '../../../blocks/FormField/Checkbox';
+import Button from '../../../components/Button/Button';
+import FormField from '../../../components/FormField/FormField';
+import Checkbox from '../../../components/FormField/Checkbox';
 import SocialLogin from './SocialLogin';
 import './forms.css';
 

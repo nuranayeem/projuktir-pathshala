@@ -3,8 +3,8 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import { config } from './config.js';
-import { handleErrors, notFound } from './middleware/errors.js';
+import { config } from './config/env.js';
+import { handleErrors, notFound } from './middleware/errorHandler.js';
 import { accountRoutes } from './routes/accountRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
 import { contentRoutes } from './routes/contentRoutes.js';
@@ -14,7 +14,7 @@ import { subscriberRoutes } from './routes/subscriberRoutes.js';
 export const app = express();
 
 /* Online the hosting stands between the visitor and this server. This gives the real address of
-   every visitor, so the limits in middleware/limit.js count each visitor alone */
+   every visitor, so the limits in middleware/rateLimit.js count each visitor alone */
 if (config.isOnline) app.set('trust proxy', 1);
 
 app.use(

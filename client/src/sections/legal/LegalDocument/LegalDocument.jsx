@@ -1,7 +1,7 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { legalText } from '../../../content/legalPages';
 import { getDateText } from '../../../utils/dates';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './LegalDocument.css';
 
 export default function LegalDocument({ page }) {

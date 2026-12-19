@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { courseFaq } from '../../../content/courseDetails/pageText';
-import ContentBlock from '../../../blocks/ContentBlock/ContentBlock';
-import FaqItem from '../../../blocks/FaqItem/FaqItem';
+import ContentBlock from '../../../components/ContentBlock/ContentBlock';
+import FaqItem from '../../../components/FaqItem/FaqItem';
 import './CourseFaq.css';
 
 export default function CourseFaq({ course }) {

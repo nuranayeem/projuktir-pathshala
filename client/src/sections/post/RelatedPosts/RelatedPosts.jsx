@@ -1,12 +1,12 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { postPage } from '../../../content/blog/pageText';
 import { getRelatedPosts } from '../../../utils/blog';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import PostCard from '../../../blocks/PostCard/PostCard';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import PostCard from '../../../components/PostCard/PostCard';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 
 export default function RelatedPosts({ post }) {
     const { t } = useLanguage();

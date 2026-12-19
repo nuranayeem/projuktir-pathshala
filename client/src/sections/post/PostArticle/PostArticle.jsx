@@ -5,8 +5,8 @@ import { blogPage, postPage } from '../../../content/blog/pageText';
 import { categoryLink, findAuthor, findPostCategory } from '../../../utils/blog';
 import { getDateText } from '../../../utils/dates';
 import { scrollToId } from '../../../utils/scrollToId';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
-import TickList from '../../../blocks/TickList/TickList';
+import SmartLink from '../../../components/SmartLink/SmartLink';
+import TickList from '../../../components/TickList/TickList';
 import './PostArticle.css';
 
 export default function PostArticle({ post, commentCount }) {

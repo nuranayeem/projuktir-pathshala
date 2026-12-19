@@ -2,7 +2,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { blogSidebar } from '../../../content/blog/pageText';
 import { getPopularPosts, postLink } from '../../../utils/blog';
 import { getDateText } from '../../../utils/dates';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';
 
 export default function PopularPosts({ openPostId }) {

@@ -2,10 +2,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { storiesPage } from '../content/studentStories';
 import { studentStories } from '../content/siteData';
 import { usePageTitle } from '../hooks/usePageTitle';
-import Section from '../blocks/Section/Section';
-import Container from '../blocks/Container/Container';
-import PageTitle from '../blocks/PageTitle/PageTitle';
-import StoryGrid from '../blocks/StoryGrid/StoryGrid';
+import Section from '../components/Section/Section';
+import Container from '../components/Container/Container';
+import PageTitle from '../components/PageTitle/PageTitle';
+import StoryGrid from '../components/StoryGrid/StoryGrid';
 
 export default function StoriesPage() {
     const { t } = useLanguage();

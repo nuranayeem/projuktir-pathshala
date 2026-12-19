@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { quickContact } from '../../../content/contactPage';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './QuickContact.css';
 
 /* Phone, WhatsApp, e-mail and address */

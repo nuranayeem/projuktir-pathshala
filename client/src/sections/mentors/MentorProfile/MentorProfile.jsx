@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { mentorProfile } from '../../../content/mentors';
-import Button from '../../../blocks/Button/Button';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
-import ToolLogo from '../../../blocks/ToolLogo/ToolLogo';
+import Button from '../../../components/Button/Button';
+import SmartLink from '../../../components/SmartLink/SmartLink';
+import ToolLogo from '../../../components/ToolLogo/ToolLogo';
 import './MentorProfile.css';
 
 export default function MentorProfile({ mentor }) {

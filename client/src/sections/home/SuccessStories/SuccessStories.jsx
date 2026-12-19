@@ -1,13 +1,13 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { successStories } from '../../../content/home/successStories';
 import { studentStories } from '../../../content/siteData';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import SectionTitle from '../../../blocks/SectionTitle/SectionTitle';
-import Reveal from '../../../blocks/Reveal/Reveal';
-import StoryGrid from '../../../blocks/StoryGrid/StoryGrid';
-import Button from '../../../blocks/Button/Button';
-import ButtonRow from '../../../blocks/Button/ButtonRow';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import SectionTitle from '../../../components/SectionTitle/SectionTitle';
+import Reveal from '../../../components/Reveal/Reveal';
+import StoryGrid from '../../../components/StoryGrid/StoryGrid';
+import Button from '../../../components/Button/Button';
+import ButtonRow from '../../../components/Button/ButtonRow';
 
 export default function SuccessStories() {
     const { t } = useLanguage();

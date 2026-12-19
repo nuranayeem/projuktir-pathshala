@@ -2,8 +2,8 @@ import { Navigate, useParams } from 'react-router-dom';
 import { mentorProfile } from '../content/mentors';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { findMentor } from '../utils/mentors';
-import Section from '../blocks/Section/Section';
-import Container from '../blocks/Container/Container';
+import Section from '../components/Section/Section';
+import Container from '../components/Container/Container';
 import MentorProfile from '../sections/mentors/MentorProfile/MentorProfile';
 
 /* /mentors/hasan shows the mentor with id "hasan". An unknown id goes to all mentors. */

@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { curriculum, pageText } from '../../../content/courseDetails/pageText';
 import { pauseOtherVideos } from '../../../utils/pauseOtherVideos';
-import Button from '../../../blocks/Button/Button';
-import Collapse from '../../../blocks/Collapse/Collapse';
+import Button from '../../../components/Button/Button';
+import Collapse from '../../../components/Collapse/Collapse';
 
 /* A free lesson opens a video, a locked one asks to enroll */
 export default function Lesson({ title, number, photo, isFree, isOpen, onClick, onEnroll }) {

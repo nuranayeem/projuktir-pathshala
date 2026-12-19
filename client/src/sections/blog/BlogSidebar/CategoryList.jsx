@@ -2,7 +2,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { blogCategories } from '../../../content/blog/posts';
 import { blogSidebar } from '../../../content/blog/pageText';
 import { categoryLink, countPosts } from '../../../utils/blog';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';
 
 /* A click on the active category shows all posts again */

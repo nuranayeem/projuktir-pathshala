@@ -1,9 +1,9 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { coursesPage } from '../../../content/coursesPage';
 import { useToast } from '../../../hooks/useToast';
-import CourseCard from '../../../blocks/CourseCard/CourseCard';
-import Button from '../../../blocks/Button/Button';
-import EmptyMessage from '../../../blocks/EmptyMessage/EmptyMessage';
+import CourseCard from '../../../components/CourseCard/CourseCard';
+import Button from '../../../components/Button/Button';
+import EmptyMessage from '../../../components/EmptyMessage/EmptyMessage';
 import './CourseResults.css';
 
 export default function CourseResults({ browser }) {

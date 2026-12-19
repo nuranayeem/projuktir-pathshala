@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { followUs } from '../../../content/blog/pageText';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import SidebarBox from './SidebarBox';
 import './FollowUs.css';
 

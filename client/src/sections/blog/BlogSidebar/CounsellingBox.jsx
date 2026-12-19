@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { counselling } from '../../../content/blog/pageText';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import './CounsellingBox.css';
 
 export default function CounsellingBox() {

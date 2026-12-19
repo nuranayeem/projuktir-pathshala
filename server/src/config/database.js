@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { config } from './config.js';
+import { config } from './env.js';
 
 export async function connectDatabase() {
     mongoose.set('sanitizeFilter', true); // visitors can not send database commands

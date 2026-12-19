@@ -1,5 +1,5 @@
 import { socialLinks } from '../../content/site';
-import SmartLink from '../../blocks/SmartLink/SmartLink';
+import SmartLink from '../../components/SmartLink/SmartLink';
 import './FloatingSocial.css';
 
 export default function FloatingSocial() {

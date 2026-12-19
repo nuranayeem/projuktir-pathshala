@@ -1,11 +1,11 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { contactForm as text } from '../../../content/contactPage';
-import { callApi } from '../../../utils/api';
+import { callApi } from '../../../services/api';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail, isPhoneNumber } from '../../../utils/validation';
-import Button from '../../../blocks/Button/Button';
-import FormField from '../../../blocks/FormField/FormField';
-import FormRow from '../../../blocks/FormField/FormRow';
+import Button from '../../../components/Button/Button';
+import FormField from '../../../components/FormField/FormField';
+import FormRow from '../../../components/FormField/FormRow';
 import './ContactForm.css';
 
 const emptyForm = { name: '', phone: '', email: '', subject: '', message: '' };

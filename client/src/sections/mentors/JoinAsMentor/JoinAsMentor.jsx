@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { joinAsMentor } from '../../../content/mentors';
-import Button from '../../../blocks/Button/Button';
+import Button from '../../../components/Button/Button';
 import './JoinAsMentor.css';
 
 export default function JoinAsMentor() {

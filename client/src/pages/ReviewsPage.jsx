@@ -3,11 +3,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { reviewsPage } from '../content/studentReviews';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { ALL_COURSES, getReviews, reviewedCourseIds } from '../utils/reviews';
-import Section from '../blocks/Section/Section';
-import Container from '../blocks/Container/Container';
-import PageTitle from '../blocks/PageTitle/PageTitle';
-import ReviewCard from '../blocks/ReviewCard/ReviewCard';
-import ReviewTabs from '../blocks/ReviewTabs/ReviewTabs';
+import Section from '../components/Section/Section';
+import Container from '../components/Container/Container';
+import PageTitle from '../components/PageTitle/PageTitle';
+import ReviewCard from '../components/ReviewCard/ReviewCard';
+import ReviewTabs from '../components/ReviewTabs/ReviewTabs';
 import './ReviewsPage.css';
 
 /* /reviews shows all reviews, /reviews?course=3 the reviews of the course with id 3 */

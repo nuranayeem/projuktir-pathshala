@@ -2,9 +2,9 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { forgotPasswordForm as text, signInPage } from '../../../content/signInPage';
 import { useForm } from '../../../hooks/useForm';
 import { isEmail } from '../../../utils/validation';
-import Button from '../../../blocks/Button/Button';
-import FormField from '../../../blocks/FormField/FormField';
-import SmartLink from '../../../blocks/SmartLink/SmartLink';
+import Button from '../../../components/Button/Button';
+import FormField from '../../../components/FormField/FormField';
+import SmartLink from '../../../components/SmartLink/SmartLink';
 import './forms.css';
 
 const rules = {

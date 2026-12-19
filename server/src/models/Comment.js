@@ -13,7 +13,7 @@ const commentSchema = new Schema({
     mentor: { type: String, ref: 'Mentor' },
 
     startLikes: { type: Number, default: 0 }, // of the sample comments
-    likedBy: [String], // secret numbers of the visitors, see middleware/visitor.js
+    likedBy: [String], // secret numbers of the visitors, see utils/visitor.js
 
     visitor: String, // who wrote it. Never sent to the browser
     email: String, // never sent to the browser

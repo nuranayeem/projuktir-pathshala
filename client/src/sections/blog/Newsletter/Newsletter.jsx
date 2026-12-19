@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { newsletter } from '../../../content/blog/pageText';
 import { useToast } from '../../../hooks/useToast';
-import { callApi } from '../../../utils/api';
+import { callApi } from '../../../services/api';
 import { isEmail } from '../../../utils/validation';
-import Section from '../../../blocks/Section/Section';
-import Container from '../../../blocks/Container/Container';
-import Button from '../../../blocks/Button/Button';
+import Section from '../../../components/Section/Section';
+import Container from '../../../components/Container/Container';
+import Button from '../../../components/Button/Button';
 import './Newsletter.css';
 
 export default function Newsletter() {

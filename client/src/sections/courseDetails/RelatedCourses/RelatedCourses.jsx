@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { pageText } from '../../../content/courseDetails/pageText';
 import { getRelatedCourses } from '../../../utils/courses';
-import Container from '../../../blocks/Container/Container';
-import CourseCard from '../../../blocks/CourseCard/CourseCard';
+import Container from '../../../components/Container/Container';
+import CourseCard from '../../../components/CourseCard/CourseCard';
 import './RelatedCourses.css';
 
 export default function RelatedCourses({ course, showToast }) {

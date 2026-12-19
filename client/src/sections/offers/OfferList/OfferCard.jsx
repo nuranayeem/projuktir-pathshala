@@ -1,8 +1,8 @@
 import { useLanguage } from '../../../context/LanguageContext';
 import { offersPage } from '../../../content/offersPage';
 import { getPeriodText } from '../../../utils/dates';
-import TickList from '../../../blocks/TickList/TickList';
-import Button from '../../../blocks/Button/Button';
+import TickList from '../../../components/TickList/TickList';
+import Button from '../../../components/Button/Button';
 import StatusTag from '../parts/StatusTag';
 import CouponButton from '../parts/CouponButton';
 import ReminderButton from '../parts/ReminderButton';

@@ -123,9 +123,10 @@ export function LocationProvider({ children }) {
             setVisit((number) => number + 1);
         }
 
-        // After a reload the history still has the state, and the address its #section
+        // After a reload the history still has the state, and the address its #section.
+        // Not when the page already goes to another one, such as /orders to /sign-in
         const historyState = window.history.state || {};
-        if (window.location.hash || historyState[STATE_KEY] != null) showHistory();
+        if (!nextNavigation && (window.location.hash || historyState[STATE_KEY] != null)) showHistory();
 
         function handlePopState() {
             const { pathname, search } = current.current.location;

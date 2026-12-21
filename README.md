@@ -254,7 +254,10 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 1. The dashboard, with the API in [docs/dashboard-api.md](docs/dashboard-api.md).
 2. The video classes for the students, and automatic payment.
 
-When the website goes online it needs a hosting for Node.js and an online database (MongoDB Atlas),
+**On Vercel:** two Vercel projects from this repository, one for `client/` and one for `server/`,
+with MongoDB Atlas and Vercel Blob. The steps are in [docs/deploy-vercel.md](docs/deploy-vercel.md).
+
+On another hosting the website needs a hosting for Node.js and an online database (MongoDB Atlas),
 with its own `MONGODB_URI`, `JWT_SECRET`, `DASHBOARD_URL` and `NODE_ENV=production`.
 On the hosting: `npm run setup`, `npm run build`, then `npm start`. One Node.js server shows the API
 and the website (Next.js) at the same address.

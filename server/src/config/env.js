@@ -20,6 +20,8 @@ export const config = {
     siteUrl: (process.env.SITE_URL || 'https://www.projuktirpathshalabd.com').replace(/\/+$/, ''), // for Google
     clientFolder: fileURLToPath(new URL('../../../client', import.meta.url)), // the website (Next.js)
     uploadsFolder: process.env.UPLOADS_FOLDER || fileURLToPath(new URL('../../uploads', import.meta.url)),
+    // On Vercel the pictures and videos go to Vercel Blob, not to a folder (docs/deploy-vercel.md)
+    useBlob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     dashboardUrls: dashboardUrls.split(',').map((url) => url.trim().replace(/\/+$/, '')), // may use the API
     isOnline,
 };

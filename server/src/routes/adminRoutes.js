@@ -1,7 +1,7 @@
 import { json, Router } from 'express';
 import * as inbox from '../controllers/admin/inboxController.js';
 import * as lists from '../controllers/admin/listController.js';
-import { addMedia, deleteMedia } from '../controllers/admin/mediaController.js';
+import { addBlobMedia, addMedia, deleteMedia, getUploadToken } from '../controllers/admin/mediaController.js';
 import * as sections from '../controllers/admin/sectionController.js';
 import { checkId } from '../middleware/checkId.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
@@ -27,6 +27,8 @@ adminRoutes
 /* Uploaded pictures and videos */
 adminRoutes.get('/media', inbox.getMedia);
 adminRoutes.post('/media', uploadFile, addMedia);
+adminRoutes.post('/media/upload-token', getUploadToken); // only on Vercel: big files, see the docs
+adminRoutes.post('/media/blob', addBlobMedia); // only on Vercel
 adminRoutes.delete('/media/:id', checkId, deleteMedia);
 
 /* Courses that students bought */

@@ -174,6 +174,26 @@ content.image = item.url; // "/uploads/1a2b3c.webp": save the url as it is
 
 - Pictures: JPG, PNG, WebP or GIF, up to 5 MB. Videos: MP4 or WebM, up to 100 MB.
 - In every video field a **YouTube link** works too. It is better for long videos.
+
+**Online on Vercel** the files are kept in Vercel Blob and `item.url` is a full `https://…` address.
+A request to Vercel can bring at most 4.5 MB, so `POST /admin/media` takes files up to 4 MB there.
+Send bigger files (videos) from the browser straight to Vercel Blob, then save them in the list:
+
+```js
+import { upload } from '@vercel/blob/client';
+
+const blob = await upload(`uploads/${file.name}`, file, {
+    access: 'public',
+    handleUploadUrl: `${API}/api/admin/media/upload-token`, // checks that an admin asks
+});
+const { item } = await callApi('POST', '/admin/media/blob', { url: blob.url, name: file.name });
+content.video = item.url;
+```
+
+| Request                          | What it does (only when `BLOB_READ_WRITE_TOKEN` is set)         |
+| -------------------------------- | --------------------------------------------------------------- |
+| `POST /admin/media/upload-token` | the permission for `upload()`. Same file types and sizes        |
+| `POST /admin/media/blob`         | `{ url, name }`: saves an uploaded file, gives `{ item }` |
 - To show a picture in the dashboard, put the address of the server in front of `/uploads/…`
   (`http://localhost:5000`) and the address of the website in front of `/images/…`
   (`http://localhost:5173`). Online both are the same.

@@ -39,9 +39,17 @@ export function makeFileName(type) {
 function makeStorage() {
     if (config.useBlob) return multer.memoryStorage();
 
-    mkdirSync(config.uploadsFolder, { recursive: true });
+    // The folder is made at the first upload, not at the start: on Vercel without a Blob store
+    // the disk can not be written, and the rest of the API must still work
     return multer.diskStorage({
-        destination: config.uploadsFolder,
+        destination(request, file, done) {
+            try {
+                mkdirSync(config.uploadsFolder, { recursive: true });
+                done(null, config.uploadsFolder);
+            } catch (error) {
+                done(error);
+            }
+        },
         filename(request, file, done) {
             done(null, makeFileName(file.mimetype));
         },

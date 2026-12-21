@@ -42,7 +42,7 @@ npm run make-admin -- <email>
 ```
 
 Without a computer: add `FILL_EMPTY_DATABASE` = `1` to the API project, redeploy, open
-`/api/courses` once, then remove the variable and redeploy again. It fills only the empty
+`/api/content` once, then remove the variable and redeploy again. It fills only the empty
 collections, like `npm run seed`.
 
 ## Good to know

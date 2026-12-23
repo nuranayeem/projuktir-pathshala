@@ -167,6 +167,17 @@ test('courses: add, change, order and delete', async () => {
     assert.equal((await admin('GET', '/admin/courses/abc')).status, 404);
 });
 
+test('a course can keep the number it has in EduEx', async () => {
+    const { id, order, addedOrder, ...fields } = (await admin('GET', '/admin/courses/1')).data.item;
+
+    assert.equal((await admin('POST', '/admin/courses', { ...fields, id: 40 })).data.item.id, 40);
+    assert.equal((await admin('POST', '/admin/courses', { ...fields, id: 40 })).status, 409);
+    for (const wrongId of [0, -1, 1.5, '41', null]) {
+        assert.equal((await admin('POST', '/admin/courses', { ...fields, id: wrongId })).status, 400);
+    }
+    assert.equal((await admin('DELETE', '/admin/courses/40')).status, 200);
+});
+
 test('wrong items are not saved', async () => {
     const wrong = [
         ['PUT', '/courses/1', { price: 'free' }, 'price'],

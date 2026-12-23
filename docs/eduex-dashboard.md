@@ -8,6 +8,9 @@ EduEx  →  courses, mentors, posts, categories  →  our API  →  the website
 EduEx  →  "ওয়েবসাইট এডিট": all sections and lists  →  saved in our API  →  the website
 ```
 
+While EduEx is only on a computer, our API can not read from it. Then EduEx sends every saved course to our
+database instead (`WEBSITE_SEND_COURSES=true` in its `.env`, without `EDUEX_URL` in our API).
+
 ## Switch it on
 
 Write the address of EduEx in `EDUEX_URL`: in `server/.env`, or on Vercel in the API project.

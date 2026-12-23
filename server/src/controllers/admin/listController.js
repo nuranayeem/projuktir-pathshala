@@ -122,6 +122,16 @@ async function makeId(model, sentId) {
     const { instance } = model.schema.path('_id');
 
     if (instance === 'ObjectId') return undefined; // the database makes it
+    if (instance === 'Number' && sentId !== undefined) {
+        // EduEx sends its own number, so the address of a course is the same in both
+        if (!Number.isSafeInteger(sentId) || sentId < 1) {
+            throw new ApiError(400, messages.wrongFields, { id: messages.wrongValue });
+        }
+        if (await model.exists({ _id: sentId })) {
+            throw new ApiError(409, messages.wrongFields, { id: messages.idUsed });
+        }
+        return sentId;
+    }
     if (instance === 'Number') {
         const last = await model.findOne().sort({ _id: -1 }).lean();
         return (last?._id || 0) + 1;

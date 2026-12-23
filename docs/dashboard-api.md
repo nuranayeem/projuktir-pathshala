@@ -142,7 +142,8 @@ The fields of every list, with comments: [`server/src/models/`](../server/src/mo
 
 - **id:** posts, mentors, offers and seminars need an `id` when they are added. It is the address of
   the page (`/blog/ai-future`) and can not change later: small English letters, digits and hyphens.
-  The others get their id from the server.
+  The others get their id from the server. A course can also be sent with its own number, for example
+  `24`, when it is still free: EduEx does that.
 - **courses:** `category` is an id of `courseCategories`. `type` is `live`, `offline`, `video` or
   `free`. `price` is 0 for a free course. `details` (`description`, `learn`, `tools`, `modules`,
   `jobs`) is optional: what is not there comes from `categoryDetails`. `video` and `freeVideos` are optional.

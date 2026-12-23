@@ -108,6 +108,10 @@ export const messages = {
         bn: 'অনেকবার চেষ্টা করা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন',
         en: 'Too many tries, please try again later',
     },
+    serviceUnavailable: {
+        bn: 'সেবাটি এই মুহূর্তে বন্ধ আছে, কিছুক্ষণ পর আবার চেষ্টা করুন',
+        en: 'The service is not available right now, please try again in a moment',
+    },
     serverError: {
         bn: 'সার্ভারে সমস্যা হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন',
         en: 'Something went wrong on the server, please try again later',

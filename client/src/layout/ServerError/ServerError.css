@@ -1,33 +1,52 @@
 /* =========================================================
-   Shown when the server does not answer
+   503: shown when the server does not answer
    ========================================================= */
 
 .server-error {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    padding: 24px var(--page-gap) 60px;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(27, 163, 224, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(227, 36, 43, 0.08), transparent 40%), var(--light);
+}
+
+/* The logo and the language button */
+.server-error-top {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 20px;
-    text-align: center;
-    color: var(--text);
+    justify-content: space-between;
 }
 
-.server-error img {
-    width: 90px;
+.server-error-top img {
+    height: 72px;
+    width: auto;
 }
 
-.server-error h1 {
-    font-size: 28px;
+.server-error-top button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
     color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.server-error button {
-    margin-top: 10px;
-    padding: 12px 26px;
-    border-radius: 12px;
-    background: var(--blue);
-    color: #fff;
-    font-weight: 600;
+.server-error-top button:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* The message in the middle of the free space */
+.server-error .error-screen {
+    margin-block: auto;
 }

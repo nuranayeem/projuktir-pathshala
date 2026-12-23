@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { config } from './config/env.js';
 import { allowDashboard } from './middleware/allowDashboard.js';
 import { handleErrors, notFound } from './middleware/errorHandler.js';
+import { needDatabase } from './middleware/needDatabase.js';
 import { accountRoutes } from './routes/accountRoutes.js';
 import { adminRoutes } from './routes/adminRoutes.js';
 import { commentRoutes } from './routes/commentRoutes.js';
@@ -32,6 +33,7 @@ app.use(cookieParser());
 
 /* The API of the dashboard: docs/dashboard-api.md */
 app.use('/api', allowDashboard);
+app.use('/api', needDatabase); // 503 while the database is not connected
 app.use('/api/admin', adminRoutes, notFound);
 if (!config.isOnline) app.use('/api/docs', docsRoutes);
 

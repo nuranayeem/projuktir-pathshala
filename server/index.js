@@ -19,7 +19,8 @@ app.use(async (request, response, next) => {
     } catch (error) {
         database = null;
         console.error(`MongoDB is not available: ${error.message}`);
-        response.status(503).json({ message: messages.serverError });
+        response.set('Retry-After', '60');
+        response.status(503).json({ message: messages.serviceUnavailable });
     }
 });
 

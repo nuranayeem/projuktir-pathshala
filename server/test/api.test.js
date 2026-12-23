@@ -225,3 +225,17 @@ test('unknown addresses and wrong JSON give a clean answer', async () => {
     });
     assert.equal(response.status, 400);
 });
+
+test('without the database the API answers 503', async () => {
+    await mongoose.disconnect();
+    try {
+        const response = await fetch(`${address}/api/content`);
+        assert.equal(response.status, 503);
+        assert.equal(response.headers.get('retry-after'), '60');
+        assert.ok((await response.json()).message.bn);
+    } finally {
+        const { connectDatabase } = await import('../src/config/database.js');
+        await connectDatabase();
+    }
+    assert.equal((await fetch(`${address}/api/content`)).status, 200);
+});

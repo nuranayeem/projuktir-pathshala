@@ -32,6 +32,7 @@ import '../../views/CartPage';
 import '../../views/CheckoutPage';
 import '../../views/OrdersPage';
 import '../../views/SignInPage';
+import '../../views/NotFoundPage';
 
 import Footer from '../Footer/Footer';
 import FloatingSocial from '../FloatingSocial/FloatingSocial';

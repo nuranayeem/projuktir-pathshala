@@ -35,6 +35,7 @@ dashboard must be in \`DASHBOARD_URL\` (normally \`http://localhost:5174\`).
 **Texts** have two languages: \`{ "bn": "হোম", "en": "Home" }\`.
 
 **Errors** look like \`{ message: { bn, en }, fields: { "cards.0.title": { bn, en } } }\`.
+Every address can answer \`503\` while the database is not connected: try again after \`Retry-After\` seconds.
 
 The rules for the content, with examples: \`docs/dashboard-api.md\`.
 
@@ -87,6 +88,7 @@ const ERRORS = {
     404: error('Not found'),
     409: error('The id is already used, or the item is used somewhere else'),
     413: error('The file is too big'),
+    503: error('The database is not connected. Try again after the Retry-After seconds'),
 };
 
 /* One request. path: the parameters in the address, query: the ones after "?" */
@@ -101,7 +103,7 @@ function request(tag, summary, { path = {}, query = {}, body, answer = {}, error
             schema,
         }));
     const isAdmin = tag !== 'Account' && tag !== 'Website';
-    const codes = [...errors, ...(isAdmin ? [401, 403] : [])];
+    const codes = [...errors, ...(isAdmin ? [401, 403] : []), 503];
 
     return {
         tags: [tag],
@@ -329,6 +331,24 @@ export const openApi = {
                     status: 201,
                 }
             ),
+        },
+        '/admin/media/upload-token': {
+            post: request('Media', 'Only on Vercel: the permission for upload() of @vercel/blob/client', {
+                body: json(object({ type: string, payload: object({}) })),
+                answer: object({}),
+                errors: [400, 404],
+            }),
+        },
+        '/admin/media/blob': {
+            post: request('Media', 'Only on Vercel: save a file that upload() sent to Vercel Blob', {
+                body: json(object({ url: string, name: string }), {
+                    url: 'https://example.public.blob.vercel-storage.com/uploads/photo.jpg',
+                    name: 'photo.jpg',
+                }),
+                answer: object({ item: getSchema(Media) }),
+                errors: [400, 404, 413],
+                status: 201,
+            }),
         },
         '/admin/media/{id}': {
             delete: request('Media', 'Delete a file that the website does not show', {

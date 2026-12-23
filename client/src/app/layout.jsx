@@ -1,16 +1,32 @@
 import '../styles/fonts.css';
 import '../styles/variables.css';
 import '../styles/base.css';
-import { loadContent, loadSaved, loadUser } from '../server/website';
+import { loadContent, loadLanguage, loadSaved, loadUser } from '../server/website';
+import { serverErrorPage } from '../content/errorPages';
 import ServerError from '../layout/ServerError/ServerError';
 import Website from '../layout/Website/Website';
 
 /* Every page. A page can change the title and the text for Google, see src/server/pageInfo.js */
-export const metadata = {
+const metadata = {
     title: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট | ফ্রিল্যান্সিং ও আইটি ট্রেইনিং',
     description: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট — অনলাইন ও অফলাইনে ফ্রিল্যান্সিং ও আইটি প্রশিক্ষণ।',
     icons: { icon: '/images/logo.png' },
 };
+
+/* When the server does not answer, the 503 page has its own title, and Google does not keep it */
+export async function generateMetadata() {
+    try {
+        await loadContent();
+        return metadata;
+    } catch {
+        const language = await loadLanguage();
+        return {
+            ...metadata,
+            title: serverErrorPage.pageTitle[language] || serverErrorPage.pageTitle.bn,
+            robots: { index: false },
+        };
+    }
+}
 
 /* children  the page of the address
    popup     a seminar that opens over the page (app/@popup) */
@@ -50,7 +66,7 @@ export default async function RootLayout({ children, popup }) {
                         {children}
                     </Website>
                 ) : (
-                    <ServerError />
+                    <ServerError language={saved['pp-lang']} />
                 )}
             </body>
         </html>

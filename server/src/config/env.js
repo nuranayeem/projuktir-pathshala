@@ -18,6 +18,7 @@ export const config = {
     mongoUri: readRequired('MONGODB_URI'),
     jwtSecret: readRequired('JWT_SECRET'),
     siteUrl: (process.env.SITE_URL || 'https://www.projuktirpathshalabd.com').replace(/\/+$/, ''), // for Google
+    eduexUrl: (process.env.EDUEX_URL || '').replace(/\/+$/, ''), // the Laravel dashboard (docs/eduex-dashboard.md)
     clientFolder: fileURLToPath(new URL('../../../client', import.meta.url)), // the website (Next.js)
     uploadsFolder: process.env.UPLOADS_FOLDER || fileURLToPath(new URL('../../uploads', import.meta.url)),
     // On Vercel the pictures and videos go to Vercel Blob, not to a folder (docs/deploy-vercel.md)

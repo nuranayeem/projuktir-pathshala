@@ -90,6 +90,7 @@ html[lang="en"] .post-title h1 {
 
 .post-text p {
     margin-bottom: 20px;
+    white-space: pre-line;
 }
 
 .post-text .post-lead {

@@ -1,9 +1,8 @@
-import mongoose from 'mongoose';
 import { messages } from '../constants/messages.js';
 import { getSection } from '../content/sections.js';
-import { Course } from '../models/Course.js';
 import { Offer } from '../models/Offer.js';
 import { ApiError } from './ApiError.js';
+import { getCourses } from './lists.js';
 
 /* The prices of an order. The browser shows the same ones (client/src/utils/courses.js),
    but only these count: a visitor can change everything in the browser. */
@@ -39,13 +38,10 @@ export async function readItems(sent) {
         throw new ApiError(400, messages.wrongCart);
     }
 
-    const [courses, batches] = await Promise.all([
-        Course.find({ _id: mongoose.trusted({ $in: ids }) }).lean(),
-        getSection('batches'),
-    ]);
+    const [courses, batches] = await Promise.all([getCourses(), getSection('batches')]);
 
     return items.map(({ courseId, mode }) => {
-        const course = courses.find(({ _id }) => _id === courseId);
+        const course = courses.find(({ id }) => id === courseId);
         if (!course || !getModes(course).includes(mode)) throw new ApiError(400, messages.wrongCart);
         return { courseId, title: course.title, mode, ...getPrices(course, mode, batches) };
     });

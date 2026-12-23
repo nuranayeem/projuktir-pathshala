@@ -251,7 +251,7 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 
 ## Next steps
 
-1. The dashboard, with the API in [docs/dashboard-api.md](docs/dashboard-api.md).
+1. The rest of the dashboard: [docs/eduex-dashboard.md](docs/eduex-dashboard.md) has what comes from EduEx now.
 2. The video classes for the students, and automatic payment.
 
 **On Vercel:** two Vercel projects from this repository, one for `client/` and one for `server/`,

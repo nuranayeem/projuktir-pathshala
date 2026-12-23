@@ -14,13 +14,14 @@ because a Vercel Function has no disk that stays.
 
 API project (`server`), Framework Preset **Express**:
 
-| Name                    | Value                                                       |
-| ----------------------- | ----------------------------------------------------------- |
-| `MONGODB_URI`           | the address from MongoDB Atlas, with `/projuktir-pathshala` |
-| `JWT_SECRET`            | a long secret text (see `server/.env.example`)              |
-| `SITE_URL`              | `https://www.projuktirpathshalabd.com`                      |
-| `DASHBOARD_URL`         | the address of the dashboard, when there is one             |
-| `BLOB_READ_WRITE_TOKEN` | set by Vercel when a Blob store (Public) is connected       |
+| Name                    | Value                                                        |
+| ----------------------- | ------------------------------------------------------------ |
+| `MONGODB_URI`           | the address from MongoDB Atlas, with `/projuktir-pathshala`  |
+| `JWT_SECRET`            | a long secret text (see `server/.env.example`)               |
+| `SITE_URL`              | `https://www.projuktirpathshalabd.com`                       |
+| `DASHBOARD_URL`         | the address of the dashboard, when there is one              |
+| `EDUEX_URL`             | the address of EduEx, when it is online (eduex-dashboard.md) |
+| `BLOB_READ_WRITE_TOKEN` | set by Vercel when a Blob store (Public) is connected        |
 
 Website project (`client`), Framework Preset **Next.js**:
 

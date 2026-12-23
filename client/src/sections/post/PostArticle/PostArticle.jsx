@@ -12,6 +12,7 @@ export default function PostArticle({ post, commentCount }) {
     const { t, toDigits } = useLanguage();
     const author = findAuthor(post);
     const category = findPostCategory(post.category);
+    const tipsAfter = Math.min(1, post.parts.length - 1);
 
     return (
         <article>
@@ -52,7 +53,7 @@ export default function PostArticle({ post, commentCount }) {
                         <p>{t(part.text)}</p>
 
                         {/* The box with key points comes after the second part */}
-                        {index === 1 && (
+                        {index === tipsAfter && post.tips.length > 0 && (
                             <div className="key-points">
                                 <h4>
                                     <i className="fa-solid fa-lightbulb"></i> {t(postPage.keyPoints)}
@@ -67,11 +68,13 @@ export default function PostArticle({ post, commentCount }) {
                     </Fragment>
                 ))}
 
-                <blockquote>
-                    <i className="fa-solid fa-quote-left"></i>
-                    {t(post.quote)}
-                </blockquote>
-                <p>{t(post.ending)}</p>
+                {post.quote && (
+                    <blockquote>
+                        <i className="fa-solid fa-quote-left"></i>
+                        {t(post.quote)}
+                    </blockquote>
+                )}
+                {post.ending && <p>{t(post.ending)}</p>}
             </div>
         </article>
     );

@@ -1,8 +1,8 @@
 import { messages } from '../constants/messages.js';
 import { Comment } from '../models/Comment.js';
-import { Post } from '../models/Post.js';
 import { ApiError } from '../utils/ApiError.js';
 import { checkForm, email, optional, text } from '../utils/checkForm.js';
+import { getPosts } from '../utils/lists.js';
 import { getVisitor, readVisitor } from '../utils/visitor.js';
 
 /* GET /api/comments?post=ai-future: the oldest comment first */
@@ -79,6 +79,6 @@ function toPublic(comment, visitor) {
 }
 
 async function findPost(id) {
-    const post = await Post.exists({ _id: String(id) });
-    if (!post) throw new ApiError(404, messages.notFound);
+    const posts = await getPosts();
+    if (!posts.some((post) => post.id === id)) throw new ApiError(404, messages.notFound);
 }

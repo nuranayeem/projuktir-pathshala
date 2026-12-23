@@ -1,24 +1,56 @@
+import { config } from '../config/env.js';
 import { getSections } from '../content/sections.js';
-import { Course } from '../models/Course.js';
-import { Mentor } from '../models/Mentor.js';
 import { Offer } from '../models/Offer.js';
-import { Post } from '../models/Post.js';
 import { Review } from '../models/Review.js';
 import { Seminar } from '../models/Seminar.js';
 import { Story } from '../models/Story.js';
-import { toPlain } from './toPlain.js';
+import { getEduexContent } from './eduex.js';
+import { getCourses, getList, getMentors, getPosts } from './lists.js';
 
 /* Everything the pages show: the sections and the lists */
 export async function getSiteContent() {
     const [sections, courses, posts, mentors, reviews, stories, offers, seminars] = await Promise.all([
         getSections(),
-        ...[Course, Post, Mentor, Review, Story, Offer, Seminar].map(getList),
+        getCourses(),
+        getPosts(),
+        getMentors(),
+        ...[Review, Story, Offer, Seminar].map(getList),
     ]);
-    return { sections, courses, posts, mentors, reviews, stories, offers, seminars };
+    const content = { sections, courses, posts, mentors, reviews, stories, offers, seminars };
+
+    return config.eduexUrl ? addEduex(content) : content;
 }
 
-/* All documents in their order */
-async function getList(model) {
-    const documents = await model.find().sort({ order: 1, _id: 1 }).select('-order').lean();
-    return documents.map(toPlain);
+/* The categories of EduEx, and nothing that points to a course that is not there any more */
+async function addEduex(content) {
+    const { courseCategories, blogCategories } = await getEduexContent();
+    const { sections, courses, reviews, stories, seminars } = content;
+    const courseIds = new Set(courses.map(({ id }) => id));
+    const hasCourse = ({ courseId }) => courseId === undefined || courseIds.has(courseId);
+
+    // A course shows the details of its category for what it does not have itself
+    const newCategories = courseCategories.filter(
+        ({ id }) => !sections.categoryDetails.some((details) => details.id === id)
+    );
+    const emptyDetails = newCategories.map(({ id, name }) => ({
+        id,
+        description: name,
+        learn: [],
+        tools: [],
+        modules: [],
+        jobs: [],
+    }));
+
+    return {
+        ...content,
+        sections: {
+            ...sections,
+            courseCategories,
+            blogCategories,
+            categoryDetails: [...sections.categoryDetails, ...emptyDetails],
+        },
+        reviews: reviews.filter(hasCourse),
+        stories: stories.filter(hasCourse),
+        seminars: seminars.filter(hasCourse),
+    };
 }

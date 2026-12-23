@@ -11,6 +11,8 @@ export default function PostContents({ post }) {
     const ids = post.parts.map((part, index) => `part-${index + 1}`);
     const activeId = useActiveId(ids, 160);
 
+    if (post.parts.length === 0) return null;
+
     return (
         <SidebarBox icon="fa-solid fa-list-ul" title={t(postPage.contents)} className="post-contents">
             <ol>

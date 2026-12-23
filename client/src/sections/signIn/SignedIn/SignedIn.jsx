@@ -44,7 +44,7 @@ export default function SignedIn({ user, message, onLogOut }) {
                 )}
                 {user.subject && (
                     <span>
-                        <i className="fa-solid fa-book-open"></i> {t(findCategory(user.subject).name)}
+                        <i className="fa-solid fa-book-open"></i> {t(findCategory(user.subject)?.name)}
                     </span>
                 )}
             </div>

@@ -1,14 +1,10 @@
 import { config } from '../config/env.js';
-import { getSection } from '../content/sections.js';
-import { Course } from '../models/Course.js';
-import { Mentor } from '../models/Mentor.js';
-import { Post } from '../models/Post.js';
-import { Seminar } from '../models/Seminar.js';
+import { getSiteContent } from '../utils/siteContent.js';
 
 /* robots.txt and sitemap.xml. The title and the text of every page for Google
    come from the website itself: client/src/server/pageInfo.js */
 
-/* Pages that are not in the database */
+/* Pages that are not in the content */
 const PAGES = [
     '/',
     '/courses',
@@ -28,17 +24,14 @@ export function getRobots(request, response) {
 
 /* GET /sitemap.xml: all pages of the website, for Google */
 export async function getSitemap(request, response) {
-    const [legalPages, seminars, courses, posts, mentors] = await Promise.all([
-        getSection('legalPages'),
-        ...[Seminar, Course, Post, Mentor].map((model) => model.distinct('_id')),
-    ]);
+    const { sections, seminars, courses, posts, mentors } = await getSiteContent();
     const paths = [
         ...PAGES,
-        ...legalPages.map(({ id }) => `/legal/${id}`),
-        ...seminars.map((id) => `/seminars/${id}`),
-        ...courses.map((id) => `/courses/${id}`),
-        ...posts.map((id) => `/blog/${id}`),
-        ...mentors.map((id) => `/mentors/${id}`),
+        ...sections.legalPages.map(({ id }) => `/legal/${id}`),
+        ...seminars.map(({ id }) => `/seminars/${id}`),
+        ...courses.map(({ id }) => `/courses/${id}`),
+        ...posts.map(({ id }) => `/blog/${id}`),
+        ...mentors.map(({ id }) => `/mentors/${id}`),
     ];
     const lines = paths.map((path) => `    <url><loc>${encodeURI(config.siteUrl + path)}</loc></url>`);
 

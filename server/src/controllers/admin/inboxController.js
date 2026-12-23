@@ -1,7 +1,6 @@
 import { messages } from '../../constants/messages.js';
 import { Comment } from '../../models/Comment.js';
 import { Media } from '../../models/Media.js';
-import { Mentor } from '../../models/Mentor.js';
 import { Message } from '../../models/Message.js';
 import { Order } from '../../models/Order.js';
 import { Registration } from '../../models/Registration.js';
@@ -9,6 +8,7 @@ import { Subscriber } from '../../models/Subscriber.js';
 import { User } from '../../models/User.js';
 import { ApiError } from '../../utils/ApiError.js';
 import { checkForm, oneOf, text } from '../../utils/checkForm.js';
+import { getMentors } from '../../utils/lists.js';
 import { toPlain } from '../../utils/toPlain.js';
 
 const PAGE_SIZE = 50;
@@ -121,10 +121,8 @@ export async function changeTeacher(request, response) {
 /* POST /api/admin/comments/:id/reply  { mentor, message }: an answer in the name of a mentor */
 export async function replyToComment(request, response) {
     const form = checkForm(request.body, { mentor: text(1, 100), message: text(1, 1500) });
-    const [comment, mentor] = await Promise.all([
-        Comment.findById(request.params.id).lean(),
-        Mentor.findById(form.mentor).lean(),
-    ]);
+    const [comment, mentors] = await Promise.all([Comment.findById(request.params.id).lean(), getMentors()]);
+    const mentor = mentors.find(({ id }) => id === form.mentor);
     if (!comment || comment.replyTo) throw new ApiError(404, messages.notFound); // no reply to a reply
     if (!mentor) throw new ApiError(400, messages.wrongFields, { mentor: messages.unknownChoice });
 
@@ -133,7 +131,7 @@ export async function replyToComment(request, response) {
         name: mentor.name,
         text: { bn: form.message, en: form.message },
         replyTo: comment._id,
-        mentor: mentor._id,
+        mentor: mentor.id,
     });
     response.status(201).json({ item: toPlain(reply.toObject()) });
 }

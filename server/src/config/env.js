@@ -19,6 +19,7 @@ export const config = {
     jwtSecret: readRequired('JWT_SECRET'),
     siteUrl: (process.env.SITE_URL || 'https://www.projuktirpathshalabd.com').replace(/\/+$/, ''), // for Google
     eduexUrl: (process.env.EDUEX_URL || '').replace(/\/+$/, ''), // the Laravel dashboard (docs/eduex-dashboard.md)
+    dashboardKey: process.env.DASHBOARD_KEY || '', // EduEx changes the website with it
     clientFolder: fileURLToPath(new URL('../../../client', import.meta.url)), // the website (Next.js)
     uploadsFolder: process.env.UPLOADS_FOLDER || fileURLToPath(new URL('../../uploads', import.meta.url)),
     // On Vercel the pictures and videos go to Vercel Blob, not to a folder (docs/deploy-vercel.md)

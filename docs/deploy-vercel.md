@@ -21,6 +21,7 @@ API project (`server`), Framework Preset **Express**:
 | `SITE_URL`              | `https://www.projuktirpathshalabd.com`                       |
 | `DASHBOARD_URL`         | the address of the dashboard, when there is one              |
 | `EDUEX_URL`             | the address of EduEx, when it is online (eduex-dashboard.md) |
+| `DASHBOARD_KEY`         | the secret key for the editor in EduEx (eduex-dashboard.md)  |
 | `BLOB_READ_WRITE_TOKEN` | set by Vercel when a Blob store (Public) is connected        |
 
 Website project (`client`), Framework Preset **Next.js**:

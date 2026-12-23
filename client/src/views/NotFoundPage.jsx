@@ -1,7 +1,7 @@
 'use client';
 
 import { useLanguage } from '../context/LanguageContext';
-import { notFoundPage } from '../content/errorPages';
+import { notFoundPage } from '../content/sections';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Button from '../components/Button/Button';
 import ButtonRow from '../components/Button/ButtonRow';

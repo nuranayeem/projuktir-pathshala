@@ -91,6 +91,9 @@ export let blogPage,
     newsletter,
     commentText;
 
+// A wrong address (404)
+export let notFoundPage;
+
 // Mentors, reviews and stories
 export let mentorsPage, mentorProfile, joinAsMentor, reviewsPage, storiesPage, storyText;
 
@@ -227,6 +230,8 @@ export function fillSections(sections) {
     forgotPasswordForm = sections.forgotPasswordForm;
     signedIn = sections.signedIn;
     welcomePanel = sections.welcomePanel;
+
+    notFoundPage = sections.notFoundPage;
 
     // Policies
     legalPages = sections.legalPages;

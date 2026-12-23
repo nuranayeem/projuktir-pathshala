@@ -19,6 +19,16 @@ const FIXED_LENGTH = [
     'signUpForm.passwordStrength',
 ];
 
+/* The same two rules for one section, for the form of the dashboard: { openLists, fixedLists } */
+export function getListRules(sectionId) {
+    const find = (paths) =>
+        paths
+            .map((path) => path.split('.'))
+            .filter(([id]) => id === sectionId)
+            .map(([, ...rest]) => rest.join('.'));
+    return { openLists: find(OPEN_LISTS), fixedLists: find(FIXED_LENGTH) };
+}
+
 const LINK = /^(\/(?!\/)|#|https?:\/\/|tel:|mailto:)/;
 const FILE = /^(\/(?!\/)|https?:\/\/)/;
 const IS_FILE = /^(\/|https?:).*\.(png|jpe?g|webp|gif|svg|mp4|webm)$/i;

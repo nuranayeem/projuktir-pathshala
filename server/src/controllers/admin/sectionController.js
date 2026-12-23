@@ -1,6 +1,6 @@
 import { messages } from '../../constants/messages.js';
 import { catalog } from '../../content/catalog.js';
-import { checkContent } from '../../content/checkContent.js';
+import { checkContent, getListRules } from '../../content/checkContent.js';
 import { getFirstContent, getSection, sectionIds } from '../../content/sections.js';
 import { Course } from '../../models/Course.js';
 import { Post } from '../../models/Post.js';
@@ -28,10 +28,15 @@ export async function getSectionList(request, response) {
     response.json({ pages });
 }
 
-/* GET /api/admin/sections/hero */
+/* GET /api/admin/sections/hero. openLists: new ids are allowed, fixedLists: always the same length */
 export async function getOneSection(request, response) {
     const { id } = request.params;
-    response.json({ id, content: await getSection(id), firstContent: getFirstContent(id) });
+    response.json({
+        id,
+        content: await getSection(id),
+        firstContent: getFirstContent(id),
+        ...getListRules(id),
+    });
 }
 
 /* PUT /api/admin/sections/hero  { content }: the whole section, not only what changed */
@@ -43,7 +48,11 @@ export async function saveSection(request, response) {
     if (Object.keys(errors).length > 0) throw new ApiError(400, messages.wrongFields, errors);
     await checkCategories(id, content);
 
-    await Section.findByIdAndUpdate(id, { $set: { content, changedBy: request.user._id } }, { upsert: true });
+    await Section.findByIdAndUpdate(
+        id,
+        { $set: { content, changedBy: request.user?._id } },
+        { upsert: true }
+    );
     response.json({ id, content });
 }
 

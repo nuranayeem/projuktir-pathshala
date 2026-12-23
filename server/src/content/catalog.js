@@ -26,6 +26,7 @@ export const catalog = [
         searchText: ['সার্চ বক্সের লেখা', 'Texts of the search box'],
         courseCardText: ['কোর্স কার্ডের লেখা', 'Texts of the course cards'],
         formText: ['ফর্মের ছোট লেখা', 'Small texts of the forms'],
+        notFoundPage: ['ভুল ঠিকানার পেজ (404)', 'Page for a wrong address (404)'],
     }),
     page('home', 'হোম', 'Home', {
         hero: ['হিরো', 'Hero'],

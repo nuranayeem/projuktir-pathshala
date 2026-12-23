@@ -25,6 +25,7 @@ await new Promise((resolve) => eduexServer.once('listening', resolve));
 after(() => eduexServer.close());
 
 process.env.EDUEX_URL = `http://127.0.0.1:${eduexServer.address().port}/`;
+process.env.DASHBOARD_KEY = 'only-for-the-tests-0123456789abcdef';
 const { address, openBrowser } = await startServer('projuktir-pathshala-test-eduex');
 const waitForNewContent = () => new Promise((resolve) => setTimeout(resolve, 5100));
 
@@ -90,4 +91,30 @@ test('a change is on the website, and the last content stays when EduEx stops', 
     eduex.isWorking = false;
     await waitForNewContent();
     assert.equal(await getTitle(), 'New title');
+});
+
+test('EduEx changes the website with the secret key', async () => {
+    const send = (method, path, key, body) =>
+        fetch(`${address}/api/admin${path}`, {
+            method,
+            headers: { 'Content-Type': 'application/json', 'X-Dashboard-Key': key },
+            body: body && JSON.stringify(body),
+        });
+    const key = process.env.DASHBOARD_KEY;
+
+    assert.equal((await send('GET', '/sections/homeLinkText', 'wrong key')).status, 401);
+    const content = { bn: 'হোম পেজ', en: 'Home page' };
+    assert.equal((await send('PUT', '/sections/homeLinkText', key, { content })).status, 200);
+    assert.deepEqual((await openBrowser()('GET', '/content')).data.sections.homeLinkText, content);
+
+    const { fixedLists } = await (await send('GET', '/sections/aboutUs', key)).json();
+    assert.deepEqual(fixedLists, ['photos', 'badges']);
+
+    // A story of a course that is not in EduEx is not on the website
+    const story = { title: both('Story'), image: '/images/logo.png' };
+    assert.equal((await send('POST', '/stories', key, { ...story, courseId: 999 })).status, 201);
+    assert.equal((await send('POST', '/stories', key, { ...story, courseId: 3 })).status, 201);
+    const { stories } = (await openBrowser()('GET', '/content')).data;
+    assert.ok(stories.some(({ courseId }) => courseId === 3));
+    assert.ok(!stories.some(({ courseId }) => courseId === 999));
 });

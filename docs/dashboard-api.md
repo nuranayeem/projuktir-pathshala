@@ -81,12 +81,12 @@ Words like `{number}` or `{query}` in a text are replaced by the website. Keep t
 
 ## 1. Sections: every text, link, picture and video
 
-Everything from the moving strip and the header to the footer is a section, 99 in all.
+Everything from the moving strip and the header to the footer is a section, 100 in all.
 
 | Request                      | What it does                                                       |
 | ---------------------------- | ------------------------------------------------------------------ |
 | `GET /admin/sections`        | all pages with their sections and names: the menu of the dashboard |
-| `GET /admin/sections/:id`    | `{ id, content, firstContent }`                                    |
+| `GET /admin/sections/:id`    | `{ id, content, firstContent, openLists, fixedLists }`             |
 | `PUT /admin/sections/:id`    | `{ content }`: saves the **whole** section, not only what changed  |
 | `DELETE /admin/sections/:id` | brings the first content back ("Reset")                            |
 
@@ -190,10 +190,11 @@ const { item } = await callApi('POST', '/admin/media/blob', { url: blob.url, nam
 content.video = item.url;
 ```
 
-| Request                          | What it does (only when `BLOB_READ_WRITE_TOKEN` is set)         |
-| -------------------------------- | --------------------------------------------------------------- |
-| `POST /admin/media/upload-token` | the permission for `upload()`. Same file types and sizes        |
+| Request                          | What it does (only when `BLOB_READ_WRITE_TOKEN` is set)   |
+| -------------------------------- | --------------------------------------------------------- |
+| `POST /admin/media/upload-token` | the permission for `upload()`. Same file types and sizes  |
 | `POST /admin/media/blob`         | `{ url, name }`: saves an uploaded file, gives `{ item }` |
+
 - To show a picture in the dashboard, put the address of the server in front of `/uploads/…`
   (`http://localhost:5000`) and the address of the website in front of `/images/…`
   (`http://localhost:5173`). Online both are the same.

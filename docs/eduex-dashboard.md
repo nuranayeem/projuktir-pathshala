@@ -1,10 +1,11 @@
 # EduEx, the Laravel dashboard
 
-The courses, mentors, blog posts and their categories can come from EduEx. A change there is on the
-website within 5 seconds, when a visitor opens or reloads a page. The design stays in this project.
+Everything on the website can be changed in EduEx: every text, link and picture from the header to
+the footer. The visitor sees it after opening or reloading a page. The design stays in this project.
 
 ```
-EduEx (Laravel)  →  our API (server)  →  the website (client)
+EduEx  →  courses, mentors, posts, categories  →  our API  →  the website
+EduEx  →  "ওয়েবসাইট এডিট": all sections and lists  →  saved in our API  →  the website
 ```
 
 ## Switch it on
@@ -12,15 +13,30 @@ EduEx (Laravel)  →  our API (server)  →  the website (client)
 Write the address of EduEx in `EDUEX_URL`: in `server/.env`, or on Vercel in the API project.
 Without `EDUEX_URL` everything comes from our own database, as before.
 
+For "ওয়েবসাইট এডিট" both sides need the same secret key, at least 32 characters:
+
+| Where                              | Setting                                       |
+| ---------------------------------- | --------------------------------------------- |
+| our API (`server/.env`, or Vercel) | `DASHBOARD_KEY`                               |
+| EduEx (`.env`)                     | `WEBSITE_KEY`, and `WEBSITE_URL`: the website |
+
+Who has this key can change the website, so it is never in Git, in a chat or in the browser. The two
+connections work without each other.
+
 EduEx needs our small addition first. It is in the EduEx folder: `docs/website.md`.
 
 ## What comes from where
 
-| Content                                                         | Place                               |
-| --------------------------------------------------------------- | ----------------------------------- |
-| Courses, curriculum, prices, mentors, blog posts, categories    | EduEx                               |
-| Texts of the pages, reviews, stories, offers, coupons, seminars | our own database (dashboard-api.md) |
-| Accounts, orders, comments, messages                            | our own database                    |
+| Content                                                      | Changed in                 | Saved in         |
+| ------------------------------------------------------------ | -------------------------- | ---------------- |
+| Courses, curriculum, prices, mentors, blog posts, categories | the pages of EduEx         | EduEx            |
+| All sections, reviews, stories, offers, coupons, seminars    | EduEx, under ওয়েবসাইট এডিট | our own database |
+| Accounts, orders, comments, messages                         | our API (dashboard-api.md) | our own database |
+
+A new section needs no work in EduEx: its form is built from `server/src/content/`. Our API checks
+every change (`checkContent.js`), so a wrong value can not break the website.
+
+The texts of the 503 page stay in `client/src/content/errorPages.js`: it is shown when the API is off.
 
 ## Good to know
 

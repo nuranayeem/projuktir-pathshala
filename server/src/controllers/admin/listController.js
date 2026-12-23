@@ -1,3 +1,4 @@
+import { config } from '../../config/env.js';
 import { messages } from '../../constants/messages.js';
 import { getSection } from '../../content/sections.js';
 import { Comment } from '../../models/Comment.js';
@@ -172,6 +173,7 @@ async function findWrongChoices({ model, categories }, item) {
     for (const [field, ref] of getReferences(model)) {
         const id = item[field];
         if (id === undefined) continue; // findWrongFields tells it
+        if (config.eduexUrl) continue; // EduEx has the courses. An item without one is not shown
         if (!(await model.db.model(ref).exists({ _id: id }))) errors[field] = messages.unknownChoice;
     }
     if (categories) {

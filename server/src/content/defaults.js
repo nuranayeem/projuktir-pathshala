@@ -34,6 +34,7 @@ export * from './home/whoCanJoin.js';
 export * from './home/winterOffer.js';
 export * from './legalPages.js';
 export * from './mentors.js';
+export * from './notFoundPage.js';
 export * from './offersPage.js';
 export * from './orderPages.js';
 export * from './searchText.js';

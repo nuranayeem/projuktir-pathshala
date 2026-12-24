@@ -21,9 +21,12 @@ const DASHBOARD_PAGES = [
 const OUR_API = 'admin|content|account|comments|messages|orders|registrations|subscribers|docs';
 
 const dashboardAddresses = [
-    { source: `/:page(${DASHBOARD_PAGES})/:path*`, destination: '/:page/:path*' },
+    // Two lines: with :path* Vercel asks for "/admin/", and the server sends that on to its own address
+    { source: `/:page(${DASHBOARD_PAGES})`, destination: '/:page' },
+    { source: `/:page(${DASHBOARD_PAGES})/:path+`, destination: '/:page/:path+' },
     { source: '/courses/:id/checkout', destination: '/courses/:id/checkout' },
-    { source: '/courses/:id/reviews/:path*', destination: '/courses/:id/reviews/:path*' },
+    { source: '/courses/:id/reviews', destination: '/courses/:id/reviews' },
+    { source: '/courses/:id/reviews/:path+', destination: '/courses/:id/reviews/:path+' },
     { source: `/api/:part((?!(?:${OUR_API})(?:/|$)).+)`, destination: '/api/:part' },
     // Both have /api/messages: the website sends a message there, the app of the dashboard signs in with a token
     { source: '/api/messages/:path+', destination: '/api/messages/:path+' },

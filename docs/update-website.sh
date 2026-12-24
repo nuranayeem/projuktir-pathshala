@@ -10,7 +10,8 @@ for part in server client; do
     # Only when the packages changed
     sum=$(sha256sum "$part/package-lock.json" | cut -d' ' -f1)
     [ "$(cat "$part/node_modules/.sum" 2>/dev/null || true)" = "$sum" ] && continue
-    npm ci --omit=dev --ignore-scripts --no-audit --no-fund --prefix "$part"
+    # The optional packages are only for the build, and big
+    npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund --prefix "$part"
     echo "$sum" > "$part/node_modules/.sum"
 done
 mkdir -p server/tmp

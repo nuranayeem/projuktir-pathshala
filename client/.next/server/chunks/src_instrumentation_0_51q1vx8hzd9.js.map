@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../src/instrumentation.js"],"sourcesContent":["/* Runs once when the Next.js server starts.\n\n   The website draws a page first on the server, then in the browser of the visitor. Dates such as\n   \"the next seminar\" must be the same in both: our visitors are in Bangladesh. */\nexport function register() {\n    process.env.TZ = 'Asia/Dhaka';\n}\n"],"names":["register","process","env","TZ"],"mappings":"kBAIO,SAASA,EACZC,QAAQC,GAAG,CAACC,EAAE,CAAG,YACrB"}},
+    {"offset": {"line": 0, "column": 98}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

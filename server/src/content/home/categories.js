@@ -1,0 +1,96 @@
+/* Home page > Course categories */
+
+export const categories = {
+    title: { bn: 'আমাদের প্রধান ক্যাটাগরি', en: 'Our Major Categories' },
+    text: {
+        bn: 'দক্ষতা ও ক্যারিয়ার লক্ষ্য অনুযায়ী সাজানো সব কোর্স এক জায়গায়। আগ্রহের ক্যাটাগরি থেকে খুঁজে নিন আপনার কোর্স।',
+        en: 'All courses in one place, organised by skill and career goal. Find your course in the category you like.',
+    },
+    linkText: { bn: 'কোর্স দেখুন', en: 'Explore courses' },
+    cards: [
+        {
+            icon: 'fa-solid fa-code',
+            color: 'blue',
+            title: { bn: 'ওয়েব ডেভেলপমেন্ট', en: 'Web Development' },
+            courseCount: { bn: '১৩ কোর্স', en: '13 Courses' },
+            link: '/courses?cat=web',
+        },
+        {
+            icon: 'fa-solid fa-pen-nib',
+            color: 'red',
+            title: { bn: 'গ্রাফিক ডিজাইন ও মাল্টিমিডিয়া', en: 'Graphic Design & Multimedia' },
+            courseCount: { bn: '১০ কোর্স', en: '10 Courses' },
+            link: '/courses?cat=design',
+        },
+        {
+            icon: 'fa-solid fa-bullhorn',
+            color: 'sky',
+            title: { bn: 'ডিজিটাল মার্কেটিং', en: 'Digital Marketing' },
+            courseCount: { bn: '১০ কোর্স', en: '10 Courses' },
+            link: '/courses?cat=marketing',
+        },
+        {
+            icon: 'fa-solid fa-terminal',
+            color: 'dark',
+            title: { bn: 'প্রোগ্রামিং ও সফটওয়্যার', en: 'Programming & Software' },
+            courseCount: { bn: '৮ কোর্স', en: '8 Courses' },
+            link: '/courses?cat=program',
+        },
+        {
+            icon: 'fa-solid fa-film',
+            color: 'red',
+            title: { bn: 'ভিডিও এডিটিং ও অ্যানিমেশন', en: 'Video Editing & Animation' },
+            courseCount: { bn: '৭ কোর্স', en: '7 Courses' },
+            link: '/courses?cat=video',
+        },
+        {
+            icon: 'fa-solid fa-microchip',
+            color: 'blue',
+            title: { bn: 'এআই ও অটোমেশন', en: 'AI & Automation' },
+            courseCount: { bn: '৭ কোর্স', en: '7 Courses' },
+            link: '/courses?cat=ai',
+        },
+        {
+            icon: 'fa-solid fa-database',
+            color: 'dark',
+            title: { bn: 'আইটি সাপোর্ট ও ডেটা ম্যানেজমেন্ট', en: 'IT Support & Data Management' },
+            courseCount: { bn: '৫ কোর্স', en: '5 Courses' },
+            link: '/courses?cat=it',
+        },
+        {
+            icon: 'fa-solid fa-shield-halved',
+            color: 'sky',
+            title: { bn: 'সাইবার সিকিউরিটি ও নেটওয়ার্কিং', en: 'Cyber Security & Networking' },
+            courseCount: { bn: '৩ কোর্স', en: '3 Courses' },
+            link: '/courses?cat=cyber',
+        },
+        {
+            icon: 'fa-solid fa-comments',
+            color: 'blue',
+            title: { bn: 'ইংরেজি ও যোগাযোগ দক্ষতা', en: 'English & Communication Skills' },
+            courseCount: { bn: '৩ কোর্স', en: '3 Courses' },
+            link: '/courses?cat=english',
+        },
+        {
+            icon: 'fa-solid fa-mobile-screen',
+            color: 'red',
+            title: { bn: 'অ্যাপ ডেভেলপমেন্ট', en: 'App Development' },
+            courseCount: { bn: '২ কোর্স', en: '2 Courses' },
+            link: '/courses?cat=app',
+        },
+        {
+            icon: 'fa-solid fa-compass-drafting',
+            color: 'sky',
+            title: { bn: 'ইঞ্জিনিয়ারিং ও সিএডি ডিজাইন', en: 'Engineering & CAD Design' },
+            courseCount: { bn: '১ কোর্স', en: '1 Course' },
+            link: '/courses?cat=cad',
+        },
+        {
+            icon: 'fa-solid fa-industry',
+            color: 'dark',
+            title: { bn: 'ইন্ডাস্ট্রিয়াল অ্যাটাচমেন্ট', en: 'Industrial Attachment' },
+            courseCount: { bn: '১ কোর্স', en: '1 Course' },
+            link: '#',
+        },
+    ],
+};

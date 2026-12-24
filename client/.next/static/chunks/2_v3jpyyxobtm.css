@@ -1,0 +1,1 @@
+.columns{gap:22px;display:grid}.columns-2{grid-template-columns:repeat(2,1fr)}.columns-3{grid-template-columns:repeat(3,1fr)}.columns-4{grid-template-columns:repeat(4,1fr)}@media (max-width:1024px){.columns-3,.columns-4{grid-template-columns:repeat(2,1fr)}}@media (max-width:720px){.columns-2,.columns-3,.columns-4{grid-template-columns:1fr}}

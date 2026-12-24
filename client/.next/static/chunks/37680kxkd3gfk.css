@@ -1,0 +1,1 @@
+.section{padding:var(--section-space) 0}.section.light{background:var(--light)}.section:not(.light)+.section:not(.light){padding-top:0}

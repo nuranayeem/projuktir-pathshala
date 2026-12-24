@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[17054,a=>{var b=a.i(7997),c=a.i(49894),d=a.i(49556);let e=(0,c.U)((0,c.o)("coursesPage"),"courses");a.s(["default",0,function(){return(0,b.jsx)(d.default,{})},"generateMetadata",0,e])},87,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/src/views/CoursesPage.jsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/views/CoursesPage.jsx","default");a.s(["default",0,b])},49556,a=>{var b=a.i(87);a.n(b)}]})(),48041,function(a){a.n(a.i(17054))}];
+
+//# sourceMappingURL=src_123w7wuhli1bj._.js.map

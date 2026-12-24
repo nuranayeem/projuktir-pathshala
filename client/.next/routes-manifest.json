@@ -1,0 +1,282 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [
+      {
+        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)",
+        "destination": "https://dashboard.projuktirpathshala.com/:page",
+        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/)?$"
+      },
+      {
+        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)/:path+",
+        "destination": "https://dashboard.projuktirpathshala.com/:page/:path+",
+        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))(?:/)?$"
+      },
+      {
+        "source": "/courses/:id/checkout",
+        "destination": "https://dashboard.projuktirpathshala.com/courses/:id/checkout",
+        "regex": "^/courses(?:/([^/]+?))/checkout(?:/)?$"
+      },
+      {
+        "source": "/courses/:id/reviews",
+        "destination": "https://dashboard.projuktirpathshala.com/courses/:id/reviews",
+        "regex": "^/courses(?:/([^/]+?))/reviews(?:/)?$"
+      },
+      {
+        "source": "/courses/:id/reviews/:path+",
+        "destination": "https://dashboard.projuktirpathshala.com/courses/:id/reviews/:path+",
+        "regex": "^/courses(?:/([^/]+?))/reviews(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))(?:/)?$"
+      },
+      {
+        "source": "/api/:part((?!(?:admin|content|account|comments|messages|orders|registrations|subscribers|docs)(?:/|$)).+)",
+        "destination": "https://dashboard.projuktirpathshala.com/api/:part",
+        "regex": "^/api(?:/((?!(?:admin|content|account|comments|messages|orders|registrations|subscribers|docs)(?:/|$)).+))(?:/)?$"
+      },
+      {
+        "source": "/api/messages/:path+",
+        "destination": "https://dashboard.projuktirpathshala.com/api/messages/:path+",
+        "regex": "^/api/messages(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))(?:/)?$"
+      },
+      {
+        "source": "/api/messages",
+        "has": [
+          {
+            "type": "header",
+            "key": "authorization"
+          }
+        ],
+        "destination": "https://dashboard.projuktirpathshala.com/api/messages",
+        "regex": "^/api/messages(?:/)?$"
+      },
+      {
+        "source": "/api/:path*",
+        "destination": "http://127.0.0.1:5000/api/:path*",
+        "regex": "^/api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/uploads/:path*",
+        "destination": "http://127.0.0.1:5000/uploads/:path*",
+        "regex": "^/uploads(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/robots.txt",
+        "destination": "http://127.0.0.1:5000/robots.txt",
+        "regex": "^/robots\\.txt(?:/)?$"
+      },
+      {
+        "source": "/sitemap.xml",
+        "destination": "http://127.0.0.1:5000/sitemap.xml",
+        "regex": "^/sitemap\\.xml(?:/)?$"
+      },
+      {
+        "source": "/favicon.ico",
+        "destination": "/images/logo.png",
+        "regex": "^/favicon\\.ico(?:/)?$"
+      },
+      {
+        "source": "/seminars/:nxtPid",
+        "destination": "/(.)seminars/:nxtPid",
+        "has": [
+          {
+            "type": "header",
+            "key": "next-url",
+            "value": "/.*"
+          }
+        ],
+        "regex": "^/seminars(?:/([^/]+?))(?:/)?$"
+      }
+    ],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/(.)seminars/[id]",
+      "regex": "^/\\(\\.\\)seminars/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/\\(\\.\\)seminars/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/blog/[id]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/blog/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/courses/[id]",
+      "regex": "^/courses/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/courses/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/legal/[id]",
+      "regex": "^/legal/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/legal/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/mentors/[id]",
+      "regex": "^/mentors/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/mentors/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/seminars/[id]",
+      "regex": "^/seminars/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/seminars/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[...unknown]",
+      "regex": "^/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPunknown": "nxtPunknown"
+      },
+      "namedRegex": "^/(?<nxtPunknown>.+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about",
+      "regex": "^/about(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/cart",
+      "regex": "^/cart(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/cart(?:/)?$"
+    },
+    {
+      "page": "/checkout",
+      "regex": "^/checkout(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checkout(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/courses",
+      "regex": "^/courses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/courses(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/mentors",
+      "regex": "^/mentors(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/mentors(?:/)?$"
+    },
+    {
+      "page": "/offers",
+      "regex": "^/offers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/offers(?:/)?$"
+    },
+    {
+      "page": "/orders",
+      "regex": "^/orders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/orders(?:/)?$"
+    },
+    {
+      "page": "/reviews",
+      "regex": "^/reviews(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reviews(?:/)?$"
+    },
+    {
+      "page": "/sign-in",
+      "regex": "^/sign\\-in(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sign\\-in(?:/)?$"
+    },
+    {
+      "page": "/success-stories",
+      "regex": "^/success\\-stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/success\\-stories(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/%40popup/%5B...unknown%5D/page.jsx"],"sourcesContent":["/* No popup on this page */\r\nexport default function NoPopup() {\r\n    return null;\r\n}\r\n"],"names":["NoPopup"],"mappings":"iBACe,SAASA,EACpB,OAAO,IACX"}},
+    {"offset": {"line": 0, "column": 82}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 88}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 116}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

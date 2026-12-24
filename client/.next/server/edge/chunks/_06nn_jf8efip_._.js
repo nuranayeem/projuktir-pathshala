@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["chunks/_06nn_jf8efip_._.js",3227,a=>{"use strict";a.s(["register",0,function(){process.env.TZ="Asia/Dhaka"}])},99294,(a,b,c)=>{self._ENTRIES||={};let d=Promise.resolve().then(()=>a.i(3227));d.catch(()=>{}),self._ENTRIES.middleware_instrumentation=new Proxy(d,{get(a,b){if("then"===b)return(b,c)=>a.then(b,c);let c=(...c)=>a.then(a=>(0,a[b])(...c));return c.then=(c,d)=>a.then(a=>a[b]).then(c,d),c}})}]);
+
+//# sourceMappingURL=_06nn_jf8efip_._.js.map

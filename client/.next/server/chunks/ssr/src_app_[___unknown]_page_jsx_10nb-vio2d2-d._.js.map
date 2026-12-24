@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/app/%5B...unknown%5D/page.jsx"],"sourcesContent":["import { notFound } from 'next/navigation';\r\n\r\n/* An address that is not a page of the website shows the 404 page (app/not-found.jsx) */\r\nexport default function Page() {\r\n    notFound();\r\n}\r\n"],"names":["Page"],"mappings":"AAAA,EAAA,CAAA,CAAA,OAAA,IAAA,EAAA,EAAA,CAAA,CAAA,wBAGe,SAASA,EACpB,CAAA,EAAA,EAAA,QAAQ,GACZ"}},
+    {"offset": {"line": 0, "column": 115}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 122}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 150}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

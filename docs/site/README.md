@@ -48,7 +48,7 @@ The dashboard has no public website of its own any more: `/`, `/courses`, `/blog
 `WEBSITE_URL` (`app/Site/ToWebsite.php`), so signing out ends on our website.
 
 **Staff sign in at `/ppi-admin`**, like `/wp-admin` of WordPress. Who is signed in already goes on to the
-dashboard. `/ppi-admin` of the website goes there too: `DASHBOARD_URL` in the settings of the website project.
+dashboard.
 Students and teachers sign in on the website: `/login`, `/register` and `/become-instructor` go there.
 
 - `/ppi-admin` and the pages for a new password have the design of the website: `resources/views/site/theme`,
@@ -58,6 +58,15 @@ Students and teachers sign in on the website: `/login`, `/register` and `/become
 - A signed in **student** still sees the courses, bundles, events and subscriptions of the dashboard, because
   they are bought there.
 - Without `WEBSITE_URL` the own public pages are back.
+
+## One address for both
+
+Online the website and the dashboard are both at `https://projuktirpathshala.com`. The website (Vercel) hands
+`/ppi-admin`, `/admin`, `/student`, `/instructor` ... over to this server: the list is in `client/next.config.mjs`
+of the website project. This server has an address of its own for that (`DASHBOARD_URL` and `EDUEX_URL` of the website);
+who opens it goes to the shared address (`app/Site/OneDomain.php`).
+
+It is on when `APP_URL` and `WEBSITE_URL` are the same. The licence is for the shared address.
 
 ## Students and teachers of the website
 
@@ -84,6 +93,7 @@ set one with "Forgot password".
 | The address that plays videos is limited to videos   | `SafeVideoPath.php`                               |
 | Support tickets: error 500, and not in the menu      | `2026_12_24_000001_add_missing_permissions.php`   |
 | `/admin/courses/pending` and `/admin/users`: no page | `RepairPages.php`                                 |
+| "Go to Website" of students and teachers was wrong    | `RepairPages.php`                                 |
 | The picture of an admin without a photo was missing  | `public/assets/images/avatar-1.png` (a new file)  |
 
 ## Settings (.env)

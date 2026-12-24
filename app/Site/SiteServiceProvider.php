@@ -4,6 +4,7 @@ namespace App\Site;
 
 use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -15,6 +16,8 @@ class SiteServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
+        $this->app->make(Kernel::class)->prependMiddleware(OneDomain::class);
+
         // No limit for each visitor here: all requests come from the one server of the website
         Route::get('/api/site-content', fn (SiteContent $content) => $content->get());
 

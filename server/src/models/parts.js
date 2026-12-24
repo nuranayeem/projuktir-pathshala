@@ -1,4 +1,4 @@
-import { Schema } from 'mongoose';
+import { Schema } from '../database/index.js';
 
 /* A text in two languages: { bn: 'হোম', en: 'Home' } */
 export const twoLanguages = new Schema(

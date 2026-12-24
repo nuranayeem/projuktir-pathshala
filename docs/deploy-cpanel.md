@@ -1,0 +1,42 @@
+# Online on cPanel
+
+Everything is on one cPanel account: the website, its API, the dashboard (EduEx) and both databases.
+
+| Folder on the server | What it is                                                                        |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `~/website`          | the website and its API: the branch `website` of this repository, already built    |
+| `~/website-uploads`  | the pictures and videos from the dashboard. Not in Git: keep a backup              |
+| `~/dashboard`        | EduEx: the branch `dashboard`                                                     |
+
+Visitors only see `https://projuktirpathshala.com`. LiteSpeed gives every visit to one Node.js program
+(`server/app.cjs`). It answers the API itself, shows the website (Next.js), and gets `/ppi-admin`, `/admin`,
+`/student`, `/instructor` ... from `https://dashboard.projuktirpathshala.com` (`client/next.config.mjs`).
+
+The server has 1 GB of memory, so the website is built on our computer, not there.
+
+## The Node.js program
+
+cPanel > **Setup Node.js App**: Node.js 24, mode Production, application root `website/server`, address
+`projuktirpathshala.com`, startup file `app.cjs`. **Restart** there starts a new version.
+
+## Settings: `~/website/server/.env`
+
+| Name             | Value                                                                    |
+| ---------------- | ------------------------------------------------------------------------ |
+| `NODE_ENV`       | `production`                                                             |
+| `MYSQL_URL`      | the database of the website. EduEx has another one: both have a table `users` |
+| `JWT_SECRET`     | a long secret text                                                       |
+| `SITE_URL`       | `https://projuktirpathshala.com`                                         |
+| `EDUEX_URL`      | `https://dashboard.projuktirpathshala.com`                               |
+| `DASHBOARD_URL`  | the same address                                                         |
+| `DASHBOARD_KEY`  | the same as `WEBSITE_KEY` in `~/dashboard/.env`                          |
+| `UPLOADS_FOLDER` | `/home/<account>/website-uploads`                                        |
+
+## A new version
+
+1. On our computer: `npm test`, then `bash docs/build-website.sh`. It builds the website and commits it to the
+   branch `website`. Push that branch.
+2. In the Terminal of cPanel: `bash ~/website/update.sh`. It gets the branch, installs the packages and starts
+   the website again.
+
+The API makes new tables and columns by itself when it starts. It never deletes any.

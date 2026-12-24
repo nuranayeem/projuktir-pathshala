@@ -31,13 +31,26 @@ app.use(
 );
 app.use(cookieParser());
 
+/* The other addresses under /api belong to the dashboard (EduEx). The website hands them over:
+   client/next.config.mjs has the same list */
+const OUR_API = /^\/api(\/(admin|content|account|comments|orders|registrations|subscribers|docs)(\/|$)|\/?$)/;
+
+function isForEduex({ path, headers }) {
+    if (path === '/api/messages') return Boolean(headers.authorization); // both have it: next.config.mjs
+    return path.startsWith('/api/') && !OUR_API.test(path);
+}
+
+app.use((request, response, next) =>
+    showWebsite && isForEduex(request) ? showWebsite(request, response) : next()
+);
+
 /* The API of the dashboard: docs/dashboard-api.md */
 app.use('/api', allowDashboard);
 app.use('/api', needDatabase); // 503 while the database is not connected
 app.use('/api/admin', adminRoutes, notFound);
 if (!config.isOnline) app.use('/api/docs', docsRoutes);
 
-app.use(express.json({ limit: '50kb' }));
+app.use('/api', express.json({ limit: '50kb' })); // not for the pages of EduEx: they need what was sent as it is
 
 /* One line for each part of the API */
 app.use('/api/content', contentRoutes);

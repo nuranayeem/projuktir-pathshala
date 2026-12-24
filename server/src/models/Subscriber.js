@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 
 /* Who wants new blog posts by email */
 const subscriberSchema = new Schema(

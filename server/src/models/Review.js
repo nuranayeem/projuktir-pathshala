@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 import { file, order, required, twoLanguages } from './parts.js';
 
 /* What a student says about a course */

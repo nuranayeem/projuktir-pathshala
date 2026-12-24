@@ -356,24 +356,6 @@ export const openApi = {
                 }
             ),
         },
-        '/admin/media/upload-token': {
-            post: request('Media', 'Only on Vercel: the permission for upload() of @vercel/blob/client', {
-                body: json(object({ type: string, payload: object({}) })),
-                answer: object({}),
-                errors: [400, 404],
-            }),
-        },
-        '/admin/media/blob': {
-            post: request('Media', 'Only on Vercel: save a file that upload() sent to Vercel Blob', {
-                body: json(object({ url: string, name: string }), {
-                    url: 'https://example.public.blob.vercel-storage.com/uploads/photo.jpg',
-                    name: 'photo.jpg',
-                }),
-                answer: object({ item: getSchema(Media) }),
-                errors: [400, 404, 413],
-                status: 201,
-            }),
-        },
         '/admin/media/{id}': {
             delete: request('Media', 'Delete a file that the website does not show', {
                 path: { id: objectId },

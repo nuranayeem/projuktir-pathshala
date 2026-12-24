@@ -13,14 +13,14 @@ database instead (`WEBSITE_SEND_COURSES=true` in its `.env`, without `EDUEX_URL`
 
 ## Switch it on
 
-Write the address of EduEx in `EDUEX_URL`: in `server/.env`, or on Vercel in the API project.
+Write the address of EduEx in `EDUEX_URL`: in `server/.env`.
 Without `EDUEX_URL` everything comes from our own database, as before.
 
 For "ওয়েবসাইট এডিট" both sides need the same secret key, at least 32 characters:
 
 | Where                              | Setting                                       |
 | ---------------------------------- | --------------------------------------------- |
-| our API (`server/.env`, or Vercel) | `DASHBOARD_KEY`                               |
+| our API (`server/.env`)            | `DASHBOARD_KEY`                               |
 | EduEx (`.env`)                     | `WEBSITE_KEY`, and `WEBSITE_URL`: the website |
 
 Who has this key can change the website, so it is never in Git, in a chat or in the browser. The two

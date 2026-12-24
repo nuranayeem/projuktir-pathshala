@@ -20,37 +20,27 @@ const FILE_TYPES = {
 
 export const MAX_SIZE = { image: 5 * MEGABYTE, video: 100 * MEGABYTE };
 
-/* With Vercel Blob a request can bring at most 4.5 MB. Bigger files go straight from the
-   browser to Vercel Blob: POST /api/admin/media/upload-token, see docs/dashboard-api.md */
-const MAX_FORM_SIZE = config.useBlob ? 4 * MEGABYTE : MAX_SIZE.video;
-
-export const ALLOWED_TYPES = Object.keys(FILE_TYPES);
-
 export function getFileKind(file) {
     return FILE_TYPES[file.mimetype].kind;
 }
 
 /* A new name for the file: 1a2b3c….webp */
-export function makeFileName(type) {
+function makeFileName(type) {
     return `${randomBytes(12).toString('hex')}.${FILE_TYPES[type].ending}`;
 }
 
-/* On Vercel the file stays in memory and goes to Vercel Blob (mediaController.js) */
-function makeStorage() {
-    if (config.useBlob) return multer.memoryStorage();
+mkdirSync(config.uploadsFolder, { recursive: true });
 
-    mkdirSync(config.uploadsFolder, { recursive: true });
-    return multer.diskStorage({
-        destination: config.uploadsFolder,
-        filename(request, file, done) {
-            done(null, makeFileName(file.mimetype));
-        },
-    });
-}
+const storage = multer.diskStorage({
+    destination: config.uploadsFolder,
+    filename(request, file, done) {
+        done(null, makeFileName(file.mimetype));
+    },
+});
 
 const readFile = multer({
-    storage: makeStorage(),
-    limits: { files: 1, fileSize: MAX_FORM_SIZE },
+    storage,
+    limits: { files: 1, fileSize: MAX_SIZE.video },
     defParamCharset: 'utf8', // Bangla file names
     fileFilter(request, file, done) {
         if (Object.hasOwn(FILE_TYPES, file.mimetype)) done(null, true);

@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 
 /* From the form on the contact page */
 const messageSchema = new Schema(

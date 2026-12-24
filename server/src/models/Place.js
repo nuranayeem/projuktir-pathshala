@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 import { file, twoLanguages } from './parts.js';
 
 /* What the dashboard chose for a page or a section of a page. Without a document here it is live.

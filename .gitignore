@@ -8,9 +8,6 @@ desktop.ini
 # Local preview settings
 .claude/
 
-# Vercel local settings
-.vercel
-
 # Pictures and videos from the dashboard
 server/uploads
 

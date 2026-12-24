@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 
 /* A picture or a video uploaded in the dashboard. The file is in the uploads folder */
 const mediaSchema = new Schema(

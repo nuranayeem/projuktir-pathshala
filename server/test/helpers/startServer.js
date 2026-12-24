@@ -4,16 +4,22 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after } from 'node:test';
 import mongoose from 'mongoose';
+import mysql from 'mysql2/promise';
 
 /* Starts the server for one test file, with its own database and uploads folder.
    Both are emptied at the end. */
 export async function startServer(databaseName) {
     const uploadsFolder = await mkdtemp(join(tmpdir(), 'uploads-'));
     process.env.NODE_ENV = 'test';
-    process.env.MONGODB_URI = `${process.env.TEST_MONGODB || 'mongodb://127.0.0.1:27017'}/${databaseName}`;
+    const mysqlServer = process.env.TEST_MYSQL || 'mysql://root@127.0.0.1:3306';
+    process.env.MYSQL_URL = `${mysqlServer}/${databaseName}`;
     process.env.JWT_SECRET = 'only for the tests';
     process.env.UPLOADS_FOLDER = uploadsFolder;
     process.env.DASHBOARD_URL = 'http://dashboard.test';
+
+    const line = await mysql.createConnection(mysqlServer);
+    await line.query(`CREATE DATABASE IF NOT EXISTS \`${databaseName}\``);
+    await line.end();
 
     const { app } = await import('../../src/app.js');
     const { closeDatabase, connectDatabase } = await import('../../src/config/database.js');

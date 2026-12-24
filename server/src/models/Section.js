@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 
 /* A section that was changed in the dashboard. A section without a document here
    shows its first content: content/defaults.js */

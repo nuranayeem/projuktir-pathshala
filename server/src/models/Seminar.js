@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 import { order, required, twoLanguages } from './parts.js';
 
 /* A free seminar. Every seminar has its own page */

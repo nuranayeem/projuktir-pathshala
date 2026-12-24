@@ -1,4 +1,4 @@
-import { model, Schema } from 'mongoose';
+import { model, Schema } from '../database/index.js';
 import { order, required, requiredFile, twoLanguages } from './parts.js';
 
 const partSchema = new Schema(

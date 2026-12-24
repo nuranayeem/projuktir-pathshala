@@ -17,11 +17,12 @@ const DASHBOARD_PAGES = [
     ...['sanctum', 'cron', 'storage', 'assets', 'packages', 'themes', 'OneSignalSDKWorker.js'],
 ].join('|');
 
-// The addresses under /api that our API has. All others belong to the apps of the dashboard
+// The addresses under /api that our API has. All others belong to the apps of the dashboard.
+// server/src/app.js has the same list
 const OUR_API = 'admin|content|account|comments|messages|orders|registrations|subscribers|docs';
 
 const dashboardAddresses = [
-    // Two lines: with :path* Vercel asks for "/admin/", and the server sends that on to its own address
+    // Two lines: with :path* the server is asked for "/admin/", and sends that on to its own address
     { source: `/:page(${DASHBOARD_PAGES})`, destination: '/:page' },
     { source: `/:page(${DASHBOARD_PAGES})/:path+`, destination: '/:page/:path+' },
     { source: '/courses/:id/checkout', destination: '/courses/:id/checkout' },
@@ -37,11 +38,7 @@ const dashboardAddresses = [
 const nextConfig = {
     turbopack: { root: import.meta.dirname }, // this folder, not the project folder above it
 
-    // Pages of a person: never kept by Vercel for the next visitor
-    async headers() {
-        const headers = [{ key: 'x-vercel-enable-rewrite-caching', value: '0' }];
-        return DASHBOARD_URL ? dashboardAddresses.map(({ source, has }) => ({ source, has, headers })) : [];
-    },
+    experimental: { proxyTimeout: 5 * 60 * 1000 }, // a teacher can send a big video to the dashboard
 
     // The API, the pictures from the dashboard, robots.txt and sitemap.xml come from the API server
     async rewrites() {

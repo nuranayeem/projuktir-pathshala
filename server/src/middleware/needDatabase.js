@@ -1,19 +1,14 @@
-import mongoose from 'mongoose';
 import { messages } from '../constants/messages.js';
+import mongoose from '../database/index.js';
 
-/* When the database can not be reached, the API answers 503 "Service Unavailable".
+/* When MySQL can not be reached, the API answers 503 "Service Unavailable".
    The website then shows its 503 page (client/src/layout/ServerError).
-
-   A broken connection alone is not a reason for it: Vercel stops a function that has no visitors,
-   and the connection breaks in that time. The ping connects again, or fails after 5 seconds
-   (serverSelectionTimeoutMS in config/database.js). */
+   A connection that broke in the meantime is no reason for it: the question opens a new one. */
 export async function needDatabase(request, response, next) {
-    const { connection } = mongoose;
-
     try {
-        if (connection.readyState !== mongoose.ConnectionStates.connected) await connection.db.admin().ping();
+        await mongoose.connection.db.admin().ping();
     } catch (error) {
-        console.error(`MongoDB is not available: ${error.message}`);
+        console.error(`MySQL is not available: ${error.message}`);
         response.set('Retry-After', '60'); // seconds: try again in a minute
         return response.status(503).json({ message: messages.serviceUnavailable });
     }

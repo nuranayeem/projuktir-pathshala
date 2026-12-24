@@ -1,16 +1,16 @@
 # প্রযুক্তির পাঠশালা ইনস্টিটিউট
 
-Website of Projuktir Pathshala Institute, built with the MERN stack.
+Website of Projuktir Pathshala Institute, built with Next.js, Express and MySQL.
 
 | Part                       | Folder    | State                                                         |
 | -------------------------- | --------- | ------------------------------------------------------------- |
 | Frontend (Next.js, React)  | `client/` | ready                                                         |
-| Backend (Express, MongoDB) | `server/` | ready                                                         |
+| Backend (Express, MySQL)   | `server/` | ready                                                         |
 | Dashboard                  |           | API ready, see [docs/dashboard-api.md](docs/dashboard-api.md) |
 
 ## Start
 
-You need Node.js and MongoDB on the computer.
+You need Node.js and MySQL (or MariaDB) on the computer, with an empty database.
 
 The first time, in the project folder:
 
@@ -20,7 +20,7 @@ npm run setup
 ```
 
 Copy `server/.env.example` to `server/.env` and write a secret text in `JWT_SECRET`
-(the file shows how to make one). Then put the first content into the database:
+(the file shows how to make one) and your database in `MYSQL_URL`. Then put the first content into the database:
 
 ```bash
 npm run seed
@@ -131,7 +131,8 @@ server/
     index.js       starts the server
     app.js         one line for each part of the API
     website.js     online the same server also shows the website (client/)
-    config/        settings from .env, the connection to MongoDB
+    config/        settings from .env, the start of the database
+    database/      MySQL under the models: tables, search, save
     routes/        the addresses of the API
     controllers/   what happens at every address
     docs/          the description of the API for /api/docs
@@ -206,7 +207,7 @@ first content: a section that was never changed in the dashboard shows its file.
 | I want to ...                     | Open this                                                          |
 | --------------------------------- | ------------------------------------------------------------------ |
 | change a text, picture or video   | the dashboard, or the first content in `server/src/content/`       |
-| change a course, post, mentor ... | the dashboard, or MongoDB Compass (database `projuktir-pathshala`) |
+| change a course, post, mentor ... | the dashboard, or phpMyAdmin |
 | hide a page or a section          | the dashboard, or `server/src/content/layout.js`                   |
 | move a section                    | the page in `client/src/views/` (move a line)                      |
 | change the design of a section    | the CSS file next to the section                                   |
@@ -266,13 +267,11 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 1. The rest of the dashboard: [docs/eduex-dashboard.md](docs/eduex-dashboard.md) has what comes from EduEx now.
 2. The video classes for the students, and automatic payment.
 
-**On Vercel:** two Vercel projects from this repository, one for `client/` and one for `server/`,
-with MongoDB Atlas and Vercel Blob. The steps are in [docs/deploy-vercel.md](docs/deploy-vercel.md).
+**Online** everything runs on cPanel: the steps are in [docs/deploy-cpanel.md](docs/deploy-cpanel.md).
 
-On another hosting the website needs a hosting for Node.js and an online database (MongoDB Atlas),
-with its own `MONGODB_URI`, `JWT_SECRET`, `DASHBOARD_URL` and `NODE_ENV=production`.
-On the hosting: `npm run setup`, `npm run build`, then `npm start`. One Node.js server shows the API
-and the website (Next.js) at the same address.
+Another hosting needs Node.js 22 or newer and MySQL, with its own `MYSQL_URL`, `JWT_SECRET`, `DASHBOARD_URL`
+and `NODE_ENV=production`: `npm run setup`, `npm run build`, then `npm start`. One Node.js server shows the
+API and the website (Next.js) at the same address.
 
 The pictures from the dashboard are files in `server/uploads`. The hosting needs a disk that keeps its files
 after a new deploy (VPS, cPanel, or a hosting with a persistent disk). `UPLOADS_FOLDER` can point to it.

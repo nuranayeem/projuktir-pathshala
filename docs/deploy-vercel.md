@@ -18,7 +18,7 @@ API project (`server`), Framework Preset **Express**:
 | ----------------------- | ------------------------------------------------------------ |
 | `MONGODB_URI`           | the address from MongoDB Atlas, with `/projuktir-pathshala`  |
 | `JWT_SECRET`            | a long secret text (see `server/.env.example`)               |
-| `SITE_URL`              | `https://www.projuktirpathshalabd.com`                       |
+| `SITE_URL`              | `https://projuktirpathshala.com`                             |
 | `DASHBOARD_URL`         | the address of the dashboard, when there is one              |
 | `EDUEX_URL`             | the address of EduEx, when it is online (eduex-dashboard.md) |
 | `DASHBOARD_KEY`         | the secret key for the editor in EduEx (eduex-dashboard.md)  |
@@ -29,8 +29,8 @@ Website project (`client`), Framework Preset **Next.js**:
 | Name       | Value                                                  |
 | ---------- | ------------------------------------------------------ |
 | `API_URL`  | the address of the API project: `https://….vercel.app` |
-| `SITE_URL` | `https://www.projuktirpathshalabd.com`                 |
-| `DASHBOARD_URL` | the address of the dashboard: `/ppi-admin` of the website goes there. Needs a new deploy |
+| `SITE_URL` | `https://projuktirpathshala.com`                       |
+| `DASHBOARD_URL` | the server of the dashboard. `/ppi-admin`, `/admin`, `/student` ... of the website come from it (`next.config.mjs`). Needs a new deploy |
 
 `NODE_ENV` is `production` on Vercel by itself. Vercel does not allow `TZ`: the website sets
 `Asia/Dhaka` itself in `client/src/instrumentation.js`.

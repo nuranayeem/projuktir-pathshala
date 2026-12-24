@@ -79,7 +79,7 @@ address opened from Google or a shared link shows the whole page.
 - **Student:** signs up and is ready at once. **Teacher:** signs up and waits until the admin approves in EduEx.
 - After signing in both go to `/dashboard`, and from there to their own dashboard in EduEx, already signed in:
   `server/src/utils/dashboard.js`. It needs `EDUEX_URL` and `DASHBOARD_KEY`.
-- **Admin:** `/ppi-admin` goes to EduEx.
+- **Admin:** `/ppi-admin`. The dashboard has the address of the website (`client/next.config.mjs`).
 
 ## Buying a course
 

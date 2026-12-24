@@ -8,8 +8,9 @@ const userSchema = new Schema(
         passwordHash: { type: String, required: true, select: false },
         role: { type: String, enum: ['student', 'teacher', 'admin'], default: 'student' },
 
-        // Only for teachers. Our team checks them: "pending" becomes "active"
-        status: { type: String, enum: ['active', 'pending'], default: 'active' },
+        // Only for teachers. The admin checks them in the dashboard: "pending" becomes "active" or "rejected"
+        status: { type: String, enum: ['active', 'pending', 'rejected'], default: 'active' },
+        isInDashboard: { type: Boolean, default: false }, // EduEx has an account for this user
         subject: { type: String, default: '' },
         experience: { type: String, default: '' },
     },

@@ -84,14 +84,14 @@ export const menuItems = [
 
 export const languages = [
     {
-        code: 'bn',
-        name: 'বাংলা',
-        flag: '/images/flags/bd.svg',
-    },
-    {
         code: 'en',
         name: 'English',
         flag: '/images/flags/us.svg',
+    },
+    {
+        code: 'bn',
+        name: 'বাংলা',
+        flag: '/images/flags/bd.svg',
     },
 ];
 

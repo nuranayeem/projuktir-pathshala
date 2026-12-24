@@ -16,7 +16,7 @@ const ONE_YEAR = 365 * 24 * 60 * 60;
 
 let isTakenOver = false; // true when the browser has taken over the page from the server
 
-/* cookies  { 'pp-lang': 'en', … } as the server got them
+/* cookies  { 'pp-language': 'en', … } as the server got them
    now      the time of the visit on the server */
 export function BrowserProvider({ cookies, now, children }) {
     useEffect(() => {

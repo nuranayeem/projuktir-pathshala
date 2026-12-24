@@ -65,6 +65,7 @@ This starts the server and the website together. Open http://localhost:5173
 | `/checkout`                 | `CheckoutPage.jsx`          |
 | `/orders`                   | `OrdersPage.jsx`            |
 | `/sign-in`                  | `SignInPage.jsx`            |
+| `/dashboard`                | `DashboardPage.jsx`         |
 
 Next.js finds the page of an address in `client/src/app/`: `app/courses/[id]/page.jsx` shows
 `CourseDetailsPage.jsx` for `/courses/3`. The server draws every page first, with its title and text
@@ -72,6 +73,13 @@ for Google, then the page works in the browser as before.
 
 A seminar opens as a popup when a visitor clicks its button (`app/@popup/(.)seminars/[id]`). The same
 address opened from Google or a shared link shows the whole page.
+
+## Accounts
+
+- **Student:** signs up and is ready at once. **Teacher:** signs up and waits until the admin approves in EduEx.
+- After signing in both go to `/dashboard`, and from there to their own dashboard in EduEx, already signed in:
+  `server/src/utils/dashboard.js`. It needs `EDUEX_URL` and `DASHBOARD_KEY`.
+- **Admin:** `/ppi-admin` goes to EduEx.
 
 ## Buying a course
 
@@ -157,6 +165,7 @@ server/
 | `GET /api/orders`             | the orders of the signed in student                                       |
 | `POST /api/orders`            | buys the courses of the cart                                              |
 | `POST /api/orders/coupon`     | what a coupon takes off                                                   |
+| `POST /api/account/dashboard` | the address that opens the own dashboard in EduEx, signed in              |
 
 **http://localhost:5000/api/docs** shows every address of the dashboard API and can try it in the browser.
 It works only on the computer of a developer, not online. The rules and examples are in
@@ -198,7 +207,8 @@ first content: a section that was never changed in the dashboard shows its file.
 | --------------------------------- | ------------------------------------------------------------------ |
 | change a text, picture or video   | the dashboard, or the first content in `server/src/content/`       |
 | change a course, post, mentor ... | the dashboard, or MongoDB Compass (database `projuktir-pathshala`) |
-| move or hide a section            | the page in `client/src/views/` (move or remove a line)            |
+| hide a page or a section          | the dashboard, or `server/src/content/layout.js`                   |
+| move a section                    | the page in `client/src/views/` (move a line)                      |
 | change the design of a section    | the CSS file next to the section                                   |
 | change a colour everywhere        | `client/src/styles/variables.css`                                  |
 | change the space of all sections  | `--section-space` in `client/src/styles/variables.css`             |
@@ -208,6 +218,7 @@ first content: a section that was never changed in the dashboard shows its file.
 
 1. Write its first content in `server/src/content/` and add the file to `defaults.js`.
 2. Add its name to `server/src/content/catalog.js` and to `client/src/content/sections.js`.
+3. Add it to its page in `server/src/content/layout.js`, and in the page with `isShown('page.section')`.
 
 ## Fonts
 
@@ -227,7 +238,8 @@ Ekush is in `client/public/fonts`, the other two are loaded from Google Fonts in
 
 ## Two languages
 
-Every text has a Bangla and an English version:
+Every text has a Bangla and an English version. A new visitor, Google and shared links get English first:
+`client/src/utils/firstLanguage.js`.
 
 ```js
 title: { bn: 'সর্বশেষ লেখা', en: 'Latest Posts' }
@@ -244,7 +256,7 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 
 ## Not ready yet
 
-- Password reset by email, and sign in with Google or Facebook.
+- Password reset by email.
 - Automatic payment (SSLCommerz or bKash). Now our team checks every payment.
 - The video classes of a recorded course on the website, for the students who bought it.
 - The wishlist and the offer reminders are saved only in the visitor's own browser.

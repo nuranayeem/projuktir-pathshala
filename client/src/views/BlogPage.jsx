@@ -3,6 +3,7 @@
 import { useSearchParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { blogPage } from '../content/sections';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { filterPosts } from '../utils/blog';
 import Section from '../components/Section/Section';
@@ -25,7 +26,7 @@ import './BlogPage.css';
 export default function BlogPage() {
     const { t } = useLanguage();
     const [address, setAddress] = useSearchParams();
-    usePageTitle(blogPage.pageTitle);
+    usePageTitle(blogPage.pageTitle, getDescription('blog'));
 
     const category = address.get('category') || '';
     const search = address.get('search') || '';
@@ -56,11 +57,11 @@ export default function BlogPage() {
                     </div>
                 </Container>
             </Section>
-            <Newsletter />
+            {isShown('blog.newsletter') && <Newsletter />}
 
-            <Partners background="light" />
-            <SisterConcerns background="white" />
-            <PaymentMethods background="light" />
+            {isShown('blog.partners') && <Partners background="light" />}
+            {isShown('blog.sisterConcerns') && <SisterConcerns background="white" />}
+            {isShown('blog.paymentMethods') && <PaymentMethods background="light" />}
         </>
     );
 }

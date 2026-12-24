@@ -1,8 +1,13 @@
 import { pageInfo, sectionTitle } from '../../server/pageInfo';
+import ShownPage from '../../server/ShownPage';
 import ContactPage from '../../views/ContactPage';
 
-export const generateMetadata = pageInfo(sectionTitle('contactPage'));
+export const generateMetadata = pageInfo(sectionTitle('contactPage'), 'contact');
 
 export default function Page() {
-    return <ContactPage />;
+    return (
+        <ShownPage page="contact">
+            <ContactPage />
+        </ShownPage>
+    );
 }

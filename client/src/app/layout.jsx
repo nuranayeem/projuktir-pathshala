@@ -8,8 +8,8 @@ import Website from '../layout/Website/Website';
 
 /* Every page. A page can change the title and the text for Google, see src/server/pageInfo.js */
 const metadata = {
-    title: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট | ফ্রিল্যান্সিং ও আইটি ট্রেইনিং',
-    description: 'প্রযুক্তির পাঠশালা ইনস্টিটিউট — অনলাইন ও অফলাইনে ফ্রিল্যান্সিং ও আইটি প্রশিক্ষণ।',
+    title: 'Projuktir Pathshala Institute | Freelancing & IT Training',
+    description: 'Projuktir Pathshala Institute: freelancing and IT training, online and offline.',
     icons: { icon: '/images/logo.png' },
 };
 
@@ -22,7 +22,7 @@ export async function generateMetadata() {
         const language = await loadLanguage();
         return {
             ...metadata,
-            title: serverErrorPage.pageTitle[language] || serverErrorPage.pageTitle.bn,
+            title: serverErrorPage.pageTitle[language] || serverErrorPage.pageTitle.en,
             robots: { index: false },
         };
     }
@@ -33,6 +33,7 @@ export async function generateMetadata() {
 export default async function RootLayout({ children, popup }) {
     const now = Date.now();
     const saved = await loadSaved();
+    const language = await loadLanguage();
 
     // First the content and the signed in user come from the server, then the website opens
     let data;
@@ -44,7 +45,7 @@ export default async function RootLayout({ children, popup }) {
     }
 
     return (
-        <html lang={saved['pp-lang'] || 'bn'}>
+        <html lang={language}>
             <head>
                 {/* Fonts: Noto Serif Bengali and Google Sans. The heading font is in src/styles/fonts.css */}
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,7 +67,7 @@ export default async function RootLayout({ children, popup }) {
                         {children}
                     </Website>
                 ) : (
-                    <ServerError language={saved['pp-lang']} />
+                    <ServerError language={language} />
                 )}
             </body>
         </html>

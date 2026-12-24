@@ -1,4 +1,5 @@
 import { config } from '../config/env.js';
+import { getPlaces } from '../content/places.js';
 import { getSections } from '../content/sections.js';
 import { Offer } from '../models/Offer.js';
 import { Review } from '../models/Review.js';
@@ -9,14 +10,15 @@ import { getCourses, getList, getMentors, getPosts } from './lists.js';
 
 /* Everything the pages show: the sections and the lists */
 export async function getSiteContent() {
-    const [sections, courses, posts, mentors, reviews, stories, offers, seminars] = await Promise.all([
+    const [sections, places, courses, posts, mentors, reviews, stories, offers, seminars] = await Promise.all([
         getSections(),
+        getPlaces(),
         getCourses(),
         getPosts(),
         getMentors(),
         ...[Review, Story, Offer, Seminar].map(getList),
     ]);
-    const content = { sections, courses, posts, mentors, reviews, stories, offers, seminars };
+    const content = { sections, places, courses, posts, mentors, reviews, stories, offers, seminars };
 
     return config.eduexUrl ? addEduex(content) : content;
 }

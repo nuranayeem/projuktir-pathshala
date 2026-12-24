@@ -57,8 +57,8 @@ export default function SignedIn({ user, message, onLogOut }) {
                     </SmartLink>
                 ))}
             </div>
-            <Button link="/courses" className="form-submit" icon="fa-solid fa-arrow-right">
-                {t(signedIn.coursesButton)}
+            <Button link="/dashboard" className="form-submit" icon="fa-solid fa-arrow-right">
+                {t(signedIn.dashboardButton)}
             </Button>
             <button type="button" className="log-out-button" onClick={onLogOut}>
                 <i className="fa-solid fa-arrow-right-from-bracket"></i> {t(signedIn.logOut)}

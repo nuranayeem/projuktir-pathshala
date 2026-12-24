@@ -1,5 +1,6 @@
 'use client';
 
+import { isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { siteDescription, siteTitle } from '../content/sections';
 import Hero from '../sections/home/Hero/Hero';
@@ -27,35 +28,35 @@ import PaymentMethods from '../sections/shared/PaymentMethods/PaymentMethods';
 import LatestBlog from '../sections/home/LatestBlog/LatestBlog';
 
 /* The home page from top to bottom.
-   To move a section, move its line. To hide a section, remove its line. */
+   To move a section, move its line. The dashboard can hide a section (utils/places.js). */
 export default function HomePage() {
     usePageTitle(siteTitle, siteDescription);
 
     return (
         <>
-            <Hero />
-            <AboutUs />
-            <Numbers />
-            <WinterOffer />
-            <CourseFeatures />
-            <Categories />
-            <Seminars />
-            <NewCourses />
-            <SuccessStories />
-            <LearningApp />
-            <Reviews />
-            <Mentors />
-            <Approvals />
-            <WhoCanJoin />
-            <CareerPaths />
-            <Partners />
-            <NewSkills />
-            <LiveClass />
-            <Faq />
-            <CallToAction />
-            <SisterConcerns />
-            <PaymentMethods />
-            <LatestBlog />
+            {isShown('home.hero') && <Hero />}
+            {isShown('home.aboutUs') && <AboutUs />}
+            {isShown('home.numbers') && <Numbers />}
+            {isShown('home.winterOffer') && <WinterOffer />}
+            {isShown('home.courseFeatures') && <CourseFeatures />}
+            {isShown('home.categories') && <Categories />}
+            {isShown('home.seminars') && <Seminars />}
+            {isShown('home.newCourses') && <NewCourses />}
+            {isShown('home.successStories') && <SuccessStories />}
+            {isShown('home.learningApp') && <LearningApp />}
+            {isShown('home.reviews') && <Reviews />}
+            {isShown('home.mentors') && <Mentors />}
+            {isShown('home.approvals') && <Approvals />}
+            {isShown('home.whoCanJoin') && <WhoCanJoin />}
+            {isShown('home.careerPaths') && <CareerPaths />}
+            {isShown('home.partners') && <Partners />}
+            {isShown('home.newSkills') && <NewSkills />}
+            {isShown('home.liveClass') && <LiveClass />}
+            {isShown('home.faq') && <Faq />}
+            {isShown('home.callToAction') && <CallToAction />}
+            {isShown('home.sisterConcerns') && <SisterConcerns />}
+            {isShown('home.paymentMethods') && <PaymentMethods />}
+            {isShown('home.latestBlog') && <LatestBlog />}
         </>
     );
 }

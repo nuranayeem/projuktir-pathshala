@@ -1,0 +1,107 @@
+/* =========================================================
+   A teacher who waits for the admin
+   ========================================================= */
+
+.teacher-status {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 6vh 0;
+    text-align: center;
+}
+
+.teacher-status h1 {
+    color: var(--ink);
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.dashboard-opening {
+    padding: 18vh 0;
+    color: var(--muted);
+    font-size: 19px;
+    text-align: center;
+}
+
+.teacher-status > i {
+    margin-bottom: 18px;
+    color: var(--red);
+    font-size: 54px;
+}
+
+.teacher-status > p {
+    margin: 14px auto 28px;
+    max-width: 480px;
+    font-size: 18px;
+}
+
+.teacher-status > .teacher-reason {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.teacher-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 44px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.teacher-steps li {
+    position: relative;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.teacher-steps li + li::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    right: calc(50% + 22px);
+    left: calc(-50% + 22px);
+    border-top: 2px solid #d2d2d7;
+}
+
+.teacher-steps li.now::before {
+    border-color: var(--blue);
+}
+
+.teacher-steps span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 10px;
+    border: 2px solid #d2d2d7;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 13px;
+}
+
+.teacher-steps .done span {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.teacher-steps .now {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.teacher-steps .now span {
+    border-color: var(--blue);
+    animation: teacher-step 2s ease-in-out infinite;
+}
+
+@keyframes teacher-step {
+    50% {
+        box-shadow: 0 0 0 8px rgba(15, 95, 180, 0.14);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .teacher-steps .now span {
+        animation: none;
+    }
+}

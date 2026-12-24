@@ -4,6 +4,7 @@ import { useParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { postPage } from '../content/sections';
 import { useComments } from '../hooks/useComments';
+import { isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { findPost, newestPosts } from '../utils/blog';
@@ -34,11 +35,11 @@ export default function PostPage() {
         <>
             {/* The key starts the page again when another post is opened */}
             <Post key={post.id} post={post} />
-            <Newsletter />
+            {isShown('blog.newsletter') && <Newsletter />}
 
-            <Partners background="light" />
-            <SisterConcerns background="white" />
-            <PaymentMethods background="light" />
+            {isShown('blog.partners') && <Partners background="light" />}
+            {isShown('blog.sisterConcerns') && <SisterConcerns background="white" />}
+            {isShown('blog.paymentMethods') && <PaymentMethods background="light" />}
         </>
     );
 }
@@ -63,7 +64,7 @@ function Post({ post }) {
                         <ShareLinks post={post} onCopy={() => showToast(t(postPage.linkCopied))} />
                         <AuthorBox post={post} />
                         <PostNavigation post={post} />
-                        <Comments postComments={postComments} showToast={showToast} />
+                        {isShown('blog.commentText') && <Comments postComments={postComments} showToast={showToast} />}
                     </div>
 
                     {/* Right: contents, courses and more */}

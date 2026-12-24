@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+import { FIRST_LANGUAGE } from '../utils/firstLanguage';
 import { loadContent, loadLanguage, SITE_URL } from './website';
 
 /* The title and the text Google shows for every page. They are the same texts the page itself
@@ -7,13 +9,15 @@ import { loadContent, loadLanguage, SITE_URL } from './website';
    a photo for a shared link and details from schema.org. */
 
 function translate(text, language) {
-    if (text && typeof text === 'object') return text[language] ?? text.bn;
+    if (text && typeof text === 'object') return text[language] ?? text[FIRST_LANGUAGE];
     return text;
 }
 
 /* For the generateMetadata() of a page.
-   getInfo(content, params) gives { title, description, seo, isUnknown }, the texts as { bn, en } */
-export function pageInfo(getInfo) {
+   getInfo(content, params) gives { title, description, seo, isUnknown }, the texts as { bn, en }
+   page  its name in server/src/content/layout.js: the dashboard has its description and picture,
+         and a hidden page is not found */
+export function pageInfo(getInfo, page) {
     return async function generateMetadata({ params }) {
         let content;
         let language;
@@ -23,7 +27,11 @@ export function pageInfo(getInfo) {
             return {}; // the server does not answer: the website says so (app/layout.jsx)
         }
 
-        const info = getInfo(content, await readParams(params));
+        if (isHidden(content, page)) notFound();
+
+        const values = await readParams(params);
+        const ownInfo = getInfo(content, values);
+        const info = values.id ? ownInfo : addSaved(ownInfo, content, page); // a post has its own texts
         if (!info) return {};
 
         const metadata = { title: translate(info.title, language) };
@@ -39,6 +47,40 @@ export function pageInfo(getInfo) {
     };
 }
 
+/* Hidden or deleted in the dashboard */
+export function isHidden({ places }, page) {
+    return Boolean(page && places?.hidden.includes(page));
+}
+
+/* The description and the picture of the dashboard, for a page that has them */
+function addSaved(info, { places, sections }, page) {
+    const saved = places?.seo[page];
+    if (!info || !saved) return info;
+
+    const image = saved.image ? new URL(saved.image, SITE_URL).href : (info.seo?.image ?? getLogo(sections));
+    if (info.seo) return { ...info, seo: { ...info.seo, image } };
+
+    const description = saved.description ?? info.description;
+    const link = SITE_URL + PATHS[page];
+    return {
+        ...info,
+        description,
+        seo: { title: info.title[FIRST_LANGUAGE], description: description?.[FIRST_LANGUAGE], link, image },
+    };
+}
+
+const PATHS = {
+    courses: '/courses',
+    offers: '/offers',
+    about: '/about',
+    contact: '/contact',
+    blog: '/blog',
+    mentors: '/mentors',
+    reviews: '/reviews',
+    stories: '/success-stories',
+    signIn: '/sign-in',
+};
+
 /* { id: 'ai-future' } of the address, written normally */
 export async function readParams(params) {
     const values = { ...(await params) };
@@ -53,7 +95,7 @@ export async function readParams(params) {
 }
 
 function getSiteName(sections) {
-    return sections.legalText.siteName.bn;
+    return sections.legalText.siteName[FIRST_LANGUAGE];
 }
 
 function getLogo(sections) {
@@ -75,15 +117,15 @@ export function homeInfo({ sections }) {
         title: sections.siteTitle,
         description: sections.siteDescription,
         seo: {
-            title: sections.siteTitle.bn,
-            description: sections.siteDescription.bn,
+            title: sections.siteTitle[FIRST_LANGUAGE],
+            description: sections.siteDescription[FIRST_LANGUAGE],
             link,
             image,
             data: {
                 '@context': 'https://schema.org',
                 '@type': 'EducationalOrganization',
                 name: getSiteName(sections),
-                description: sections.siteDescription.bn,
+                description: sections.siteDescription[FIRST_LANGUAGE],
                 url: link,
                 logo: image,
             },
@@ -146,8 +188,8 @@ export function legalInfo({ sections }, { id }) {
     if (!page) return { ...info, isUnknown: true };
 
     const siteName = getSiteName(sections);
-    const title = `${page.name.bn} | ${siteName}`;
-    const description = page.googleText.bn;
+    const title = `${page.name[FIRST_LANGUAGE]} | ${siteName}`;
+    const description = page.googleText[FIRST_LANGUAGE];
     const link = `${SITE_URL}/legal/${page.id}`;
 
     info.seo = {
@@ -158,10 +200,10 @@ export function legalInfo({ sections }, { id }) {
         data: {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            name: page.name.bn,
+            name: page.name[FIRST_LANGUAGE],
             description,
             url: link,
-            inLanguage: 'bn',
+            inLanguage: FIRST_LANGUAGE,
             publisher: { '@type': 'Organization', name: siteName, url: SITE_URL },
         },
     };
@@ -186,21 +228,21 @@ export function seminarInfo({ sections, seminars, courses }, { id }) {
         },
         description: seminar.about,
         seo: {
-            title: `${seminar.title.bn} | ফ্রি সেমিনার | ${siteName}`,
-            description: seminar.about.bn,
+            title: `${seminar.title[FIRST_LANGUAGE]} | Free Seminar | ${siteName}`,
+            description: seminar.about[FIRST_LANGUAGE],
             link,
             image,
             data: {
                 '@context': 'https://schema.org',
                 '@type': 'Event',
-                name: seminar.title.bn,
-                description: seminar.about.bn,
+                name: seminar.title[FIRST_LANGUAGE],
+                description: seminar.about[FIRST_LANGUAGE],
                 startDate: new Date(seminar.date).toISOString(),
                 eventStatus: 'https://schema.org/EventScheduled',
                 eventAttendanceMode: `https://schema.org/${isOnline ? 'Online' : 'Offline'}EventAttendanceMode`,
                 location: isOnline
                     ? { '@type': 'VirtualLocation', url: link }
-                    : { '@type': 'Place', name: siteName, address: campusMap.address.bn },
+                    : { '@type': 'Place', name: siteName, address: campusMap.address[FIRST_LANGUAGE] },
                 image,
                 isAccessibleForFree: true,
                 organizer: { '@type': 'Organization', name: siteName, url: SITE_URL },

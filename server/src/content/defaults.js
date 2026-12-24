@@ -11,6 +11,7 @@ export * from './courseDetails/courseSeminars.js';
 export * from './courseDetails/pageText.js';
 export * from './courses.js';
 export * from './coursesPage.js';
+export * from './dashboardPage.js';
 export * from './footer.js';
 export * from './formText.js';
 export * from './header.js';

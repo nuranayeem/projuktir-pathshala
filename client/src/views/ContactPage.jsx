@@ -2,6 +2,7 @@
 
 import { useLanguage } from '../context/LanguageContext';
 import { contactPage } from '../content/sections';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import Section from '../components/Section/Section';
@@ -21,7 +22,7 @@ import './ContactPage.css';
 export default function ContactPage() {
     const { t } = useLanguage();
     const [toast, showToast] = useToast();
-    usePageTitle(contactPage.pageTitle);
+    usePageTitle(contactPage.pageTitle, getDescription('contact'));
 
     return (
         <>
@@ -32,26 +33,26 @@ export default function ContactPage() {
                     <div className="contact-columns">
                         {/* Left */}
                         <div className="contact-main">
-                            <ContactForm showToast={showToast} />
-                            <QuickContact />
+                            {isShown('contact.contactForm') && <ContactForm showToast={showToast} />}
+                            {isShown('contact.quickContact') && <QuickContact />}
                         </div>
 
                         {/* Right */}
                         <aside className="contact-side">
-                            <SupportPhoto />
+                            {isShown('contact.supportPhoto') && <SupportPhoto />}
                             <div className="contact-side-cards">
-                                <OfficeHours />
-                                <SocialMedia />
+                                {isShown('contact.officeHours') && <OfficeHours />}
+                                {isShown('contact.socialMediaTitle') && <SocialMedia />}
                             </div>
                         </aside>
                     </div>
                 </Container>
             </Section>
 
-            <CampusMap />
-            <Partners background="light" />
-            <SisterConcerns background="white" />
-            <PaymentMethods background="light" />
+            {isShown('contact.campusMap') && <CampusMap />}
+            {isShown('contact.partners') && <Partners background="light" />}
+            {isShown('contact.sisterConcerns') && <SisterConcerns background="white" />}
+            {isShown('contact.paymentMethods') && <PaymentMethods background="light" />}
             {toast}
         </>
     );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation } from '../../router/router';
 import { useLanguage } from '../../context/LanguageContext';
 import { menuItems } from '../../content/sections';
+import { isLinkShown } from '../../utils/places';
 import SmartLink from '../../components/SmartLink/SmartLink';
 import './Menu.css';
 
@@ -13,6 +14,14 @@ export default function Menu({ isOpen, onClose }) {
     const { t } = useLanguage();
     const { pathname } = useLocation(); // address of the open page, for example /courses
     const [openSubmenus, setOpenSubmenus] = useState([]); // numbers of the open submenus
+
+    // Without the pages that are hidden in the dashboard
+    const items = menuItems
+        .filter((item) => isLinkShown(item.link))
+        .map((item) => {
+            const submenu = item.submenu?.filter((subItem) => isLinkShown(subItem.link));
+            return submenu?.length > 0 ? { ...item, submenu } : { ...item, submenu: undefined };
+        });
 
     function toggleSubmenu(event, index) {
         if (window.innerWidth > TABLET_WIDTH) return;
@@ -48,7 +57,7 @@ export default function Menu({ isOpen, onClose }) {
     return (
         <nav className={isOpen ? 'menu open' : 'menu'}>
             <ul>
-                {menuItems.map((item, index) => (
+                {items.map((item, index) => (
                     <li key={index} className={getItemClass(item, index)}>
                         {item.submenu ? (
                             <>

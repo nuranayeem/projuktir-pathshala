@@ -3,6 +3,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { storiesPage } from '../content/sections';
 import { studentStories } from '../content/siteData';
+import { getDescription } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Section from '../components/Section/Section';
 import Container from '../components/Container/Container';
@@ -11,7 +12,7 @@ import StoryGrid from '../components/StoryGrid/StoryGrid';
 
 export default function StoriesPage() {
     const { t } = useLanguage();
-    usePageTitle(storiesPage.pageTitle);
+    usePageTitle(storiesPage.pageTitle, getDescription('stories'));
 
     return (
         <Section background="light">

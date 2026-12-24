@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useBrowserState, useNow } from '../context/BrowserContext';
 import { useLanguage } from '../context/LanguageContext';
 import { offersPage } from '../content/sections';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { getCurrentOffers } from '../utils/offers';
@@ -21,7 +22,7 @@ export default function OffersPage() {
     const [now, setNow] = useState(() => new Date(startTime));
     const [reminders, setReminders] = useBrowserState(readReminders);
     const [toast, showToast] = useToast();
-    usePageTitle(offersPage.pageTitle);
+    usePageTitle(offersPage.pageTitle, getDescription('offers'));
 
     const offers = getCurrentOffers(now);
     const firstOffer = offers.find((item) => item.status !== 'ended'); // the running one or the next one
@@ -60,9 +61,9 @@ export default function OffersPage() {
             />
             <OfferCourses showToast={showToast} />
 
-            <Partners background="light" />
-            <SisterConcerns background="white" />
-            <PaymentMethods background="light" />
+            {isShown('offers.partners') && <Partners background="light" />}
+            {isShown('offers.sisterConcerns') && <SisterConcerns background="white" />}
+            {isShown('offers.paymentMethods') && <PaymentMethods background="light" />}
             {toast}
         </>
     );

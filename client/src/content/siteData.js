@@ -16,6 +16,9 @@ export const studentStories = [];
 export const seasonalOffers = [];
 export const seminars = [];
 
+/* What the dashboard hides, and the texts for Google: utils/places.js */
+export const places = { hidden: [], hiddenLinks: [], seo: {} };
+
 let filledWith = null;
 const updates = []; // see whenFilled()
 
@@ -28,6 +31,7 @@ export function fillSiteData(data) {
     Object.assign(sections, data.sections);
     fillSections(sections);
 
+    if (data.places) Object.assign(places, data.places);
     replaceAll(courses, data.courses);
     replaceAll(blogPosts, data.posts);
     replaceAll(mentors, data.mentors);

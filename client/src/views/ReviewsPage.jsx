@@ -3,6 +3,7 @@
 import { useSearchParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { reviewsPage } from '../content/sections';
+import { getDescription } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { ALL_COURSES, getReviews, reviewedCourseIds } from '../utils/reviews';
 import Section from '../components/Section/Section';
@@ -16,7 +17,7 @@ import './ReviewsPage.css';
 export default function ReviewsPage() {
     const { t } = useLanguage();
     const [address, setAddress] = useSearchParams();
-    usePageTitle(reviewsPage.pageTitle);
+    usePageTitle(reviewsPage.pageTitle, getDescription('reviews'));
 
     const courseId = Number(address.get('course'));
     const activeCourse = reviewedCourseIds.includes(courseId) ? courseId : ALL_COURSES;

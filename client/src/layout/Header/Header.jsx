@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
 import { useScrolledPast } from '../../hooks/useScrolledPast';
 import { headerPhones, headerText } from '../../content/sections';
+import { isShown } from '../../utils/places';
 import Container from '../../components/Container/Container';
 import Logo from '../../components/Logo/Logo';
 import SmartLink from '../../components/SmartLink/SmartLink';
@@ -28,15 +29,17 @@ export default function Header() {
                 <Menu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
                 <div className="header-actions">
-                    <div className="header-phones">
-                        {headerPhones.map((phone) => (
-                            <SmartLink key={phone.link} link={phone.link}>
-                                <i className={phone.icon}></i> {t(phone.number)}
-                            </SmartLink>
-                        ))}
-                    </div>
+                    {isShown('header.headerPhones') && (
+                        <div className="header-phones">
+                            {headerPhones.map((phone) => (
+                                <SmartLink key={phone.link} link={phone.link}>
+                                    <i className={phone.icon}></i> {t(phone.number)}
+                                </SmartLink>
+                            ))}
+                        </div>
+                    )}
 
-                    <LanguageSwitcher />
+                    {isShown('header.languages') && <LanguageSwitcher />}
 
                     <SmartLink link="/cart" className="icon-button" aria-label={t(headerText.cart)}>
                         <i className="fa-solid fa-cart-shopping"></i>

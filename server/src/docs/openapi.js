@@ -1,4 +1,5 @@
 import { catalog } from '../content/catalog.js';
+import { hideablePlaces, layout } from '../content/layout.js';
 import * as defaults from '../content/defaults.js';
 import { Comment } from '../models/Comment.js';
 import { Course } from '../models/Course.js';
@@ -185,6 +186,9 @@ const sectionId = {
         example: 'hero',
     },
 };
+const seoPage = {
+    id: { type: 'string', enum: layout.filter(({ title }) => title).map(({ id }) => id), example: 'about' },
+};
 const section = object({ id: string, content: {} });
 
 /* What visitors send: the list, and deleting one */
@@ -260,7 +264,7 @@ export const openApi = {
                 email: string,
                 phone: string,
                 role: { type: 'string', enum: ['student', 'teacher', 'admin'] },
-                status: { type: 'string', enum: ['active', 'pending'] },
+                status: { type: 'string', enum: ['active', 'pending', 'rejected'] },
                 subject: string,
             }),
         },
@@ -291,6 +295,26 @@ export const openApi = {
                         })
                     ),
                 }),
+            }),
+        },
+        '/admin/layout': {
+            get: request('Sections', 'The header, every page with its sections and the footer, in their order'),
+        },
+        '/admin/layout/{id}': {
+            put: request('Sections', 'Hide, delete or bring back a page or a section', {
+                path: { id: { type: 'string', enum: hideablePlaces, example: 'home.hero' } },
+                body: json(object({ status: { type: 'string', enum: ['live', 'hidden', 'deleted'] } }), {
+                    status: 'hidden',
+                }),
+                errors: [400, 404],
+            }),
+        },
+        '/admin/seo/{id}': {
+            get: request('Sections', 'What Google and Facebook show for a page', { path: seoPage, errors: [404] }),
+            put: request('Sections', 'Save it. The description is optional, except for the home page', {
+                path: seoPage,
+                body: json(object({ title: twoLanguages, description: twoLanguages, image: string })),
+                errors: [400, 404],
             }),
         },
         '/admin/sections/{id}': {
@@ -391,7 +415,7 @@ export const openApi = {
             get: request('Inbox', 'All accounts', {
                 query: {
                     role: { type: 'string', enum: ['student', 'teacher', 'admin'] },
-                    status: { type: 'string', enum: ['active', 'pending'] },
+                    status: { type: 'string', enum: ['active', 'pending', 'rejected'] },
                     page,
                 },
                 answer: pages(use('User')),

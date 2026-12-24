@@ -24,7 +24,7 @@ export function getRobots(request, response) {
 
 /* GET /sitemap.xml: all pages of the website, for Google */
 export async function getSitemap(request, response) {
-    const { sections, seminars, courses, posts, mentors } = await getSiteContent();
+    const { sections, places, seminars, courses, posts, mentors } = await getSiteContent();
     const paths = [
         ...PAGES,
         ...sections.legalPages.map(({ id }) => `/legal/${id}`),
@@ -33,7 +33,9 @@ export async function getSitemap(request, response) {
         ...posts.map(({ id }) => `/blog/${id}`),
         ...mentors.map(({ id }) => `/mentors/${id}`),
     ];
-    const lines = paths.map((path) => `    <url><loc>${encodeURI(config.siteUrl + path)}</loc></url>`);
+    // Not the hidden pages, and not what is under them: /blog and /blog/ai-future
+    const isShown = (path) => !places.hiddenLinks.some((link) => path === link || path.startsWith(`${link}/`));
+    const lines = paths.filter(isShown).map((path) => `    <url><loc>${encodeURI(config.siteUrl + path)}</loc></url>`);
 
     response
         .type('application/xml')

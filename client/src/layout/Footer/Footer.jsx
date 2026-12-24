@@ -1,5 +1,6 @@
 import { useLanguage } from '../../context/LanguageContext';
 import { footer, socialLinks } from '../../content/sections';
+import { isLinkShown, isShown } from '../../utils/places';
 import Container from '../../components/Container/Container';
 import Logo from '../../components/Logo/Logo';
 import SmartLink from '../../components/SmartLink/SmartLink';
@@ -16,20 +17,22 @@ export default function Footer() {
                     <p className="footer-text">{t(footer.text)}</p>
                     <p className="footer-text footer-text-more">{t(footer.moreText)}</p>
 
-                    <div className="footer-social">
-                        {socialLinks.map((social) => (
-                            <SmartLink key={social.name} link={social.link} aria-label={social.name}>
-                                <i className={social.icon}></i>
-                            </SmartLink>
-                        ))}
-                    </div>
+                    {isShown('footer.socialLinks') && (
+                        <div className="footer-social">
+                            {socialLinks.map((social) => (
+                                <SmartLink key={social.name} link={social.link} aria-label={social.name}>
+                                    <i className={social.icon}></i>
+                                </SmartLink>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 {footer.linkColumns.map((column, index) => (
                     <div key={index}>
                         <h4>{t(column.title)}</h4>
                         <ul className="footer-links">
-                            {column.links.map((item) => (
+                            {column.links.filter((item) => isLinkShown(item.link)).map((item) => (
                                 <li key={item.link}>
                                     <SmartLink link={item.link}>{t(item.text)}</SmartLink>
                                 </li>

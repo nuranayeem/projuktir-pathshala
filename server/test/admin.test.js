@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { catalog } from '../src/content/catalog.js';
 import { checkContent } from '../src/content/checkContent.js';
 import * as defaults from '../src/content/defaults.js';
+import { layout, seoSections } from '../src/content/layout.js';
 import { openApi } from '../src/docs/openapi.js';
 import { startServer } from './helpers/startServer.js';
 
@@ -50,6 +51,83 @@ test('every section is once in the menu of the dashboard and follows its own rul
     for (const [id, content] of Object.entries(defaults)) {
         assert.deepEqual(checkContent(id, content, content), {}, id);
     }
+});
+
+test('every section is in the layout, with an SEO form for the pages', async () => {
+    const parts = layout.flatMap((group) => group.parts.filter((part) => !part.list));
+    assert.ok(parts.every((part) => part.name));
+    const ids = new Set([...parts.map((part) => part.id), ...seoSections]);
+    assert.deepEqual([...ids].sort(), Object.keys(defaults).sort());
+
+    const { groups } = (await admin('GET', '/admin/layout')).data;
+    assert.equal(groups[0].id, 'header');
+    assert.equal(groups.at(-1).id, 'footer');
+    assert.ok(groups.every((group) => group.status === 'live' && group.changedAt === null));
+
+    for (const { id } of groups.filter((group) => group.hasSeo)) {
+        const { data } = await admin('GET', `/admin/seo/${id}`);
+        assert.ok(data.title.en, id);
+    }
+});
+
+test('a page or section can be hidden, deleted and brought back', async () => {
+    const save = (place, status) => admin('PUT', `/admin/layout/${place}`, { status });
+    const getSitemap = async () => (await fetch(`${address}/sitemap.xml`)).text();
+    assert.match(await getSitemap(), /\/blog\/ai-future</);
+
+    assert.equal((await save('home.hero', 'hidden')).status, 200);
+    assert.equal((await save('blog', 'deleted')).status, 200);
+    const { places } = await getSiteContent();
+    assert.deepEqual(places.hidden.sort(), ['blog', 'home.hero', 'home.latestBlog']);
+    assert.deepEqual(places.hiddenLinks, ['/blog']);
+    assert.doesNotMatch(await getSitemap(), /\/blog/);
+
+    const { groups } = (await admin('GET', '/admin/layout')).data;
+    const hero = groups.find(({ id }) => id === 'home').parts.find(({ id }) => id === 'hero');
+    assert.equal(hero.status, 'hidden');
+    assert.ok(hero.changedAt);
+
+    await save('home.hero', 'live');
+    await save('blog', 'live');
+    assert.deepEqual((await getSiteContent()).places.hidden, []);
+
+    for (const place of ['home', 'courses', 'signIn', 'header.logo', 'nothing', 'home.nothing']) {
+        assert.equal((await save(place, 'hidden')).status, 404, place);
+    }
+    assert.equal((await save('blog', 'gone')).status, 400);
+    assert.equal((await openBrowser()('PUT', '/admin/layout/blog', { status: 'hidden' })).status, 401);
+});
+
+test('the title, description and picture for Google', async () => {
+    const seo = { title: text('About'), description: text('Who we are'), image: '/uploads/a.png' };
+    assert.equal((await admin('PUT', '/admin/seo/about', seo)).status, 200);
+    let content = await getSiteContent();
+    assert.deepEqual(content.sections.aboutPage, { ...defaults.aboutPage, pageTitle: seo.title });
+    assert.deepEqual(content.places.seo.about, { description: seo.description, image: seo.image });
+
+    await admin('PUT', '/admin/seo/about', { title: seo.title, description: text(''), image: '' });
+    assert.equal((await getSiteContent()).places.seo.about, undefined);
+
+    assert.equal((await admin('PUT', '/admin/seo/home', { title: seo.title, description: text('') })).status, 400);
+    await admin('PUT', '/admin/seo/home', seo);
+    content = await getSiteContent();
+    assert.deepEqual(content.sections.siteTitle, seo.title);
+    assert.deepEqual(content.sections.siteDescription, seo.description);
+
+    const wrong = [
+        [{ ...seo, title: text('') }, 'title.bn'],
+        [{ ...seo, title: 'one' }, 'title'],
+        [{ ...seo, description: { bn: 'শুধু বাংলা', en: '' } }, 'description.en'],
+        [{ ...seo, image: 'javascript:alert(1)' }, 'image'],
+    ];
+    for (const [body, field] of wrong) {
+        const { status, data } = await admin('PUT', '/admin/seo/about', body);
+        assert.equal(status, 400);
+        assert.ok(field in data.fields, field);
+    }
+    assert.equal((await admin('GET', '/admin/seo/courseDetails')).status, 404);
+    await mongoose.models.Section.deleteMany({});
+    await mongoose.models.Place.deleteMany({});
 });
 
 test('every section can be opened and saved', async () => {

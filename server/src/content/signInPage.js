@@ -9,8 +9,6 @@ export const signInPage = {
         { id: 'login', icon: 'fa-solid fa-right-to-bracket', text: { bn: 'লগইন', en: 'Log in' } },
         { id: 'signup', icon: 'fa-solid fa-user-plus', text: { bn: 'সাইন আপ', en: 'Sign up' } },
     ],
-    or: { bn: 'অথবা', en: 'or' },
-    socialSoon: { bn: '{name} দিয়ে লগইন শীঘ্রই চালু হবে', en: 'Log in with {name} is coming soon' },
     wrongMessage: { bn: 'লাল চিহ্নিত ঘরগুলো ঠিক করুন', en: 'Please fix the fields marked in red' },
     errors: {
         empty: { bn: 'এই ঘরটি পূরণ করুন', en: 'Please fill in this field' },
@@ -120,8 +118,8 @@ export const signUpForm = {
     phonePlaceholder: { bn: '০১XXXXXXXXX', en: '01XXXXXXXXX' },
     email: { bn: 'ইমেইল', en: 'Email' },
     teacherNote: {
-        bn: 'শিক্ষক অ্যাকাউন্ট আমাদের টিম যাচাই করে চালু করবে।',
-        en: 'Our team will verify and activate teacher accounts.',
+        bn: 'আমাদের টিম অনুমোদন দিলে আপনার ড্যাশবোর্ড চালু হবে।',
+        en: 'Your dashboard opens after our team approves you.',
     },
     subject: { bn: 'যে বিষয়ে পড়াবেন', en: 'Subject you will teach' },
     chooseSubject: { bn: 'একটি বিষয় বেছে নিন', en: 'Choose a subject' },
@@ -196,7 +194,7 @@ export const signedIn = {
         { icon: 'fa-solid fa-newspaper', text: { bn: 'ব্লগ', en: 'Blog' }, link: '/blog' },
         { icon: 'fa-solid fa-headset', text: { bn: 'সাপোর্ট', en: 'Support' }, link: '/contact' },
     ],
-    coursesButton: { bn: 'কোর্সগুলো দেখুন', en: 'Browse courses' },
+    dashboardButton: { bn: 'আমার ড্যাশবোর্ড', en: 'Go to my dashboard' },
     logOut: { bn: 'লগ আউট', en: 'Log out' },
     loggedOut: { bn: 'আপনি লগ আউট করেছেন', en: 'You have logged out' },
 };

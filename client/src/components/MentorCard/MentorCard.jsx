@@ -1,3 +1,4 @@
+import { isLinkShown } from '../../utils/places';
 import SmartLink from '../SmartLink/SmartLink';
 import './MentorCard.css';
 
@@ -13,10 +14,12 @@ export default function MentorCard({ name, role, subject, image, color, link, li
             </h3>
             <span className="mentor-role">{role}</span>
             <p>{subject}</p>
-            <SmartLink link={link} className="mentor-link">
-                {linkText}
-                <i className="fa-solid fa-arrow-right"></i>
-            </SmartLink>
+            {isLinkShown(link) && (
+                <SmartLink link={link} className="mentor-link">
+                    {linkText}
+                    <i className="fa-solid fa-arrow-right"></i>
+                </SmartLink>
+            )}
         </div>
     );
 }

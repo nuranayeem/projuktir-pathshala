@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
-import { Navigate, useLocation, useSearchParams } from '../router/router';
+import { useEffect, useState } from 'react';
+import { Navigate, useLocation, useNavigate, useSearchParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccount } from '../context/AccountContext';
 import { forgotPasswordForm, signedIn, signInPage } from '../content/sections';
+import { getDescription } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import Container from '../components/Container/Container';
@@ -20,38 +21,46 @@ import './SignInPage.css';
    /sign-in?mode=signup               open an account
    /sign-in?mode=signup&role=teacher  open an account as a teacher
    /sign-in?mode=forgot               forgot password
+   /sign-in?mode=out                  signed out in the dashboard: here too, then the home page
 
-   A link with state={{ next: '/checkout' }} goes to that page after signing in. */
+   After signing in everybody goes to the own dashboard (/dashboard).
+   A link with state={{ next: '/checkout' }} goes to that page. */
 export default function SignInPage() {
     const { t } = useLanguage();
     const { user, signIn, signUp, signOut } = useAccount();
     const { state } = useLocation();
+    const navigate = useNavigate();
     const [address, setAddress] = useSearchParams();
-    const [message, setMessage] = useState(signedIn.loggedIn);
+    const [isLeaving, setIsLeaving] = useState(false); // signed in here just now
     const [toast, showToast] = useToast();
-    usePageTitle(signInPage.pageTitle);
+    usePageTitle(signInPage.pageTitle, getDescription('signIn'));
 
     const mode = address.get('mode') || 'login'; // "login", "signup" or "forgot"
+
+    useEffect(() => {
+        if (mode !== 'out') return;
+        signOut()
+            .catch(() => {}) // the home page shows who is signed in
+            .finally(() => navigate('/', { replace: true }));
+    }, []);
 
     function showMode(newMode) {
         setAddress(newMode === 'login' ? {} : { mode: newMode }, { replace: true, state });
     }
 
     async function logIn(form) {
-        const newUser = await signIn(form);
-        setMessage(signedIn.loggedIn);
-        showToast(t(signedIn.welcome).replace('{name}', newUser.name));
+        setIsLeaving(true);
+        await signIn(form);
     }
 
     async function openAccount(form) {
-        const newUser = await signUp(form);
-        const newMessage = newUser.role === 'teacher' ? signedIn.teacherApplied : signedIn.accountCreated;
-        setMessage(newMessage);
-        showToast(t(newMessage));
+        setIsLeaving(true);
+        await signUp(form);
     }
 
     async function logOut() {
         try {
+            setIsLeaving(false);
             await signOut();
             showMode('login');
             showToast(t(signedIn.loggedOut));
@@ -69,13 +78,15 @@ export default function SignInPage() {
         showToast(t(error ? error.text : signInPage.wrongMessage));
     }
 
-    function showSocialMessage(name) {
-        showToast(t(signInPage.socialSoon).replace('{name}', name));
+    if (user && (isLeaving || state?.next)) {
+        // A teacher has no use for the page of a student, such as the checkout
+        const next = user.role === 'student' && state?.next;
+        return <Navigate to={next || '/dashboard'} replace />;
     }
 
-    if (user && state?.next) return <Navigate to={state.next} replace />;
+    if (mode === 'out') return <section className="sign-in-section"></section>;
 
-    const formProps = { onModeChange: showMode, onWrong: showWrongMessage, onSocialClick: showSocialMessage };
+    const formProps = { onModeChange: showMode, onWrong: showWrongMessage };
 
     return (
         <section className="sign-in-section">
@@ -84,7 +95,7 @@ export default function SignInPage() {
                     <WelcomePanel />
 
                     <div className="sign-in-main">
-                        {user && <SignedIn user={user} message={message} onLogOut={logOut} />}
+                        {user && <SignedIn user={user} message={signedIn.loggedIn} onLogOut={logOut} />}
 
                         {!user && mode !== 'forgot' && <SignInTabs mode={mode} onModeChange={showMode} />}
                         {!user && mode === 'login' && <LoginForm {...formProps} onLogIn={logIn} />}

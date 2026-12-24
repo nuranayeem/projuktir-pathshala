@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { serverErrorPage } from '../../content/errorPages';
+import { FIRST_LANGUAGE } from '../../utils/firstLanguage';
 import ErrorScreen from '../../components/ErrorScreen/ErrorScreen';
 import '../../components/Button/Button.css';
 import './ServerError.css';
@@ -10,8 +11,8 @@ import './ServerError.css';
    The rest of the website needs the server, so this page has its own small header.
 
    language  the language the visitor chose before: "bn" or "en" */
-export default function ServerError({ language = 'bn' }) {
-    const [shown, setShown] = useState(language === 'en' ? 'en' : 'bn');
+export default function ServerError({ language = FIRST_LANGUAGE }) {
+    const [shown, setShown] = useState(language === 'bn' ? 'bn' : 'en');
     const t = (text) => (text && typeof text === 'object' ? text[shown] : text);
     const title = t(serverErrorPage.pageTitle);
 

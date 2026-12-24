@@ -5,6 +5,7 @@ import { useNavigate, useParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
 import { pageText, studentVideos, seminarText } from '../content/sections';
+import { isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
 import { findCourse, getModes, getPrices } from '../utils/courses';
@@ -42,9 +43,9 @@ export default function CourseDetailsPage() {
             {/* The key starts the page again when another course is opened */}
             {course ? <CourseDetails key={course.id} course={course} /> : <CourseNotFound />}
 
-            <Partners background="white" />
-            <SisterConcerns background="light" />
-            <PaymentMethods background="white" />
+            {isShown('courseDetails.partners') && <Partners background="white" />}
+            {isShown('courseDetails.sisterConcerns') && <SisterConcerns background="light" />}
+            {isShown('courseDetails.paymentMethods') && <PaymentMethods background="white" />}
         </>
     );
 }
@@ -76,15 +77,15 @@ function CourseDetails({ course }) {
             <Container className="course-details">
                 {/* Left: everything about the course */}
                 <div className="course-details-main">
-                    <SectionTabs />
-                    <Overview course={course} />
-                    <Curriculum course={course} onEnroll={() => enroll(mode)} />
-                    <Batches course={course} onEnroll={enroll} />
-                    <Requirements />
-                    <CourseMentor course={course} />
-                    <Career course={course} />
-                    <CourseReviews course={course} />
-                    <CourseFaq course={course} />
+                    {isShown('courseDetails.sectionTabs') && <SectionTabs />}
+                    {isShown('courseDetails.overview') && <Overview course={course} />}
+                    {isShown('courseDetails.curriculum') && <Curriculum course={course} onEnroll={() => enroll(mode)} />}
+                    {isShown('courseDetails.batches') && <Batches course={course} onEnroll={enroll} />}
+                    {isShown('courseDetails.requirements') && <Requirements />}
+                    {isShown('courseDetails.courseMentor') && <CourseMentor course={course} />}
+                    {isShown('courseDetails.career') && <Career course={course} />}
+                    {isShown('courseDetails.courseReviews') && <CourseReviews course={course} />}
+                    {isShown('courseDetails.courseFaq') && <CourseFaq course={course} />}
                 </div>
 
                 {/* Right: price card, free seminar and videos */}
@@ -101,17 +102,25 @@ function CourseDetails({ course }) {
                     </div>
 
                     <div className="course-details-extra">
-                        <p className="side-title">
-                            <i className="fa-solid fa-chalkboard-user"></i>
-                            {t(seminarText.title)}
-                        </p>
-                        <SeminarCard course={course} />
+                        {isShown('courseDetails.seminarText') && (
+                            <>
+                                <p className="side-title">
+                                    <i className="fa-solid fa-chalkboard-user"></i>
+                                    {t(seminarText.title)}
+                                </p>
+                                <SeminarCard course={course} />
+                            </>
+                        )}
 
-                        <p className="side-title">
-                            <i className="fa-solid fa-user-graduate"></i>
-                            {t(studentVideos.title)}
-                        </p>
-                        <StudentVideos />
+                        {isShown('courseDetails.studentVideos') && (
+                            <>
+                                <p className="side-title">
+                                    <i className="fa-solid fa-user-graduate"></i>
+                                    {t(studentVideos.title)}
+                                </p>
+                                <StudentVideos />
+                            </>
+                        )}
                     </div>
                 </aside>
             </Container>

@@ -10,7 +10,6 @@ import FormRow from '../../../components/FormField/FormRow';
 import Checkbox from '../../../components/FormField/Checkbox';
 import PasswordStrength from '../PasswordStrength/PasswordStrength';
 import RoleChoice from '../RoleChoice/RoleChoice';
-import SocialLogin from './SocialLogin';
 import './forms.css';
 
 let errors; // the texts of the mistakes
@@ -55,7 +54,7 @@ const teacherRules = {
     experience: (value) => (value ? null : errors.experience),
 };
 
-export default function SignUpForm({ startRole, onSignUp, onModeChange, onWrong, onSocialClick }) {
+export default function SignUpForm({ startRole, onSignUp, onModeChange, onWrong }) {
     const { t } = useLanguage();
     const [role, setRole] = useState(startRole);
     const isTeacher = role === 'teacher';
@@ -87,7 +86,6 @@ export default function SignUpForm({ startRole, onSignUp, onModeChange, onWrong,
             <h1>{t(text.title)}</h1>
             <p className="account-form-text">{t(text.text)}</p>
             <RoleChoice role={role} onChange={setRole} />
-            <SocialLogin onClick={onSocialClick} />
 
             <FormRow>
                 <FormField

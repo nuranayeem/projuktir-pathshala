@@ -1,3 +1,4 @@
+import { isLinkShown } from '../../utils/places';
 import SmartLink from '../SmartLink/SmartLink';
 import './Button.css';
 
@@ -42,6 +43,8 @@ export default function Button({
             </button>
         );
     }
+
+    if (!isLinkShown(link)) return null; // its page is hidden in the dashboard
 
     return (
         <SmartLink link={link} state={state} className={buttonClass} onClick={onClick}>

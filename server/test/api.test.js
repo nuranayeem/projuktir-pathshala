@@ -17,10 +17,11 @@ const student = {
 
 test('content has everything the pages show', async () => {
     const { status, data } = await openBrowser()('GET', '/content');
-    const { sections, ...lists } = data;
+    const { sections, places, ...lists } = data;
 
     assert.equal(status, 200);
     assert.equal(sections.footer.linkColumns.length, 2);
+    assert.deepEqual(places, { hidden: [], hiddenLinks: [], seo: {} });
     assert.deepEqual(
         Object.entries(lists).map(([name, list]) => [name, list.length]),
         [

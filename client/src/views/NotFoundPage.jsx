@@ -2,6 +2,7 @@
 
 import { useLanguage } from '../context/LanguageContext';
 import { notFoundPage } from '../content/sections';
+import { isLinkShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Button from '../components/Button/Button';
 import ButtonRow from '../components/Button/ButtonRow';
@@ -37,7 +38,7 @@ export default function NotFoundPage() {
                     <div className="error-links">
                         <h2>{t(notFoundPage.linksTitle)}</h2>
                         <ul>
-                            {notFoundPage.links.map((item) => (
+                            {notFoundPage.links.filter((item) => isLinkShown(item.link)).map((item) => (
                                 <li key={item.link}>
                                     <SmartLink link={item.link}>
                                         <i className={item.icon}></i>

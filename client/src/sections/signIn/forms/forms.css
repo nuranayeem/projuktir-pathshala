@@ -18,59 +18,6 @@
     margin: 6px 0 24px;
 }
 
-.social-login {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.social-login-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: #fff;
-    font: inherit;
-    font-weight: 600;
-    font-size: 15.5px;
-    color: var(--ink);
-    cursor: pointer;
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s,
-        transform 0.2s;
-}
-
-.social-login-button i {
-    font-size: 20px;
-}
-
-.social-login-button:hover {
-    border-color: rgba(15, 95, 180, 0.35);
-    box-shadow: 0 8px 20px rgba(11, 20, 36, 0.07);
-    transform: translateY(-1px);
-}
-
-.form-or {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin: 22px 0;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.form-or::before,
-.form-or::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-}
-
 .login-options {
     display: flex;
     align-items: center;
@@ -134,14 +81,6 @@
     margin-bottom: 18px;
 }
 
-/* Phones (720px and below) */
-@media (max-width: 720px) {
-    .social-login-button {
-        font-size: 14.5px;
-        padding: 11px 8px;
-    }
-}
-
 @keyframes account-form-in {
     from {
         opacity: 0;
@@ -151,10 +90,6 @@
         opacity: 1;
         transform: none;
     }
-}
-
-.social-login-button .fa-facebook {
-    color: #1877f2;
 }
 
 .terms-field .checkbox {

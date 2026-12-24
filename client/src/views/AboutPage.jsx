@@ -1,6 +1,7 @@
 'use client';
 
 import { aboutPage } from '../content/sections';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import AboutUs from '../sections/shared/AboutUs/AboutUs';
 import Numbers from '../sections/shared/Numbers/Numbers';
@@ -13,19 +14,19 @@ import Partners from '../sections/shared/Partners/Partners';
 import SisterConcerns from '../sections/shared/SisterConcerns/SisterConcerns';
 
 export default function AboutPage() {
-    usePageTitle(aboutPage.pageTitle);
+    usePageTitle(aboutPage.pageTitle, getDescription('about'));
 
     return (
         <>
-            <AboutUs titleTag="h1" mainButton={aboutPage.courseButton} />
-            <Mission />
-            <Numbers background="white" />
-            <WhyUs />
-            <HowWeTeach />
-            <ApprovalList />
-            <FreeCounselling />
-            <Partners background="light" />
-            <SisterConcerns background="white" />
+            {isShown('about.aboutUs') && <AboutUs titleTag="h1" mainButton={aboutPage.courseButton} />}
+            {isShown('about.mission') && <Mission />}
+            {isShown('about.numbers') && <Numbers background="white" />}
+            {isShown('about.whyUs') && <WhyUs />}
+            {isShown('about.howWeTeach') && <HowWeTeach />}
+            {isShown('about.approvalList') && <ApprovalList />}
+            {isShown('about.freeCounselling') && <FreeCounselling />}
+            {isShown('about.partners') && <Partners background="light" />}
+            {isShown('about.sisterConcerns') && <SisterConcerns background="white" />}
         </>
     );
 }

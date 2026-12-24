@@ -1,7 +1,9 @@
+import { config } from '../config/env.js';
 import { messages } from '../constants/messages.js';
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
 import { checkForm, email, oneOf, phone, text } from '../utils/checkForm.js';
+import { hasDashboard, openDashboard } from '../utils/dashboard.js';
 import { checkPassword, hashPassword, isPasswordCorrect } from '../utils/password.js';
 import { endSession, findSignedInUser, startSession } from '../utils/session.js';
 
@@ -37,6 +39,8 @@ export async function signUp(request, response) {
         passwordHash: await hashPassword(request.body.password),
     });
 
+    if (isTeacher && hasDashboard) await applyAsTeacher(user);
+
     startSession(response, user, true);
     response.status(201).json({ user: user.toPublic() });
 }
@@ -62,6 +66,33 @@ export async function signIn(request, response) {
 export function signOut(request, response) {
     endSession(response);
     response.json({ user: null });
+}
+
+/* POST /api/account/dashboard: { status, reason, address }, see utils/dashboard.js.
+   The visitor goes to the address and is signed in there */
+export async function getDashboard(request, response) {
+    const { user } = request;
+    response.set('Cache-Control', 'no-store');
+
+    if (user.role === 'admin' && hasDashboard) {
+        return response.json({ status: 'active', reason: '', address: `${config.eduexUrl}/ppi-admin` });
+    }
+    if (user.role === 'admin' || !hasDashboard) {
+        return response.json({ status: user.status, reason: '', address: null });
+    }
+    response.json(await openDashboard(user));
+}
+
+/* The admin sees the application in EduEx. When EduEx does not answer, the account is there and the
+   application goes out when the teacher opens /dashboard */
+async function applyAsTeacher(user) {
+    try {
+        await openDashboard(user);
+    } catch (error) {
+        if (error.status === 503) return;
+        await user.deleteOne(); // the email is used in EduEx: choose another one
+        throw error;
+    }
 }
 
 /* One email and one phone number can have only one account */

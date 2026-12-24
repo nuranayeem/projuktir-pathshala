@@ -12,11 +12,12 @@ export default function TopTicker() {
 
     // The text is longer in one language, so the time changes to keep the same speed
     useEffect(() => {
+        const group = groupRef.current; // still there when the strip leaves the page
         const observer = new ResizeObserver(() => {
-            setSeconds(groupRef.current.offsetWidth / PIXELS_PER_SECOND);
+            setSeconds(group.offsetWidth / PIXELS_PER_SECOND || 120);
         });
 
-        observer.observe(groupRef.current);
+        observer.observe(group);
         return () => observer.disconnect();
     }, []);
 

@@ -1,3 +1,4 @@
+import { isShown } from '../../../utils/places';
 import PopularPosts from './PopularPosts';
 import CoursePromo from './CoursePromo';
 import PopularTags from './PopularTags';
@@ -14,15 +15,15 @@ export default function BlogSidebar({ openPostId, topBoxes, middleBoxes }) {
     return (
         <aside className="blog-sidebar">
             {topBoxes}
-            <PopularPosts openPostId={openPostId} />
-            <CoursePromo />
+            {isShown('blog.popularPosts') && <PopularPosts openPostId={openPostId} />}
+            {isShown('blog.coursePromo') && <CoursePromo />}
             <PopularTags />
             {middleBoxes}
 
             {/* These two stay on the screen while the visitor reads on */}
             <div className="sidebar-sticky">
-                <CounsellingBox />
-                <FollowUs />
+                {isShown('blog.counselling') && <CounsellingBox />}
+                {isShown('blog.followUs') && <FollowUs />}
             </div>
         </aside>
     );

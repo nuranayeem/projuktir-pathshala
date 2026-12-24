@@ -101,7 +101,7 @@ export let mentorsPage, mentorProfile, joinAsMentor, reviewsPage, storiesPage, s
 export let cartPage, checkoutPage, ordersPage;
 
 // Sign in
-export let signInPage, loginForm, signUpForm, forgotPasswordForm, signedIn, welcomePanel;
+export let signInPage, loginForm, signUpForm, forgotPasswordForm, signedIn, welcomePanel, dashboardPage;
 
 // Policies
 export let legalPages, legalText;
@@ -230,6 +230,7 @@ export function fillSections(sections) {
     forgotPasswordForm = sections.forgotPasswordForm;
     signedIn = sections.signedIn;
     welcomePanel = sections.welcomePanel;
+    dashboardPage = sections.dashboardPage;
 
     notFoundPage = sections.notFoundPage;
 

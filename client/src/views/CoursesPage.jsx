@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useLocation } from '../router/router';
 import { coursesPage } from '../content/sections';
 import { useCourseFilters } from '../hooks/useCourseFilters';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import Section from '../components/Section/Section';
 import Container from '../components/Container/Container';
@@ -20,7 +21,7 @@ import './CoursesPage.css';
 
 export default function CoursesPage() {
     const location = useLocation();
-    usePageTitle(coursesPage.pageTitle);
+    usePageTitle(coursesPage.pageTitle, getDescription('courses'));
 
     return (
         <>
@@ -28,9 +29,9 @@ export default function CoursesPage() {
                 when a link such as /courses?type=live is opened */}
             <CourseBrowser key={location.key} />
 
-            <Partners background="light" />
-            <SisterConcerns background="white" />
-            <PaymentMethods background="light" />
+            {isShown('courses.partners') && <Partners background="light" />}
+            {isShown('courses.sisterConcerns') && <SisterConcerns background="white" />}
+            {isShown('courses.paymentMethods') && <PaymentMethods background="light" />}
         </>
     );
 }

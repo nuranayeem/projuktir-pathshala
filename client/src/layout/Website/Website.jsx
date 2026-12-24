@@ -1,6 +1,7 @@
 'use client';
 
 import { fillSiteData } from '../../content/siteData';
+import { isShown } from '../../utils/places';
 import { BrowserProvider } from '../../context/BrowserContext';
 import { LanguageProvider } from '../../context/LanguageContext';
 import { AccountProvider } from '../../context/AccountContext';
@@ -32,6 +33,7 @@ import '../../views/CartPage';
 import '../../views/CheckoutPage';
 import '../../views/OrdersPage';
 import '../../views/SignInPage';
+import '../../views/DashboardPage';
 import '../../views/NotFoundPage';
 
 import Footer from '../Footer/Footer';
@@ -55,7 +57,7 @@ export default function Website({ data, user, saved, now, popup, children }) {
                     <AccountProvider startUser={user}>
                         <CartProvider>
                             <ScrollToPlace />
-                            <TopTicker />
+                            {isShown('header.tickerItems') && <TopTicker />}
                             <Header />
 
                             <main>
@@ -63,8 +65,8 @@ export default function Website({ data, user, saved, now, popup, children }) {
                                 {popup}
                             </main>
 
-                            <Footer />
-                            <FloatingSocial />
+                            {isShown('footer.footer') && <Footer />}
+                            {isShown('footer.socialLinks') && <FloatingSocial />}
                             <BackToTop />
                         </CartProvider>
                     </AccountProvider>

@@ -3,6 +3,7 @@
 import { useLanguage } from '../context/LanguageContext';
 import { mentorsPage } from '../content/sections';
 import { mentors } from '../content/siteData';
+import { getDescription, isShown } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { mentorLink } from '../utils/mentors';
 import Section from '../components/Section/Section';
@@ -14,7 +15,7 @@ import JoinAsMentor from '../sections/mentors/JoinAsMentor/JoinAsMentor';
 
 export default function MentorsPage() {
     const { t } = useLanguage();
-    usePageTitle(mentorsPage.pageTitle);
+    usePageTitle(mentorsPage.pageTitle, getDescription('mentors'));
 
     return (
         <Section background="light">
@@ -38,7 +39,7 @@ export default function MentorsPage() {
                         />
                     ))}
                 </Columns>
-                <JoinAsMentor />
+                {isShown('mentors.joinAsMentor') && <JoinAsMentor />}
             </Container>
         </Section>
     );

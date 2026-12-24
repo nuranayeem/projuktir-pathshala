@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
-import { SAVED_KEYS } from '../utils/savedKeys';
+import { FIRST_LANGUAGE } from '../utils/firstLanguage';
+import { LANGUAGE_KEY, SAVED_KEYS } from '../utils/savedKeys';
 
 /* Only for the server side of Next.js (the files in src/app).
    It gets the content and the signed in user from our API server (the "server" folder). */
@@ -26,7 +27,7 @@ export const loadUser = cache(async () => {
     return user;
 });
 
-/* What the browser keeps for the visitor, from the cookies: { 'pp-lang': 'en', … } */
+/* What the browser keeps for the visitor, from the cookies: { 'pp-language': 'en', … } */
 export const loadSaved = cache(async () => {
     const cookieStore = await cookies();
     const saved = {};
@@ -45,5 +46,5 @@ export const loadSaved = cache(async () => {
 
 /* The language of the visitor: 'bn' or 'en' */
 export async function loadLanguage() {
-    return (await loadSaved())['pp-lang'] || 'bn';
+    return (await loadSaved())[LANGUAGE_KEY] || FIRST_LANGUAGE;
 }

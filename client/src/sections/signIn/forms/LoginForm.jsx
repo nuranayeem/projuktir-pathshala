@@ -7,7 +7,6 @@ import { isEmail, isPhoneNumber } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';
 import FormField from '../../../components/FormField/FormField';
 import Checkbox from '../../../components/FormField/Checkbox';
-import SocialLogin from './SocialLogin';
 import './forms.css';
 
 let errors; // the texts of the mistakes
@@ -24,7 +23,7 @@ const rules = {
     },
 };
 
-export default function LoginForm({ onLogIn, onModeChange, onWrong, onSocialClick }) {
+export default function LoginForm({ onLogIn, onModeChange, onWrong }) {
     const { t } = useLanguage();
     const [isRemembered, setIsRemembered] = useState(true);
     const form = useForm({ login: '', password: '' }, rules);
@@ -37,7 +36,6 @@ export default function LoginForm({ onLogIn, onModeChange, onWrong, onSocialClic
         <form className="account-form" onSubmit={form.handleSubmit(logIn, onWrong)} noValidate>
             <h1>{t(text.title)}</h1>
             <p className="account-form-text">{t(text.text)}</p>
-            <SocialLogin onClick={onSocialClick} />
 
             <FormField
                 label={t(text.emailOrPhone)}

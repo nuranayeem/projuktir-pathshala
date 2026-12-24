@@ -30,6 +30,7 @@ Website project (`client`), Framework Preset **Next.js**:
 | ---------- | ------------------------------------------------------ |
 | `API_URL`  | the address of the API project: `https://….vercel.app` |
 | `SITE_URL` | `https://www.projuktirpathshalabd.com`                 |
+| `DASHBOARD_URL` | the address of the dashboard: `/ppi-admin` of the website goes there. Needs a new deploy |
 
 `NODE_ENV` is `production` on Vercel by itself. Vercel does not allow `TZ`: the website sets
 `Asia/Dhaka` itself in `client/src/instrumentation.js`.

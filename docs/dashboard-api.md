@@ -125,6 +125,22 @@ Rules the server checks, so a mistake can not break the website:
 `courseCategories`, with the same `id`. To delete one, first move its courses, then do it the other
 way round.
 
+### Hide, delete and SEO
+
+`server/src/content/layout.js` has the website from top to bottom: the header, every page with its sections,
+the footer. A section can be on more than one page, so a place is `page.section`, such as `about.partners`.
+
+| Request                         | What it does                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------- |
+| `GET /admin/layout`             | `{ groups }` in their order, with `status`, `changedAt`, `canHide` and `hasSeo` |
+| `PUT /admin/layout/home.hero`   | `{ status }`: `live`, `hidden` or `deleted`                                     |
+| `GET`, `PUT /admin/seo/about`   | `{ title, description, image }`: what Google and Facebook show                  |
+
+- `deleted` only takes it off the website. Its content stays, and `live` brings it back.
+- A hidden page is "not found" (404). Links to it disappear from the menu, the footer and the buttons, and it
+  is not in the sitemap.
+- Pages that are needed to buy a course and to sign in have `canHide: false`.
+
 ## 2. Lists: courses, posts, mentors …
 
 The same requests work for `courses`, `posts`, `mentors`, `reviews`, `stories`, `offers` and `seminars`.
@@ -238,7 +254,7 @@ Long lists come in pages of 50, the newest first: `{ items, total, page, pages }
 
 ## Not in the dashboard
 
-- The design: colours, fonts, spaces and the order of the sections.
+- The design: colours, fonts, spaces and the order of the sections. (Sections can be hidden.)
 - The message when the server is down (`client/src/layout/ServerError`), because it can not come from the server.
 - The error messages of the forms that the server checks: `server/src/constants/messages.js`.
 - Names of days and months: `client/src/content/dates.js`.

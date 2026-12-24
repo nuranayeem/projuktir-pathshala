@@ -1,5 +1,6 @@
 import { json, Router } from 'express';
 import * as inbox from '../controllers/admin/inboxController.js';
+import * as layout from '../controllers/admin/layoutController.js';
 import * as lists from '../controllers/admin/listController.js';
 import { addBlobMedia, addMedia, deleteMedia, getUploadToken } from '../controllers/admin/mediaController.js';
 import * as sections from '../controllers/admin/sectionController.js';
@@ -23,6 +24,11 @@ adminRoutes
     .get(sections.getOneSection)
     .put(sections.saveSection)
     .delete(sections.resetSection);
+
+/* The pages with their sections: hide, delete, bring back, and the texts for Google */
+adminRoutes.get('/layout', layout.getLayout);
+adminRoutes.put('/layout/:id', layout.saveStatus);
+adminRoutes.route('/seo/:id').get(layout.getSeo).put(layout.saveSeo);
 
 /* Uploaded pictures and videos */
 adminRoutes.get('/media', inbox.getMedia);

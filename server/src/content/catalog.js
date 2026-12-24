@@ -132,6 +132,7 @@ export const catalog = [
         forgotPasswordForm: ['পাসওয়ার্ড ভুলে গেলে', 'Forgot password'],
         signedIn: ['লগইনের পরের লেখা', 'After signing in'],
         welcomePanel: ['স্বাগত প্যানেল', 'Welcome panel'],
+        dashboardPage: ['ড্যাশবোর্ড খোলার পেজ', 'Page that opens the dashboard'],
     }),
     page('legal', 'পলিসি', 'Policies', {
         legalPages: ['শর্তাবলি, প্রাইভেসি, রিফান্ড ও ডিসক্লেইমার', 'Terms, privacy, refund and disclaimer'],

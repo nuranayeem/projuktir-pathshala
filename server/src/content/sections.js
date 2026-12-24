@@ -23,7 +23,10 @@ export async function getSection(id) {
     return saved ? addMissingFields(id, saved.content) : defaults[id];
 }
 
-/* A new version of the website can have a new field that the saved content does not know yet */
+/* A new version of the website can have a new field that the saved content does not know yet, and it can
+   be without an old one */
 function addMissingFields(id, content) {
-    return Array.isArray(content) ? content : { ...defaults[id], ...content };
+    if (Array.isArray(content)) return content;
+    const names = Object.keys(defaults[id]);
+    return Object.fromEntries(names.map((name) => [name, content[name] ?? defaults[id][name]]));
 }

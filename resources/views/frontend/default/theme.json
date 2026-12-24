@@ -1,0 +1,260 @@
+{
+    "name": "Default Theme",
+    "slug": "default",
+    "version": "3.0.0",
+    "description": "The default clean and modern standard theme for the EduEx platform.",
+    "author": "MHQuickDev",
+    "thumbnail": "screenshot.png",
+    "variants": [
+        {
+            "file": "index",
+            "label": "Standard Homepage",
+            "thumbnail": "screenshot.png",
+            "content": {
+                "hero": {
+                    "preheading": "Start Learning Today",
+                    "heading": "Learn without limits from top instructors",
+                    "description": "Join thousands of learners advancing their skills with curated courses, hands-on projects, and expert mentorship.",
+                    "cta_label": "Browse Courses",
+                    "cta_url": "/courses",
+                    "bg_image": "assets/front/img/home-1/hero/hero-bg.jpg",
+                    "image_1": "assets/front/img/home-1/hero/hero-01.png",
+                    "image_2": "assets/front/img/home-1/hero/hero-02.png",
+                    "client_image": "assets/front/img/home-1/hero/client-img.png",
+                    "shape_1": "assets/front/img/home-1/hero/shape-01.png",
+                    "shape_2": "assets/front/img/home-1/hero/shape-02.png",
+                    "shape_3": "assets/front/img/home-1/hero/shape-03.png",
+                    "shape_4": "assets/front/img/home-1/hero/shape-04.png",
+                    "shape_5": "assets/front/img/home-1/hero/shape-05.png"
+                },
+                "about": {
+                    "subheading": "About Us",
+                    "heading": "Transforming Learning Into Lasting Impact",
+                    "description": "We partner with expert instructors to create immersive learning pathways that deliver measurable results.",
+                    "cta_label": "Explore More",
+                    "cta_url": "/about",
+                    "author_name": "Ronald Richards",
+                    "author_title": "Co-Founder",
+                    "image_1": "assets/front/img/home-1/about/about-01.png",
+                    "image_2": "assets/front/img/home-1/about/about-02.png",
+                    "image_3": "assets/front/img/home-1/about/about-03.png",
+                    "author_image": "assets/front/img/home-1/about/client-01.png"
+                },
+                "category": {
+                    "bg_image": "assets/front/img/home-1/category/category-bg.jpg",
+                    "shape_1": "assets/front/img/home-1/category/shape-01.png"
+                },
+                "discount": {
+                    "heading": "Act Fast: 50% Off for the First 50 Students!",
+                    "description": "The ability to learn at my own pace was a game-changer for me.",
+                    "primary_label": "Get Started Now",
+                    "primary_url": "/register",
+                    "secondary_label": "Become An Instructor",
+                    "secondary_url": "/instructor/register",
+                    "bg_image": "assets/front/img/home-1/discount/bg-img.jpg"
+                },
+                "features": {
+                    "title": "Why Choose Us",
+                    "subtitle": "Learning That Aligns With Your Personal Goals.",
+                    "description": "Unlock your full potential with education tailored to your personal aspirations. Learn, grow, and achieve success.",
+                    "highlight_count": 92,
+                    "highlight_label": "Customizable Courses.",
+                    "image_1": "assets/front/img/home-1/choose-us/choose-1.png",
+                    "image_2": "assets/front/img/home-1/choose-us/choose-2.png",
+                    "image_3": "assets/front/img/home-1/choose-us/choose-3.png",
+                    "items": [
+                        {
+                            "icon": "fa-solid fa-graduation-cap",
+                            "title": "Expert Instruction",
+                            "description": "Learn directly from industry leaders."
+                        },
+                        {
+                            "icon": "fa-solid fa-laptop-code",
+                            "title": "Interactive Projects",
+                            "description": "Build hands-on portfolios."
+                        },
+                        {
+                            "icon": "fa-solid fa-certificate",
+                            "title": "Verified Certificates",
+                            "description": "Showcase your skills to employers."
+                        }
+                    ]
+                },
+                "team": {
+                    "bg_image": "assets/front/img/home-1/team/team-bg.jpg"
+                },
+                "testimonial": {
+                    "title": "Testimonials",
+                    "subtitle": "What Our Learners Say",
+                    "cta_label": "View All Reviews",
+                    "cta_url": "/reviews"
+                },
+                "blog": {
+                    "title": "Latest Articles",
+                    "subtitle": "Explore Our Recent Posts",
+                    "description": "Stay updated with education trends and platform announcements."
+                },
+                "cta": {
+                    "heading": "Join our newsletter, spam-free.",
+                    "description": "Get curated learning tips, course launches, and exclusive offers delivered to your inbox.",
+                    "placeholder": "Enter your email",
+                    "button_label": "Subscribe Now",
+                    "bg_image": "assets/front/img/home-1/cta/cta-bg.jpg",
+                    "shape_1": "assets/front/img/home-1/cta/shape-01.png",
+                    "shape_2": "assets/front/img/home-1/cta/shape-02.png",
+                    "shape_3": "assets/front/img/home-1/cta/shape-03.png"
+                }
+            }
+        },
+        {
+            "file": "edtechx",
+            "label": "EdTechX",
+            "thumbnail": "screenshot.png",
+            "content": {
+                "hero": {
+                    "preheading": "Learn without limits",
+                    "heading": "Skill up with courses designed by experts",
+                    "description": "Build a learning plan that fits your day-to-day life. Explore immersive classes, guided projects, and live sessions to keep your skills sharp.",
+                    "cta_label": "Explore Courses",
+                    "cta_url": "/courses",
+                    "image_1": "assets/front/img/home-1/hero/hero-01.png",
+                    "bg_image": "assets/front/img/home-1/hero/hero-bg.jpg"
+                },
+                "about": {
+                    "subheading": "About Us",
+                    "heading": "Modern Learning for Today's Ambitious Minds",
+                    "description": "Our curriculum combines actionable theory with project-based mastery taught by verified industry pioneers.",
+                    "cta_label": "Discover More",
+                    "cta_url": "/about",
+                    "image_1": "assets/front/img/home-1/about/about-01.png",
+                    "image_2": "assets/front/img/home-1/about/about-02.png"
+                },
+                "features": {
+                    "title": "Why Learn With Us",
+                    "subtitle": "World-class learning experience built for modern professionals.",
+                    "description": "Explore adaptive paths with real-time feedback and certification.",
+                    "items": [
+                        {
+                            "icon": "fa-solid fa-clock-rotate-left",
+                            "title": "Learn at your own pace",
+                            "description": "Enjoy lifetime access to courses on your schedule."
+                        },
+                        {
+                            "icon": "fa-solid fa-user-check",
+                            "title": "Learn from industry experts",
+                            "description": "Select from top instructors who are active in their fields."
+                        },
+                        {
+                            "icon": "fa-solid fa-certificate",
+                            "title": "Find video courses on almost any topic",
+                            "description": "Build your library for personal and career growth."
+                        },
+                        {
+                            "icon": "fa-solid fa-arrows-rotate",
+                            "title": "Constantly Updated Courses",
+                            "description": "Get fresh content and stay ahead in your discipline."
+                        }
+                    ]
+                },
+                "discount": {
+                    "heading": "Accelerate your learning goals today.",
+                    "description": "Join our growing community of learners and take the next step toward your career ambitions.",
+                    "primary_label": "Get Started",
+                    "primary_url": "/register",
+                    "secondary_label": "Become An Instructor",
+                    "secondary_url": "/instructor/register"
+                },
+                "team": {
+                    "title": "Popular Instructors",
+                    "subtitle": "These top-rated instructors have taught thousands of successful learners"
+                },
+                "testimonial": {
+                    "title": "How learners like you are achieving their goals",
+                    "subtitle": "Real reviews from real students worldwide"
+                },
+                "blog": {
+                    "title": "Trending in education and tech",
+                    "subtitle": "Stay informed with curated articles, career strategies, and industry news."
+                },
+                "cta": {
+                    "heading": "Accelerate growth with our enterprise-grade learning hub.",
+                    "description": "Get unlimited access to thousands of top-rated courses anytime, anywhere.",
+                    "placeholder": "Enter your email",
+                    "button_label": "Subscribe Now"
+                }
+            }
+        },
+        {
+            "file": "mentora",
+            "label": "Mentora",
+            "thumbnail": "screenshot.png",
+            "content": {
+                "hero": {
+                    "preheading": "Start Learning Today",
+                    "heading": "Best Online Platform to Learn Everything",
+                    "description": "Discover world-class video courses, hands-on masterclasses, and certified programs designed to elevate your future career today.",
+                    "cta_label": "Explore Courses",
+                    "cta_url": "/courses",
+                    "image_1": "assets/front/img/mentora/hero-student.jpg"
+                },
+                "about": {
+                    "subheading": "About Us",
+                    "heading": "Digital Online Academy: Your Path to Creative Excellence",
+                    "description": "Unlock industry-tested curricula built with real-world case studies. Learn hands-on skills from vetted instructors committed to your career acceleration.",
+                    "cta_label": "Explore More",
+                    "cta_url": "/about",
+                    "image_1": "assets/front/img/mentora/about-student.jpg"
+                },
+                "features": {
+                    "title": "Why Choose Us",
+                    "subtitle": "Transform Your Best Practice With Our Online Course",
+                    "description": "Unlock your full potential with education tailored to your personal aspirations. Learn, grow, and achieve success.",
+                    "image_1": "assets/front/img/mentora/advantage-student.jpg",
+                    "items": [
+                        {
+                            "icon": "fa-solid fa-graduation-cap",
+                            "title": "Expert-Led Training",
+                            "description": "Learn from certified subject matter veterans who guide your progress every milestone."
+                        },
+                        {
+                            "icon": "fa-solid fa-clock-rotate-left",
+                            "title": "24/7 Lifetime Access",
+                            "description": "Revisit lectures, quizzes, and downloaded resources anytime on desktop and mobile."
+                        }
+                    ]
+                },
+                "discount": {
+                    "heading": "Affordable Online Courses & Learning Opportunities",
+                    "description": "Empower your personal mastery with affordable, high quality online courses taught by world-class instructors.",
+                    "primary_label": "Start Learning Now",
+                    "primary_url": "/courses",
+                    "image_1": "assets/front/img/mentora/cta-student.jpg",
+                    "bg_image": "assets/front/img/mentora/cta-student.jpg"
+                },
+                "team": {
+                    "title": "Popular Instructors",
+                    "subtitle": "These top-rated instructors have taught thousands of successful learners"
+                },
+                "testimonial": {
+                    "title": "What Our Students Say",
+                    "subtitle": "Real reviews and success stories from learners enrolled across our top programs.",
+                    "image_1": "assets/front/img/mentora/testimonial-student.jpg"
+                },
+                "blog": {
+                    "subheading": "Our Blog",
+                    "heading": "Recent Posts & News",
+                    "title": "Recent Posts & News",
+                    "subtitle": "Stay up to date with trends, tech innovations, and education breakthroughs."
+                },
+                "cta": {
+                    "heading": "Affordable Online Courses & Learning Opportunities",
+                    "description": "Empower your personal mastery with affordable, high quality online courses taught by world-class instructors.",
+                    "button_label": "Start Learning Now",
+                    "image_1": "assets/front/img/mentora/cta-student.jpg"
+                }
+            }
+        }
+    ],
+    "css": [],
+    "js": []
+}

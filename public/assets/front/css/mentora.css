@@ -1,0 +1,1359 @@
+/* ==========================================================================
+   MENTORA THEME STYLESHEET
+   Ultra-modern LMS Theme with Dynamic Color System, Glowing Ambient Mesh,
+   and Zero Box-Shadow Flat Aesthetics
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --mentora-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    
+    /* Dynamic Colors hooked to platform branding */
+    --mentora-primary: var(--primary-color, var(--theme, #5844F7));
+    --mentora-primary-hover: var(--eduex-primary-hover, #4732E2);
+    --mentora-primary-rgb: var(--eduex-primary-rgb, 88, 68, 247);
+    --mentora-primary-light: var(--eduex-primary-light, rgba(88, 68, 247, 0.08));
+    
+    --mentora-yellow: var(--secondary-color, var(--theme-2, #FFC629));
+    --mentora-yellow-hover: var(--secondary-color, #F5B81B);
+    --mentora-yellow-soft: var(--eduex-secondary-light, rgba(255, 198, 41, 0.12));
+    --mentora-yellow-rgb: var(--eduex-secondary-rgb, 255, 198, 41);
+    
+    --mentora-emerald: #10B981;
+    --mentora-emerald-light: #ECFDF5;
+    
+    --mentora-coral: #EF4444;
+    --mentora-coral-light: #FEE2E2;
+    
+    --mentora-dark-bg: #092622;
+    --mentora-dark-card: #0F332E;
+    
+    --mentora-royal-blue: var(--mentora-primary);
+    --mentora-royal-gradient: linear-gradient(135deg, var(--mentora-primary) 0%, #6042F7 100%);
+    
+    --mentora-text-dark: #111827;
+    --mentora-text-body: #4B5563;
+    --mentora-text-muted: #9CA3AF;
+    --mentora-bg-light: #FAF9F6;
+    --mentora-border-color: #E5E7EB;
+    
+    --mentora-radius-pill: 9999px;
+    --mentora-radius-xl: 24px;
+    --mentora-radius-lg: 20px;
+    --mentora-radius-md: 16px;
+    --mentora-radius-sm: 10px;
+    
+    /* STRICT: Zero box-shadows across all cards and sections */
+    --mentora-shadow-subtle: none;
+    --mentora-shadow-hover: none;
+    --mentora-shadow-primary: none;
+    --mentora-shadow-yellow: none;
+}
+
+/* Global Reset & Container */
+.mentora-body {
+    font-family: var(--mentora-font);
+    background-color: var(--mentora-bg-light);
+    color: var(--mentora-text-body);
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+.mentora-body * {
+    box-sizing: border-box;
+}
+
+/* Typography Helpers */
+.mentora-title-dark {
+    color: var(--mentora-text-dark);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+}
+
+.mentora-subtitle-pill {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mentora-primary);
+    margin-bottom: 12px;
+}
+
+.mentora-highlight-badge {
+    background-color: var(--mentora-yellow);
+    color: var(--white);
+    padding: 2px 14px;
+    border-radius: 10px;
+    display: inline-block;
+    position: relative;
+    box-shadow: none !important;
+    transform: rotate(-1.5deg);
+    font-weight: 800;
+}
+
+/* Ambient Glowing Orbs & Mesh Wrapper */
+.mentora-glow-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.mentora-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    will-change: transform, opacity;
+}
+
+.mentora-glow-mint {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%);
+}
+
+.mentora-glow-purple {
+    background: radial-gradient(circle, rgba(var(--mentora-primary-rgb), 0.15) 0%, rgba(var(--mentora-primary-rgb), 0) 70%);
+}
+
+.mentora-glow-yellow {
+    background: radial-gradient(circle, rgba(var(--mentora-yellow-rgb), 0.14) 0%, rgba(var(--mentora-yellow-rgb), 0) 70%);
+}
+
+@keyframes mentoraPulseGlow {
+    0%, 100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.55;
+    }
+    50% {
+        transform: scale(1.15) translate(12px, -8px);
+        opacity: 0.85;
+    }
+}
+
+.mentora-pulse-glow {
+    animation: mentoraPulseGlow 7s ease-in-out infinite;
+}
+
+/* Floating 3D Vector Shapes */
+.mentora-shape-torus {
+    width: 64px;
+    height: 64px;
+    border: 14px solid var(--mentora-yellow);
+    border-radius: 50%;
+    box-shadow: none !important;
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.mentora-dot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 6px);
+    grid-gap: 8px;
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.mentora-dot-grid span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #10B981;
+    opacity: 0.55;
+}
+
+.mentora-dot-grid.muted span {
+    background-color: #CBD5E1;
+}
+
+/* Buttons (NO Shadows) */
+.mentora-btn-primary {
+    background-color: var(--mentora-primary);
+    color: #FFFFFF !important;
+    border-radius: var(--mentora-radius-pill);
+    padding: 13px 30px;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    border: none;
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.mentora-btn-primary:hover {
+    background-color: var(--mentora-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+}
+
+.mentora-btn-arrow {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: transform 0.25s ease;
+}
+
+.mentora-btn-primary:hover .mentora-btn-arrow {
+    transform: translateX(3px);
+}
+
+.mentora-btn-yellow {
+    background-color: var(--mentora-yellow);
+    color: #111827 !important;
+    border-radius: var(--mentora-radius-pill);
+    padding: 13px 32px;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    border: none;
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.mentora-btn-yellow:hover {
+    background-color: var(--mentora-yellow-hover);
+    transform: translateY(-2px);
+    box-shadow: none !important;
+    color: #111827 !important;
+}
+
+/* Floating Pill Stat Badges (Clean Border, NO Shadows) */
+.mentora-floating-stat {
+    position: absolute;
+    background: #FFFFFF;
+    border: 1.5px solid var(--mentora-border-color);
+    border-radius: var(--mentora-radius-md);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: none !important;
+    z-index: 5;
+    transition: transform 0.25s ease;
+}
+
+.mentora-floating-stat:hover {
+    transform: translateY(-3px);
+}
+
+.mentora-stat-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.mentora-stat-icon-circle.coral {
+    background: var(--mentora-coral-light);
+    color: var(--mentora-coral);
+}
+
+.mentora-stat-icon-circle.purple {
+    background: var(--mentora-primary-light);
+    color: var(--mentora-primary);
+}
+
+.mentora-stat-icon-circle.mint {
+    background: var(--mentora-emerald-light);
+    color: var(--mentora-emerald);
+}
+
+.mentora-stat-number {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--mentora-text-dark);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.mentora-stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mentora-text-muted);
+    margin: 2px 0 0;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.mentora-hero-section {
+    position: relative;
+    padding: 70px 0 90px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FAF8F5 0%, #FFFFFF 100%);
+}
+
+.mentora-hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.14;
+    color: var(--mentora-text-dark);
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+}
+
+.mentora-hero-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--mentora-text-body);
+    max-width: 490px;
+    margin-bottom: 32px;
+}
+
+.mentora-hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 520px;
+}
+
+.mentora-hero-circle-backdrop {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #E2F8EE 0%, #D8F3EA 60%, #E8F0FE 100%);
+    box-shadow: none !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.mentora-hero-student-img {
+    position: relative;
+    z-index: 2;
+    max-width: 430px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 200px 200px 24px 24px;
+    border: 1px solid var(--mentora-border-color);
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   2. ABOUT / DIGITAL ONLINE ACADEMY SECTION
+   ========================================================================== */
+.mentora-about-section {
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+.mentora-about-visual-wrap {
+    position: relative;
+    padding-right: 20px;
+}
+
+.mentora-about-img-box {
+    position: relative;
+    border-radius: var(--mentora-radius-xl);
+    overflow: hidden;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    background: #FFFFFF;
+}
+
+.mentora-about-img-box img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    display: block;
+}
+
+.mentora-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 16px;
+}
+
+.mentora-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mentora-text-dark);
+}
+
+.mentora-check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--mentora-primary-light);
+    color: var(--mentora-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. TOP CATEGORIES SECTION
+   ========================================================================== */
+.mentora-category-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-cat-pill-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--mentora-border-color);
+    border-radius: var(--mentora-radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+    box-shadow: none !important;
+    height: 100%;
+}
+
+.mentora-cat-pill-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-cat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.mentora-cat-pill-card:hover .mentora-cat-icon {
+    transform: scale(1.08);
+}
+
+.mentora-cat-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    margin: 0;
+    transition: color 0.25s ease;
+}
+
+.mentora-cat-pill-card:hover .mentora-cat-name {
+    color: var(--mentora-primary);
+}
+
+.mentora-cat-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mentora-text-muted);
+    margin-top: 3px;
+}
+
+/* Category Pastel Theme Variants */
+.theme-pink .mentora-cat-icon { background: #FDF2F8; color: #DB2777; }
+.theme-teal .mentora-cat-icon { background: #ECFDF5; color: #059669; }
+.theme-coral .mentora-cat-icon { background: #FFF1F2; color: #E11D48; }
+.theme-blue .mentora-cat-icon { background: #EFF6FF; color: #2563EB; }
+.theme-purple .mentora-cat-icon { background: #F5F3FF; color: #7C3AED; }
+.theme-orange .mentora-cat-icon { background: #FFF7ED; color: #EA580C; }
+.theme-magenta .mentora-cat-icon { background: #FAF5FF; color: #9333EA; }
+.theme-cyan .mentora-cat-icon { background: #F0FDFA; color: #0D9488; }
+
+/* ==========================================================================
+   4. DARK TRUST BANNER
+   ========================================================================== */
+.mentora-trust-section {
+    padding: 20px 0 80px;
+}
+
+.mentora-trust-banner {
+    background-color: var(--mentora-dark-bg);
+    border-radius: var(--mentora-radius-xl);
+    padding: 38px 46px;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.mentora-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.mentora-trust-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #113833;
+    border: 1px solid #16564E;
+    color: #10B981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.mentora-trust-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+}
+
+.mentora-trust-sub {
+    font-size: 13px;
+    color: #9CA3AF;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. FEATURED COURSES SECTION (NO Shadows)
+   ========================================================================== */
+.mentora-courses-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-course-card {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mentora-course-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-course-thumb-wrap {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: #F3F4F6;
+}
+
+.mentora-course-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mentora-course-card:hover .mentora-course-thumb {
+    transform: scale(1.05);
+}
+
+.mentora-badge-bestseller {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: var(--mentora-yellow);
+    color: #111827;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+    z-index: 2;
+    box-shadow: none !important;
+}
+
+.mentora-course-body {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.mentora-course-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mentora-course-tag {
+    background: #F3F4F6;
+    color: var(--mentora-text-body);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.mentora-course-lessons {
+    font-size: 12px;
+    color: var(--mentora-text-muted);
+}
+
+.mentora-course-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    line-height: 1.4;
+    margin-bottom: 12px;
+    min-height: 48px;
+}
+
+.mentora-course-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.mentora-course-title a:hover {
+    color: var(--mentora-primary);
+}
+
+.mentora-course-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+.mentora-course-rating .stars {
+    font-size: 12px;
+}
+
+.mentora-course-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--mentora-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mentora-course-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--mentora-primary);
+}
+
+.mentora-course-enroll-link {
+    color: var(--mentora-text-body);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.25s ease;
+}
+
+.mentora-course-enroll-link:hover {
+    color: var(--mentora-primary);
+}
+
+/* ==========================================================================
+   6. BUNDLES SECTION (Crisp Border, Flat, NO Shadows)
+   ========================================================================== */
+.mentora-bundles-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-bundle-card {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mentora-bundle-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-bundle-thumb-wrap {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: #F3F4F6;
+}
+
+.mentora-bundle-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mentora-bundle-card:hover .mentora-bundle-thumb {
+    transform: scale(1.05);
+}
+
+.mentora-bundle-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: var(--mentora-primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: var(--mentora-radius-pill);
+    box-shadow: none !important;
+}
+
+.mentora-bundle-body {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.mentora-bundle-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.mentora-bundle-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.mentora-bundle-title a:hover {
+    color: var(--mentora-primary);
+}
+
+.mentora-bundle-desc {
+    font-size: 13px;
+    color: var(--mentora-text-body);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.mentora-bundle-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--mentora-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mentora-bundle-price {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--mentora-primary);
+}
+
+/* ==========================================================================
+   7. EVENTS SECTION (Crisp Border, Flat, NO Shadows)
+   ========================================================================== */
+.mentora-events-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-event-card {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.mentora-event-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-event-thumb-wrap {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: #F3F4F6;
+}
+
+.mentora-event-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mentora-event-card:hover .mentora-event-thumb {
+    transform: scale(1.05);
+}
+
+.mentora-event-date-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--mentora-border-color);
+    border-radius: 10px;
+    padding: 6px 12px;
+    text-align: center;
+    line-height: 1.1;
+    z-index: 2;
+    box-shadow: none !important;
+}
+
+.mentora-event-date-day {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--mentora-primary);
+    display: block;
+}
+
+.mentora-event-date-month {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    text-transform: uppercase;
+}
+
+.mentora-event-body {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.mentora-event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--mentora-text-muted);
+    margin-bottom: 10px;
+}
+
+.mentora-event-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.mentora-event-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.mentora-event-title a:hover {
+    color: var(--mentora-primary);
+}
+
+.mentora-event-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--mentora-border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   8. ADVANTAGES SECTION (NO Shadows)
+   ========================================================================== */
+.mentora-advantages-section {
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+.mentora-adv-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.mentora-adv-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.mentora-adv-icon.mint {
+    background-color: var(--mentora-emerald-light);
+    color: var(--mentora-emerald);
+}
+
+.mentora-adv-icon.coral {
+    background-color: var(--mentora-coral-light);
+    color: var(--mentora-coral);
+}
+
+.mentora-adv-feature-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    margin-bottom: 6px;
+}
+
+.mentora-adv-feature-desc {
+    font-size: 14px;
+    color: var(--mentora-text-body);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.mentora-adv-visual-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mentora-adv-circle-bg {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #DCFCE7 0%, #D1FAE5 100%);
+    box-shadow: none !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.mentora-adv-student-img {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    width: 100%;
+    border-radius: 180px 180px 24px 24px;
+    border: 1px solid var(--mentora-border-color);
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   9. TESTIMONIALS SECTION (NO Shadows)
+   ========================================================================== */
+.mentora-testimonials-section {
+    position: relative;
+    padding: 80px 0 90px;
+    overflow: hidden;
+}
+
+.mentora-testimonial-quote-box {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-xl);
+    padding: 40px;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    position: relative;
+}
+
+.mentora-testimonial-stars {
+    font-size: 15px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 4px;
+}
+
+.mentora-testimonial-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--mentora-text-dark);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.mentora-testimonial-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mentora-author-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mentora-author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--mentora-border-color);
+}
+
+.mentora-author-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--mentora-text-dark);
+    margin: 0;
+}
+
+.mentora-author-role {
+    font-size: 13px;
+    color: var(--mentora-text-muted);
+    margin-top: 2px;
+}
+
+.mentora-testimonial-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.mentora-testimonial-nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--mentora-border-color);
+    background: #FFFFFF;
+    color: var(--mentora-text-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+}
+
+.mentora-testimonial-nav-btn:hover {
+    background-color: var(--mentora-primary);
+    border-color: var(--mentora-primary);
+    color: #FFFFFF;
+}
+
+.mentora-testimonial-student-wrap {
+    position: relative;
+}
+
+.mentora-testimonial-student-img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: var(--mentora-radius-xl);
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    display: block;
+}
+
+/* ==========================================================================
+   10. ARTICLES / BLOG SECTION (NO Shadows)
+   ========================================================================== */
+.mentora-blog-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-blog-card {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.mentora-blog-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-blog-thumb-wrap {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mentora-blog-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mentora-blog-card:hover .mentora-blog-thumb {
+    transform: scale(1.05);
+}
+
+.mentora-blog-badge {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    background-color: var(--mentora-primary);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--mentora-radius-pill);
+    z-index: 2;
+    box-shadow: none !important;
+}
+
+.mentora-blog-body {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.mentora-blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--mentora-text-muted);
+    margin-bottom: 10px;
+}
+
+.mentora-blog-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--mentora-text-dark);
+    margin: 0;
+}
+
+.mentora-blog-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.mentora-blog-card:hover .mentora-blog-title a {
+    color: var(--mentora-primary);
+}
+
+/* ==========================================================================
+   11. BOTTOM CTA BANNER (NO Shadows)
+   ========================================================================== */
+.mentora-cta-section {
+    padding: 30px 0 90px;
+}
+
+.mentora-cta-banner {
+    background: var(--mentora-royal-gradient);
+    border-radius: var(--mentora-radius-xl);
+    padding: 40px 48px;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.mentora-cta-student-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: none !important;
+    display: block;
+    margin: 0 auto;
+}
+
+.mentora-cta-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mentora-yellow);
+    margin-bottom: 8px;
+}
+
+.mentora-cta-title {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+}
+
+.mentora-cta-desc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 580px;
+}
+
+/* ==========================================================================
+   12. SUBSCRIPTIONS SECTION (NO Shadows)
+   ========================================================================== */
+.mentora-subscription-section {
+    position: relative;
+    padding: 80px 0 90px;
+}
+
+.mentora-sub-card {
+    background: #FFFFFF;
+    border-radius: var(--mentora-radius-xl);
+    padding: 36px 30px;
+    border: 1.5px solid var(--mentora-border-color);
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.mentora-sub-card.popular {
+    border-color: var(--mentora-primary);
+}
+
+.mentora-sub-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--mentora-primary);
+    box-shadow: none !important;
+}
+
+.mentora-sub-badge {
+    position: absolute;
+    top: -12px;
+    right: 24px;
+    background: var(--mentora-yellow);
+    color: #111827;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: var(--mentora-radius-pill);
+    box-shadow: none !important;
+}
+
+.mentora-sub-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--mentora-text-dark);
+    margin-bottom: 8px;
+}
+
+.mentora-sub-price {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--mentora-primary);
+    line-height: 1;
+    margin: 16px 0 4px;
+}
+
+.mentora-sub-period {
+    font-size: 13px;
+    color: var(--mentora-text-muted);
+}
+
+.mentora-sub-features {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 32px;
+    flex-grow: 1;
+}
+
+.mentora-sub-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--mentora-text-body);
+    margin-bottom: 12px;
+}
+
+.mentora-sub-features li i {
+    color: var(--mentora-emerald);
+    font-size: 13px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .mentora-hero-title {
+        font-size: 42px;
+    }
+    .mentora-hero-circle-backdrop {
+        width: 360px;
+        height: 360px;
+    }
+    .mentora-hero-student-img {
+        max-width: 320px;
+    }
+    .mentora-cta-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mentora-hero-title {
+        font-size: 34px;
+    }
+    .mentora-checklist {
+        grid-template-columns: 1fr;
+    }
+    .mentora-cta-banner {
+        padding: 30px 24px;
+        text-align: center;
+    }
+    .mentora-cta-student-img {
+        margin-bottom: 24px;
+    }
+}

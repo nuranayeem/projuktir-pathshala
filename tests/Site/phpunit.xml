@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- php vendor/bin/phpunit -c tests/Site/phpunit.xml    It needs an empty MySQL database "dashboard_test" -->
+<phpunit bootstrap="../../vendor/autoload.php" colors="true" cacheDirectory="../../storage/framework/cache/phpunit-site">
+    <testsuites>
+        <testsuite name="Site">
+            <directory>.</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="BCRYPT_ROUNDS" value="4" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="DB_DATABASE" value="dashboard_test" force="true"/>
+        <env name="MAIL_MAILER" value="array" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="WEBSITE_URL" value="http://website.test" force="true"/>
+        <env name="WEBSITE_KEY" value="only-for-the-tests-only-for-the-tests" force="true"/>
+    </php>
+</phpunit>

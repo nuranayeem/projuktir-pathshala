@@ -16,9 +16,19 @@ class OneDomain
 
     public function handle(Request $request, Closure $next): Response
     {
+        // Somebody opened the address of this server
+        return ! self::useSharedAddress($request) && $request->isMethod('get') && ! $request->is(self::FOR_THE_WEBSITE)
+            ? redirect()->away(rtrim(config('app.url'), '/').$request->getRequestUri())
+            : $next($request);
+    }
+
+    /* false: the request did not come through the website.
+       SiteServiceProvider calls it first, because EduEx looks at the address before any middleware */
+    public static function useSharedAddress(Request $request): bool
+    {
         $home = rtrim((string) config('app.url'), '/');
         if ($home === '' || $home !== config('website.url')) {
-            return $next($request);
+            return true; // two addresses
         }
 
         $isSecure = parse_url($home, PHP_URL_SCHEME) === 'https';
@@ -27,20 +37,16 @@ class OneDomain
         $forwarded = trim(explode(',', (string) $request->headers->get('X-Forwarded-Host'))[0]);
 
         // Only our own address counts, so nobody can put another one into the links of an email
-        if (in_array($host, [$forwarded, $request->headers->get('Host')], true)) {
-            $request->headers->set('Host', $host);
-            $request->server->add([
-                'HTTP_HOST' => $host,
-                'HTTPS' => $isSecure ? 'on' : 'off',
-                'SERVER_PORT' => $port ?? ($isSecure ? 443 : 80),
-            ]);
-
-            return $next($request);
+        if (! in_array($host, [$forwarded, $request->headers->get('Host')], true)) {
+            return false;
         }
+        $request->headers->set('Host', $host);
+        $request->server->add([
+            'HTTP_HOST' => $host,
+            'HTTPS' => $isSecure ? 'on' : 'off',
+            'SERVER_PORT' => $port ?? ($isSecure ? 443 : 80),
+        ]);
 
-        // Somebody opened the address of this server
-        return $request->isMethod('get') && ! $request->is(self::FOR_THE_WEBSITE)
-            ? redirect()->away($home.$request->getRequestUri())
-            : $next($request);
+        return true;
     }
 }

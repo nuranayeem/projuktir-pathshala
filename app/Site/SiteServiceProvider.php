@@ -14,6 +14,13 @@ use Illuminate\Support\ServiceProvider;
    This is the only thing the dashboard knows about it: one line in bootstrap/providers.php */
 class SiteServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        if (! $this->app->runningInConsole()) {
+            OneDomain::useSharedAddress($this->app->make('request'));
+        }
+    }
+
     public function boot(): void
     {
         $this->app->make(Kernel::class)->prependMiddleware(OneDomain::class);

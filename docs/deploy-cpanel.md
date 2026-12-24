@@ -24,7 +24,7 @@ cPanel > **Setup Node.js App**: Node.js 24, mode Production, application root `w
 | Name             | Value                                                                    |
 | ---------------- | ------------------------------------------------------------------------ |
 | `NODE_ENV`       | `production`                                                             |
-| `MYSQL_URL`      | the database of the website. EduEx has another one: both have a table `users` |
+| `MYSQL_URL`      | `mysql://user:password@localhost/database?socketPath=/var/lib/mysql/mysql.sock`: this server refuses `127.0.0.1`. EduEx has another database: both have a table `users` |
 | `JWT_SECRET`     | a long secret text                                                       |
 | `SITE_URL`       | `https://projuktirpathshala.com`                                         |
 | `EDUEX_URL`      | `https://dashboard.projuktirpathshala.com`                               |

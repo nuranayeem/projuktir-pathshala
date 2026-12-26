@@ -11,5 +11,7 @@ return [
     // Gets the emails for the staff without a Gmail address, such as "somebody has logged in"
     'office_email' => env('WEBSITE_OFFICE_EMAIL', ''),
 
+    'phone' => '01733-662435', // in the emails: who needs help calls it
+
     'timezone' => 'Asia/Dhaka', // of the times that are typed in the dashboard
 ];

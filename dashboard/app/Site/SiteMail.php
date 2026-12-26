@@ -14,14 +14,14 @@ class SiteMail extends Mailable
     public const TEXTS = [
         'welcome' => [
             'en' => [
-                'subject' => 'Welcome',
-                'text' => 'Your account is ready. You can enroll in a course and start learning.',
+                'subject' => 'Welcome to our family',
+                'text' => 'Your account is ready. This is how you start:',
                 'button' => 'Go to my dashboard',
                 'note' => 'It was not you? Then somebody typed your address by mistake: you can delete this email.',
             ],
             'bn' => [
-                'subject' => 'স্বাগতম',
-                'text' => 'আপনার অ্যাকাউন্ট তৈরি হয়েছে। এখন কোর্সে ভর্তি হয়ে শেখা শুরু করতে পারেন।',
+                'subject' => 'আমাদের পরিবারে স্বাগতম',
+                'text' => 'আপনার অ্যাকাউন্ট তৈরি হয়েছে। যেভাবে শুরু করবেন:',
                 'button' => 'আমার ড্যাশবোর্ড',
                 'note' => 'আপনি খোলেননি? তাহলে কেউ ভুলে আপনার ঠিকানা লিখেছেন, ইমেইলটি মুছে ফেলতে পারেন।',
             ],
@@ -29,13 +29,13 @@ class SiteMail extends Mailable
         'welcome-teacher' => [
             'en' => [
                 'subject' => 'We have your application',
-                'text' => 'Thank you for joining us as a teacher. Your dashboard opens when our team has approved you.',
+                'text' => 'Thank you for joining us as a teacher. This happens now:',
                 'button' => 'See my application',
                 'note' => 'It was not you? Then somebody typed your address by mistake: you can delete this email.',
             ],
             'bn' => [
                 'subject' => 'আপনার আবেদন পেয়েছি',
-                'text' => 'শিক্ষক হিসেবে যোগ দেওয়ার জন্য ধন্যবাদ। আমাদের টিম অনুমোদন দিলে আপনার ড্যাশবোর্ড চালু হবে।',
+                'text' => 'শিক্ষক হিসেবে যোগ দেওয়ার জন্য ধন্যবাদ। এখন যা হবে:',
                 'button' => 'আবেদনের অবস্থা দেখুন',
                 'note' => 'আপনি খোলেননি? তাহলে কেউ ভুলে আপনার ঠিকানা লিখেছেন, ইমেইলটি মুছে ফেলতে পারেন।',
             ],
@@ -43,13 +43,13 @@ class SiteMail extends Mailable
         'signed-in' => [
             'en' => [
                 'subject' => 'New login to your account',
-                'text' => 'Somebody has just logged in to your account (:account).',
+                'text' => 'Your account was used to log in just now.',
                 'button' => 'It was not me',
                 'note' => 'It was you? Then you do not have to do anything. If not, choose a new password at once.',
             ],
             'bn' => [
                 'subject' => 'আপনার অ্যাকাউন্টে নতুন লগইন',
-                'text' => 'এইমাত্র আপনার অ্যাকাউন্টে (:account) লগইন হয়েছে।',
+                'text' => 'এইমাত্র আপনার অ্যাকাউন্টে লগইন হয়েছে।',
                 'button' => 'এটা আমি নই',
                 'note' => 'আপনিই করেছেন? তাহলে কিছু করতে হবে না। না হলে এখনই নতুন পাসওয়ার্ড দিন।',
             ],
@@ -70,11 +70,25 @@ class SiteMail extends Mailable
         ],
     ];
 
+    /* What comes next, one after the other */
+    private const STEPS = [
+        'welcome' => [
+            'en' => ['Choose a course you like', 'Learn in your dashboard, any time', 'Finish the course and get your certificate'],
+            'bn' => ['পছন্দের কোর্স বেছে নিন', 'নিজের ড্যাশবোর্ডে যেকোনো সময় শিখুন', 'কোর্স শেষ করে সার্টিফিকেট নিন'],
+        ],
+        'welcome-teacher' => [
+            'en' => ['Our team reads your application', 'After the approval your dashboard opens', 'You add your first course'],
+            'bn' => ['আমাদের টিম আপনার আবেদন দেখবে', 'অনুমোদন হলে আপনার ড্যাশবোর্ড চালু হবে', 'তারপর আপনি প্রথম কোর্স যোগ করবেন'],
+        ],
+    ];
+
+    private const HELP = ['en' => 'Need help? Call us:', 'bn' => 'সাহায্য লাগবে? কল করুন:'];
+
     private const HELLO = ['en' => 'Hello :name,', 'bn' => 'প্রিয় :name,'];
 
     private const VISIT = [
-        'en' => ['time' => 'Time', 'place' => 'Place', 'device' => 'Device', 'ip' => 'IP address'],
-        'bn' => ['time' => 'সময়', 'place' => 'জায়গা', 'device' => 'ডিভাইস', 'ip' => 'IP ঠিকানা'],
+        'en' => ['account' => 'Account', 'time' => 'Time', 'place' => 'Place', 'device' => 'Device', 'ip' => 'IP address'],
+        'bn' => ['account' => 'অ্যাকাউন্ট', 'time' => 'সময়', 'place' => 'জায়গা', 'device' => 'ডিভাইস', 'ip' => 'IP ঠিকানা'],
     ];
 
     /** @param array{name: string, email: string, language: string, link: string, minutes?: int, visit?: array<string, ?string>} $details */
@@ -84,12 +98,20 @@ class SiteMail extends Mailable
 
     public function build(): self
     {
-        ['name' => $name, 'email' => $email, 'language' => $language, 'link' => $link] = $this->details;
+        ['name' => $name, 'language' => $language, 'link' => $link] = $this->details;
+        $bangla = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        $number = fn (int $value) => $language === 'bn' ? strtr((string) $value, $bangla) : (string) $value;
         $texts = array_map(
-            fn (string $text) => strtr($text, [':name' => $name, ':account' => $email, ':minutes' => $this->details['minutes'] ?? '']),
-            ['hello' => self::HELLO[$language]] + self::TEXTS[$this->kind][$language]
+            fn (string $text) => strtr($text, [':name' => $name, ':minutes' => $number($this->details['minutes'] ?? 0)]),
+            ['hello' => self::HELLO[$language], 'help' => self::HELP[$language]] + self::TEXTS[$this->kind][$language]
         );
-        $data = ['texts' => $texts, 'link' => $link, 'language' => $language, 'rows' => $this->describeVisit($language)];
+        $data = [
+            'texts' => $texts, 'number' => $number, 'link' => $link, 'language' => $language,
+            'steps' => self::STEPS[$this->kind][$language] ?? [],
+            'rows' => $this->describeVisit($language),
+            'color' => $this->kind === 'signed-in' ? '#e3242b' : '#0f5fb4', // red: "It was not me"
+            'website' => config('website.url'),
+        ];
 
         return $this->subject($texts['subject'].' | '.config('mail.from.name'))
             ->view('site.mail.html', $data)
@@ -99,10 +121,11 @@ class SiteMail extends Mailable
     /* ['Time' => '26 Dec 2026, 8:30 PM', 'Place' => 'Dhaka, Bangladesh' …], without what is not known */
     private function describeVisit(string $language): array
     {
-        if (! isset($this->details['visit'])) {
+        if ($this->kind !== 'signed-in') {
             return [];
         }
-        $visit = ['time' => now(config('website.timezone'))->format('j M Y, g:i A')] + $this->details['visit'];
+        $time = now(config('website.timezone'))->format('j M Y, g:i A');
+        $visit = ['account' => $this->details['email'], 'time' => $time] + ($this->details['visit'] ?? []);
         $rows = [];
         foreach (self::VISIT[$language] as $field => $label) {
             $rows[$label] = $visit[$field] ?? '';

@@ -29,7 +29,7 @@ import './SignInPage.css';
    After signing in everybody goes to the own dashboard (/dashboard).
    A link with state={{ next: '/checkout' }} goes to that page. */
 export default function SignInPage() {
-    const { t, language } = useLanguage();
+    const { t } = useLanguage();
     const { user, signIn, signUp, resetPassword, signOut } = useAccount();
     const { state } = useLocation();
     const navigate = useNavigate();
@@ -73,7 +73,7 @@ export default function SignInPage() {
     }
 
     function sendResetLink(email) {
-        return callApi('POST', '/account/forgot-password', { email, language });
+        return callApi('POST', '/account/forgot-password', { email });
     }
 
     async function choosePassword(password) {
@@ -102,7 +102,7 @@ export default function SignInPage() {
                     <WelcomePanel />
 
                     <div className="sign-in-main">
-                        {user && mode !== 'reset' && <SignedIn user={user} message={signedIn.loggedIn} onLogOut={logOut} />}
+                        {user && !['forgot', 'reset'].includes(mode) && <SignedIn user={user} message={signedIn.loggedIn} onLogOut={logOut} />}
 
                         {!user && ['login', 'signup'].includes(mode) && <SignInTabs mode={mode} onModeChange={showMode} />}
                         {!user && mode === 'login' && <LoginForm {...formProps} onLogIn={logIn} />}
@@ -113,9 +113,8 @@ export default function SignInPage() {
                                 onSignUp={openAccount}
                             />
                         )}
-                        {!user && mode === 'forgot' && (
-                            <ForgotPasswordForm {...formProps} onSend={sendResetLink} />
-                        )}
+                        {/* Also signed in: the button "It was not me" of an email comes here */}
+                        {mode === 'forgot' && <ForgotPasswordForm {...formProps} onSend={sendResetLink} />}
                         {mode === 'reset' && <ResetPasswordForm {...formProps} onReset={choosePassword} />}
                     </div>
                 </div>

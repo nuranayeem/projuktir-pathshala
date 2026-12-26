@@ -24,7 +24,8 @@ const eduexServer = createServer(async (request, response) => {
     const chunks = [];
     for await (const chunk of request) chunks.push(chunk);
     const body = JSON.parse(Buffer.concat(chunks));
-    if (request.url === '/api/site/mail/reset-password') return answer(200, eduex.emails.push(body) && {});
+    const kind = request.url.match(/^\/api\/site\/mail\/([\w-]+)$/)?.[1];
+    if (kind) return answer(200, eduex.emails.push({ kind, ...body }) && {});
     const id = request.url.split('/').at(-1);
     eduex.asked.push(body);
 
@@ -39,7 +40,7 @@ after(() => eduexServer.close());
 
 process.env.EDUEX_URL = `http://127.0.0.1:${eduexServer.address().port}`;
 process.env.DASHBOARD_KEY = KEY;
-const { openBrowser } = await startServer('projuktir-pathshala-test-dashboard');
+const { address, openBrowser } = await startServer('projuktir-pathshala-test-dashboard');
 
 let phone = 1711223300;
 const account = (role, email) => ({
@@ -114,9 +115,10 @@ test('a forgotten password: a link by email, once and only for an hour', async (
     const old = openBrowser();
     const email = 'forgot@gmail.com';
     await old('POST', '/account/sign-up', account('student', email));
+    const resetEmails = () => eduex.emails.filter(({ kind }) => kind === 'reset-password');
     const askLink = async (address = email) => {
-        const { status, data } = await send('POST', '/account/forgot-password', { email: address, language: 'bn' });
-        return { status, data, secret: eduex.emails.at(-1)?.link.split('#')[1] };
+        const { status, data } = await send('POST', '/account/forgot-password', { email: address });
+        return { status, data, secret: resetEmails().at(-1)?.link.split('#')[1] };
     };
     const change = (secret, password = 'new-password') => send('POST', '/account/reset-password', { secret, password });
     const canSignIn = async (password) =>
@@ -126,10 +128,10 @@ test('a forgotten password: a link by email, once and only for an hour', async (
     const unknown = await askLink('nobody@gmail.com');
     const first = await askLink(' FORGOT@gmail.com ');
     assert.deepEqual([unknown.status, unknown.data], [first.status, first.data]);
-    assert.equal(eduex.emails.length, 1);
-    assert.equal(eduex.emails[0].email, email);
-    assert.equal(eduex.emails[0].language, 'bn');
-    assert.match(eduex.emails[0].link, /^https?:\/\/[^/]+\/sign-in\?mode=reset#[\w-]{43}$/);
+    assert.equal(resetEmails().length, 1);
+    assert.equal(resetEmails()[0].email, email);
+    assert.equal(resetEmails()[0].language, 'en');
+    assert.match(resetEmails()[0].link, /^https?:\/\/[^/]+\/sign-in\?mode=reset#[\w-]{43}$/);
     const saved = await mongoose.models.User.findOne({ email }).select('+resetHash').lean();
     assert.ok(!JSON.stringify(saved).includes(first.secret)); // only its hash is in the database
 
@@ -161,4 +163,50 @@ test('a visitor hears it when the email can not be sent', async () => {
     const { status } = await openBrowser()('POST', '/account/forgot-password', { email: 'forgot@gmail.com' });
     eduex.isWorking = true;
     assert.equal(status, 503);
+});
+
+test('an email after signing up and after every sign in', async () => {
+    const agent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+    const post = (path, body) =>
+        fetch(`${address}/api/account/${path}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'User-Agent': agent,
+                Cookie: 'pp-language=bn',
+                'CF-IPCountry': 'BD',
+                'CF-IPCity': 'Dhaka',
+            },
+            body: JSON.stringify(body),
+        });
+    // The answer does not wait for the email
+    const waitFor = async (email, count) => {
+        const find = () => eduex.emails.filter((item) => item.email === email);
+        for (let i = 0; i < 40 && find().length < count; i += 1) await new Promise((resolve) => setTimeout(resolve, 25));
+        return find();
+    };
+
+    const student = account('student', 'emails.student@gmail.com');
+    assert.equal((await post('sign-up', student)).status, 201);
+    const [welcome] = await waitFor(student.email, 1);
+    assert.deepEqual([welcome.kind, welcome.name, welcome.language], ['welcome', 'Test student', 'bn']);
+
+    assert.equal((await post('sign-in', { login: student.phone, password: 'wrong-password' })).status, 401);
+    assert.equal((await post('sign-in', { login: student.phone, password: student.password })).status, 200);
+    const emails = await waitFor(student.email, 2);
+    assert.equal(emails.length, 2); // none for the wrong password
+    assert.equal(emails[1].kind, 'signed-in');
+    assert.equal(emails[1].visit.place, 'Dhaka, Bangladesh');
+    assert.equal(emails[1].visit.device, 'Chrome, Windows');
+    assert.match(emails[1].visit.ip, /127\.0\.0\.1|::1/);
+
+    const teacher = account('teacher', 'emails.teacher@gmail.com');
+    assert.equal((await post('sign-up', teacher)).status, 201);
+    assert.equal((await waitFor(teacher.email, 1))[0].kind, 'welcome-teacher');
+
+    // Without the dashboard there is no email, but everybody gets in
+    eduex.isWorking = false;
+    const { status } = await post('sign-in', { login: student.email, password: student.password });
+    eduex.isWorking = true;
+    assert.equal(status, 200);
 });

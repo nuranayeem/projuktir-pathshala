@@ -25,6 +25,10 @@ class SiteServiceProvider extends ServiceProvider
     {
         $this->app->make(Kernel::class)->prependMiddleware(OneDomain::class);
 
+        if (config('website.reply_to') !== '') {
+            config(['mail.reply_to' => ['address' => config('website.reply_to'), 'name' => config('mail.from.name')]]);
+        }
+
         // No limit for each visitor here: all requests come from the one server of the website
         Route::get('/api/site-content', fn (SiteContent $content) => $content->get());
 

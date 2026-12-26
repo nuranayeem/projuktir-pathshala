@@ -68,14 +68,17 @@ async function ask(user) {
     return answer;
 }
 
+/* "Web Development", not the id "web" */
+export async function getSubjectName(subject) {
+    const { courseCategories } = await getEduexContent();
+    return courseCategories.find(({ id }) => id === subject)?.name.en ?? subject;
+}
+
 async function describe({ id, isInDashboard, role, name, email, phone, subject, experience }) {
     const account = { isNew: !isInDashboard, role, name, email, phone };
 
     if (role === 'teacher') {
-        // The admin reads "Web Development", not the id "web"
-        const { courseCategories } = await getEduexContent();
-        const category = courseCategories.find((item) => item.id === subject);
-        return { ...account, subject: category?.name.en ?? subject, experience };
+        return { ...account, subject: await getSubjectName(subject), experience };
     }
 
     // The courses the student bought here are in the dashboard too

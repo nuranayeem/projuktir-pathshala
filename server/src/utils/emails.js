@@ -1,5 +1,5 @@
 import { config } from '../config/env.js';
-import { askDashboard, hasDashboard } from './dashboard.js';
+import { askDashboard, getSubjectName, hasDashboard } from './dashboard.js';
 import { readVisit } from './visit.js';
 
 /* The emails to students and teachers. EduEx writes and sends them: dashboard/app/Site/SiteMail.php */
@@ -14,12 +14,15 @@ export function sendWelcome(request, user) {
     sendLater(kind, user, { language: readLanguage(request), link: `${config.siteUrl}/dashboard` });
 }
 
-/* After every sign in: when, where and with what. So nobody uses an account in secret */
-export function sendSignedIn(request, user) {
-    sendLater('signed-in', user, {
+/* After every sign in: congratulations, with the time, place and device. A teacher also sees the course */
+export async function sendSignedIn(request, user) {
+    const visit = readVisit(request);
+    if (user.role === 'teacher') visit.course = await getSubjectName(user.subject).catch(() => user.subject);
+
+    sendLater(`signed-in-${user.role}`, user, {
         language: readLanguage(request),
-        link: `${config.siteUrl}/sign-in?mode=forgot`,
-        visit: readVisit(request),
+        link: config.siteUrl + (user.role === 'admin' ? '/ppi-admin' : '/dashboard'),
+        visit,
     });
 }
 

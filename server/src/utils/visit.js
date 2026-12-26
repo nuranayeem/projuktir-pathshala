@@ -1,4 +1,4 @@
-/* Where a visit comes from, for the email after signing in: { ip, place, device } */
+/* Where a visit comes from, for the email after signing in: { place, device } */
 
 const BROWSERS = [
     [/Edg(e|A|iOS)?\//, 'Edge'],
@@ -23,7 +23,6 @@ export function readVisit(request) {
     const find = (list) => list.find(([pattern]) => pattern.test(agent))?.[1];
 
     return {
-        ip: request.ip ?? '',
         place: readPlace(request),
         device: [find(BROWSERS), find(SYSTEMS)].filter(Boolean).join(', '),
     };

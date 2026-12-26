@@ -36,11 +36,17 @@ class SiteServiceProvider extends ServiceProvider
         Route::middleware(WebsiteOnly::class)
             ->post('/api/site/accounts/{account}', [AccountController::class, 'open'])
             ->where('account', '[a-f0-9]{24}');
-        Route::middleware(WebsiteOnly::class)->post('/api/site/mail/reset-password', [MailController::class, 'resetPassword']);
+        Route::middleware(WebsiteOnly::class)
+            ->post('/api/site/mail/{kind}', [MailController::class, 'send'])
+            ->whereIn('kind', array_keys(SiteMail::TEXTS));
         Route::middleware('web')->get('/site-door/{token}', [AccountController::class, 'enter'])
             ->whereAlphaNumeric('token')->name('site.door');
 
         Route::pushMiddlewareToGroup('api', SafeVideoPath::class);
+        Route::pushMiddlewareToGroup('api', RealAccounts::class);
+        Route::pushMiddlewareToGroup('web', RealAccounts::class);
+        Route::pushMiddlewareToGroup('api', SignInEmail::class);
+        Route::pushMiddlewareToGroup('web', SignInEmail::class);
         Route::pushMiddlewareToGroup('web', RepairPages::class);
         Route::pushMiddlewareToGroup('web', ToWebsite::class);
         Route::pushMiddlewareToGroup('web', SignInLanguage::class);

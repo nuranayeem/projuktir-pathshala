@@ -8,5 +8,8 @@ return [
     // Who gets the answers to the emails of the dashboard: they come from an address nobody reads
     'reply_to' => env('WEBSITE_REPLY_TO', ''),
 
+    // Gets the emails for the staff without a Gmail address, such as "somebody has logged in"
+    'office_email' => env('WEBSITE_OFFICE_EMAIL', ''),
+
     'timezone' => 'Asia/Dhaka', // of the times that are typed in the dashboard
 ];

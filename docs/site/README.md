@@ -108,13 +108,26 @@ set one with "Forgot password".
 The website reads courses, mentors, posts and categories from `/api/site-content` of this dashboard. For that
 the API of the website needs `EDUEX_URL`: the address of this dashboard.
 
+## Real accounts only
+
+Students and teachers need a Gmail address and a mobile number that is not made up. `app/Site/RealAccounts.php` checks
+it at every door of the dashboard and of the API of its apps, as `server/src/utils/checkForm.js` does on the website.
+
 ## Emails
 
-"Forgot password" on the website: its API asks this dashboard to send the email (`app/Site/MailController.php`). The
-email account of Settings > SMTP is used. With no host there it is `MAIL_MAILER` of the `.env`: on our cPanel `sendmail`,
-so the server sends the emails itself, as `MAIL_FROM_ADDRESS`. Answers go to `WEBSITE_REPLY_TO`. In the DNS of the
-domain SPF and DKIM (cPanel > Email Deliverability) allow the server to do that. When nothing can be sent, the visitor
-sees that the service is not available.
+The API of the website asks this dashboard to send its emails (`app/Site/MailController.php`, the texts are in
+`app/Site/SiteMail.php`): a welcome after signing up, the time, place and device after every sign in, and the link of
+"Forgot password". Who signs in at a door of the dashboard, such as `/ppi-admin`, gets the same email
+(`app/Site/SignInEmail.php`). When the address of an admin is not Gmail, it goes to `WEBSITE_OFFICE_EMAIL` of the `.env`.
+
+The email account of Settings > SMTP is used. With no host there it is `MAIL_MAILER` of the `.env`: on our cPanel `sendmail`,
+so the server sends the emails itself, as `MAIL_FROM_ADDRESS`. Leave the host empty there: that hosting blocks the ports
+of Gmail and Zoho. In the DNS of the domain SPF, DKIM (cPanel > Email Deliverability) and DMARC allow the server to send.
+
+`WEBSITE_REPLY_TO` in the `.env` gets the answers. Only an address of our own domain: the relay of the hosting takes an
+email with a Gmail address there for spam. cPanel > Track Delivery shows why an email was refused.
+
+When nothing can be sent, "Forgot password" says that the service is not available. Signing up and in still work.
 
 ## On this computer
 

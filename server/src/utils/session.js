@@ -23,8 +23,10 @@ export function endSession(response) {
 /* The user who sent the request, or null */
 export async function findSignedInUser(request) {
     try {
-        const { userId } = jwt.verify(request.cookies[COOKIE], config.jwtSecret, { algorithms: ['HS256'] });
-        return await User.findById(userId);
+        const { userId, iat } = jwt.verify(request.cookies[COOKIE], config.jwtSecret, { algorithms: ['HS256'] });
+        const user = await User.findById(userId);
+        const changedAt = Math.floor((user?.passwordChangedAt?.getTime() ?? 0) / 1000);
+        return iat >= changedAt ? user : null; // signed in with the old password
     } catch (error) {
         if (error instanceof jwt.JsonWebTokenError) return null; // no cookie, or an old one
         throw error;

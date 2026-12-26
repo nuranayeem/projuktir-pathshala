@@ -6,6 +6,9 @@ const userSchema = new Schema(
         email: { type: String, required: true, unique: true },
         phone: { type: String, required: true, unique: true }, // always 01XXXXXXXXX
         passwordHash: { type: String, required: true, select: false },
+        passwordChangedAt: Date, // who signed in before it has to sign in again
+        resetHash: { type: String, select: false }, // of the link in the email, see utils/passwordReset.js
+        resetUntil: { type: Date, select: false },
         role: { type: String, enum: ['student', 'teacher', 'admin'], default: 'student' },
 
         // Only for teachers. The admin checks them in the dashboard: "pending" becomes "active" or "rejected"

@@ -105,7 +105,7 @@ export const layout = [
     group('signIn', 'right-to-bracket', 'সাইন ইন', 'Sign in', {
         path: '/sign-in',
         title: 'signInPage.pageTitle',
-        parts: 'signInPage loginForm signUpForm forgotPasswordForm signedIn welcomePanel dashboardPage',
+        parts: 'signInPage loginForm signUpForm forgotPasswordForm resetPasswordForm signedIn welcomePanel dashboardPage',
     }),
     group('legal', 'scale-balanced', 'পলিসি', 'Policies', {
         path: '/legal/…',

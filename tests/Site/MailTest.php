@@ -91,6 +91,9 @@ class MailTest extends TestCase
             $email->assertSeeInText($text);
         }
         $email->assertDontSeeInHtml('Device'); // not known
+        $email->assertSeeInHtml('http://website.test/images/logo.png');
+        (new SiteMail('welcome', $form))->assertSeeInHtml('Choose a course you like');
+        (new SiteMail('reset-password', ['language' => 'bn', 'minutes' => 60] + $form))->assertSeeInHtml('৬০ মিনিট');
         (new SiteMail('signed-in', ['language' => 'bn', 'visit' => $visit] + $form))->assertSeeInHtml('জায়গা');
     }
 

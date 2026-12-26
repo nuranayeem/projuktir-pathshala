@@ -10,8 +10,8 @@ const { address, openBrowser } = await startServer('projuktir-pathshala-test');
 const student = {
     role: 'student',
     name: 'Test Student',
-    email: 'Student@Example.com',
-    phone: '+880 1711-111111',
+    email: 'Student.One@Gmail.com',
+    phone: '+880 1711-223344',
     password: 'test-password',
 };
 
@@ -49,8 +49,8 @@ test('sign up, sign out and sign in', async () => {
 
     const signUp = await send('POST', '/account/sign-up', student);
     assert.equal(signUp.status, 201);
-    assert.equal(signUp.data.user.email, 'student@example.com');
-    assert.equal(signUp.data.user.phone, '01711111111');
+    assert.equal(signUp.data.user.email, 'student.one@gmail.com');
+    assert.equal(signUp.data.user.phone, '01711223344');
     assert.equal(JSON.stringify(signUp.data).includes('password'), false);
     assert.match(signUp.headers.getSetCookie()[0], /HttpOnly; SameSite=Lax/);
     assert.equal((await send('GET', '/account')).data.user.name, 'Test Student');
@@ -59,24 +59,24 @@ test('sign up, sign out and sign in', async () => {
     assert.equal((await send('GET', '/account')).data.user, null);
 
     const { password } = student;
-    for (const login of ['student@example.com', '01711111111', '০১৭১১-১১১১১১']) {
+    for (const login of ['student.one@gmail.com', '01711223344', '০১৭১১-২২৩৩৪৪']) {
         assert.equal((await send('POST', '/account/sign-in', { login, password })).status, 200);
     }
 });
 
 test('the password is saved only as a hash', async () => {
-    const user = await mongoose.models.User.findOne({ phone: '01711111111' }).select('+passwordHash');
+    const user = await mongoose.models.User.findOne({ phone: '01711223344' }).select('+passwordHash');
     assert.match(user.passwordHash, /^\$2[aby]\$12\$/);
 });
 
 test('a wrong password and an unknown email give the same answer', async () => {
     const send = openBrowser();
     const wrong = await send('POST', '/account/sign-in', {
-        login: 'student@example.com',
+        login: 'student.one@gmail.com',
         password: 'wrong-one',
     });
     const unknown = await send('POST', '/account/sign-in', {
-        login: 'nobody@example.com',
+        login: 'nobody@gmail.com',
         password: 'wrong-one',
     });
 
@@ -89,7 +89,7 @@ test('database commands in place of a text do not work', async () => {
     const signIn = await send('POST', '/account/sign-in', { login: { $ne: '' }, password: { $ne: '' } });
     assert.equal(signIn.status, 401);
 
-    const message = await send('POST', '/messages', { name: { $gt: '' }, phone: ['01711111111'] });
+    const message = await send('POST', '/messages', { name: { $gt: '' }, phone: ['01711223344'] });
     assert.equal(message.status, 400);
 });
 
@@ -100,13 +100,13 @@ test('one email and one phone number have one account', async () => {
 });
 
 test('two sign ups at the same moment make one account', async () => {
-    const person = { ...student, email: 'twice@example.com', phone: '01722222222' };
+    const person = { ...student, email: 'twice.person@gmail.com', phone: '01722334455' };
     const answers = await Promise.all([1, 2].map(() => openBrowser()('POST', '/account/sign-up', person)));
     assert.deepEqual(answers.map((answer) => answer.status).sort(), [201, 409]);
 });
 
 test('nobody can make an admin account', async () => {
-    const person = { ...student, email: 'admin@example.com', phone: '01733333333' };
+    const person = { ...student, email: 'admin.person@gmail.com', phone: '01733445566' };
     assert.equal((await openBrowser()('POST', '/account/sign-up', { ...person, role: 'admin' })).status, 400);
 
     const tricky = await openBrowser()('POST', '/account/sign-up', { ...person, status: 'x', isAdmin: true });
@@ -114,7 +114,7 @@ test('nobody can make an admin account', async () => {
 });
 
 test('a teacher waits for our team', async () => {
-    const teacher = { ...student, role: 'teacher', email: 'teacher@example.com', phone: '01744444444' };
+    const teacher = { ...student, role: 'teacher', email: 'teacher.one@gmail.com', phone: '01744556677' };
     const wrong = await openBrowser()('POST', '/account/sign-up', teacher);
     assert.deepEqual(Object.keys(wrong.data.fields), ['subject', 'experience']);
 
@@ -239,4 +239,41 @@ test('without the database the API answers 503', async () => {
         await connectDatabase();
     }
     assert.equal((await fetch(`${address}/api/content`)).status, 200);
+});
+
+test('an account needs a real Gmail address and mobile number', async () => {
+    const { checkForm, gmail, realPhone } = await import('../src/utils/checkForm.js');
+    const isGood = (rule, value) => {
+        try {
+            return Boolean(checkForm({ value }, { value: rule }).value);
+        } catch {
+            return false;
+        }
+    };
+    for (const good of ['rahim.uddin@gmail.com', ' Rahim2026@Gmail.com ', 'r.a.h.i.m.u@gmail.com']) {
+        assert.ok(isGood(gmail, good), good);
+    }
+    const fake = ['a@mailinator.com', 'rahim@yahoo.com', 'rahimuddin@gmail.co', 'rahimuddin@gmail.com.bd', 'short@gmail.com'];
+    fake.push('rahim..uddin@gmail.com', '.rahimuddin@gmail.com', 'rahimuddin.@gmail.com', 'rahimuddin+1@gmail.com', `${'a'.repeat(31)}@gmail.com`);
+    for (const wrong of fake) assert.ok(!isGood(gmail, wrong), wrong);
+
+    for (const good of ['01733662435', '+8801733662435', '০১৭৩৩-৬৬২৪৩৫']) assert.ok(isGood(realPhone, good), good);
+    for (const wrong of ['01711111111', '01700000000', '01712345678', '01987654321', '01233662435', '0173366243']) {
+        assert.ok(!isGood(realPhone, wrong), wrong);
+    }
+
+    // An old account with another address does not get in, also not by its phone number
+    const { User } = mongoose.models;
+    const old = { ...student, email: 'old.student@gmail.com', phone: '01755667788' };
+    assert.equal((await openBrowser()('POST', '/account/sign-up', old)).status, 201);
+    await User.updateOne({ email: old.email }, { email: 'old@mailinator.com' });
+    for (const login of ['old@mailinator.com', old.phone]) {
+        const signIn = await openBrowser()('POST', '/account/sign-in', { login, password: old.password });
+        assert.equal(signIn.status, 403, login);
+    }
+    const unknown = await openBrowser()('POST', '/account/sign-in', { login: 'x@yahoo.com', password: 'whatever' });
+    assert.equal(unknown.status, 400);
+    await User.updateOne({ email: 'old@mailinator.com' }, { role: 'admin' }); // the team
+    const team = await openBrowser()('POST', '/account/sign-in', { login: 'old@mailinator.com', password: old.password });
+    assert.equal(team.status, 200);
 });

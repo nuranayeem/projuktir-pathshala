@@ -5,6 +5,7 @@ export const messages = {
     empty: { bn: 'এই ঘরটি পূরণ করুন', en: 'Please fill in this field' },
     tooLong: { bn: 'লেখাটি বেশি বড় হয়ে গেছে', en: 'This text is too long' },
     email: { bn: 'সঠিক ইমেইল লিখুন', en: 'Enter a valid email' },
+    gmail: { bn: 'আপনার আসল Gmail লিখুন (নাম@gmail.com)', en: 'Enter your real Gmail address (name@gmail.com)' },
     phone: { bn: 'সঠিক মোবাইল নম্বর লিখুন', en: 'Enter a valid mobile number' },
     choose: { bn: 'তালিকা থেকে একটি বেছে নিন', en: 'Choose one from the list' },
     shortPassword: { bn: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে', en: 'Password must be at least 6 characters' },
@@ -22,6 +23,11 @@ export const messages = {
     oldLink: {
         bn: 'লিংকটির মেয়াদ শেষ অথবা আগেই ব্যবহার হয়েছে। নতুন একটি লিংক নিন',
         en: 'This link is too old or already used. Please ask for a new one',
+    },
+
+    gmailOnly: {
+        bn: 'শুধু Gmail দিয়ে খোলা অ্যাকাউন্টে লগইন করা যায়',
+        en: 'Only accounts with a Gmail address can log in',
     },
 
     // Seminars

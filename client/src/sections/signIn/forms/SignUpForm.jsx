@@ -3,7 +3,7 @@ import { useLanguage } from '../../../context/LanguageContext';
 import { courseCategories, signInPage, signUpForm as text } from '../../../content/sections';
 import { whenFilled } from '../../../content/siteData';
 import { useForm } from '../../../hooks/useForm';
-import { isEmail, isPhoneNumber } from '../../../utils/validation';
+import { isGmail, isRealPhone } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';
 import FormField from '../../../components/FormField/FormField';
 import FormRow from '../../../components/FormField/FormRow';
@@ -30,11 +30,11 @@ const rules = {
     name: (value) => (value.trim().length >= 3 ? null : errors.name),
     phone: (value) => {
         if (!value.trim()) return errors.empty;
-        return isPhoneNumber(value) ? null : errors.phone;
+        return isRealPhone(value) ? null : errors.phone;
     },
     email: (value) => {
         if (!value.trim()) return errors.empty;
-        return isEmail(value) ? null : errors.email;
+        return isGmail(value) ? null : errors.gmail;
     },
     password: (value) => {
         if (!value) return errors.empty;
@@ -110,7 +110,7 @@ export default function SignUpForm({ startRole, onSignUp, onModeChange, onWrong 
                 label={t(text.email)}
                 icon="fa-regular fa-envelope"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="you@gmail.com"
                 autoComplete="email"
                 required
                 {...form.field('email')}

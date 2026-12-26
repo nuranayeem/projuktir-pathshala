@@ -41,6 +41,8 @@ class SiteServiceProvider extends ServiceProvider
             ->whereAlphaNumeric('token')->name('site.door');
 
         Route::pushMiddlewareToGroup('api', SafeVideoPath::class);
+        Route::pushMiddlewareToGroup('api', RealAccounts::class);
+        Route::pushMiddlewareToGroup('web', RealAccounts::class);
         Route::pushMiddlewareToGroup('web', RepairPages::class);
         Route::pushMiddlewareToGroup('web', ToWebsite::class);
         Route::pushMiddlewareToGroup('web', SignInLanguage::class);

@@ -16,8 +16,8 @@ const text = (value) => ({ bn: value, en: value });
 const account = {
     role: 'student',
     name: 'Test Admin',
-    email: 'admin@example.com',
-    phone: '01711111111',
+    email: 'admin.person@gmail.com',
+    phone: '01711223344',
     password: 'test-password',
 };
 
@@ -32,7 +32,7 @@ test('only an admin can use it', async () => {
     const paths = ['/summary', '/sections', '/sections/hero', '/courses', '/messages', '/users', '/nothing'];
     const visitor = openBrowser();
     const student = openBrowser();
-    await student('POST', '/account/sign-up', { ...account, email: 'a@example.com', phone: '01722222222' });
+    await student('POST', '/account/sign-up', { ...account, email: 'another.one@gmail.com', phone: '01722334455' });
 
     for (const path of paths) {
         assert.equal((await visitor('GET', `/admin${path}`)).status, 401);
@@ -358,8 +358,8 @@ test('messages, registrations, subscribers, comments and teachers', async () => 
 
     const teacher = {
         role: 'teacher',
-        email: 't@example.com',
-        phone: '01744444444',
+        email: 'teacher.one@gmail.com',
+        phone: '01744556677',
         subject: 'x',
         experience: 'x',
     };

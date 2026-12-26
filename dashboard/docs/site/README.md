@@ -108,6 +108,11 @@ set one with "Forgot password".
 The website reads courses, mentors, posts and categories from `/api/site-content` of this dashboard. For that
 the API of the website needs `EDUEX_URL`: the address of this dashboard.
 
+## Real accounts only
+
+Students and teachers need a Gmail address and a mobile number that is not made up. `app/Site/RealAccounts.php` checks
+it at every door of the dashboard and of the API of its apps, as `server/src/utils/checkForm.js` does on the website.
+
 ## Emails
 
 "Forgot password" on the website: its API asks this dashboard to send the email (`app/Site/MailController.php`). The

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '../../../context/LanguageContext';
 import { forgotPasswordForm as text, signInPage } from '../../../content/sections';
 import { useForm } from '../../../hooks/useForm';
-import { isEmail } from '../../../utils/validation';
+import { isGmail } from '../../../utils/validation';
 import Button from '../../../components/Button/Button';
 import FormField from '../../../components/FormField/FormField';
 import SmartLink from '../../../components/SmartLink/SmartLink';
@@ -11,7 +11,7 @@ import './forms.css';
 const rules = {
     email: (value) => {
         if (!value.trim()) return signInPage.errors.empty;
-        return isEmail(value) ? null : signInPage.errors.email;
+        return isGmail(value) ? null : signInPage.errors.gmail;
     },
 };
 
@@ -73,7 +73,7 @@ export default function ForgotPasswordForm({ onSend, onModeChange, onWrong }) {
                 label={t(text.email)}
                 icon="fa-regular fa-envelope"
                 type="email"
-                placeholder="you@example.com"
+                placeholder="you@gmail.com"
                 autoComplete="email"
                 {...form.field('email')}
             />

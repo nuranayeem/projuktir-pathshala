@@ -12,8 +12,9 @@ export const signInPage = {
     wrongMessage: { bn: 'লাল চিহ্নিত ঘরগুলো ঠিক করুন', en: 'Please fix the fields marked in red' },
     errors: {
         empty: { bn: 'এই ঘরটি পূরণ করুন', en: 'Please fill in this field' },
-        emailOrPhone: { bn: 'সঠিক ইমেইল বা মোবাইল নম্বর লিখুন', en: 'Enter a valid email or mobile number' },
+        emailOrPhone: { bn: 'আপনার Gmail বা মোবাইল নম্বর লিখুন', en: 'Enter your Gmail address or mobile number' },
         email: { bn: 'সঠিক ইমেইল লিখুন', en: 'Enter a valid email' },
+        gmail: { bn: 'আপনার আসল Gmail লিখুন (নাম@gmail.com)', en: 'Enter your real Gmail address (name@gmail.com)' },
         phone: { bn: 'সঠিক মোবাইল নম্বর লিখুন (০১XXXXXXXXX)', en: 'Enter a valid mobile number (01XXXXXXXXX)' },
         shortPassword: {
             bn: 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে',
@@ -80,8 +81,8 @@ export const loginForm = {
         bn: 'আপনার অ্যাকাউন্টে লগইন করে শেখা চালিয়ে যান।',
         en: 'Log in to your account and keep learning.',
     },
-    emailOrPhone: { bn: 'ইমেইল বা মোবাইল নম্বর', en: 'Email or mobile number' },
-    emailOrPhonePlaceholder: { bn: 'you@example.com / ০১XXXXXXXXX', en: 'you@example.com / 01XXXXXXXXX' },
+    emailOrPhone: { bn: 'Gmail বা মোবাইল নম্বর', en: 'Gmail or mobile number' },
+    emailOrPhonePlaceholder: { bn: 'you@gmail.com / ০১XXXXXXXXX', en: 'you@gmail.com / 01XXXXXXXXX' },
     password: { bn: 'পাসওয়ার্ড', en: 'Password' },
     passwordPlaceholder: { bn: 'আপনার পাসওয়ার্ড', en: 'Your password' },
     remember: { bn: 'আমাকে মনে রাখুন', en: 'Remember me' },
@@ -116,7 +117,7 @@ export const signUpForm = {
     namePlaceholder: { bn: 'আপনার নাম', en: 'Your name' },
     phone: { bn: 'মোবাইল নম্বর', en: 'Mobile number' },
     phonePlaceholder: { bn: '০১XXXXXXXXX', en: '01XXXXXXXXX' },
-    email: { bn: 'ইমেইল', en: 'Email' },
+    email: { bn: 'Gmail', en: 'Gmail' },
     teacherNote: {
         bn: 'আমাদের টিম অনুমোদন দিলে আপনার ড্যাশবোর্ড চালু হবে।',
         en: 'Your dashboard opens after our team approves you.',

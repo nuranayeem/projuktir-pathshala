@@ -153,7 +153,7 @@ server/
 | ----------------------------- | ------------------------------------------------------------------------- |
 | `GET /api/content`            | all sections, courses, posts, mentors, reviews, stories, offers, seminars |
 | `GET /api/account`            | who is signed in                                                          |
-| `POST /api/account/sign-up`   | opens an account. Teachers stay "pending" until we check them             |
+| `POST /api/account/sign-up`   | opens an account, only with a Gmail address and a real mobile number. Teachers stay "pending" until we check them |
 | `POST /api/account/sign-in`   | by email or mobile number                                                 |
 | `POST /api/account/sign-out`  |                                                                           |
 | `POST /api/account/forgot-password` | sends a link for a new password by email. It works once, for an hour |

@@ -15,8 +15,8 @@ async function openStudent() {
     const { status } = await send('POST', '/account/sign-up', {
         role: 'student',
         name: 'Test Student',
-        email: `student${students}@example.com`,
-        phone: `0171111111${students}`,
+        email: `student.nr${students}@gmail.com`,
+        phone: `0171122334${students}`,
         password: 'test-password',
     });
     assert.equal(status, 201);
@@ -137,7 +137,7 @@ test('a free course needs no payment', async () => {
 
 test('an admin confirms or cancels an order', async () => {
     const [admin, student] = [await openStudent(), await openStudent()];
-    await User.updateOne({ email: `student${students - 1}@example.com` }, { role: 'admin' });
+    await User.updateOne({ email: `student.nr${students - 1}@gmail.com` }, { role: 'admin' });
     const order = makeOrder();
     const { number } = (await student('POST', '/orders', order)).data.order;
 

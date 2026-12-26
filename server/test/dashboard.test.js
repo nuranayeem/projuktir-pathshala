@@ -195,14 +195,17 @@ test('an email after signing up and after every sign in', async () => {
     assert.equal((await post('sign-in', { login: student.phone, password: student.password })).status, 200);
     const emails = await waitFor(student.email, 2);
     assert.equal(emails.length, 2); // none for the wrong password
-    assert.equal(emails[1].kind, 'signed-in');
+    assert.equal(emails[1].kind, 'signed-in-student');
     assert.equal(emails[1].visit.place, 'Dhaka, Bangladesh');
     assert.equal(emails[1].visit.device, 'Chrome, Windows');
-    assert.match(emails[1].visit.ip, /127\.0\.0\.1|::1/);
+    assert.equal('course' in emails[1].visit, false);
 
     const teacher = account('teacher', 'emails.teacher@gmail.com');
     assert.equal((await post('sign-up', teacher)).status, 201);
     assert.equal((await waitFor(teacher.email, 1))[0].kind, 'welcome-teacher');
+    assert.equal((await post('sign-in', { login: teacher.email, password: teacher.password })).status, 200);
+    const [, teacherEmail] = await waitFor(teacher.email, 2);
+    assert.deepEqual([teacherEmail.kind, teacherEmail.visit.course], ['signed-in-teacher', 'Graphic Design']);
 
     // Without the dashboard there is no email, but everybody gets in
     eduex.isWorking = false;

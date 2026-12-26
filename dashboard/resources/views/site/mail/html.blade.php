@@ -80,15 +80,17 @@
                             </table>
                         @endif
 
-                        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
+                        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 {{ isset($texts['note']) ? 28 : 0 }}px;">
                             <tr>
-                                <td bgcolor="{{ $color }}" style="border-radius:12px;background:{{ $color }};">
+                                <td bgcolor="#0f5fb4" style="border-radius:12px;background:#0f5fb4;">
                                     <a href="{{ $link }}" style="display:inline-block;padding:14px 30px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;">{{ $texts['button'] }}</a>
                                 </td>
                             </tr>
                         </table>
 
-                        <p style="margin:0;color:#64708a;font-size:14px;line-height:1.6;">{{ $texts['note'] }}</p>
+                        @isset($texts['note'])
+                            <p style="margin:0;color:#64708a;font-size:14px;line-height:1.6;">{{ $texts['note'] }}</p>
+                        @endisset
                     </td>
                 </tr>
                 <tr>

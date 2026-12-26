@@ -53,9 +53,11 @@ class SignInEmail
             return;
         }
         try {
-            Mail::to($address)->send(new SiteMail('signed-in', [
-                'name' => $user->name, 'email' => $user->email, 'language' => $language, 'visit' => $visit,
-                'link' => config('website.url').($user->role === 'admin' ? '/forgot-password' : '/sign-in?mode=forgot'),
+            $role = $user->role === 'instructor' ? 'teacher' : $user->role;
+            Mail::to($address)->send(new SiteMail("signed-in-$role", [
+                'name' => $user->name, 'email' => $user->email, 'language' => $language,
+                'visit' => ['course' => $user->specialization] + $visit,
+                'link' => config('website.url').($role === 'admin' ? '/ppi-admin' : '/dashboard'),
             ]));
         } catch (Throwable $error) {
             report($error);
@@ -71,10 +73,10 @@ class SignInEmail
     private function readVisit(Request $request): array
     {
         $visit = [];
-        foreach (['ip', 'place', 'device'] as $field) {
+        foreach (['place', 'device'] as $field) {
             $visit[$field] = mb_substr(rawurldecode((string) $request->header("X-Visitor-$field")), 0, 200);
         }
 
-        return ['ip' => $visit['ip'] ?: $request->ip()] + $visit;
+        return $visit;
     }
 }

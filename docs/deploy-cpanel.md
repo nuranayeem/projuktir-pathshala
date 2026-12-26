@@ -47,4 +47,5 @@ The API makes new tables and columns by itself when it starts. It never deletes 
 ## A new version of the dashboard
 
 1. On our computer: change the files in `dashboard/`, commit, then `bash docs/publish-dashboard.sh`.
-2. In cPanel > **Git Version Control** > `dashboard` > Manage > Pull or Deploy: **Update from Remote**.
+2. In the Terminal of cPanel: `cd ~/dashboard && git fetch origin dashboard && git reset --hard FETCH_HEAD`.
+   The settings and uploaded files there are not in Git, so they stay.

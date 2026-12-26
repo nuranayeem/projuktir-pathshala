@@ -14,6 +14,7 @@
         <env name="MAIL_MAILER" value="array" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync" force="true"/>
         <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="WEBSITE_REPLY_TO" value="office@example.com" force="true"/>
         <env name="WEBSITE_URL" value="http://website.test" force="true"/>
         <env name="WEBSITE_KEY" value="only-for-the-tests-only-for-the-tests" force="true"/>
     </php>

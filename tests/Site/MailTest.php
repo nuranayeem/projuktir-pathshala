@@ -49,6 +49,14 @@ class MailTest extends TestCase
         (new ResetPasswordMail(['language' => 'bn'] + $this->form()))->assertSeeInHtml('নতুন পাসওয়ার্ড দিন');
     }
 
+    public function test_answers_go_to_the_office(): void
+    {
+        config(['mail.default' => 'array']);
+        $this->ask()->assertOk();
+        $email = Mail::mailer('array')->getSymfonyTransport()->messages()->last()->getOriginalMessage();
+        $this->assertSame('office@example.com', $email->getReplyTo()[0]->getAddress());
+    }
+
     public function test_a_failure_is_told(): void
     {
         config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '127.0.0.1', 'mail.mailers.smtp.port' => 1, 'mail.mailers.smtp.timeout' => 2]);

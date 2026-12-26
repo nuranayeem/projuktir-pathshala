@@ -111,7 +111,10 @@ the API of the website needs `EDUEX_URL`: the address of this dashboard.
 ## Emails
 
 "Forgot password" on the website: its API asks this dashboard to send the email (`app/Site/MailController.php`). The
-email account is only in Settings > SMTP. Without a real one there the visitor sees that the service is not available.
+email account of Settings > SMTP is used. With no host there it is `MAIL_MAILER` of the `.env`: on our cPanel `sendmail`,
+so the server sends the emails itself, as `MAIL_FROM_ADDRESS`. Answers go to `WEBSITE_REPLY_TO`. In the DNS of the
+domain SPF and DKIM (cPanel > Email Deliverability) allow the server to do that. When nothing can be sent, the visitor
+sees that the service is not available.
 
 ## On this computer
 

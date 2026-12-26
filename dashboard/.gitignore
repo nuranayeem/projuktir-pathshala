@@ -1,0 +1,21 @@
+# Secrets and files of this computer
+.env
+/php-local/demo-accounts.txt
+.DS_Store
+.phpunit.result.cache
+
+# Made by composer, Laravel and the installer
+/vendor
+/node_modules
+/public/storage
+/bootstrap/cache/*.php
+
+# Uploads, logs and sessions: they belong to the hosting, not to the code
+/storage/logs/*
+/storage/installed
+/storage/app/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+!.gitignore

@@ -7,7 +7,8 @@ use Illuminate\Mail\Mailable;
 /* The emails to who has an account: all look the same, only the texts are different.
 
    welcome, welcome-teacher  after signing up
-   signed-in                 after every sign in, with the time, the place and the device
+   signed-in-…               after every sign in, for a student, teacher or admin: congratulations, with the time, place
+                             and device. A teacher also sees the course
    reset-password            the link of "Forgot password" */
 class SiteMail extends Mailable
 {
@@ -40,19 +41,17 @@ class SiteMail extends Mailable
                 'note' => 'আপনি খোলেননি? তাহলে কেউ ভুলে আপনার ঠিকানা লিখেছেন, ইমেইলটি মুছে ফেলতে পারেন।',
             ],
         ],
-        'signed-in' => [
-            'en' => [
-                'subject' => 'New login to your account',
-                'text' => 'Your account was used to log in just now.',
-                'button' => 'It was not me',
-                'note' => 'It was you? Then you do not have to do anything. If not, choose a new password at once.',
-            ],
-            'bn' => [
-                'subject' => 'আপনার অ্যাকাউন্টে নতুন লগইন',
-                'text' => 'এইমাত্র আপনার অ্যাকাউন্টে লগইন হয়েছে।',
-                'button' => 'এটা আমি নই',
-                'note' => 'আপনিই করেছেন? তাহলে কিছু করতে হবে না। না হলে এখনই নতুন পাসওয়ার্ড দিন।',
-            ],
+        'signed-in-student' => [
+            'en' => ['subject' => 'Congratulations, you are in!', 'text' => 'You logged in as a student. Enjoy learning!', 'button' => 'Go to my dashboard'],
+            'bn' => ['subject' => 'অভিনন্দন, লগইন সফল হয়েছে', 'text' => 'আপনি স্টুডেন্ট হিসেবে লগইন করেছেন। আপনার শেখা আনন্দের হোক!', 'button' => 'আমার ড্যাশবোর্ড'],
+        ],
+        'signed-in-teacher' => [
+            'en' => ['subject' => 'Congratulations, you are in!', 'text' => 'You logged in as a teacher. Thank you for teaching with us!', 'button' => 'Go to my dashboard'],
+            'bn' => ['subject' => 'অভিনন্দন, লগইন সফল হয়েছে', 'text' => 'আপনি টিচার হিসেবে লগইন করেছেন। আমাদের সাথে শেখানোর জন্য ধন্যবাদ!', 'button' => 'আমার ড্যাশবোর্ড'],
+        ],
+        'signed-in-admin' => [
+            'en' => ['subject' => 'Congratulations, you are in!', 'text' => 'You logged in as an admin. Have a good day at work!', 'button' => 'Go to my dashboard'],
+            'bn' => ['subject' => 'অভিনন্দন, লগইন সফল হয়েছে', 'text' => 'আপনি অ্যাডমিন হিসেবে লগইন করেছেন। আপনার কাজের দিনটি ভালো কাটুক!', 'button' => 'আমার ড্যাশবোর্ড'],
         ],
         'reset-password' => [
             'en' => [
@@ -87,8 +86,8 @@ class SiteMail extends Mailable
     private const HELLO = ['en' => 'Hello :name,', 'bn' => 'প্রিয় :name,'];
 
     private const VISIT = [
-        'en' => ['account' => 'Account', 'time' => 'Time', 'place' => 'Place', 'device' => 'Device', 'ip' => 'IP address'],
-        'bn' => ['account' => 'অ্যাকাউন্ট', 'time' => 'সময়', 'place' => 'জায়গা', 'device' => 'ডিভাইস', 'ip' => 'IP ঠিকানা'],
+        'en' => ['course' => 'Course', 'account' => 'Account', 'time' => 'Time', 'place' => 'Place', 'device' => 'Device'],
+        'bn' => ['course' => 'কোর্স', 'account' => 'অ্যাকাউন্ট', 'time' => 'সময়', 'place' => 'জায়গা', 'device' => 'ডিভাইস'],
     ];
 
     /** @param array{name: string, email: string, language: string, link: string, minutes?: int, visit?: array<string, ?string>} $details */
@@ -109,7 +108,6 @@ class SiteMail extends Mailable
             'texts' => $texts, 'number' => $number, 'link' => $link, 'language' => $language,
             'steps' => self::STEPS[$this->kind][$language] ?? [],
             'rows' => $this->describeVisit($language),
-            'color' => $this->kind === 'signed-in' ? '#e3242b' : '#0f5fb4', // red: "It was not me"
             'website' => config('website.url'),
         ];
 
@@ -121,11 +119,14 @@ class SiteMail extends Mailable
     /* ['Time' => '26 Dec 2026, 8:30 PM', 'Place' => 'Dhaka, Bangladesh' …], without what is not known */
     private function describeVisit(string $language): array
     {
-        if ($this->kind !== 'signed-in') {
+        if (! str_starts_with($this->kind, 'signed-in-')) {
             return [];
         }
         $time = now(config('website.timezone'))->format('j M Y, g:i A');
         $visit = ['account' => $this->details['email'], 'time' => $time] + ($this->details['visit'] ?? []);
+        if ($this->kind !== 'signed-in-teacher') {
+            unset($visit['course']);
+        }
         $rows = [];
         foreach (self::VISIT[$language] as $field => $label) {
             $rows[$label] = $visit[$field] ?? '';

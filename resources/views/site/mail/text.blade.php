@@ -1,3 +1,5 @@
+{!! $texts['subject'] !!}
+
 {!! $texts['hello'] !!}
 
 {!! $texts['text'] !!}
@@ -11,7 +13,9 @@
 
 {!! $texts['button'] !!}: {!! $link !!}
 
+@isset($texts['note'])
 {!! $texts['note'] !!}
 
+@endisset
 {!! $texts['help'] !!} {{ config('website.phone') }}
 {!! $website !!}

@@ -20,7 +20,7 @@ class MailController
             // Only to our own website, whoever asks
             'link' => ['required', 'string', 'max:500', 'starts_with:'.config('website.url').'/'],
             'minutes' => ($kind === 'reset-password' ? 'required' : 'nullable').'|integer|min:1',
-            'visit' => 'array:ip,place,device',
+            'visit' => 'array:course,place,device',
             'visit.*' => 'nullable|string|max:200',
         ]);
 

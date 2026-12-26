@@ -116,7 +116,8 @@ it at every door of the dashboard and of the API of its apps, as `server/src/uti
 ## Emails
 
 The API of the website asks this dashboard to send its emails (`app/Site/MailController.php`, the texts are in
-`app/Site/SiteMail.php`): a welcome after signing up, the time, place and device after every sign in, and the link of
+`app/Site/SiteMail.php`): a welcome after signing up, congratulations with the time, place and device after
+every sign in (a teacher also sees the course), and the link of
 "Forgot password". Who signs in at a door of the dashboard, such as `/ppi-admin`, gets the same email
 (`app/Site/SignInEmail.php`). When the address of an admin is not Gmail, it goes to `WEBSITE_OFFICE_EMAIL` of the `.env`.
 

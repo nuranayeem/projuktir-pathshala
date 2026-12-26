@@ -72,29 +72,33 @@ class MailTest extends TestCase
     {
         Mail::fake();
         $form = ['name' => 'Rahim', 'email' => 'rahim.uddin@gmail.com', 'language' => 'en', 'link' => 'http://website.test/dashboard'];
-        $visit = ['ip' => '203.0.113.7', 'place' => 'Dhaka, Bangladesh', 'device' => ''];
+        $visit = ['course' => 'Web Development', 'place' => 'Dhaka, Bangladesh', 'device' => ''];
         $send = fn (string $kind, array $more = []) => $this->withHeader('X-Dashboard-Key', config('website.key'))
             ->postJson("/api/site/mail/$kind", $more + $form);
 
-        foreach (['welcome', 'welcome-teacher', 'signed-in'] as $kind) {
+        foreach (['welcome', 'welcome-teacher', 'signed-in-student', 'signed-in-teacher', 'signed-in-admin'] as $kind) {
             $send($kind)->assertOk();
             Mail::assertSent(SiteMail::class, fn ($mail) => $mail->kind === $kind && $mail->hasTo('rahim.uddin@gmail.com'));
         }
         $send('reset-password')->assertUnprocessable(); // needs its minutes
-        $send('signed-in', ['visit' => ['other' => 'x']])->assertUnprocessable();
+        $send('signed-in-student', ['visit' => ['other' => 'x']])->assertUnprocessable();
         $send('other')->assertNotFound();
 
         $this->travelTo('2026-12-26 14:30:00 UTC');
-        $email = new SiteMail('signed-in', ['visit' => $visit] + $form);
-        foreach (['rahim.uddin@gmail.com', '26 Dec 2026, 8:30 PM', 'Dhaka, Bangladesh', '203.0.113.7'] as $text) {
+        $email = new SiteMail('signed-in-teacher', ['visit' => $visit] + $form);
+        foreach (['rahim.uddin@gmail.com', '26 Dec 2026, 8:30 PM', 'Dhaka, Bangladesh', 'Web Development', 'Congratulations', 'as a teacher'] as $text) {
             $email->assertSeeInHtml($text);
             $email->assertSeeInText($text);
         }
         $email->assertDontSeeInHtml('Device'); // not known
+        $email->assertDontSeeInHtml('not me');
+        $student = new SiteMail('signed-in-student', ['visit' => $visit] + $form);
+        $student->assertSeeInHtml('as a student');
+        $student->assertDontSeeInHtml('Web Development'); // only for a teacher
         $email->assertSeeInHtml('http://website.test/images/logo.png');
         (new SiteMail('welcome', $form))->assertSeeInHtml('Choose a course you like');
         (new SiteMail('reset-password', ['language' => 'bn', 'minutes' => 60] + $form))->assertSeeInHtml('৬০ মিনিট');
-        (new SiteMail('signed-in', ['language' => 'bn', 'visit' => $visit] + $form))->assertSeeInHtml('জায়গা');
+        (new SiteMail('signed-in-student', ['language' => 'bn', 'visit' => $visit] + $form))->assertSeeInHtml('জায়গা');
     }
 
     public function test_who_signs_in_at_the_dashboard_gets_an_email(): void
@@ -104,7 +108,7 @@ class MailTest extends TestCase
         $admin = User::where('role', 'admin')->first();
         $admin->forceFill(['password' => bcrypt('local-password')])->save();
         $signIn = fn (string $password) => $this
-            ->withHeaders(['X-Visitor-ip' => '203.0.113.7', 'X-Visitor-place' => 'Dhaka%2C%20Bangladesh', 'X-Visitor-device' => 'Chrome%2C%20Windows'])
+            ->withHeaders(['X-Visitor-place' => 'Dhaka%2C%20Bangladesh', 'X-Visitor-device' => 'Chrome%2C%20Windows'])
             ->post('/login', ['email' => $admin->email, 'password' => $password]);
 
         $signIn('wrong-password');
@@ -117,9 +121,10 @@ class MailTest extends TestCase
         Mail::assertSent(SiteMail::class, function ($mail) {
             $mail->assertSeeInHtml('Dhaka, Bangladesh');
             $mail->assertSeeInHtml('Chrome, Windows');
-            $mail->assertSeeInHtml('203.0.113.7');
+            $mail->assertSeeInHtml('as an admin');
+            $mail->assertSeeInHtml('http://website.test/ppi-admin');
 
-            return $mail->kind === 'signed-in' && $mail->hasTo('office.person@gmail.com');
+            return $mail->kind === 'signed-in-admin' && $mail->hasTo('office.person@gmail.com');
         });
 
         $this->get('/admin/dashboard'); // only for signing in, not for every page

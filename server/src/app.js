@@ -15,6 +15,7 @@ import { orderRoutes } from './routes/orderRoutes.js';
 import { registrationRoutes } from './routes/registrationRoutes.js';
 import { seoRoutes } from './routes/seoRoutes.js';
 import { subscriberRoutes } from './routes/subscriberRoutes.js';
+import { tellVisit } from './utils/visit.js';
 
 export const app = express();
 
@@ -40,9 +41,11 @@ function isForEduex({ path, headers }) {
     return path.startsWith('/api/') && !OUR_API.test(path);
 }
 
-app.use((request, response, next) =>
-    showWebsite && isForEduex(request) ? showWebsite(request, response) : next()
-);
+app.use((request, response, next) => {
+    if (!showWebsite) return next();
+    tellVisit(request);
+    return isForEduex(request) ? showWebsite(request, response) : next();
+});
 
 /* The API of the dashboard: docs/dashboard-api.md */
 app.use('/api', allowDashboard);

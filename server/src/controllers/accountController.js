@@ -2,8 +2,9 @@ import { config } from '../config/env.js';
 import { messages } from '../constants/messages.js';
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
-import { checkForm, email, oneOf, phone, text } from '../utils/checkForm.js';
+import { checkForm, email, gmail, isGmail, oneOf, phone, realPhone, text } from '../utils/checkForm.js';
 import { hasDashboard, openDashboard } from '../utils/dashboard.js';
+import { readLanguage, sendSignedIn, sendWelcome } from '../utils/emails.js';
 import { checkPassword, hashPassword, isPasswordCorrect } from '../utils/password.js';
 import { changePassword, sendResetLink } from '../utils/passwordReset.js';
 import { endSession, findSignedInUser, startSession } from '../utils/session.js';
@@ -21,8 +22,8 @@ export async function signUp(request, response) {
 
     const form = checkForm(request.body, {
         name: text(3, 60),
-        email,
-        phone,
+        email: gmail,
+        phone: realPhone,
         ...(isTeacher && { subject: text(1, 40), experience: text(1, 40) }),
     });
 
@@ -43,6 +44,7 @@ export async function signUp(request, response) {
     if (isTeacher && hasDashboard) await applyAsTeacher(user);
 
     startSession(response, user, true);
+    sendWelcome(request, user);
     response.status(201).json({ user: user.toPublic() });
 }
 
@@ -56,18 +58,26 @@ export async function signIn(request, response) {
     const isCorrect = await isPasswordCorrect(request.body?.password, user?.passwordHash);
 
     if (!isCorrect) {
+        if (field === 'email' && !isGmail(login)) {
+            throw new ApiError(400, messages.wrongFields, { login: messages.gmail });
+        }
         throw new ApiError(401, messages.wrongLogin, { password: messages.wrongLogin });
+    }
+    // An old account. The team keeps its own addresses
+    if (user.role !== 'admin' && !isGmail(user.email)) {
+        throw new ApiError(403, messages.gmailOnly, { login: messages.gmailOnly });
     }
 
     startSession(response, user, request.body.isRemembered === true);
+    sendSignedIn(request, user);
     response.json({ user: user.toPublic() });
 }
 
-/* POST /api/account/forgot-password  { email, language }: sends a link to choose a new password.
+/* POST /api/account/forgot-password  { email }: sends a link to choose a new password.
    The answer is the same without such an account */
 export async function forgotPassword(request, response) {
-    const form = checkForm(request.body, { email });
-    await sendResetLink(form.email, request.body.language === 'bn' ? 'bn' : 'en');
+    const form = checkForm(request.body, { email: gmail });
+    await sendResetLink(form.email, readLanguage(request));
     response.json({});
 }
 
@@ -80,6 +90,7 @@ export async function resetPassword(request, response) {
     if (!user) throw new ApiError(410, messages.oldLink);
 
     startSession(response, user, false);
+    sendSignedIn(request, user);
     response.json({ user: user.toPublic() });
 }
 

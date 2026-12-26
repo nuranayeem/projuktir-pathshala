@@ -45,6 +45,29 @@ export function oneOf(choices) {
     return (sent) => (choices.includes(sent) ? { value: sent } : { error: messages.choose });
 }
 
+/* An address that Gmail can have: 6 to 30 letters and digits, with single dots between them.
+   If somebody reads it can only be seen by sending an email */
+export function isGmail(text) {
+    return /^[a-z0-9](\.?[a-z0-9]){5,29}@gmail\.com$/i.test(text.trim());
+}
+
+/* 01711111111 or 01712345678: nobody has such a number, people type it to get past a form */
+function isMadeUp(number) {
+    const end = number.slice(-8);
+    return /(\d)\1{6}/.test(number) || '0123456789'.includes(end) || '9876543210'.includes(end);
+}
+
+/* For accounts: only Gmail */
+export function gmail(sent) {
+    return isGmail(sent) ? { value: sent.toLowerCase() } : { error: messages.gmail };
+}
+
+/* For accounts: a mobile number that is not made up */
+export function realPhone(sent) {
+    const { value } = phone(sent);
+    return value && !isMadeUp(value) ? { value } : { error: messages.phone };
+}
+
 export function email(sent) {
     const isCorrect = sent.length <= 100 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sent);
     return isCorrect ? { value: sent.toLowerCase() } : { error: messages.email };

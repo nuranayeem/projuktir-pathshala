@@ -21,13 +21,20 @@ export function AccountProvider({ startUser, children }) {
         return answer.user;
     }
 
+    /* form: { secret, password }, from the link in the email */
+    async function resetPassword(form) {
+        const answer = await callApi('POST', '/account/reset-password', form);
+        setUser(answer.user);
+        return answer.user;
+    }
+
     async function signOut() {
         await callApi('POST', '/account/sign-out');
         setUser(null);
     }
 
     return (
-        <AccountContext.Provider value={{ user, signIn, signUp, signOut }}>
+        <AccountContext.Provider value={{ user, signIn, signUp, resetPassword, signOut }}>
             {children}
         </AccountContext.Provider>
     );

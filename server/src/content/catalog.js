@@ -130,6 +130,7 @@ export const catalog = [
         loginForm: ['লগইন ফর্ম', 'Log in form'],
         signUpForm: ['সাইন আপ ফর্ম', 'Sign up form'],
         forgotPasswordForm: ['পাসওয়ার্ড ভুলে গেলে', 'Forgot password'],
+        resetPasswordForm: ['নতুন পাসওয়ার্ড দেওয়া', 'New password'],
         signedIn: ['লগইনের পরের লেখা', 'After signing in'],
         welcomePanel: ['স্বাগত প্যানেল', 'Welcome panel'],
         dashboardPage: ['ড্যাশবোর্ড খোলার পেজ', 'Page that opens the dashboard'],

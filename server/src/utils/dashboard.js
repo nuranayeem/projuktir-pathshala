@@ -23,25 +23,40 @@ export async function openDashboard(user) {
     return answer;
 }
 
-async function ask(user) {
-    let response;
-    let answer;
+/* Asks EduEx with the secret key. body may be a promise. Gives { response, answer }, or 503 when EduEx does not answer */
+async function callEduex(path, body) {
     try {
-        response = await fetch(`${config.eduexUrl}/api/site/accounts/${user.id}`, {
+        const response = await fetch(`${config.eduexUrl}${path}`, {
             method: 'POST',
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
                 'X-Dashboard-Key': config.dashboardKey,
             },
-            body: JSON.stringify(await describe(user)),
+            body: JSON.stringify(await body),
             signal: AbortSignal.timeout(WAIT_FOR),
         });
-        answer = await response.json();
+        return { response, answer: await response.json() };
     } catch (error) {
         console.error('EduEx does not answer:', error.message);
         throw new ApiError(503, messages.serviceUnavailable);
     }
+}
+
+/* For everything that only works or does not work */
+export async function askDashboard(path, body) {
+    if (!hasDashboard) throw new ApiError(503, messages.serviceUnavailable);
+
+    const { response, answer } = await callEduex(path, body);
+    if (!response.ok) {
+        console.error(`EduEx answered ${response.status} to ${path}:`, answer.message);
+        throw new ApiError(503, messages.serviceUnavailable);
+    }
+    return answer;
+}
+
+async function ask(user) {
+    const { response, answer } = await callEduex(`/api/site/accounts/${user.id}`, describe(user));
 
     // The admin deleted the account there
     if (response.status === 404 && user.isInDashboard) return { status: 'rejected', reason: '', address: null };

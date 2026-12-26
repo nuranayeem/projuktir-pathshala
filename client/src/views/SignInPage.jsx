@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from '../router/router';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccount } from '../context/AccountContext';
-import { forgotPasswordForm, signedIn, signInPage } from '../content/sections';
+import { signedIn, signInPage } from '../content/sections';
+import { callApi } from '../services/api';
 import { getDescription } from '../utils/places';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useToast } from '../hooks/useToast';
@@ -14,6 +15,7 @@ import SignInTabs from '../sections/signIn/SignInTabs/SignInTabs';
 import LoginForm from '../sections/signIn/forms/LoginForm';
 import SignUpForm from '../sections/signIn/forms/SignUpForm';
 import ForgotPasswordForm from '../sections/signIn/forms/ForgotPasswordForm';
+import ResetPasswordForm from '../sections/signIn/forms/ResetPasswordForm';
 import SignedIn from '../sections/signIn/SignedIn/SignedIn';
 import './SignInPage.css';
 
@@ -21,13 +23,14 @@ import './SignInPage.css';
    /sign-in?mode=signup               open an account
    /sign-in?mode=signup&role=teacher  open an account as a teacher
    /sign-in?mode=forgot               forgot password
+   /sign-in?mode=reset#secret         a new password, from the link in the email
    /sign-in?mode=out                  signed out in the dashboard: here too, then the home page
 
    After signing in everybody goes to the own dashboard (/dashboard).
    A link with state={{ next: '/checkout' }} goes to that page. */
 export default function SignInPage() {
-    const { t } = useLanguage();
-    const { user, signIn, signUp, signOut } = useAccount();
+    const { t, language } = useLanguage();
+    const { user, signIn, signUp, resetPassword, signOut } = useAccount();
     const { state } = useLocation();
     const navigate = useNavigate();
     const [address, setAddress] = useSearchParams();
@@ -35,7 +38,7 @@ export default function SignInPage() {
     const [toast, showToast] = useToast();
     usePageTitle(signInPage.pageTitle, getDescription('signIn'));
 
-    const mode = address.get('mode') || 'login'; // "login", "signup" or "forgot"
+    const mode = address.get('mode') || 'login'; // "login", "signup", "forgot" or "reset"
 
     useEffect(() => {
         if (mode !== 'out') return;
@@ -69,9 +72,13 @@ export default function SignInPage() {
         }
     }
 
-    // The server can not send emails yet
-    function showResetMessage() {
-        showToast(t(forgotPasswordForm.soon));
+    function sendResetLink(email) {
+        return callApi('POST', '/account/forgot-password', { email, language });
+    }
+
+    async function choosePassword(password) {
+        setIsLeaving(true);
+        await resetPassword({ secret: window.location.hash.slice(1), password });
     }
 
     function showWrongMessage(error) {
@@ -95,9 +102,9 @@ export default function SignInPage() {
                     <WelcomePanel />
 
                     <div className="sign-in-main">
-                        {user && <SignedIn user={user} message={signedIn.loggedIn} onLogOut={logOut} />}
+                        {user && mode !== 'reset' && <SignedIn user={user} message={signedIn.loggedIn} onLogOut={logOut} />}
 
-                        {!user && mode !== 'forgot' && <SignInTabs mode={mode} onModeChange={showMode} />}
+                        {!user && ['login', 'signup'].includes(mode) && <SignInTabs mode={mode} onModeChange={showMode} />}
                         {!user && mode === 'login' && <LoginForm {...formProps} onLogIn={logIn} />}
                         {!user && mode === 'signup' && (
                             <SignUpForm
@@ -107,8 +114,9 @@ export default function SignInPage() {
                             />
                         )}
                         {!user && mode === 'forgot' && (
-                            <ForgotPasswordForm {...formProps} onSend={showResetMessage} />
+                            <ForgotPasswordForm {...formProps} onSend={sendResetLink} />
                         )}
+                        {mode === 'reset' && <ResetPasswordForm {...formProps} onReset={choosePassword} />}
                     </div>
                 </div>
             </Container>

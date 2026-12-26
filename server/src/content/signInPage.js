@@ -159,12 +159,26 @@ export const forgotPasswordForm = {
     },
     email: { bn: 'ইমেইল', en: 'Email' },
     button: { bn: 'রিসেট লিংক পাঠান', en: 'Send reset link' },
-    soon: {
-        bn: 'ইমেইলে রিসেট লিংক শীঘ্রই চালু হবে, এখন ০১৭৩৩-৬৬২৪৩৫ নম্বরে কল করুন',
-        en: 'Reset links by email are coming soon, please call 01733-662435 for now',
+    sentTitle: { bn: 'ইমেইল দেখুন', en: 'Check your email' },
+    sentText: {
+        bn: '{email} দিয়ে অ্যাকাউন্ট থাকলে একটি লিংক পাঠানো হয়েছে। লিংকটি ১ ঘণ্টা কাজ করবে। না পেলে স্প্যাম ফোল্ডার দেখুন।',
+        en: 'If there is an account with {email}, we have sent a link to it. It works for 1 hour. Not there? Look in the spam folder.',
     },
+    sendAgain: { bn: 'আবার পাঠান', en: 'Send again' },
     needHelp: { bn: 'সাহায্য দরকার?', en: 'Need help?' },
     contact: { bn: 'আমাদের সাথে যোগাযোগ করুন', en: 'Contact us' },
+};
+
+/* The page of the link in the email */
+export const resetPasswordForm = {
+    title: { bn: 'নতুন পাসওয়ার্ড দিন', en: 'Choose a new password' },
+    text: {
+        bn: 'এরপর থেকে এই পাসওয়ার্ড দিয়ে লগইন করবেন।',
+        en: 'You will log in with this password from now on.',
+    },
+    password: { bn: 'নতুন পাসওয়ার্ড', en: 'New password' },
+    button: { bn: 'পাসওয়ার্ড বদলান', en: 'Change password' },
+    newLink: { bn: 'নতুন লিংক নিন', en: 'Get a new link' },
 };
 
 /* Shown after log in or sign up */

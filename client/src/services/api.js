@@ -5,12 +5,14 @@ const noConnection = {
 
 /* What went wrong.
    text    the message for the visitor: { bn, en }
-   fields  the message for every wrong field of a form: { email: { bn, en } } (optional) */
+   fields  the message for every wrong field of a form: { email: { bn, en } } (optional)
+   status  the number of the answer, such as 404 (optional) */
 class ApiError extends Error {
-    constructor(text, fields) {
+    constructor(text, fields, status) {
         super(text.en);
         this.text = text;
         this.fields = fields;
+        this.status = status;
     }
 }
 
@@ -34,7 +36,7 @@ export async function callApi(method, path, data) {
     }
 
     if (!response.ok) {
-        throw new ApiError(answer.message || noConnection, answer.fields);
+        throw new ApiError(answer.message || noConnection, answer.fields, response.status);
     }
     return answer;
 }

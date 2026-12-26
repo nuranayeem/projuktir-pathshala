@@ -19,6 +19,10 @@ export const messages = {
         bn: 'ইমেইল/মোবাইল নম্বর অথবা পাসওয়ার্ড ঠিক নেই',
         en: 'The email/mobile number or the password is not correct',
     },
+    oldLink: {
+        bn: 'লিংকটির মেয়াদ শেষ অথবা আগেই ব্যবহার হয়েছে। নতুন একটি লিংক নিন',
+        en: 'This link is too old or already used. Please ask for a new one',
+    },
 
     // Seminars
     seminarOver: { bn: 'এই সেমিনারের রেজিস্ট্রেশন শেষ', en: 'Registration for this seminar is closed' },

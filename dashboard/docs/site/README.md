@@ -108,6 +108,11 @@ set one with "Forgot password".
 The website reads courses, mentors, posts and categories from `/api/site-content` of this dashboard. For that
 the API of the website needs `EDUEX_URL`: the address of this dashboard.
 
+## Emails
+
+"Forgot password" on the website: its API asks this dashboard to send the email (`app/Site/MailController.php`). The
+email account is only in Settings > SMTP. Without a real one there the visitor sees that the service is not available.
+
 ## On this computer
 
 `serve-dashboard.cmd` starts the dashboard at http://localhost:8011 with its own database (port 3308, folder

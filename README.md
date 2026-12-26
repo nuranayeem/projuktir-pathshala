@@ -156,6 +156,8 @@ server/
 | `POST /api/account/sign-up`   | opens an account. Teachers stay "pending" until we check them             |
 | `POST /api/account/sign-in`   | by email or mobile number                                                 |
 | `POST /api/account/sign-out`  |                                                                           |
+| `POST /api/account/forgot-password` | sends a link for a new password by email. It works once, for an hour |
+| `POST /api/account/reset-password`  | the new password, from the page of the link                          |
 | `GET /api/comments?post=<id>` | comments under a blog post                                                |
 | `POST /api/comments`          | writes a comment                                                          |
 | `PUT /api/comments/<id>/like` | likes it, or takes the like back                                          |
@@ -257,7 +259,6 @@ In a component, `t(title)` gives the text in the language the visitor has chosen
 
 ## Not ready yet
 
-- Password reset by email.
 - Automatic payment (SSLCommerz or bKash). Now our team checks every payment.
 - The video classes of a recorded course on the website, for the students who bought it.
 - The wishlist and the offer reminders are saved only in the visitor's own browser.

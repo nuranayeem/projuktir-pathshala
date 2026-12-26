@@ -32,6 +32,7 @@ class SiteServiceProvider extends ServiceProvider
         Route::middleware(WebsiteOnly::class)
             ->post('/api/site/accounts/{account}', [AccountController::class, 'open'])
             ->where('account', '[a-f0-9]{24}');
+        Route::middleware(WebsiteOnly::class)->post('/api/site/mail/reset-password', [MailController::class, 'resetPassword']);
         Route::middleware('web')->get('/site-door/{token}', [AccountController::class, 'enter'])
             ->whereAlphaNumeric('token')->name('site.door');
 

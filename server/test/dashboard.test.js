@@ -7,7 +7,7 @@ import { startServer } from './helpers/startServer.js';
 /* Students and teachers sign in here and go on to their dashboard in EduEx. This small server answers in its place */
 const KEY = 'only-for-the-tests-0123456789abcdef';
 const both = (text) => ({ bn: text, en: text });
-const eduex = { isWorking: true, accounts: {}, asked: [] };
+const eduex = { isWorking: true, accounts: {}, asked: [], emails: [] };
 const content = {
     courseCategories: [{ id: 'design', icon: 'fa-solid fa-pen', name: both('Graphic Design') }],
     blogCategories: [],
@@ -24,6 +24,7 @@ const eduexServer = createServer(async (request, response) => {
     const chunks = [];
     for await (const chunk of request) chunks.push(chunk);
     const body = JSON.parse(Buffer.concat(chunks));
+    if (request.url === '/api/site/mail/reset-password') return answer(200, eduex.emails.push(body) && {});
     const id = request.url.split('/').at(-1);
     eduex.asked.push(body);
 
@@ -106,4 +107,58 @@ test('an application is sent later when the dashboard was off', async () => {
     eduex.isWorking = true;
     assert.equal((await late('POST', '/account/dashboard')).data.status, 'pending');
     assert.ok(eduex.accounts[data.user.id]);
+});
+
+test('a forgotten password: a link by email, once and only for an hour', async () => {
+    const send = openBrowser();
+    const old = openBrowser();
+    const email = 'forgot@example.com';
+    await old('POST', '/account/sign-up', account('student', email));
+    const askLink = async (address = email) => {
+        const { status, data } = await send('POST', '/account/forgot-password', { email: address, language: 'bn' });
+        return { status, data, secret: eduex.emails.at(-1)?.link.split('#')[1] };
+    };
+    const change = (secret, password = 'new-password') => send('POST', '/account/reset-password', { secret, password });
+    const canSignIn = async (password) =>
+        (await openBrowser()('POST', '/account/sign-in', { login: email, password })).status === 200;
+
+    // The same answer without an account, and no email
+    const unknown = await askLink('nobody@example.com');
+    const first = await askLink(' FORGOT@example.com ');
+    assert.deepEqual([unknown.status, unknown.data], [first.status, first.data]);
+    assert.equal(eduex.emails.length, 1);
+    assert.equal(eduex.emails[0].email, email);
+    assert.equal(eduex.emails[0].language, 'bn');
+    assert.match(eduex.emails[0].link, /^https?:\/\/[^/]+\/sign-in\?mode=reset#[\w-]{43}$/);
+    const saved = await mongoose.models.User.findOne({ email }).select('+resetHash').lean();
+    assert.ok(!JSON.stringify(saved).includes(first.secret)); // only its hash is in the database
+
+    // Only the newest link, and only with a good password
+    const { secret } = await askLink();
+    assert.equal((await change(first.secret)).status, 410);
+    assert.equal((await change(secret, 'short')).status, 400);
+    for (const wrong of [undefined, null, '', { $ne: null }, 'x'.repeat(43)]) {
+        assert.equal((await change(wrong)).status, 410);
+    }
+    assert.ok(await canSignIn('test-password'));
+
+    await new Promise((resolve) => setTimeout(resolve, 1100)); // a cookie knows only whole seconds
+    const changed = await change(secret);
+    assert.equal(changed.status, 200);
+    assert.equal((await send('GET', '/account')).data.user.email, email); // signed in
+    assert.equal((await old('GET', '/account')).data.user, null); // everybody else is signed out
+    assert.ok(await canSignIn('new-password'));
+    assert.ok(!(await canSignIn('test-password')));
+    assert.equal((await change(secret)).status, 410); // used
+
+    const late = await askLink();
+    await mongoose.models.User.updateOne({ email }, { resetUntil: new Date(Date.now() - 1000) });
+    assert.equal((await change(late.secret)).status, 410);
+});
+
+test('a visitor hears it when the email can not be sent', async () => {
+    eduex.isWorking = false;
+    const { status } = await openBrowser()('POST', '/account/forgot-password', { email: 'forgot@example.com' });
+    eduex.isWorking = true;
+    assert.equal(status, 503);
 });

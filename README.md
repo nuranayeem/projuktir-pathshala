@@ -6,7 +6,7 @@ Website of Projuktir Pathshala Institute, built with Next.js, Express and MySQL.
 | -------------------------- | --------- | ------------------------------------------------------------- |
 | Frontend (Next.js, React)  | `client/` | ready                                                         |
 | Backend (Express, MySQL)   | `server/` | ready                                                         |
-| Dashboard                  |           | API ready, see [docs/dashboard-api.md](docs/dashboard-api.md) |
+| Dashboard (EduEx, Laravel) | `dashboard/` | ready, see [its README](dashboard/README.md)               |
 
 ## Start
 

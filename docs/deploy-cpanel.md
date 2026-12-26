@@ -2,11 +2,14 @@
 
 Everything is on one cPanel account: the website, its API, the dashboard (EduEx) and both databases.
 
-| Folder on the server | What it is                                                                        |
-| -------------------- | --------------------------------------------------------------------------------- |
-| `~/website`          | the website and its API: the branch `website` of this repository, already built    |
-| `~/website-uploads`  | the pictures and videos from the dashboard. Not in Git: keep a backup              |
-| `~/dashboard`        | EduEx: the branch `dashboard`                                                     |
+We work only in the branch `main`: `client/` and `server/` are the website, `dashboard/` is EduEx. The two other
+branches are what the server gets. A script fills them, never change them by hand.
+
+| Folder on the server | What it is                                                              |
+| -------------------- | ----------------------------------------------------------------------- |
+| `~/website`          | the website and its API: the branch `website`, already built            |
+| `~/website-uploads`  | the pictures and videos from the dashboard. Not in Git: keep a backup   |
+| `~/dashboard`        | EduEx: the branch `dashboard`, the same as the folder `dashboard/`      |
 
 Visitors only see `https://projuktirpathshala.com`. LiteSpeed gives every visit to one Node.js program
 (`server/app.cjs`). It answers the API itself, shows the website (Next.js), and gets `/ppi-admin`, `/admin`,
@@ -32,7 +35,7 @@ cPanel > **Setup Node.js App**: Node.js 24, mode Production, application root `w
 | `DASHBOARD_KEY`  | the same as `WEBSITE_KEY` in `~/dashboard/.env`                          |
 | `UPLOADS_FOLDER` | `/home/<account>/website-uploads`                                        |
 
-## A new version
+## A new version of the website
 
 1. On our computer: `npm test`, then `bash docs/build-website.sh`. It builds the website and commits it to the
    branch `website`. Push that branch.
@@ -40,3 +43,8 @@ cPanel > **Setup Node.js App**: Node.js 24, mode Production, application root `w
    the website again.
 
 The API makes new tables and columns by itself when it starts. It never deletes any.
+
+## A new version of the dashboard
+
+1. On our computer: change the files in `dashboard/`, commit, then `bash docs/publish-dashboard.sh`.
+2. In cPanel > **Git Version Control** > `dashboard` > Manage > Pull or Deploy: **Update from Remote**.

@@ -112,9 +112,13 @@ the API of the website needs `EDUEX_URL`: the address of this dashboard.
 
 "Forgot password" on the website: its API asks this dashboard to send the email (`app/Site/MailController.php`). The
 email account of Settings > SMTP is used. With no host there it is `MAIL_MAILER` of the `.env`: on our cPanel `sendmail`,
-so the server sends the emails itself, as `MAIL_FROM_ADDRESS`. Answers go to `WEBSITE_REPLY_TO`. In the DNS of the
-domain SPF and DKIM (cPanel > Email Deliverability) allow the server to do that. When nothing can be sent, the visitor
-sees that the service is not available.
+so the server sends the emails itself, as `MAIL_FROM_ADDRESS`. Leave the host empty there: that hosting blocks the ports
+of Gmail and Zoho. In the DNS of the domain SPF, DKIM (cPanel > Email Deliverability) and DMARC allow the server to send.
+
+`WEBSITE_REPLY_TO` in the `.env` gets the answers. Only an address of our own domain: the relay of the hosting takes an
+email with a Gmail address there for spam. cPanel > Track Delivery shows why an email was refused.
+
+When nothing can be sent, the visitor sees that the service is not available.
 
 ## On this computer
 

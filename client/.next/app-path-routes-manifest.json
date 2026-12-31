@@ -23,6 +23,7 @@
   "/orders/page": "/orders",
   "/reviews/page": "/reviews",
   "/seminars/[id]/page": "/seminars/[id]",
+  "/seminars/page": "/seminars",
   "/sign-in/page": "/sign-in",
   "/success-stories/page": "/success-stories",
   "/verify-certificate/page": "/verify-certificate"

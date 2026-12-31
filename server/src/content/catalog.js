@@ -77,7 +77,8 @@ export const catalog = [
         toolLogos: ['টুলের লোগো', 'Logos of the tools'],
     }),
     page('seminar', 'সেমিনার', 'Seminar', {
-        seminarPage: ['সেমিনার পেজের লেখা', 'Texts of the page'],
+        seminarsPage: ['সেমিনার তালিকার পেজের লেখা', 'Texts of the seminars list page'],
+        seminarPage: ['একটি সেমিনার পেজের লেখা', 'Texts of a single seminar page'],
         seminarForm: ['রেজিস্ট্রেশন ফর্ম', 'Registration form'],
     }),
     page('batches', 'আপকামিং ব্যাচ', 'Upcoming batches', {

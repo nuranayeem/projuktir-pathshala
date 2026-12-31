@@ -5,7 +5,7 @@ export const seminarPage = {
         bn: 'ফ্রি সেমিনার | প্রযুক্তির পাঠশালা ইনস্টিটিউট',
         en: 'Free Seminar | Projuktir Pathshala Institute',
     },
-    allSeminars: { text: { bn: 'ফ্রি সেমিনার', en: 'Free seminars' }, link: '/#seminar' },
+    allSeminars: { text: { bn: 'ফ্রি সেমিনার', en: 'Free seminars' }, link: '/seminars' },
     label: { bn: 'ফ্রি সেমিনার', en: 'Free seminar' },
     close: { bn: 'বন্ধ করুন', en: 'Close' },
     date: { bn: 'তারিখ', en: 'Date' },

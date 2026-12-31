@@ -53,7 +53,7 @@ export const layout = [
         path: '/batches',
         title: 'batchesPage.pageTitle',
         canHide: true,
-        parts: 'batchesPage batches',
+        parts: 'list:batches batchesPage batches',
     }),
     group('offers', 'tags', 'অফার', 'Offers', {
         path: '/offers',
@@ -61,9 +61,11 @@ export const layout = [
         canHide: true,
         parts: 'list:offers offersPage partners* sisterConcerns* paymentMethods*',
     }),
-    group('seminar', 'chalkboard-user', 'ফ্রি সেমিনার', 'Free seminars', {
-        path: '/seminars/…',
-        parts: 'list:seminars seminarPage seminarForm',
+    group('seminar', 'chalkboard-user', 'আপকামিং সেমিনার', 'Upcoming seminars', {
+        path: '/seminars',
+        title: 'seminarsPage.pageTitle',
+        canHide: true,
+        parts: 'list:seminars seminarsPage seminarPage seminarForm',
     }),
     group('about', 'building-columns', 'আমাদের সম্পর্কে', 'About us', {
         path: '/about',

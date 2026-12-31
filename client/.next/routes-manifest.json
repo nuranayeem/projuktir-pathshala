@@ -255,6 +255,12 @@
       "namedRegex": "^/reviews(?:/)?$"
     },
     {
+      "page": "/seminars",
+      "regex": "^/seminars(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/seminars(?:/)?$"
+    },
+    {
       "page": "/sign-in",
       "regex": "^/sign\\-in(?:/)?$",
       "routeKeys": {},

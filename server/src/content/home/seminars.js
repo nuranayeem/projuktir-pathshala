@@ -24,10 +24,10 @@ export const seminars = {
     detailsText: { bn: 'বিস্তারিত দেখুন', en: 'See Details' }, // when registration is closed
     allButton: {
         text: { bn: 'সকল সেমিনার দেখুন', en: 'View All Seminars' },
-        link: '#',
+        link: '/seminars',
     },
     liveButton: {
         text: { bn: 'আজকের লাইভ সেমিনারে জয়েন করুন', en: "Join Today's Live Seminar" },
-        link: '#',
+        link: '/seminars',
     },
 };

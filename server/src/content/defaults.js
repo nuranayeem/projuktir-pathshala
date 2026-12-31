@@ -41,6 +41,7 @@ export * from './offersPage.js';
 export * from './orderPages.js';
 export * from './searchText.js';
 export * from './seminarPage.js';
+export * from './seminarsPage.js';
 export * from './shared/aboutUs.js';
 export * from './shared/numbers.js';
 export * from './shared/partners.js';

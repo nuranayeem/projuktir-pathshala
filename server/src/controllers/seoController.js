@@ -9,6 +9,7 @@ const PAGES = [
     '/',
     '/courses',
     '/batches',
+    '/seminars',
     '/offers',
     '/about',
     '/contact',

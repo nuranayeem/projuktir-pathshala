@@ -7,9 +7,9 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/FO0GkOk1pIIWwZVUmzbAz/_buildManifest.js",
-    "static/FO0GkOk1pIIWwZVUmzbAz/_ssgManifest.js",
-    "static/FO0GkOk1pIIWwZVUmzbAz/_clientMiddlewareManifest.js"
+    "static/hDCoY5159OPk1P9cYpAE0/_buildManifest.js",
+    "static/hDCoY5159OPk1P9cYpAE0/_ssgManifest.js",
+    "static/hDCoY5159OPk1P9cYpAE0/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/123nn_v7hqore.js",
@@ -240,6 +240,16 @@
       ]
     },
     "/reviews/page": {
+      "otherChunks": [
+        "static/chunks/123nn_v7hqore.js",
+        "static/chunks/1w998bag4a2ul.js",
+        "static/chunks/3a7y6nje5ak0a.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/seminars/page": {
       "otherChunks": [
         "static/chunks/123nn_v7hqore.js",
         "static/chunks/1w998bag4a2ul.js",

@@ -217,7 +217,7 @@
         seminars: {
             needsId: false,
             hints: true,
-            optional: ['removeAfter', 'about', 'points'],
+            optional: ['courseId', 'removeAfter', 'about', 'points'],
             sample: {
                 courseId: 1, topic: text(), title: text(), date: '2026-12-21T14:30:00.000Z',
                 removeAfter: '2026-12-22T14:30:00.000Z', venue: 'online',
@@ -1059,6 +1059,7 @@
                 if (!payload.topic?.en && !payload.topic?.bn) payload.topic = { ...payload.title };
                 payload.about = fillBoth(payload.about);
                 if (!payload.about?.en && !payload.about?.bn) payload.about = null;
+                if (!payload.courseId) payload.courseId = null;
                 if (!payload.removeAfter) payload.removeAfter = null;
                 if (Array.isArray(payload.points)) {
                     payload.points = payload.points.map(fillBoth).filter((p) => p?.en || p?.bn);

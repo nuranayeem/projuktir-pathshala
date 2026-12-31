@@ -70,6 +70,9 @@ async function addEduex(content) {
             categoryDetails: [...sections.categoryDetails, ...emptyDetails],
         },
         reviews: reviews.filter(hasCourse),
-        seminars: seminars.filter(hasCourse),
+        seminars: seminars.map(({ courseId, ...seminar }) => ({
+            ...seminar,
+            ...(courseIds.has(courseId) && { courseId }),
+        })),
     };
 }

@@ -5,7 +5,7 @@ import { order, required, twoLanguages } from './parts.js';
 const seminarSchema = new Schema({
     _id: String, // the address of the page: /seminars/graphic-design
     order,
-    courseId: { type: Number, ref: 'Course', required: true }, // the photo and the mentor come from it
+    courseId: { type: Number, ref: 'Course' }, // optional: photo and mentor come from it when linked
     topic: required(twoLanguages), // short name for the table on the home page
     title: required(twoLanguages),
     date: { type: Date, required: true }, // day and time it starts

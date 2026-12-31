@@ -67,7 +67,7 @@ export function getItem(request, response) {
 /* POST /api/admin/courses: a new item, at the end of the list */
 export async function addItem(request, response) {
     const list = LISTS[request.params.list];
-    const id = await makeId(list.model, request.body?.id);
+    const id = await makeId(list.model, request.body?.id, request.body);
     const item = new list.model(id === undefined ? {} : { _id: id });
     const last = await list.model.findOne().sort({ order: -1 }).lean();
 
@@ -118,7 +118,7 @@ export async function orderItems(request, response) {
     response.json({});
 }
 
-async function makeId(model, sentId) {
+async function makeId(model, sentId, body) {
     const { instance } = model.schema.path('_id');
 
     if (instance === 'ObjectId') return undefined; // the database makes it
@@ -137,6 +137,22 @@ async function makeId(model, sentId) {
         return (last?._id || 0) + 1;
     }
 
+    // Seminars can omit id: make a clean slug from the title or topic automatically
+    if (model === Seminar && (sentId === undefined || sentId === null || sentId === '')) {
+        const raw = body?.title?.en || body?.topic?.en || body?.title?.bn || body?.topic?.bn || 'seminar';
+        const base =
+            String(raw)
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 50) || 'seminar';
+        let slug = base;
+        for (let n = 2; await model.exists({ _id: slug }); n += 1) {
+            slug = `${base}-${n}`;
+        }
+        return slug;
+    }
+
     // It becomes the address of the page: /blog/ai-future
     if (typeof sentId !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(sentId)) {
         throw new ApiError(400, messages.wrongFields, { id: messages.wrongIds });
@@ -153,6 +169,7 @@ async function saveItem(list, item, body) {
 
     for (const [name, value] of Object.entries(fields)) {
         if (name.startsWith('_') || !list.model.schema.path(name)) errors[name] = messages.unknownField;
+        else if (name === 'removeAfter' && (value === '' || value === null)) item.set(name, undefined);
         else item.set(name, value ?? undefined);
     }
     Object.assign(errors, await findWrongFields(item), await findWrongChoices(list, item));

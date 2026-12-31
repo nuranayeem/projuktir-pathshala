@@ -9,10 +9,11 @@ const seminarSchema = new Schema({
     topic: required(twoLanguages), // short name for the table on the home page
     title: required(twoLanguages),
     date: { type: Date, required: true }, // day and time it starts
+    removeAfter: Date, // optional: auto-remove from the website after this date & time (defaults to date)
     venue: { type: String, enum: ['online', 'offline'], required: true },
     seats: required(Number),
     seatsLeft: required(Number),
-    about: required(twoLanguages), // also the text under the link on Google
+    about: twoLanguages, // optional short summary, also used for Google
     points: [twoLanguages], // what the visitor will learn
 });
 

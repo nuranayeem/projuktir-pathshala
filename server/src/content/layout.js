@@ -71,7 +71,7 @@ export const layout = [
         path: '/about',
         title: 'aboutPage.pageTitle',
         canHide: true,
-        parts: `aboutPage aboutUs* mission* numbers* whyUs* howWeTeach* approvalList* freeCounselling*
+        parts: `aboutPage aboutUs* mission* numbers* whyUs* howWeTeach* approvals* freeCounselling*
             partners* sisterConcerns*`,
     }),
     group('contact', 'envelope', 'যোগাযোগ', 'Contact', {

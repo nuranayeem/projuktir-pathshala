@@ -92,7 +92,6 @@ export const catalog = [
         mission: ['লক্ষ্য ও স্বপ্ন', 'Mission'],
         whyUs: ['কেন আমরা', 'Why us'],
         howWeTeach: ['যেভাবে শেখাই', 'How we teach'],
-        approvalList: ['অনুমোদনের তালিকা', 'List of approvals'],
         freeCounselling: ['ফ্রি কাউন্সেলিং', 'Free counselling'],
     }),
     page('contact', 'যোগাযোগ', 'Contact', {

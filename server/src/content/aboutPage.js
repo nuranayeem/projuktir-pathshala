@@ -143,22 +143,6 @@ export const howWeTeach = {
     ],
 };
 
-export const approvalList = {
-    title: { bn: 'আমাদের অনুমোদন ও স্বীকৃতি', en: 'Our Approvals & Authorisations' },
-    text: {
-        bn: 'সরকারি নিবন্ধন আর দেশের প্রধান আইটি সংগঠনগুলোর সদস্যপদ: আপনি নিশ্চিন্তে একটি বৈধ প্রতিষ্ঠানে শিখছেন।',
-        en: "Government registration and membership of the country's leading IT bodies: you are learning at a fully legal institute.",
-    },
-    logos: [
-        { name: { bn: 'ট্রেড লাইসেন্স', en: 'Trade License' }, image: '/images/approvals/gov-seal.png' },
-        { name: 'DBID', image: '/images/approvals/dbid.png' },
-        { name: 'e-CAB', image: '/images/approvals/ecab.png' },
-        { name: 'NSDA', image: '/images/approvals/gov-seal.png' },
-        { name: 'BASIS', image: '/images/approvals/basis.png' },
-        { name: 'BACCO', image: '/images/approvals/bacco.png' },
-    ],
-};
-
 export const freeCounselling = {
     title: { bn: 'আপনার যাত্রা শুরু হোক আজই', en: 'Start your journey today' },
     text: {

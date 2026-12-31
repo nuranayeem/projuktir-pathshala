@@ -34,7 +34,7 @@ class BatchController
             'all' => $batches->count(),
             'batches' => $batches->filter(fn ($batch) => $state === 'all' || $batch->state() === $state),
             'waiting' => $courses->diffKeys($codes)->map(fn ($title, $id) => ['title' => $title, 'code' => self::suggest($title, $id, $codes->all())]),
-            'canAdd' => $courses->intersectByKeys($codes)->isNotEmpty(),
+            'canAdd' => $courses->isNotEmpty(),
             'without' => self::students()->whereIn('e.course_id', $courses->intersectByKeys($codes)->keys())->whereNull('b.id')->count(),
         ]);
     }
@@ -60,18 +60,28 @@ class BatchController
 
     public function create(Request $request): View
     {
-        $codes = DB::table('site_course_codes')->pluck('code', 'course_id');
-
-        return $this->form(new Batch(['mode' => 'online', 'status' => 'draft', 'days' => [], 'course_id' => $request->integer('course')]), Batch::courses()->intersectByKeys($codes));
+        return $this->form(new Batch([
+            'mode' => 'online',
+            'status' => 'open',
+            'starts_on' => now(config('website.timezone'))->addDays(7)->startOfDay(),
+            'days' => [6, 1, 3],
+            'time_from' => '20:00',
+            'time_to' => '22:00',
+            'seats' => 30,
+            'course_id' => $request->integer('course'),
+        ]), Batch::courses());
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $course = (int) $request->validate(['course_id' => 'required|integer|exists:site_course_codes'])['course_id'];
-        $batch = Batch::add($course, $this->read($request, $course));
+        $courses = Batch::courses();
+        $course = (int) $request->validate(['course_id' => ['required', 'integer', Rule::in($courses->keys()->all())]])['course_id'];
+        $codes = DB::table('site_course_codes')->pluck('code', 'course_id');
+        Batch::ensureCode($course, self::suggest($courses[$course], $course, $codes->all()));
+        Batch::add($course, $this->read($request, $course));
         self::saved();
 
-        return redirect()->route('admin.website.batches.show', $batch);
+        return redirect()->route('admin.website.batches');
     }
 
     public function edit(Batch $batch): View
@@ -85,13 +95,13 @@ class BatchController
         Batch::prepareNext($batch->course_id);
         self::saved();
 
-        return redirect()->route('admin.website.batches.show', $batch);
+        return redirect()->route('admin.website.batches');
     }
 
     public function destroy(Batch $batch): RedirectResponse
     {
         if (! $batch->remove()) {
-            ToastMagic::error(AdminLanguage::pick('শুধু শিক্ষার্থী ছাড়া খসড়া ব্যাচ মোছা যায়', 'Only a draft without students can be deleted'));
+            ToastMagic::error(AdminLanguage::pick('শুধু শিক্ষার্থী ছাড়া ও শুরু না হওয়া ব্যাচ মোছা যায়', 'Only a batch without students that has not started can be deleted'));
 
             return back();
         }

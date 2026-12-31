@@ -94,6 +94,12 @@ class Batch extends Model
         return $this->state() === 'open' && ! $this->isFull();
     }
 
+    /* Any batch that has not started yet and has no students can be deleted in one click */
+    public function canDelete(): bool
+    {
+        return in_array($this->state(), ['draft', 'upcoming', 'open'], true) && (int) $this->taken === 0;
+    }
+
     /* "Sat, Mon, Wed · 8:30 PM–10:00 PM" in both languages, or null when nothing is filled in */
     public function time(): ?array
     {
@@ -202,6 +208,29 @@ class Batch extends Model
         });
     }
 
+    /* Ensures a course has a batch code before adding a batch, without creating an extra empty draft */
+    public static function ensureCode(int $course, string $suggested): void
+    {
+        if (self::code($course) !== null) {
+            return;
+        }
+        $hasStudents = Enrollment::where('course_id', $course)
+            ->whereIn('status', [Enrollment::STATUS_APPROVED, Enrollment::STATUS_COMPLETED])
+            ->whereHas('user', fn ($query) => $query->where('role', 'student'))
+            ->exists();
+        if ($hasStudents) {
+            self::setCode($course, $suggested);
+
+            return;
+        }
+        DB::table('site_course_codes')->insertOrIgnore([
+            'course_id' => $course,
+            'code' => $suggested,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
     public static function code(int $course): ?string
     {
         return DB::table('site_course_codes')->where('course_id', $course)->value('code');
@@ -224,17 +253,18 @@ class Batch extends Model
         return sprintf('%s-%02d', $code, $number);
     }
 
-    /* Only a draft nobody saw. When it was the last one, its number is free again */
+    /* Any batch that has not started yet and has no students can be removed. When it was the last one, its number is free again */
     public function remove(): bool
     {
         return DB::transaction(function () {
             $code = DB::table('site_course_codes')->where('course_id', $this->course_id)->lockForUpdate()->first();
-            if ($this->status !== 'draft' || DB::table('site_batch_students')->where('batch_id', $this->id)->exists()) {
+            if (! in_array($this->state(), ['draft', 'upcoming', 'open'], true)
+                || DB::table('site_batch_students')->where('batch_id', $this->id)->exists()) {
                 return false;
             }
             $this->delete();
-            if ($code->last_number === $this->number) {
-                DB::table('site_course_codes')->where('course_id', $this->course_id)->update(['last_number' => $this->number - 1]);
+            if ($code && $code->last_number === $this->number) {
+                DB::table('site_course_codes')->where('course_id', $this->course_id)->update(['last_number' => max(0, $this->number - 1)]);
             }
 
             return true;

@@ -71,6 +71,15 @@
                 <a href="{{ route('admin.website.batches.show', $batch) }}" class="site-button small">{{ AdminLanguage::pick('শিক্ষার্থী', 'Students') }}</a>
                 @php($text = AdminLanguage::pick('এডিট', 'Edit').': '.$batch->name)
                 <a href="{{ route('admin.website.batches.edit', $batch) }}" class="site-button small icon edit" title="{{ $text }}" aria-label="{{ $text }}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
+                @if ($batch->canDelete())
+                    @php($delText = AdminLanguage::pick('মুছুন', 'Delete').': '.$batch->name)
+                    <form method="POST" action="{{ route('admin.website.batches.destroy', $batch) }}" style="display:inline;"
+                        onsubmit="return confirm('{{ AdminLanguage::pick($batch->name.' ব্যাচটি মুছবেন?', 'Delete batch '.$batch->name.'?') }}')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="site-button small icon" title="{{ $delText }}" aria-label="{{ $delText }}" style="color:#c9252d;"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+                    </form>
+                @endif
             </div>
         </article>
     @empty

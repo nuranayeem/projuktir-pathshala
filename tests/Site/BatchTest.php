@@ -250,6 +250,42 @@ class BatchTest extends TestCase
         $this->assertSame('full', $courses()['Web']['batches'][0]['status']);
     }
 
+    public function test_new_batch_auto_codes_course_and_empty_upcoming_or_open_batch_can_be_deleted(): void
+    {
+        $figma = $this->makeCourse('Figma UI Design');
+        $this->actingAs($this->admin);
+
+        // Creating a batch without pre-setting a code auto-assigns one without creating an extra draft
+        $this->post('/admin/website/batches', [
+            'course_id' => $figma->id,
+            'mode' => 'offline',
+            'status' => 'upcoming',
+            'starts_on' => '2027-01-10',
+            'days' => ['6', '1'],
+            'time_from' => '14:00',
+            'time_to' => '15:00',
+            'seats' => 25,
+        ])->assertRedirect('/admin/website/batches');
+
+        $batch = Batch::where('course_id', $figma->id)->first();
+        $this->assertNotNull($batch);
+        $this->assertSame(1, Batch::where('course_id', $figma->id)->count());
+        $this->assertSame('FIG-01', $batch->name);
+        $this->assertSame('upcoming', $batch->state());
+        $this->assertTrue($batch->canDelete());
+
+        // An upcoming batch with 0 students can be deleted directly
+        $this->delete("/admin/website/batches/{$batch->id}")->assertRedirect('/admin/website/batches');
+        $this->assertSame(0, Batch::where('course_id', $figma->id)->count());
+
+        // An open batch with 0 students can also be deleted, and reuses number 01
+        $open = $this->open($figma, 'online', 20);
+        $this->assertSame('FIG-01', $open->name);
+        $this->assertTrue($open->canDelete());
+        $this->delete("/admin/website/batches/{$open->id}")->assertRedirect('/admin/website/batches');
+        $this->assertSame(0, Batch::where('course_id', $figma->id)->count());
+    }
+
     private function open(Course $course, string $mode, int $seats): Batch
     {
         return Batch::add($course->id, ['mode' => $mode, 'status' => 'open', 'days' => [6], 'starts_on' => '2027-01-16', 'ends_on' => '2027-02-15', 'seats' => $seats])->fresh();

@@ -26,10 +26,7 @@ class ToWebsite
         'blog.show' => '/blog/{slug}',
         'pages.show' => '/legal/{page}',
         'pages.legacy' => '/legal/{page}',
-    ];
-
-    /* A signed in student buys courses in the dashboard, so for them these pages stay */
-    private const SHOP = [
+        // Courses are bought on the website, also by a student who is signed in here
         'courses' => '/courses',
         'courses.show' => '/courses/{course}',
         'bundles.index' => '/courses',
@@ -37,6 +34,10 @@ class ToWebsite
         'subscriptions.index' => '/courses',
         'events.index' => '/',
         'events.show' => '/',
+        'courses.checkout' => '/courses/{course}',
+        'bundles.checkout' => '/courses',
+        'subscriptions.checkout' => '/courses',
+        'enrollment.success' => '/student/my-courses',
     ];
 
     /* Students and teachers have their accounts on the website. The staff signs in at /ppi-admin */
@@ -83,9 +84,7 @@ class ToWebsite
             return $name === 'login' && $isStaff ? self::STAFF : self::ACCOUNTS[$name];
         }
 
-        $isStudent = $request->user()?->role === 'student';
-        $pages = $isStudent ? self::PAGES : self::PAGES + self::SHOP;
-        $path = $pages[$name] ?? null;
+        $path = self::PAGES[$name] ?? null;
 
         if ($path === null || ! str_contains($path, '{')) {
             return $path;
@@ -94,7 +93,7 @@ class ToWebsite
 
         return strtr($path, [
             '{slug}' => rawurlencode((string) $route->originalParameter('slug')),
-            '{course}' => rawurlencode((string) $route->originalParameter('course')),
+            '{course}' => rawurlencode((string) ($route->originalParameter('course') ?? $route->originalParameter('id'))),
             '{page}' => self::POLICIES[$value] ?? 'terms',
         ]);
     }

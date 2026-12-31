@@ -198,6 +198,27 @@ class WebsiteTest extends TestCase
         $this->assertSame(['New name', 'published'], [$course->refresh()->title, $course->status]);
     }
 
+    public function test_the_courses_are_in_two_parts(): void
+    {
+        [$offline, $video, $free] = [$this->makeCourse(), $this->makeCourse(), $this->makeCourse()];
+        foreach (['Campus course' => $offline, 'Video course' => $video, 'Gift course' => $free] as $title => $course) {
+            $course->forceFill(['title' => $title, 'is_live_course' => $course === $free, 'pricing_model' => $course === $free ? 'free' : 'paid'])->save();
+        }
+        SiteDetail::store('course', $offline->id, ['type' => 'offline']);
+        $this->actingAs($this->admin);
+
+        $this->get('/admin/courses')->assertOk()->assertSee(['Campus course', 'Video course', 'Gift course'])
+            ->assertSee(['All (3)', 'Online &amp; Offline (1)', 'Recorded (2)'], false);
+        $this->get('/admin/courses?group=batch')->assertOk()->assertSee('Campus course')->assertDontSee(['Video course', 'Gift course'])
+            ->assertSee('<input type="hidden" name="group" value="batch">', false);
+        $this->get('/admin/courses?group=recorded&search=Video')->assertOk()->assertSee('Video course')->assertDontSee(['Campus course', 'Gift course']);
+        $this->get('/admin/courses?group[]=x')->assertOk()->assertSee('Campus course');
+
+        $this->get('/admin/website/details/course')->assertOk()->assertSee('Campus course')->assertDontSee(['Video course', 'Gift course']);
+        $this->get('/admin/website/details/course?group=recorded')->assertOk()->assertSee(['Video course', 'Gift course'])->assertDontSee('Campus course');
+        $this->get('/admin/website/details/mentor')->assertOk()->assertDontSee('site-tabs');
+    }
+
     public function test_the_language_is_only_for_our_pages(): void
     {
         $this->actingAs($this->admin)->get('/admin/website/details/course')
@@ -259,21 +280,40 @@ class WebsiteTest extends TestCase
         $this->actingAs($this->admin)->get('/admin/dashboard')->assertOk();
     }
 
-    public function test_the_dashboard_and_the_shop_of_a_student_stay(): void
+    public function test_the_dashboard_stays_and_the_shop_is_on_the_website(): void
     {
         foreach (['/ppi-admin', '/forgot-password'] as $page) {
             $this->get($page)->assertOk()->assertSee('href="http://website.test/"', false);
         }
-        $this->get('/verify-certificate')->assertOk();
         $this->get('/payment/bkash/callback')->assertDontSee('website.test');
         $this->getJson('/api/courses')->assertOk();
 
         $student = User::where('role', 'student')->firstOrFail();
         $course = $this->makeCourse();
         $this->actingAs($student)->get('/student/dashboard')->assertOk();
-        $this->get("/courses/{$course->id}")->assertOk();
-        $this->get('/courses')->assertOk();
+        $this->get("/courses/{$course->id}/checkout")->assertRedirect("http://website.test/courses/{$course->id}");
+        foreach (['/courses', '/bundles', '/subscriptions'] as $page) {
+            $this->get($page)->assertRedirect('http://website.test/courses');
+        }
         $this->get('/')->assertRedirect('http://website.test/');
+    }
+
+    public function test_a_problem_looks_like_the_website(): void
+    {
+        $student = User::where('role', 'student')->firstOrFail();
+        $this->get('/student')->assertRedirect('/student/dashboard');
+        $this->get('/admin')->assertRedirect('/ppi-admin');
+        foreach (['/student/nothing', '/user', '/admin/nothing', '/pages/nothing'] as $page) {
+            $this->get($page)->assertNotFound()->assertSee('website.test\/page-not-found', false)->assertDontSee('mhq-error-section');
+        }
+        $this->actingAs($student)->get('/student/courses/999999/access')->assertNotFound()->assertSee('page-not-found');
+        $this->get('/admin/dashboard')->assertForbidden()->assertSee('This page is not open for you')->assertSee('http://website.test/');
+        // Not for scripts and pictures
+        $this->getJson('/student/nothing')->assertNotFound()->assertJsonStructure(['message']);
+        $this->get('/assets/nothing.png', ['Accept' => 'image/*'])->assertNotFound()->assertDontSee('page-not-found');
+
+        config(['website.url' => '']);
+        $this->get('/student/nothing')->assertNotFound()->assertDontSee('page-not-found');
     }
 
     public function test_signing_out_ends_on_the_website(): void
@@ -314,6 +354,36 @@ class WebsiteTest extends TestCase
         $this->from('/admin/website/orders')->put("/admin/website/orders/$id", ['status' => 'confirmed'])->assertRedirect('/admin/website/orders');
         $this->put("/admin/website/orders/$id", ['status' => 'gone'])->assertSessionHasErrors('status');
         Http::assertSent(fn (Request $request) => $request->method() === 'PUT' && $request->data() === ['status' => 'confirmed']);
+    }
+
+    public function test_the_admin_searches_the_orders(): void
+    {
+        $order = ['id' => str_repeat('a', 24), 'number' => 'PP-223897', 'status' => 'confirmed', 'name' => 'Test Student', 'phone' => '01711111111',
+            'createdAt' => '2026-12-24T06:00:00Z', 'total' => 3000, 'items' => [['title' => 'Logo Design', 'mode' => 'online']]];
+        Http::fake(function (Request $request) use ($order) {
+            parse_str((string) parse_url($request->url(), PHP_URL_QUERY), $query);
+
+            return Http::response(['items' => $query['page'] > 7 ? [] : [$order], 'total' => 135, 'page' => (int) $query['page'], 'pages' => 7]);
+        });
+        $asked = function (array $expected) {
+            parse_str((string) parse_url(Http::recorded()->last()[0]->url(), PHP_URL_QUERY), $query);
+            $this->assertEquals($expected, $query);
+        };
+        $this->actingAs($this->admin)->get('/admin/website/orders')->assertOk()->assertSee('Showing 1–1 of 135');
+        $asked(['status' => 'pending', 'sort' => 'newest', 'limit' => 20, 'page' => 1]);
+
+        $page = $this->get('/admin/website/orders/all?search=+logo+&sort=total&limit=50&page=4')->assertOk();
+        $asked(['search' => 'logo', 'sort' => 'total', 'limit' => 50, 'page' => 4]);
+        $page->assertSee('Order ID: <strong>PP-223897</strong>', false)->assertSee('Showing 151–151 of 135')
+            ->assertSee('value="logo"', false)->assertDontSee('value="confirmed"', false)->assertSee('value="cancelled"', false)
+            ->assertSee(route('admin.website.orders', ['status' => 'pending', 'search' => 'logo', 'sort' => 'total', 'limit' => 50]))
+            ->assertSeeInOrder(['>1</a>', '…', '>3</a>', '>4</a>', '>5</a>', '…', '>7</a>'], false);
+
+        $this->get('/admin/website/orders/all?search[]=x&sort=gone&limit=7&page=-1')->assertOk();
+        $asked(['sort' => 'newest', 'limit' => 20, 'page' => 1]);
+        $this->get('/admin/website/orders/pending?page=9')->assertRedirect(route('admin.website.orders', ['status' => 'pending', 'page' => 7]));
+        $this->get('/admin/website/orders/gone')->assertNotFound();
+        $this->get('/admin/courses')->assertSee('<span>Orders</span>', false);
     }
 
     public function test_a_page_says_when_the_website_does_not_answer(): void

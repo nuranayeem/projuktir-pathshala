@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
-/* Puts "Edit website" into the menu of the admin area, under "Dashboard". It is added to the finished
+/* Puts "Edit website" and "Orders" into the menu of the admin area, under "Dashboard". They are added to the finished
    page, so the menu file of the dashboard stays as it is, also after an update. */
 class AddMenuItem
 {

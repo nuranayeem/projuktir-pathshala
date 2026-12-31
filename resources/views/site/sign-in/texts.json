@@ -69,11 +69,11 @@
   },
   "title": {
    "bn": "দক্ষতা গড়ুন,",
-   "en": "Build skills,"
+   "en": "Build Skills,"
   },
   "titleHighlight": {
    "bn": "ক্যারিয়ার গড়ুন",
-   "en": "build your career"
+   "en": "Build Your Career"
   },
   "text": {
    "bn": "একটি অ্যাকাউন্টেই আপনার সব কোর্স, লাইভ ক্লাস, সার্টিফিকেট আর মেন্টর সাপোর্ট — যেকোনো ডিভাইস থেকে।",
@@ -84,7 +84,7 @@
     "icon": "fa-solid fa-circle-play",
     "title": {
      "bn": "যেকোনো সময় ক্লাস",
-     "en": "Learn any time"
+     "en": "Learn Any Time"
     },
     "text": {
      "bn": "লাইভ ক্লাস মিস করলেও রেকর্ডিং দেখে নিন",
@@ -117,7 +117,7 @@
     "icon": "fa-solid fa-chart-line",
     "title": {
      "bn": "অগ্রগতি ট্র্যাকিং",
-     "en": "Progress tracking"
+     "en": "Progress Tracking"
     },
     "text": {
      "bn": "নিজের শেখার অগ্রগতি দেখুন প্রতিদিন",
@@ -151,7 +151,7 @@
     "icon": "fa-solid fa-right-to-bracket",
     "text": {
      "bn": "লগইন",
-     "en": "Log in"
+     "en": "Log In"
     }
    },
    {
@@ -159,7 +159,7 @@
     "icon": "fa-solid fa-user-plus",
     "text": {
      "bn": "সাইন আপ",
-     "en": "Sign up"
+     "en": "Sign Up"
     }
    }
   ],
@@ -221,7 +221,7 @@
  "loginForm": {
   "title": {
    "bn": "আবার স্বাগতম!",
-   "en": "Welcome back!"
+   "en": "Welcome Back!"
   },
   "text": {
    "bn": "আপনার অ্যাকাউন্টে লগইন করে শেখা চালিয়ে যান।",
@@ -229,7 +229,7 @@
   },
   "emailOrPhone": {
    "bn": "ইমেইল বা মোবাইল নম্বর",
-   "en": "Email or mobile number"
+   "en": "Email Or Mobile Number"
   },
   "emailOrPhonePlaceholder": {
    "bn": "you@example.com / ০১XXXXXXXXX",
@@ -241,7 +241,7 @@
   },
   "passwordPlaceholder": {
    "bn": "আপনার পাসওয়ার্ড",
-   "en": "Your password"
+   "en": "Your Password"
   },
   "remember": {
    "bn": "আমাকে মনে রাখুন",
@@ -249,25 +249,25 @@
   },
   "forgotPassword": {
    "bn": "পাসওয়ার্ড ভুলে গেছেন?",
-   "en": "Forgot password?"
+   "en": "Forgot Password?"
   },
   "button": {
    "bn": "লগইন করুন",
-   "en": "Log in"
+   "en": "Log In"
   },
   "noAccount": {
    "bn": "অ্যাকাউন্ট নেই?",
-   "en": "No account yet?"
+   "en": "No Account Yet?"
   },
   "openAccount": {
    "bn": "ফ্রি অ্যাকাউন্ট খুলুন",
-   "en": "Create a free account"
+   "en": "Create A Free Account"
   }
  },
  "signUpForm": {
   "title": {
    "bn": "নতুন অ্যাকাউন্ট খুলুন",
-   "en": "Create your account"
+   "en": "Create Your Account"
   },
   "text": {
    "bn": "মাত্র ১ মিনিটে ফ্রি রেজিস্ট্রেশন করে আজই শেখা শুরু করুন।",
@@ -275,7 +275,7 @@
   },
   "roleQuestion": {
    "bn": "আপনি কীভাবে যোগ দিতে চান?",
-   "en": "How do you want to join?"
+   "en": "How Do You Want To Join?"
   },
   "roles": [
    {
@@ -305,7 +305,7 @@
   ],
   "name": {
    "bn": "পূর্ণ নাম",
-   "en": "Full name"
+   "en": "Full Name"
   },
   "namePlaceholder": {
    "bn": "আপনার নাম",
@@ -313,7 +313,7 @@
   },
   "phone": {
    "bn": "মোবাইল নম্বর",
-   "en": "Mobile number"
+   "en": "Mobile Number"
   },
   "phonePlaceholder": {
    "bn": "০১XXXXXXXXX",
@@ -329,7 +329,7 @@
   },
   "subject": {
    "bn": "যে বিষয়ে পড়াবেন",
-   "en": "Subject you will teach"
+   "en": "Subject You Will Teach"
   },
   "chooseSubject": {
    "bn": "একটি বিষয় বেছে নিন",
@@ -337,7 +337,7 @@
   },
   "experience": {
    "bn": "শিক্ষকতার অভিজ্ঞতা",
-   "en": "Teaching experience"
+   "en": "Teaching Experience"
   },
   "chooseExperience": {
    "bn": "অভিজ্ঞতা বেছে নিন",
@@ -371,7 +371,7 @@
   },
   "repeatPassword": {
    "bn": "পাসওয়ার্ড নিশ্চিত করুন",
-   "en": "Confirm password"
+   "en": "Confirm Password"
   },
   "repeatPlaceholder": {
    "bn": "আবার লিখুন",
@@ -401,15 +401,15 @@
   },
   "button": {
    "bn": "অ্যাকাউন্ট তৈরি করুন",
-   "en": "Create account"
+   "en": "Create Account"
   },
   "haveAccount": {
    "bn": "আগে থেকেই অ্যাকাউন্ট আছে?",
-   "en": "Already have an account?"
+   "en": "Already Have An Account?"
   },
   "logIn": {
    "bn": "লগইন করুন",
-   "en": "Log in"
+   "en": "Log In"
   }
  },
  "forgotPasswordForm": {
@@ -419,7 +419,7 @@
   },
   "title": {
    "bn": "পাসওয়ার্ড ভুলে গেছেন?",
-   "en": "Forgot password?"
+   "en": "Forgot Password?"
   },
   "text": {
    "bn": "আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠিয়ে দেব।",

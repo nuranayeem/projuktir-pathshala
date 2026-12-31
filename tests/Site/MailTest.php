@@ -114,6 +114,10 @@ class MailTest extends TestCase
             Mail::assertSent(SiteMail::class, fn ($mail) => $mail->kind === $kind && $mail->hasTo('rahim.uddin@gmail.com'));
         }
         $send('reset-password')->assertUnprocessable(); // needs its minutes
+        $send('verify-email')->assertUnprocessable();
+        $send('verify-email', ['minutes' => 1440])->assertOk();
+        (new SiteMail('verify-email', ['minutes' => 1440] + $form))->assertSeeInHtml('for 24 hours');
+        $send('teacher-rejected')->assertNotFound(); // only the dashboard itself sends this
         $send('signed-in-student', ['visit' => ['other' => 'x']])->assertUnprocessable();
         $send('other')->assertNotFound();
 
@@ -224,15 +228,18 @@ class MailTest extends TestCase
         Mail::assertNothingSent();
 
         $send()->assertOk();
-        Mail::assertSent(SiteMail::class, 1); // only the office
+        Mail::assertSent(SiteMail::class, 2); // the office and the student: OrderTest
         Mail::assertSent(SiteMail::class, function ($mail) {
+            if ($mail->kind !== 'office-order') {
+                return false;
+            }
             foreach (['PP-123456', '৳4,990', 'Cash at the campus', 'Waiting for the money', 'Rahim', '01733662435', 'rahim@company.com',
                 'Logo Design (online), SEO (recorded)', 'http://website.test/admin/website/orders/pending'] as $text) {
                 $mail->assertSeeInHtml($text);
                 $mail->assertSeeInText($text);
             }
 
-            return $mail->kind === 'office-order' && $mail->hasTo('info@company.com');
+            return $mail->hasTo('info@company.com');
         });
         $this->assertTrue(\Illuminate\Support\Facades\Route::has('admin.website.orders'));
         $this->assertStringEndsWith('/admin/website/orders/pending', route('admin.website.orders', 'pending'));
@@ -240,7 +247,7 @@ class MailTest extends TestCase
 
     public function test_the_office_gets_the_messages(): void
     {
-        config(['website.office_email' => 'info@company.com']);
+        config(['website.office_email' => '']); // the contact page has an address of its own
         $message = ['name' => 'Rahim', 'phone' => '01733662435', 'email' => null, 'subject' => 'Admission', 'message' => "First line\n<b>second</b>"];
         $send = fn (array $more = [], ?string $key = null) => $this
             ->withHeader('X-Dashboard-Key', $key ?? config('website.key'))->postJson('/api/site/messages', $more + $message);
@@ -252,15 +259,41 @@ class MailTest extends TestCase
 
         $send()->assertOk();
         $send(['email' => 'rahim@company.com'])->assertOk();
-        Mail::assertSent(SiteMail::class, 2);
+        Mail::assertSent(SiteMail::class, 3); // two to the office, one to who gave an email address
         Mail::assertSent(SiteMail::class, function ($mail) {
+            if ($mail->kind !== 'office-message') {
+                return false;
+            }
             foreach (['Rahim', '01733662435', 'Admission', "First line\n<b>second</b>", 'tel:+8801733662435'] as $text) {
                 $mail->assertSeeInHtml($text); // as a text, not as HTML
                 $mail->assertSeeInText($text);
             }
 
-            return $mail->kind === 'office-message' && $mail->hasTo('info@company.com');
+            $mail->assertSeeInHtml('info@projuktirpathshala.com'); // "sent to"
+
+            return $mail->hasTo('info@projuktirpathshala.com');
         });
+
+        Mail::assertSent(SiteMail::class, function ($mail) {
+            if ($mail->kind !== 'message-received') {
+                return false;
+            }
+            foreach (['Thank you, we have your message', 'Rahim', "First line\n<b>second</b>", '01733-662435', 'http://website.test/courses'] as $text) {
+                $mail->assertSeeInHtml($text);
+                $mail->assertSeeInText($text);
+            }
+
+            return $mail->hasTo('rahim@company.com');
+        });
+
+        Mail::fake();
+        $send(['email' => 'rahim@company.com', 'language' => 'other'])->assertUnprocessable();
+        $send(['email' => 'rahim@company.com', 'language' => 'bn'])->assertOk();
+        Mail::assertSent(SiteMail::class, fn ($mail) => $mail->kind === 'message-received' && str_contains($mail->render(), 'ধন্যবাদ, আপনার মেসেজ পেয়েছি'));
+
+        // A mail server that does not answer is no error for the visitor
+        Mail::shouldReceive('to')->twice()->andThrow(new \RuntimeException('no mail'));
+        $send(['email' => 'rahim@company.com'])->assertOk();
     }
 
     public function test_the_apps_and_a_mail_server_that_does_not_answer(): void

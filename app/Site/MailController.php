@@ -19,7 +19,7 @@ class MailController
             'language' => 'required|in:en,bn',
             // Only to our own website, whoever asks
             'link' => ['required', 'string', 'max:500', 'starts_with:'.config('website.url').'/'],
-            'minutes' => ($kind === 'reset-password' ? 'required' : 'nullable').'|integer|min:1',
+            'minutes' => (in_array($kind, ['reset-password', 'verify-email'], true) ? 'required' : 'nullable').'|integer|min:1',
             'visit' => 'array:course,place,device',
             'visit.*' => 'nullable|string|max:200',
         ]);

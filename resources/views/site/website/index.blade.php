@@ -56,9 +56,7 @@
                                 <i class="fa-brands fa-google" aria-hidden="true"></i> SEO
                             </button>
                         @endif
-                        <a href="{{ $group['parts']->firstWhere('id')['link'] ?? '#' }}" class="site-button small">
-                            <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ AdminLanguage::pick('এডিট', 'Edit') }}
-                        </a>
+                        <a href="{{ $group['parts']->firstWhere('id')['link'] ?? '#' }}" class="site-button small icon edit" title="{{ AdminLanguage::pick('এডিট', 'Edit').': '.AdminLanguage::pick(...$group['name']) }}" aria-label="{{ AdminLanguage::pick('এডিট', 'Edit').': '.AdminLanguage::pick(...$group['name']) }}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
                         @include('site.website.delete', ['item' => $group])
                     </span>
                 </div>
@@ -76,9 +74,7 @@
                             <span class="site-date" data-date>{{ $part['date'] }}</span>
                             @include('site.website.status', ['place' => $part['place'], 'item' => $part])
                             <span class="site-actions">
-                                <a href="{{ $part['link'] }}" class="site-button small">
-                                    <i class="fa-solid fa-pen" aria-hidden="true"></i> {{ AdminLanguage::pick('এডিট', 'Edit') }}
-                                </a>
+                                <a href="{{ $part['link'] }}" class="site-button small icon edit" title="{{ AdminLanguage::pick('এডিট', 'Edit').': '.AdminLanguage::pick(...$part['name']) }}" aria-label="{{ AdminLanguage::pick('এডিট', 'Edit').': '.AdminLanguage::pick(...$part['name']) }}"><i class="fa-solid fa-pen" aria-hidden="true"></i></a>
                                 @include('site.website.delete', ['item' => $part])
                             </span>
                         </li>

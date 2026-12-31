@@ -1,7 +1,9 @@
 {!! $texts['subject'] !!}
 
+@if (! $letter)
 {!! implode('', $hello) !!}
 
+@endif
 {!! $texts['text'] !!}
 
 @foreach ($rows as $label => $value)
@@ -11,7 +13,16 @@
 {{ $number($loop->iteration) }}. {!! $step !!}
 @endforeach
 
+@if ($letter)
+{!! $letter['signature'] !!}
+@if ($letter['quote'])
+
+> {!! $letter['title'] !!}
+> {!! str_replace("\n", "\n> ", $letter['quote']) !!}
+@endif
+@else
 {!! $texts['button'] !!}: {!! $link !!}
+@endif
 
 @isset($texts['note'])
 {!! $texts['note'] !!}

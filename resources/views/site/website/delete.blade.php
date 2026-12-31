@@ -4,5 +4,7 @@
         <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
     </button>
 @else
-    <span class="site-no-delete"></span>
+    {{-- In the place of the button, so the buttons of all lines are below each other --}}
+    @php($text = App\Site\AdminLanguage::pick('ওয়েবসাইটের জন্য দরকার, মোছা যায় না', 'The website needs it, it can not be deleted'))
+    <span class="site-no-delete" title="{{ $text }}"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
 @endif

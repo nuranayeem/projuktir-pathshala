@@ -26,6 +26,7 @@ class UseBrand extends Command
             ...$settings->get('platform.general', []),
             'site_name' => 'Projuktir Pathshala Institute',
             'tagline' => 'Freelancing & IT Training',
+            'default_currency' => 'BDT',
         ], 'platform', 'array');
         $this->info('Done.');
 

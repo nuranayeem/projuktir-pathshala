@@ -34,7 +34,7 @@ class SignInTest extends TestCase
     {
         foreach (['/ppi-admin', '/forgot-password', '/reset-password/abc'] as $page) {
             $this->get($page)->assertOk()
-                ->assertSee('Build skills,')->assertSee('assets/site/sign-in.css')
+                ->assertSee('Build Skills,')->assertSee('assets/site/sign-in.css')
                 ->assertSee('http://website.test/images/logo.png')->assertDontSee('Eduex');
         }
     }
@@ -46,7 +46,7 @@ class SignInTest extends TestCase
             'website.test/api/admin/layout' => Http::response(['groups' => [['path' => '/offers', 'status' => 'hidden'], ['path' => '/about', 'status' => 'live']]]),
             '*' => Http::response('', 503),
         ]);
-        $this->get('/ppi-admin')->assertOk()->assertSee('Changed text')->assertSee('Build skills,')
+        $this->get('/ppi-admin')->assertOk()->assertSee('Changed text')->assertSee('Build Skills,')
             ->assertDontSee('http://website.test/offers')->assertSee('http://website.test/about');
         $this->assertTrue(Cache::has('website.texts'));
         WebsiteTexts::forget();
@@ -120,6 +120,6 @@ class SignInTest extends TestCase
     {
         $user = User::where('email', 'student@eduex.com')->firstOrFail();
         $this->withSession(['otp_login_user_id' => $user->id])->get('/login/otp')->assertOk()
-            ->assertSee('name="code"', false)->assertSee('Build skills,');
+            ->assertSee('name="code"', false)->assertSee('Build Skills,');
     }
 }

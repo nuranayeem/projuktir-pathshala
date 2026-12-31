@@ -7,10 +7,16 @@ use Illuminate\Mail\Mailable;
 /* The emails to who has an account: all look the same, only the texts are different.
 
    welcome, welcome-teacher  after signing up
+   verify-email              to a new teacher: the link that shows that the address is real
    signed-in-…               after every sign in, for a student, teacher or admin: congratulations, with the time, place
                              and device. A teacher also sees the course
    reset-password            the link of "Forgot password"
-   office-…                  to the office: somebody signed up or in, ordered a course, or wrote a message. OfficeNotice.php */
+   message-received          to who wrote on the contact page: a thank you, with the own message
+   order-…                   to the student: ordered, confirmed or cancelled. PersonNotice.php
+   teacher-…                 to the teacher, when the admin says yes or no. PersonNotice.php
+   reply                     an answer to a message, written in "Messages": Reply.php
+   office-…                  to the office: somebody signed up or in, ordered a course, wrote a message, or sent
+                             the form of a new teacher. OfficeNotice.php */
 class SiteMail extends Mailable
 {
     public const TEXTS = [
@@ -42,6 +48,20 @@ class SiteMail extends Mailable
                 'note' => 'আপনি খোলেননি? তাহলে কেউ ভুলে আপনার ঠিকানা লিখেছেন, ইমেইলটি মুছে ফেলতে পারেন।',
             ],
         ],
+        'verify-email' => [
+            'en' => [
+                'subject' => 'Confirm your email address',
+                'text' => 'Thank you for joining us as a teacher. Press the button to confirm your address. Your dashboard opens right after.',
+                'button' => 'Confirm my email',
+                'note' => 'The link works once, for :hours hours. It was not you? Then do nothing: you can delete this email.',
+            ],
+            'bn' => [
+                'subject' => 'আপনার ইমেইল নিশ্চিত করুন',
+                'text' => 'শিক্ষক হিসেবে যোগ দেওয়ার জন্য ধন্যবাদ। নিচের বাটনে চাপ দিয়ে ইমেইল নিশ্চিত করুন। এরপরই আপনার ড্যাশবোর্ড খুলবে।',
+                'button' => 'ইমেইল নিশ্চিত করুন',
+                'note' => 'লিংকটি একবারই কাজ করবে, :hours ঘণ্টা পর্যন্ত। আপনি খোলেননি? তাহলে কিছু করতে হবে না, ইমেইলটি মুছে ফেলতে পারেন।',
+            ],
+        ],
         'signed-in-student' => [
             'en' => ['subject' => 'Congratulations, you are in!', 'text' => 'You logged in as a student. Enjoy learning!', 'button' => 'Go to my dashboard'],
             'bn' => ['subject' => 'অভিনন্দন, লগইন সফল হয়েছে', 'text' => 'আপনি স্টুডেন্ট হিসেবে লগইন করেছেন। আপনার শেখা আনন্দের হোক!', 'button' => 'আমার ড্যাশবোর্ড'],
@@ -54,6 +74,78 @@ class SiteMail extends Mailable
             'en' => ['subject' => 'Congratulations, you are in!', 'text' => 'You logged in as an admin. Have a good day at work!', 'button' => 'Go to my dashboard'],
             'bn' => ['subject' => 'অভিনন্দন, লগইন সফল হয়েছে', 'text' => 'আপনি অ্যাডমিন হিসেবে লগইন করেছেন। আপনার কাজের দিনটি ভালো কাটুক!', 'button' => 'আমার ড্যাশবোর্ড'],
         ],
+        'message-received' => [
+            'en' => [
+                'subject' => 'Thank you, we have your message',
+                'text' => 'Our team will contact you soon. Until then, have a look at our courses.',
+                'button' => 'See our courses',
+                'note' => 'It was not you? Then somebody typed your address by mistake: you can delete this email.',
+            ],
+            'bn' => [
+                'subject' => 'ধন্যবাদ, আপনার মেসেজ পেয়েছি',
+                'text' => 'আমাদের টিম শিগগিরই আপনার সাথে যোগাযোগ করবে। ততক্ষণে আমাদের কোর্সগুলো দেখতে পারেন।',
+                'button' => 'কোর্সগুলো দেখুন',
+                'note' => 'আপনি লেখেননি? তাহলে কেউ ভুলে আপনার ঠিকানা দিয়েছেন, ইমেইলটি মুছে ফেলতে পারেন।',
+            ],
+        ],
+        'order-pending' => [
+            'en' => [
+                'subject' => 'We have your order',
+                'text' => 'Thank you! Please pay at our campus. Your course opens as soon as we have confirmed the payment.',
+                'button' => 'See my orders',
+            ],
+            'bn' => [
+                'subject' => 'আপনার অর্ডার পেয়েছি',
+                'text' => 'ধন্যবাদ! আমাদের ক্যাম্পাসে এসে টাকা জমা দিন। পেমেন্ট নিশ্চিত হলেই আপনার কোর্স চালু হবে।',
+                'button' => 'আমার অর্ডার দেখুন',
+            ],
+        ],
+        'order-confirmed' => [
+            'en' => [
+                'subject' => 'Your course is open',
+                'text' => 'Your order is confirmed. You can start learning now.',
+                'button' => 'Start learning',
+            ],
+            'bn' => [
+                'subject' => 'আপনার কোর্স চালু হয়েছে',
+                'text' => 'আপনার অর্ডার নিশ্চিত হয়েছে। এখনই শেখা শুরু করতে পারেন।',
+                'button' => 'শেখা শুরু করুন',
+            ],
+        ],
+        'order-cancelled' => [
+            'en' => [
+                'subject' => 'Your order is cancelled',
+                'text' => 'This order does not count any more. If you think this is a mistake, please talk to us.',
+                'button' => 'Contact us',
+            ],
+            'bn' => [
+                'subject' => 'আপনার অর্ডার বাতিল হয়েছে',
+                'text' => 'এই অর্ডারটি আর কার্যকর নেই। ভুল মনে হলে আমাদের সাথে যোগাযোগ করুন।',
+                'button' => 'যোগাযোগ করুন',
+            ],
+        ],
+        'teacher-approved' => [
+            'en' => [
+                'subject' => 'You are approved',
+                'text' => 'Welcome to our team! Your instructor dashboard is open, and you can add your first course.',
+                'button' => 'Go to my dashboard',
+            ],
+        ],
+        'teacher-review' => [
+            'en' => [
+                'subject' => 'You have a new review',
+                'text' => 'A student wrote about your course. You can answer in your dashboard.',
+                'button' => 'See my reviews',
+            ],
+        ],
+        'teacher-rejected' => [
+            'en' => [
+                'subject' => 'Your application needs a change',
+                'text' => 'We could not approve your application yet. Please read the reason, and open your dashboard to see what you can do.',
+                'button' => 'See my application',
+            ],
+        ],
+        'reply' => ['en' => ['subject' => ':subject', 'text' => ':text'], 'bn' => ['subject' => ':subject', 'text' => ':text']],
         'office-signed-up' => [
             'en' => ['subject' => 'New sign-up: :name', 'text' => 'Somebody opened a new account.', 'button' => 'Open the dashboard'],
         ],
@@ -62,6 +154,9 @@ class SiteMail extends Mailable
         ],
         'office-order' => [
             'en' => ['subject' => 'New order from :name', 'text' => 'Somebody ordered a course on the website.', 'button' => 'Open the orders'],
+        ],
+        'office-teacher-form' => [
+            'en' => ['subject' => 'Application form from :name', 'text' => 'A new teacher sent the form and the documents. Please review them.', 'button' => 'Review the application'],
         ],
         'office-message' => [
             'en' => ['subject' => 'New message from :name', 'text' => 'Somebody wrote to you on the contact page and waits for a call.', 'button' => 'Call :name'],
@@ -94,10 +189,17 @@ class SiteMail extends Mailable
         ],
     ];
 
+    /* In place of "application" while new teachers fill in the form: TeacherForm.php */
+    private const FORM_STEP = [
+        'en' => 'You fill in the form in your dashboard, and our team checks it',
+        'bn' => 'আপনি ড্যাশবোর্ডের ফর্মটি পূরণ করবেন, আমাদের টিম তা যাচাই করবে',
+    ];
+
     /* The picture at the top: client/public/images/email of the website */
     private const PICTURES = [
-        'welcome' => 'welcome', 'welcome-teacher' => 'application', 'reset-password' => 'password',
-        'office-signed-up' => 'new-account', 'office-signed-in' => 'new-login', 'office-order' => 'new-order', 'office-message' => 'new-message',
+        'welcome' => 'welcome', 'welcome-teacher' => 'application', 'verify-email' => 'new-message', 'reset-password' => 'password', 'message-received' => 'new-message',
+        'order-pending' => 'new-order', 'order-confirmed' => 'new-order', 'order-cancelled' => 'new-order', 'teacher-approved' => 'welcome', 'teacher-review' => 'new-message', 'teacher-rejected' => 'application',
+        'office-signed-up' => 'new-account', 'office-signed-in' => 'new-login', 'office-teacher-form' => 'new-account', 'office-order' => 'new-order', 'office-message' => 'new-message',
     ];
 
     /* The same in every email */
@@ -133,12 +235,14 @@ class SiteMail extends Mailable
 
     private const HELLO = ['en' => 'Hello :name,', 'bn' => 'প্রিয় :name,'];
 
+    private const QUOTE = ['en' => 'Your message', 'bn' => 'আপনার মেসেজ'];
+
     private const VISIT = [
         'en' => ['name' => 'Name', 'role' => 'Role', 'course' => 'Course', 'account' => 'Account', 'time' => 'Time', 'place' => 'Place', 'device' => 'Device'],
         'bn' => ['course' => 'কোর্স', 'account' => 'অ্যাকাউন্ট', 'time' => 'সময়', 'place' => 'জায়গা', 'device' => 'ডিভাইস'],
     ];
 
-    /** @param array{name: string, email: ?string, language: string, link: string, minutes?: int, visit?: array<string, ?string>, rows?: array<string, string>} $details */
+    /** @param array{name: string, email: ?string, language: string, link: string, minutes?: int, visit?: array<string, ?string>, message?: ?string, subject?: string, text?: string, signature?: string, rows?: array<string, string>} $details */
     public function __construct(public string $kind, private array $details)
     {
     }
@@ -150,7 +254,11 @@ class SiteMail extends Mailable
         $number = fn (int $value) => $language === 'bn' ? strtr((string) $value, $bangla) : (string) $value;
         $isOffice = str_starts_with($this->kind, 'office-');
         $texts = array_map(
-            fn (string $text) => strtr($text, [':name' => $name, ':minutes' => $number($this->details['minutes'] ?? 0)]),
+            fn (string $text) => strtr($text, [
+                ':name' => $name, ':minutes' => $number($this->details['minutes'] ?? 0),
+                ':hours' => $number(intdiv($this->details['minutes'] ?? 0, 60)),
+                ':subject' => $this->details['subject'] ?? '', ':text' => $this->details['text'] ?? '',
+            ]),
             self::TEXTS[$this->kind][$language] + self::FRAME[$language]
         );
         // The name stands out, so it is apart from the words around it
@@ -158,23 +266,41 @@ class SiteMail extends Mailable
         $site = app(WebsiteTexts::class);
         $rows = $this->describeVisit($language);
         $data = [
-            'hello' => $isOffice ? ['Hello,', '', ''] : [$before, $name, $after],
+            'hello' => match (true) {
+                $isOffice => ['Hello,', '', ''],
+                $this->kind === 'reply' => ['', '', ''], // it is in the letter
+                default => [$before, $name, $after],
+            },
             'picture' => self::PICTURES[$this->kind] ?? 'signed-in',
             'pictures' => config('website.url').'/images/email',
             'ways' => $isOffice ? [] : $this->describeWays($language, $number),
             'pages' => array_diff_key(self::PAGES[$language], array_flip($site->get('hiddenLinks') ?? [])),
             'social' => $this->findSocial($site->get('socialLinks') ?? []),
-            'sentTo' => $isOffice ? config('website.office_email') : $this->details['email'],
+            'sentTo' => $isOffice ? ($this->details['office'] ?? config('website.office_email')) : $this->details['email'],
+            // A letter has no picture and button, but the name of who wrote it, and what it answers
+            'letter' => $this->kind === 'reply' ? [
+                'signature' => $this->details['signature'] ?? '', 'quote' => $this->details['message'] ?? '', 'title' => self::QUOTE[$language],
+            ] : null,
             'texts' => $texts, 'number' => $number, 'link' => $link, 'language' => $language,
-            'steps' => self::STEPS[$this->kind][$language] ?? [],
+            'steps' => $this->findSteps($language),
             'rows' => $rows,
             'tiles' => $this->pairUp($rows),
             'website' => config('website.url'),
         ];
 
-        return $this->subject($texts['subject'].' | '.config('mail.from.name'))
+        return $this->subject($this->kind === 'reply' ? $texts['subject'] : $texts['subject'].' | '.config('mail.from.name'))
             ->view('site.mail.html', $data)
             ->text('site.mail.text', $data);
+    }
+
+    private function findSteps(string $language): array
+    {
+        $steps = self::STEPS[$this->kind][$language] ?? [];
+        if (isset($steps['application']) && TeacherForm::isOn()) {
+            $steps['application'] = self::FORM_STEP[$language];
+        }
+
+        return $steps;
     }
 
     /* Two in a row. With an odd number the first is alone, and a message always */
@@ -220,6 +346,12 @@ class SiteMail extends Mailable
     /* ['Time' => '26 Dec 2026, 8:30 PM', 'Place' => 'Dhaka, Bangladesh' …], without what is not known */
     private function describeVisit(string $language): array
     {
+        if ($this->kind === 'message-received') {
+            return array_filter([self::QUOTE[$language] => $this->details['message'] ?? '']);
+        }
+        if (str_starts_with($this->kind, 'order-') || in_array($this->kind, ['teacher-rejected', 'teacher-review'], true)) {
+            return array_filter($this->details['rows'] ?? []);
+        }
         $isOffice = str_starts_with($this->kind, 'office-');
         if (! $isOffice && ! str_starts_with($this->kind, 'signed-in-')) {
             return [];

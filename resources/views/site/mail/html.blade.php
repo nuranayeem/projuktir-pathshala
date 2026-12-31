@@ -33,7 +33,7 @@
 @endphp
 <body style="margin:0;padding:0;background:#e9f0f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Hind Siliguri','Noto Sans Bengali',Arial,sans-serif;color:#2a3448;">
 {{-- The line after the subject in the inbox --}}
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ $texts['text'] }}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{ Str::limit($texts['text'], 200) }}</div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#e9f0f9">
     <tr>
@@ -62,6 +62,31 @@
                             </tr>
                         </table>
 
+                        @if ($letter)
+                            <table {!! $row !!}>
+                                <tr>
+                                    <td class="space" bgcolor="#ffffff" style="padding:34px 40px;{{ $card }}font-size:16px;line-height:1.65;">
+                                        {{-- Outlook knows no "white-space" --}}
+                                        <div style="word-break:break-word;">{!! nl2br(e($texts['text'])) !!}</div>
+                                        <p style="margin:26px 0 0;padding-top:18px;border-top:1px solid #e3e9f2;"><strong style="color:#0b1424;">{{ $letter['signature'] }}</strong>
+                                            @if ($letter['signature'] !== config('mail.from.name'))
+                                                <br><span style="color:#64708a;">{{ config('mail.from.name') }}</span>
+                                            @endif
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                            @if ($letter['quote'])
+                                <table {!! $row !!}>
+                                    <tr>
+                                        <td class="space" bgcolor="#dbe8f7" style="padding:18px 26px;background:#dbe8f7;border-radius:24px;font-size:14px;line-height:1.6;color:#3d4a63;">
+                                            <strong>{{ $letter['title'] }}</strong>
+                                            <div style="word-break:break-word;">{!! nl2br(e($letter['quote'])) !!}</div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            @endif
+                        @else
                         {{-- The picture beside the words --}}
                         <table {!! $row !!}>
                             <tr>
@@ -82,6 +107,7 @@
                                 </td>
                             </tr>
                         </table>
+                        @endif
 
                         @if ($steps)
                             <table {!! $row !!}>

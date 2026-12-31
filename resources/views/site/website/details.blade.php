@@ -12,6 +12,15 @@
         </a>
     </div>
 
+    @if ($groups)
+        <nav class="site-tabs" aria-label="{{ AdminLanguage::pick(...$settings['name']) }}">
+            @foreach ($groups as $id => $count)
+                <a href="{{ route('admin.website.details.index', [$type, 'group' => $id]) }}"
+                    @if ($id === $group) class="active" aria-current="page" @endif>{{ AdminLanguage::pick(...App\Site\CourseGroups::NAMES[$id]) }} <small>{{ $count }}</small></a>
+            @endforeach
+        </nav>
+    @endif
+
     <div class="card">
         <ul class="site-items">
             @foreach ($items as $item)

@@ -67,9 +67,11 @@ class WebsiteController
         return $this->show(fn () => view('site.website.items', [
             'list' => $list,
             'settings' => self::LISTS[$list],
-            'items' => $list === 'stories'
-                ? array_map(fn ($item) => $this->storyTags($item), $this->read('/stories')['items'])
-                : $this->read("/$list")['items'],
+            'items' => match ($list) {
+                'stories' => array_map(fn ($item) => $this->storyTags($item), $this->read('/stories')['items']),
+                'seminars' => array_map(fn ($item) => $this->seminarTags($item), $this->read('/seminars')['items']),
+                default => $this->read("/$list")['items'],
+            },
             'address' => config('website.url').self::LISTS[$list]['address'],
         ]));
     }
@@ -142,6 +144,21 @@ class WebsiteController
             'image' => ($item['image'] ?? '') ?: $this->youTubePhoto($item['video'] ?? ''),
             'tag' => $category ? $this->name($category['name']) : null,
             'isMissing' => ($item['video'] ?? '') === '',
+        ];
+    }
+
+    /* Date and auto-expiry badge on the dashboard seminars list */
+    private function seminarTags(array $item): array
+    {
+        $tz = config('website.timezone');
+        $date = ! empty($item['date']) ? Carbon::parse($item['date'])->timezone($tz) : null;
+        $cutoff = ! empty($item['removeAfter']) ? Carbon::parse($item['removeAfter'])->timezone($tz) : $date;
+        $isExpired = $cutoff !== null && $cutoff->isPast();
+
+        return [
+            ...$item,
+            'tag' => $date ? $date->format('j M, g:i A') : null,
+            'isExpired' => $isExpired,
         ];
     }
 

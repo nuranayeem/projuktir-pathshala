@@ -35,6 +35,9 @@
                         @if ($item['isMissing'] ?? false)
                             <span class="site-tag missing">{{ AdminLanguage::pick('ভিডিও দেওয়া হয়নি', 'No video yet') }}</span>
                         @endif
+                        @if ($item['isExpired'] ?? false)
+                            <span class="site-tag missing">{{ AdminLanguage::pick('মেয়াদ শেষ (সাইটে নেই)', 'Expired (auto-removed)') }}</span>
+                        @endif
                         @if ($list === 'stories')
                             <button type="button" class="site-home" data-home aria-pressed="{{ ($item['showOnHome'] ?? false) ? 'true' : 'false' }}"
                                 title="{{ AdminLanguage::pick('হোম পেজে দেখাবে কি না', 'Show it on the home page or not') }}">

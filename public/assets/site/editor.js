@@ -38,7 +38,7 @@
         typingWords: 'টাইপ হয়ে আসা শব্দ', submenu: 'সাব মেনু', linkText: 'লিংকের লেখা', smallText: 'ছোট লেখা',
         linkColumns: 'লিংকের কলাম', contactTitle: 'যোগাযোগের শিরোনাম', contactItems: 'যোগাযোগের তথ্য',
         policyLinks: 'পলিসির লিংক', copyright: 'কপিরাইট', madeBy: 'যারা বানিয়েছে', stores: 'অ্যাপ স্টোর',
-        previousText: 'আগের বাটনের লেখা', nextText: 'পরের বাটনের লেখা', posts: 'পোস্ট', date: 'তারিখ', time: 'সময়',
+        previousText: 'আগের বাটনের লেখা', nextText: 'পরের বাটনের লেখা', posts: 'পোস্ট', date: 'তারিখ ও সময়', removeAfter: 'অটো-রিমুভ তারিখ (ঐচ্ছিক)', time: 'সময়',
         startDate: 'শুরুর তারিখ', start: 'শুরু', end: 'শেষ', offerEnd: 'অফার শেষ হবে', updatedDate: 'সর্বশেষ আপডেটের তারিখ',
         couponText: 'কুপনের লেখা', couponCode: 'কুপন কোড', coupon: 'কুপন কোড', copiedMessage: 'কপি হওয়ার পরের বার্তা',
         discount: 'ছাড় (%)', price: 'দাম', extraPrice: 'বাড়তি দাম (৳)', seats: 'মোট আসন', seatsLeft: 'বাকি আসন',
@@ -215,15 +215,17 @@
             },
         },
         seminars: {
-            needsId: true,
-            optional: ['points'],
+            needsId: false,
+            hints: true,
+            optional: ['removeAfter', 'about', 'points'],
             sample: {
-                courseId: 1, topic: text(), title: text(), date: '2026-12-21T14:30:00.000Z', venue: 'online',
+                courseId: 1, topic: text(), title: text(), date: '2026-12-21T14:30:00.000Z',
+                removeAfter: '2026-12-22T14:30:00.000Z', venue: 'online',
                 seats: 1, seatsLeft: 1, about: text(), points: [text()],
             },
             start: {
-                courseId: null, topic: text(), title: text(), date: '', venue: 'online', seats: 50, seatsLeft: 50,
-                about: text(), points: [text()],
+                courseId: null, topic: text(), title: text(), date: '', removeAfter: '',
+                venue: 'online', seats: 50, seatsLeft: 50, about: text(), points: [],
             },
         },
     };
@@ -593,6 +595,10 @@
             delete content.id;
             delete content.order;
             if (list.hints) content = { ...structuredClone(list.start), ...content };
+            if (isNew && data.list === 'seminars' && !content.date) {
+                const soon = new Date(Date.now() + 3 * 24 * 3600 * 1000 + 6 * 3600 * 1000);
+                content.date = `${soon.toISOString().slice(0, 10)}T20:00:00+06:00`;
+            }
             const needed = Object.entries(list.sample).filter(([name]) => !list.optional.includes(name));
             samples = [list.sample, Object.fromEntries(needed)];
         } else {
@@ -838,7 +844,15 @@
             }
             if (isText && all(ICON)) return wrap(path, label, makeIconField(value, set));
             if (isText && all(FILE)) return wrap(path, label, makeFileField(value, set, known.some((file) => VIDEO.test(file))));
-            if (isText && all(DAY)) return wrap(path, label, makeDateField(value, set, known[0].includes('T')));
+            if (isText && all(DAY)) {
+                const hint = name === 'removeAfter'
+                    ? pick(
+                        'খালি রাখলে সেমিনারের তারিখ পার হলেই অটোমেটিক সাইট থেকে সরে যাবে। নির্দিষ্ট তারিখ দিলে ওই তারিখের পর রিমুভ হবে।',
+                        'Leave empty to auto-remove right after the seminar date. Set a date to auto-remove after that date.'
+                    )
+                    : null;
+                return wrap(path, label, makeDateField(value, set, known[0].includes('T')), hint);
+            }
 
             const input = makeInput('text', value, set);
             if (all(LINK)) input.setAttribute('list', 'site-pages');
@@ -1032,7 +1046,25 @@
 
             // null: an optional field of a list item that was taken away
             const removed = list ? list.optional.filter((name) => !(name in content)).map((name) => [name, null]) : [];
-            const body = list ? { ...content, ...Object.fromEntries(removed), ...(isNew && { id: newId }) } : { content };
+            const payload = list ? structuredClone(content) : content;
+            if (data.list === 'seminars') {
+                const fillBoth = (pair) => {
+                    if (!pair || typeof pair !== 'object') return pair;
+                    const en = (pair.en ?? '').trim();
+                    const bn = (pair.bn ?? '').trim();
+                    return { en: en || bn, bn: bn || en };
+                };
+                payload.title = fillBoth(payload.title);
+                payload.topic = fillBoth(payload.topic);
+                if (!payload.topic?.en && !payload.topic?.bn) payload.topic = { ...payload.title };
+                payload.about = fillBoth(payload.about);
+                if (!payload.about?.en && !payload.about?.bn) payload.about = null;
+                if (!payload.removeAfter) payload.removeAfter = null;
+                if (Array.isArray(payload.points)) {
+                    payload.points = payload.points.map(fillBoth).filter((p) => p?.en || p?.bn);
+                }
+            }
+            const body = list ? { ...payload, ...Object.fromEntries(removed), ...(isNew && { id: newId }) } : { content };
             if (isNew && !list.needsId) delete body.id;
 
             hasChanges = false; // what is typed while it is being saved counts as a new change

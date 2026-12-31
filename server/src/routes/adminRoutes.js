@@ -1,9 +1,13 @@
 import { json, Router } from 'express';
+import * as accounts from '../controllers/admin/accountController.js';
 import * as inbox from '../controllers/admin/inboxController.js';
 import * as layout from '../controllers/admin/layoutController.js';
 import * as lists from '../controllers/admin/listController.js';
 import { addMedia, deleteMedia } from '../controllers/admin/mediaController.js';
+import * as inboxOfAll from '../controllers/admin/messagesController.js';
 import * as sections from '../controllers/admin/sectionController.js';
+import { getWishlist, removeForStudent } from '../controllers/wishlistController.js';
+import { checkBkash } from '../controllers/admin/paymentController.js';
 import { checkId } from '../middleware/checkId.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import { uploadFile } from '../middleware/upload.js';
@@ -39,7 +43,20 @@ adminRoutes.delete('/media/:id', checkId, deleteMedia);
 adminRoutes.get('/orders', inbox.getOrders);
 adminRoutes.put('/orders/:id', checkId, inbox.changeOrder);
 
-/* What visitors send */
+/* "Save and check the connection" of bKash in the dashboard */
+adminRoutes.post('/payments/bkash/check', checkBkash);
+
+/* What visitors send with any form, in one list */
+adminRoutes.get('/inbox', inboxOfAll.getInbox);
+adminRoutes.get('/inbox/unread', inboxOfAll.getUnread);
+adminRoutes
+    .route('/inbox/:kind/:id')
+    .all(checkId)
+    .get(inboxOfAll.getInboxItem)
+    .put(inboxOfAll.changeInboxItem)
+    .delete(inboxOfAll.deleteInboxItem);
+
+/* The same, each form alone */
 adminRoutes.get('/messages', inbox.getMessages);
 adminRoutes.put('/messages/:id', checkId, inbox.changeMessage);
 adminRoutes.delete('/messages/:id', checkId, inbox.deleteMessage);
@@ -52,6 +69,11 @@ adminRoutes.post('/comments/:id/reply', checkId, inbox.replyToComment);
 adminRoutes.delete('/comments/:id', checkId, inbox.deleteComment);
 adminRoutes.get('/users', inbox.getUsers);
 adminRoutes.put('/users/:id', checkId, inbox.changeTeacher);
+adminRoutes.route('/users/:id/account').all(checkId).put(accounts.changeAccount).delete(accounts.deleteAccount);
+adminRoutes.post('/users/:id/check-password', checkId, accounts.checkOwnPassword);
+adminRoutes.put('/users/:id/courses/:courseId', checkId, accounts.changeCourse);
+adminRoutes.get('/users/:id/wishlist', checkId, getWishlist);
+adminRoutes.delete('/users/:id/wishlist/:courseId', checkId, removeForStudent);
 
 /* Courses, posts, mentors, reviews, stories, offers and seminars */
 adminRoutes.route('/:list').all(lists.findList).get(lists.getItems).post(lists.addItem);

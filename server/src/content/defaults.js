@@ -1,6 +1,7 @@
 /* The first text, links and pictures of every section. What the dashboard changes is saved in the
    database (models/Section.js), these files stay the same. */
 export * from './aboutPage.js';
+export * from './batchesPage.js';
 export * from './blog/comments.js';
 export * from './blog/pageText.js';
 export * from './blog/posts.js';

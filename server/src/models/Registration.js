@@ -8,6 +8,7 @@ const registrationSchema = new Schema(
         name: { type: String, required: true },
         phone: { type: String, required: true },
         email: String,
+        isRead: { type: Boolean, default: false }, // in the dashboard
     },
     { timestamps: true }
 );

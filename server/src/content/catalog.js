@@ -80,6 +80,9 @@ export const catalog = [
         seminarPage: ['সেমিনার পেজের লেখা', 'Texts of the page'],
         seminarForm: ['রেজিস্ট্রেশন ফর্ম', 'Registration form'],
     }),
+    page('batches', 'আপকামিং ব্যাচ', 'Upcoming batches', {
+        batchesPage: ['ব্যাচ পেজের লেখা', 'Texts of the page'],
+    }),
     page('offers', 'অফার', 'Offers', {
         offersPage: ['অফার পেজের লেখা', 'Texts of the page'],
     }),

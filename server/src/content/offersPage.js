@@ -23,7 +23,7 @@ export const offersPage = {
     ],
     discount: { bn: 'ছাড়', en: 'OFF' },
     discountUpTo: { bn: 'পর্যন্ত ছাড়', en: 'off, up to' },
-    endsIn: { bn: 'অফার শেষ হতে বাকি', en: 'Offer ends in' },
+    endsIn: { bn: 'অফার শেষ হতে বাকি', en: 'Offer Ends In' },
     startsIn: { bn: 'অফার শুরু হতে বাকি', en: 'Offer starts in' },
     timeNames: {
         days: { bn: 'দিন', en: 'Days' },

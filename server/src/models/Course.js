@@ -30,6 +30,7 @@ const courseSchema = new Schema({
     students: { type: Number, default: 0 },
     classes: required(Number),
     months: required(Number),
+    days: Number, // instead of the months, for a course that is shorter than one
     price: { type: Number, min: 0, required: true }, // 0 for a free course
     oldPrice: { type: Number, min: 0, required: true },
     addedOrder: { type: Number, default: Date.now }, // a bigger number means a newer course

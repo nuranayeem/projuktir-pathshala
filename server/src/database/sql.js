@@ -34,6 +34,8 @@ function makeRule(table, field, name, value, values) {
         return `JSON_CONTAINS(${quote(first)}, ?)`;
     }
 
+    if (name === '$regex' && typeof value === 'string') return makeSearch(table, field, value, values);
+
     const column = table.columns.get(field);
     if (!column || column.isJson) throw new Error(`Can not search in "${field}" of ${table.name}`);
 
@@ -47,6 +49,19 @@ function makeRule(table, field, name, value, values) {
     }
     if (Object.hasOwn(COMPARE, name) && value != null) return `${quote(field)} ${COMPARE[name]} ${add(value)}`;
     throw new Error(`Unknown filter for "${field}" of ${table.name}: ${name}`);
+}
+
+/* Finds a part of a text, in small or capital letters. 'items.title': the title of one of the
+   items, 'name.en': a text in two languages */
+function makeSearch(table, field, pattern, values) {
+    const [first, second, ...others] = field.split('.');
+    const { isJson } = table.columns.get(first) ?? {};
+    if (isJson === undefined || isJson !== Boolean(second) || others.length > 0 || /\W/.test(second ?? '')) {
+        throw new Error(`Can not search in "${field}" of ${table.name}`);
+    }
+    values.push(isJson ? pattern.replaceAll('"', '\\\\"') : pattern); // JSON keeps " as \"
+    const text = isJson ? `JSON_EXTRACT(${quote(first)}, '$[*].${second}', '$.${second}')` : quote(first);
+    return `CONVERT(${text} USING utf8mb4) COLLATE utf8mb4_general_ci REGEXP ?`;
 }
 
 /* Always the same order: "_id" decides between equal ones */

@@ -12,7 +12,7 @@ const DASHBOARD_URL = (process.env.DASHBOARD_URL || (isDevelopment ? 'http://loc
 const DASHBOARD_PAGES = [
     ...['ppi-admin', 'admin', 'instructor', 'student', 'site-door', 'site-language', 'license'],
     ...['login', 'logout', 'register', 'forgot-password', 'reset-password', 'two-factor-challenge', 'user', 'email'],
-    ...['payment', 'enrollment', 'coupons', 'subscriptions', 'bundles', 'events', 'verify-certificate'],
+    ...['payment', 'enrollment', 'coupons', 'subscriptions', 'bundles', 'events'],
     ...['become-instructor', 'instructors', 'testimonials', 'faq', 'pages', 'terms-conditions', 'newsletter'],
     ...['sanctum', 'cron', 'storage', 'assets', 'packages', 'themes', 'OneSignalSDKWorker.js'],
 ].join('|');

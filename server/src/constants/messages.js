@@ -34,6 +34,7 @@ export const messages = {
     },
     wrongCoupon: { bn: 'এই কুপন কোডটি ঠিক নেই', en: 'This coupon code is not right' },
     closedCoupon: { bn: 'এই কুপন এখন চালু নেই', en: 'This coupon is not running now' },
+    usedCoupon: { bn: 'আপনি এই কুপন আগেই ব্যবহার করেছেন', en: 'You have already used this coupon' },
     uselessCoupon: {
         bn: 'এই কুপনে কার্টের কোর্সের দাম আর কমবে না',
         en: 'This coupon does not lower the price of these courses',
@@ -42,9 +43,17 @@ export const messages = {
         bn: 'এই TrxID দিয়ে আগে একটি অর্ডার হয়েছে',
         en: 'There is already an order with this TrxID',
     },
-    epsOff: {
+    cashOff: {
+        bn: 'ক্যাশ পেমেন্ট এখন বন্ধ আছে। অন্য একটি পেমেন্ট বেছে নিন',
+        en: 'Cash payment is off now. Please choose another way to pay',
+    },
+    onlineOff: {
         bn: 'অনলাইন পেমেন্ট এখনো চালু হয়নি। আপাতত ক্যাশ পেমেন্ট বেছে নিন',
         en: 'Online payment is not ready yet. Please choose cash payment for now',
+    },
+    bkashFailed: {
+        bn: 'বিকাশের সাথে সংযোগ করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন, অথবা অন্যভাবে পেমেন্ট করুন',
+        en: 'We can not reach bKash. Please try again later, or pay another way',
     },
     epsFailed: {
         bn: 'EPS এর সাথে সংযোগ করা যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন, অথবা ক্যাশ পেমেন্ট বেছে নিন',
@@ -54,9 +63,13 @@ export const messages = {
         bn: 'দাম বদলে গেছে। পেজটি রিফ্রেশ করে নতুন দাম দেখে নিন',
         en: 'The price has changed. Please reload the page to see the new one',
     },
+    batchClosed: {
+        bn: '{title}: এই ব্যাচে ভর্তি বন্ধ হয়ে গেছে। পেজটি রিফ্রেশ করে অন্য ব্যাচ দেখুন',
+        en: '{title}: the admission of this batch is closed. Please reload the page to see the other batches',
+    },
     alreadyBought: {
-        bn: 'কার্টের একটি কোর্স আপনি আগেই নিয়েছেন। "আমার কোর্স" পেজে দেখুন',
-        en: 'You already have one of these courses. See "My courses"',
+        bn: 'আপনি আগেই অর্ডার করেছেন: {titles}। কার্ট থেকে এটি সরিয়ে দিন, আর "আমার কোর্স" পেজে দেখুন',
+        en: 'You have already ordered: {titles}. Remove it from the cart, and see "My courses"',
     },
 
     // Dashboard
@@ -112,6 +125,10 @@ export const messages = {
         bn: 'ফাইলটি বেশি বড়: ছবি ৫ MB, ভিডিও ১০০ MB পর্যন্ত',
         en: 'The file is too big: up to 5 MB for a picture and 100 MB for a video',
     },
+
+    // Wishlist
+    onlyStudents: { bn: 'উইশলিস্ট শুধু শিক্ষার্থী অ্যাকাউন্টের জন্য', en: 'The wishlist is only for student accounts' },
+    fullWishlist: { bn: 'উইশলিস্ট ভরে গেছে, আগে কিছু কোর্স সরান', en: 'Your wishlist is full, please remove some courses first' },
 
     // Everything else
     notFound: { bn: 'খুঁজে পাওয়া যায়নি', en: 'Not found' },

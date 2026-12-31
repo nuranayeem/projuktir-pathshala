@@ -6,8 +6,8 @@ export const signInPage = {
         en: 'Log in / Sign up | Projuktir Pathshala Institute',
     },
     tabs: [
-        { id: 'login', icon: 'fa-solid fa-right-to-bracket', text: { bn: 'লগইন', en: 'Log in' } },
-        { id: 'signup', icon: 'fa-solid fa-user-plus', text: { bn: 'সাইন আপ', en: 'Sign up' } },
+        { id: 'login', icon: 'fa-solid fa-right-to-bracket', text: { bn: 'লগইন', en: 'Log In' } },
+        { id: 'signup', icon: 'fa-solid fa-user-plus', text: { bn: 'সাইন আপ', en: 'Sign Up' } },
     ],
     wrongMessage: { bn: 'লাল চিহ্নিত ঘরগুলো ঠিক করুন', en: 'Please fix the fields marked in red' },
     errors: {
@@ -30,8 +30,8 @@ export const signInPage = {
 /* Blue part with the advantages */
 export const welcomePanel = {
     label: { bn: '২৫,০০০+ শিক্ষার্থীর আস্থার প্রতিষ্ঠান', en: 'Trusted by 25,000+ learners' },
-    title: { bn: 'দক্ষতা গড়ুন,', en: 'Build skills,' },
-    titleHighlight: { bn: 'ক্যারিয়ার গড়ুন', en: 'build your career' },
+    title: { bn: 'দক্ষতা গড়ুন,', en: 'Build Skills,' },
+    titleHighlight: { bn: 'ক্যারিয়ার গড়ুন', en: 'Build Your Career' },
     text: {
         bn: 'একটি অ্যাকাউন্টেই আপনার সব কোর্স, লাইভ ক্লাস, সার্টিফিকেট আর মেন্টর সাপোর্ট — যেকোনো ডিভাইস থেকে।',
         en: 'All your courses, live classes, certificates and mentor support in one account — on any device.',
@@ -39,7 +39,7 @@ export const welcomePanel = {
     points: [
         {
             icon: 'fa-solid fa-circle-play',
-            title: { bn: 'যেকোনো সময় ক্লাস', en: 'Learn any time' },
+            title: { bn: 'যেকোনো সময় ক্লাস', en: 'Learn Any Time' },
             text: {
                 bn: 'লাইভ ক্লাস মিস করলেও রেকর্ডিং দেখে নিন',
                 en: 'Missed a live class? Watch the recording',
@@ -57,7 +57,7 @@ export const welcomePanel = {
         },
         {
             icon: 'fa-solid fa-chart-line',
-            title: { bn: 'অগ্রগতি ট্র্যাকিং', en: 'Progress tracking' },
+            title: { bn: 'অগ্রগতি ট্র্যাকিং', en: 'Progress Tracking' },
             text: { bn: 'নিজের শেখার অগ্রগতি দেখুন প্রতিদিন', en: 'See how far you have come, every day' },
         },
     ],
@@ -75,29 +75,29 @@ export const welcomePanel = {
 };
 
 export const loginForm = {
-    title: { bn: 'আবার স্বাগতম!', en: 'Welcome back!' },
+    title: { bn: 'আবার স্বাগতম!', en: 'Welcome Back!' },
     text: {
         bn: 'আপনার অ্যাকাউন্টে লগইন করে শেখা চালিয়ে যান।',
         en: 'Log in to your account and keep learning.',
     },
-    emailOrPhone: { bn: 'ইমেইল বা মোবাইল নম্বর', en: 'Email or mobile number' },
+    emailOrPhone: { bn: 'ইমেইল বা মোবাইল নম্বর', en: 'Email Or Mobile Number' },
     emailOrPhonePlaceholder: { bn: 'you@example.com / ০১XXXXXXXXX', en: 'you@example.com / 01XXXXXXXXX' },
     password: { bn: 'পাসওয়ার্ড', en: 'Password' },
-    passwordPlaceholder: { bn: 'আপনার পাসওয়ার্ড', en: 'Your password' },
+    passwordPlaceholder: { bn: 'আপনার পাসওয়ার্ড', en: 'Your Password' },
     remember: { bn: 'আমাকে মনে রাখুন', en: 'Remember me' },
-    forgotPassword: { bn: 'পাসওয়ার্ড ভুলে গেছেন?', en: 'Forgot password?' },
-    button: { bn: 'লগইন করুন', en: 'Log in' },
-    noAccount: { bn: 'অ্যাকাউন্ট নেই?', en: 'No account yet?' },
-    openAccount: { bn: 'ফ্রি অ্যাকাউন্ট খুলুন', en: 'Create a free account' },
+    forgotPassword: { bn: 'পাসওয়ার্ড ভুলে গেছেন?', en: 'Forgot Password?' },
+    button: { bn: 'লগইন করুন', en: 'Log In' },
+    noAccount: { bn: 'অ্যাকাউন্ট নেই?', en: 'No Account Yet?' },
+    openAccount: { bn: 'ফ্রি অ্যাকাউন্ট খুলুন', en: 'Create A Free Account' },
 };
 
 export const signUpForm = {
-    title: { bn: 'নতুন অ্যাকাউন্ট খুলুন', en: 'Create your account' },
+    title: { bn: 'নতুন অ্যাকাউন্ট খুলুন', en: 'Create Your Account' },
     text: {
         bn: 'মাত্র ১ মিনিটে ফ্রি রেজিস্ট্রেশন করে আজই শেখা শুরু করুন।',
         en: 'Sign up free in one minute and start learning today.',
     },
-    roleQuestion: { bn: 'আপনি কীভাবে যোগ দিতে চান?', en: 'How do you want to join?' },
+    roleQuestion: { bn: 'আপনি কীভাবে যোগ দিতে চান?', en: 'How Do You Want To Join?' },
     roles: [
         {
             id: 'student',
@@ -112,18 +112,18 @@ export const signUpForm = {
             text: { bn: 'মেন্টর হিসেবে ক্লাস নিতে চাই', en: 'I want to teach as a mentor' },
         },
     ],
-    name: { bn: 'পূর্ণ নাম', en: 'Full name' },
+    name: { bn: 'পূর্ণ নাম', en: 'Full Name' },
     namePlaceholder: { bn: 'আপনার নাম', en: 'Your name' },
-    phone: { bn: 'মোবাইল নম্বর', en: 'Mobile number' },
+    phone: { bn: 'মোবাইল নম্বর', en: 'Mobile Number' },
     phonePlaceholder: { bn: '০১XXXXXXXXX', en: '01XXXXXXXXX' },
     email: { bn: 'ইমেইল', en: 'Email' },
     teacherNote: {
         bn: 'আমাদের টিম অনুমোদন দিলে আপনার ড্যাশবোর্ড চালু হবে।',
         en: 'Your dashboard opens after our team approves you.',
     },
-    subject: { bn: 'যে বিষয়ে পড়াবেন', en: 'Subject you will teach' },
+    subject: { bn: 'যে বিষয়ে পড়াবেন', en: 'Subject You Will Teach' },
     chooseSubject: { bn: 'একটি বিষয় বেছে নিন', en: 'Choose a subject' },
-    experience: { bn: 'শিক্ষকতার অভিজ্ঞতা', en: 'Teaching experience' },
+    experience: { bn: 'শিক্ষকতার অভিজ্ঞতা', en: 'Teaching Experience' },
     chooseExperience: { bn: 'অভিজ্ঞতা বেছে নিন', en: 'Choose experience' },
     experiences: [
         { bn: '১ বছরের কম', en: 'Less than 1 year' },
@@ -133,7 +133,7 @@ export const signUpForm = {
     ],
     password: { bn: 'পাসওয়ার্ড', en: 'Password' },
     passwordPlaceholder: { bn: 'কমপক্ষে ৬ অক্ষর', en: 'At least 6 characters' },
-    repeatPassword: { bn: 'পাসওয়ার্ড নিশ্চিত করুন', en: 'Confirm password' },
+    repeatPassword: { bn: 'পাসওয়ার্ড নিশ্চিত করুন', en: 'Confirm Password' },
     repeatPlaceholder: { bn: 'আবার লিখুন', en: 'Type it again' },
     passwordStrength: [
         { bn: 'দুর্বল', en: 'Weak' },
@@ -142,17 +142,21 @@ export const signUpForm = {
         { bn: 'শক্তিশালী', en: 'Strong' },
     ],
     terms: {
-        bn: 'আমি সকল শর্তাবলি ও প্রাইভেসি পলিসি মেনে নিচ্ছি',
-        en: 'I agree to the Terms and Privacy Policy',
+        bn: 'আমি {terms} ও {privacy} মেনে নিচ্ছি',
+        en: 'I agree to the {terms} and {privacy}',
     },
-    button: { bn: 'অ্যাকাউন্ট তৈরি করুন', en: 'Create account' },
-    haveAccount: { bn: 'আগে থেকেই অ্যাকাউন্ট আছে?', en: 'Already have an account?' },
-    logIn: { bn: 'লগইন করুন', en: 'Log in' },
+    termsLinks: {
+        terms: { text: { bn: 'সকল শর্তাবলি', en: 'Terms & Conditions' }, link: '/legal/terms' },
+        privacy: { text: { bn: 'প্রাইভেসি পলিসি', en: 'Privacy Policy' }, link: '/legal/privacy' },
+    },
+    button: { bn: 'অ্যাকাউন্ট তৈরি করুন', en: 'Create Account' },
+    haveAccount: { bn: 'আগে থেকেই অ্যাকাউন্ট আছে?', en: 'Already Have An Account?' },
+    logIn: { bn: 'লগইন করুন', en: 'Log In' },
 };
 
 export const forgotPasswordForm = {
     back: { bn: 'লগইনে ফিরে যান', en: 'Back to log in' },
-    title: { bn: 'পাসওয়ার্ড ভুলে গেছেন?', en: 'Forgot password?' },
+    title: { bn: 'পাসওয়ার্ড ভুলে গেছেন?', en: 'Forgot Password?' },
     text: {
         bn: 'আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠিয়ে দেব।',
         en: 'Enter your account email and we will send you a link to reset your password.',
@@ -171,13 +175,13 @@ export const forgotPasswordForm = {
 
 /* The page of the link in the email */
 export const resetPasswordForm = {
-    title: { bn: 'নতুন পাসওয়ার্ড দিন', en: 'Choose a new password' },
+    title: { bn: 'নতুন পাসওয়ার্ড দিন', en: 'Choose A New Password' },
     text: {
         bn: 'এরপর থেকে এই পাসওয়ার্ড দিয়ে লগইন করবেন।',
         en: 'You will log in with this password from now on.',
     },
-    password: { bn: 'নতুন পাসওয়ার্ড', en: 'New password' },
-    button: { bn: 'পাসওয়ার্ড বদলান', en: 'Change password' },
+    password: { bn: 'নতুন পাসওয়ার্ড', en: 'New Password' },
+    button: { bn: 'পাসওয়ার্ড বদলান', en: 'Change Password' },
     newLink: { bn: 'নতুন লিংক নিন', en: 'Get a new link' },
 };
 
@@ -189,6 +193,11 @@ export const signedIn = {
     teacherApplied: { bn: 'শিক্ষক হিসেবে আবেদন জমা হয়েছে', en: 'Your teacher application is in' },
     studentAccount: { bn: 'শিক্ষার্থী অ্যাকাউন্ট', en: 'Student account' },
     teacherAccount: { bn: 'শিক্ষক অ্যাকাউন্ট', en: 'Teacher account' },
+    unverified: { bn: 'ইমেইল নিশ্চিত হয়নি', en: 'Email not confirmed' },
+    unverifiedText: {
+        bn: 'আপনার ইমেইলে পাঠানো লিংকে চাপ দিন, তারপর ড্যাশবোর্ড খুলবে।',
+        en: 'Press the link in our email, then your dashboard opens.',
+    },
     underReview: { bn: 'যাচাই চলছে', en: 'Under review' },
     studentText: {
         bn: 'আপনার অ্যাকাউন্ট প্রস্তুত। এখন পছন্দের কোর্সে ভর্তি হয়ে শেখা শুরু করুন।',

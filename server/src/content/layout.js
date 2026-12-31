@@ -49,6 +49,12 @@ export const layout = [
             courseReviews* courseFaq* enrollCard seminarText* studentVideos* categoryDetails
             sampleSeminarTitle toolLogos partners* sisterConcerns* paymentMethods*`,
     }),
+    group('batches', 'calendar-check', 'আপকামিং ব্যাচ', 'Upcoming batches', {
+        path: '/batches',
+        title: 'batchesPage.pageTitle',
+        canHide: true,
+        parts: 'batchesPage batches',
+    }),
     group('offers', 'tags', 'অফার', 'Offers', {
         path: '/offers',
         title: 'offersPage.pageTitle',

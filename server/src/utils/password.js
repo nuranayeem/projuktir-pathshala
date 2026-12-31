@@ -1,6 +1,9 @@
 import bcrypt from 'bcryptjs';
 import { messages } from '../constants/messages.js';
 
+/* The hash of a password, also one from EduEx */
+export const BCRYPT = /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/;
+
 const MAX_BYTES = 72; // bcrypt does not read more
 
 /* Gives an error message, or null when the password is correct */

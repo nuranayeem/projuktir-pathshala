@@ -29,8 +29,8 @@ export const headerPhones = [
     },
     {
         icon: 'fa-brands fa-whatsapp',
-        number: { bn: '০১৮০০-০০০০০০', en: '01800-000000' },
-        link: 'tel:+8801800000000',
+        number: { bn: '০১৭৩৩-৬৬২৪৩৫', en: '01733-662435' },
+        link: 'https://wa.me/8801733662435',
     },
 ];
 
@@ -38,17 +38,17 @@ export const socialLinks = [
     {
         name: 'Facebook',
         icon: 'fa-brands fa-facebook-f',
-        link: '#',
+        link: 'https://www.facebook.com/projuktirpathshalabd/',
     },
     {
         name: 'YouTube',
         icon: 'fa-brands fa-youtube',
-        link: '#',
+        link: 'https://www.youtube.com/@projuktirpathshalabd',
     },
     {
         name: 'LinkedIn',
         icon: 'fa-brands fa-linkedin-in',
-        link: '#',
+        link: 'https://www.linkedin.com/company/projuktir-pathshala-institute/',
     },
     {
         name: 'Behance',
@@ -58,6 +58,6 @@ export const socialLinks = [
     {
         name: 'WhatsApp',
         icon: 'fa-brands fa-whatsapp',
-        link: '#',
+        link: 'https://wa.me/8801733662435',
     },
 ];

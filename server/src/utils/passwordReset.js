@@ -14,7 +14,7 @@ import { hashPassword } from './password.js';
 export const LINK_MINUTES = 60;
 
 export async function sendResetLink(email, language) {
-    const secret = randomBytes(32).toString('base64url');
+    const secret = makeSecret();
     const user = await User.findOneAndUpdate(
         { email },
         { resetHash: makeHash(secret), resetUntil: new Date(Date.now() + LINK_MINUTES * 60 * 1000) }
@@ -38,13 +38,18 @@ export async function changePassword(secret, password) {
     return User.findOneAndUpdate(
         { resetHash: makeHash(secret), resetUntil: mongoose.trusted({ $gt: new Date() }) },
         {
-            $set: { passwordHash: await hashPassword(password), passwordChangedAt: new Date() },
+            // The link came by email, so the address is real
+            $set: { passwordHash: await hashPassword(password), passwordChangedAt: new Date(), mustVerifyEmail: false },
             $unset: { resetHash: 1, resetUntil: 1 },
         },
         { returnDocument: 'after' }
     );
 }
 
-function makeHash(secret) {
+export function makeSecret() {
+    return randomBytes(32).toString('base64url');
+}
+
+export function makeHash(secret) {
     return createHash('sha256').update(secret).digest('hex');
 }

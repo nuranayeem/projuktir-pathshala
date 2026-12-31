@@ -19,14 +19,14 @@
   "rewrites": {
     "beforeFiles": [
       {
-        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)",
+        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)",
         "destination": "https://dashboard.projuktirpathshala.com/:page",
-        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/)?$"
+        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/)?$"
       },
       {
-        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)/:path+",
+        "source": "/:page(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js)/:path+",
         "destination": "https://dashboard.projuktirpathshala.com/:page/:path+",
-        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|verify-certificate|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))(?:/)?$"
+        "regex": "^(?:/(ppi-admin|admin|instructor|student|site-door|site-language|license|login|logout|register|forgot-password|reset-password|two-factor-challenge|user|email|payment|enrollment|coupons|subscriptions|bundles|events|become-instructor|instructors|testimonials|faq|pages|terms-conditions|newsletter|sanctum|cron|storage|assets|packages|themes|OneSignalSDKWorker.js))(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))(?:/)?$"
       },
       {
         "source": "/courses/:id/checkout",
@@ -189,6 +189,12 @@
       "namedRegex": "^/about(?:/)?$"
     },
     {
+      "page": "/batches",
+      "regex": "^/batches(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/batches(?:/)?$"
+    },
+    {
       "page": "/blog",
       "regex": "^/blog(?:/)?$",
       "routeKeys": {},
@@ -259,6 +265,12 @@
       "regex": "^/success\\-stories(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/success\\-stories(?:/)?$"
+    },
+    {
+      "page": "/verify-certificate",
+      "regex": "^/verify\\-certificate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/verify\\-certificate(?:/)?$"
     }
   ],
   "dataRoutes": [],

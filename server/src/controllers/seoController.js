@@ -8,6 +8,7 @@ import { getSiteContent } from '../utils/siteContent.js';
 const PAGES = [
     '/',
     '/courses',
+    '/batches',
     '/offers',
     '/about',
     '/contact',

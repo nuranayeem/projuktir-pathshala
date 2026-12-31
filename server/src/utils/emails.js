@@ -1,5 +1,5 @@
 import { config } from '../config/env.js';
-import { askDashboard, getSubjectName, hasDashboard } from './dashboard.js';
+import { askDashboard, describePayment, getSubjectName, hasDashboard } from './dashboard.js';
 import { readVisit } from './visit.js';
 
 /* The emails to students and teachers. EduEx writes and sends them: dashboard/app/Site/SiteMail.php */
@@ -30,21 +30,29 @@ export async function sendSignedIn(request, user) {
     });
 }
 
-/* To the office: a new cash order or free order, or an EPS order as soon as it is paid. EduEx knows the address */
-export function sendOrderNotice({ number, name, phone, email, items, total, payment, status }) {
+/* To the office and the student: a new cash order or free order, or an online order as soon as it is paid. EduEx
+   knows the address of the office, and opens a confirmed course */
+export function sendOrderNotice(order) {
+    const { number, user, name, phone, email, language, items, total, payment, status } = order;
     if (!hasDashboard) return;
-    const courses = items.map(({ title, mode }) => `${title} (${mode})`);
+    const courses = items.map(({ title, mode, batch }) => `${title} (${batch ? `${mode}, ${batch}` : mode})`);
     const method = payment?.method ?? 'free';
-    askDashboard('/api/site/orders', { number, name, phone, email, courses, total, method, status }).catch((error) =>
-        console.error(`The office did not get an email about the order ${number}:`, error.message)
-    );
+    askDashboard('/api/site/orders', {
+        ...{ number, name, phone, email, courses, total, method, status },
+        account: String(user),
+        courseIds: items.map(({ courseId }) => courseId),
+        places: items.map(({ courseId, mode, batch }) => ({ courseId, mode, batch })),
+        language: language ?? 'en',
+        ...(status === 'confirmed' && { paid: describePayment(order) }),
+    }).catch((error) => console.error(`There was no email about the order ${number}:`, error.message));
 }
 
-/* To the office: somebody wrote in the form of the contact page */
-export function sendMessageNotice({ name, phone, email, subject, message }) {
+/* Somebody wrote in the form of the contact page: the office gets it, and who wrote it a thank you */
+export function sendMessageNotice(request, { name, phone, email, subject, message }) {
+    const language = readLanguage(request);
     if (!hasDashboard) return;
-    askDashboard('/api/site/messages', { name, phone, email: email || null, subject, message }).catch((error) =>
-        console.error('The office did not get an email about a message:', error.message)
+    askDashboard('/api/site/messages', { name, phone, email: email || null, subject, message, language }).catch((error) =>
+        console.error('There was no email about a message:', error.message)
     );
 }
 

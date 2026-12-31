@@ -64,7 +64,7 @@ export const menuItems = [
         submenu: [
             {
                 text: { bn: 'আপকামিং ব্যাচ', en: 'Upcoming Batches' },
-                link: '#',
+                link: '/batches',
             },
             {
                 text: { bn: 'আপকামিং সেমিনার', en: 'Upcoming Seminars' },
@@ -101,4 +101,32 @@ export const headerText = {
     cart: { bn: 'কার্ট', en: 'Cart' },
     account: { bn: 'অ্যাকাউন্ট', en: 'Account' },
     menu: { bn: 'মেনু', en: 'Menu' },
+    // For who is signed in. page: which page of the dashboard opens, see server/src/utils/dashboard.js
+    accountMenu: [
+        {
+            text: { bn: 'ড্যাশবোর্ড', en: 'Dashboard' },
+            link: '/dashboard',
+            icon: 'fa-solid fa-table-cells-large',
+            color: '#6d4aff',
+        },
+        {
+            text: { bn: 'আমার কোর্স', en: 'My Courses' },
+            link: '/dashboard?page=my-courses',
+            icon: 'fa-solid fa-book-open',
+            color: '#12b5d6',
+        },
+        {
+            text: { bn: 'সার্টিফিকেট', en: 'Certificates' },
+            link: '/dashboard?page=certificates',
+            icon: 'fa-solid fa-trophy',
+            color: '#f5b301',
+        },
+        {
+            text: { bn: 'সেটিংস', en: 'Settings' },
+            link: '/dashboard?page=settings',
+            icon: 'fa-solid fa-gear',
+            color: '#6b7280',
+        },
+    ],
+    logOut: { bn: 'লগ আউট', en: 'Logout' },
 };

@@ -34,5 +34,12 @@ function addMissingFields(id, content) {
     if (id === 'checkoutPage' && !full.paymentMethods.some((method) => method.id === 'eps')) {
         full.paymentMethods = defaults[id].paymentMethods;
     }
+    // Saved with EPS, but before bKash had its own place
+    if (id === 'checkoutPage' && !full.paymentMethods.some((method) => method.id === 'bkash')) {
+        const place = defaults[id].paymentMethods.findIndex((method) => method.id === 'bkash');
+        full.paymentMethods = full.paymentMethods.toSpliced(place, 0, defaults[id].paymentMethods[place]);
+    }
+    // Saved while the online and offline courses were also sold as videos, for less
+    if (id === 'batches') full.recorded = { name: full.recorded.name };
     return full;
 }

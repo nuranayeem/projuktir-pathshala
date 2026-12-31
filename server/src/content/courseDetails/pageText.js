@@ -8,18 +8,21 @@ export const pageText = {
     students: { bn: 'শিক্ষার্থী', en: 'students' },
     classes: { bn: 'টি ক্লাস', en: ' classes' },
     months: { bn: 'মাস', en: 'months' },
+    month: { bn: 'মাস', en: 'month' },
+    days: { bn: 'দিন', en: 'days' },
     language: { bn: 'বাংলা', en: 'Bangla' },
     updated: { bn: 'আপডেট: ডিসেম্বর ২০২৬', en: 'Updated: December 2026' },
     mentor: { bn: 'মেন্টর', en: 'Mentor' },
     reviews: { bn: 'রিভিউ', en: 'reviews' },
+    noReviews: { bn: 'এখনো রিভিউ নেই', en: 'No reviews yet' },
     free: { bn: 'ফ্রি', en: 'FREE' },
     discount: { bn: 'ছাড়', en: 'OFF' },
     best: { bn: 'বেস্টসেলার', en: 'Bestseller' },
     new: { bn: 'নতুন', en: 'New' },
     enroll: { bn: 'এখনই ভর্তি হোন', en: 'Enroll Now' },
     enrollFree: { bn: 'ফ্রিতে শুরু করুন', en: 'Start for Free' },
-    wishlistAdded: { bn: 'উইশলিস্টে যোগ হয়েছে ❤', en: 'Added to wishlist ❤' },
-    wishlistRemoved: { bn: 'উইশলিস্ট থেকে সরানো হয়েছে', en: 'Removed from wishlist' },
+    wishlistAdded: { bn: 'উইশলিস্টে যোগ হয়েছে ❤', en: 'Added To Wishlist ❤' },
+    wishlistRemoved: { bn: 'উইশলিস্ট থেকে সরানো হয়েছে', en: 'Removed From Wishlist' },
     linkCopied: { bn: 'কোর্সের লিংক কপি হয়েছে!', en: 'Course link copied!' },
     relatedTitle: { bn: 'আরও কিছু কোর্স যা আপনার ভালো লাগবে', en: 'More courses you may like' },
     notFound: { bn: 'কোর্সটি পাওয়া যায়নি', en: 'Course not found' },
@@ -39,7 +42,7 @@ export const sectionTabs = [
 /* The white card with the price */
 export const enrollCard = {
     save: { bn: 'সাশ্রয়', en: 'Save' },
-    offerEndsText: { bn: 'অফার শেষ হতে বাকি', en: 'Offer ends in' },
+    offerEndsText: { bn: 'অফার শেষ হতে বাকি', en: 'Offer Ends In' },
     offerEnd: '2026-12-31T23:59:59+06:00',
     timeNames: {
         days: { bn: 'দিন', en: 'd' },
@@ -47,34 +50,34 @@ export const enrollCard = {
         minutes: { bn: 'মিনিট', en: 'm' },
         seconds: { bn: 'সেকেন্ড', en: 's' },
     },
-    chooseMode: { bn: 'কীভাবে শিখবেন?', en: 'How will you learn?' },
+    chooseMode: { bn: 'কীভাবে শিখবেন?', en: 'How Will You Learn?' },
     wishlist: { bn: 'উইশলিস্ট', en: 'Wishlist' },
     share: { bn: 'শেয়ার', en: 'Share' },
-    includesTitle: { bn: 'এই কোর্সে যা পাচ্ছেন', en: 'This course includes' },
-    includedClasses: { bn: 'টি লাইভ ক্লাস', en: ' live classes' },
-    includedMonths: { bn: ' মাসের কোর্স', en: '-month course' },
+    includesTitle: { bn: 'এই কোর্সে যা পাচ্ছেন', en: 'This Course Includes' },
+    includedClasses: { bn: 'টি লাইভ ক্লাস', en: ' Live Classes' },
+    includedRecordings: { bn: 'টি ক্লাস', en: ' Classes' },
+    includedMonths: { bn: ' মাসের কোর্স', en: '-Month Course' },
+    includedDays: { bn: ' দিনের কোর্স', en: '-Day Course' },
     includes: [
         {
             icon: 'fa-solid fa-circle-play',
-            text: { bn: 'সব ক্লাসের রেকর্ডিং', en: 'Recordings of every class' },
+            text: { bn: 'সব ক্লাসের রেকর্ডিং', en: 'Recordings Of Every Class' },
         },
-        { icon: 'fa-solid fa-diagram-project', text: { bn: 'প্র্যাকটিক্যাল প্রজেক্ট', en: 'Practical projects' } },
-        { icon: 'fa-solid fa-headset', text: { bn: 'লাইফটাইম সাপোর্ট', en: 'Lifetime support' } },
-        { icon: 'fa-solid fa-certificate', text: { bn: 'ভেরিফাইড সার্টিফিকেট', en: 'Verified certificate' } },
+        { icon: 'fa-solid fa-diagram-project', text: { bn: 'প্র্যাকটিক্যাল প্রজেক্ট', en: 'Practical Projects' } },
+        { icon: 'fa-solid fa-headset', text: { bn: 'লাইফটাইম সাপোর্ট', en: 'Lifetime Support' } },
+        { icon: 'fa-solid fa-certificate', text: { bn: 'ভেরিফাইড সার্টিফিকেট', en: 'Verified Certificate' } },
     ],
-    callText: { bn: 'ভর্তি নিয়ে প্রশ্ন আছে?', en: 'Questions about enrolling?' },
+    callText: { bn: 'ভর্তি নিয়ে প্রশ্ন আছে?', en: 'Questions About Enrolling?' },
     phone: { number: { bn: '০১৭৩৩-৬৬২৪৩৫', en: '01733-662435' }, link: 'tel:+8801733662435' },
 };
 
 export const overview = {
     title: { bn: 'কোর্স ওভারভিউ', en: 'Course Overview' },
-    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     videoTag: { bn: 'ভিডিও পরিচিতি', en: 'Video intro' },
     videoText: {
         bn: 'ভর্তির আগে দেখে নিন পুরো কোর্সে কী কী থাকছে',
         en: 'See everything this course covers before you enrol',
     },
-    videoLength: { bn: '৩:২৪ মিনিট', en: '3:24 min' },
     learnTitle: { bn: 'এই কোর্সে যা শিখবেন', en: 'What you will learn' },
     toolsTitle: { bn: 'যেসব টুলস শিখবেন', en: 'Tools you will learn' },
     benefits: [
@@ -119,9 +122,8 @@ export const overview = {
 
 export const curriculum = {
     title: { bn: 'কোর্স কারিকুলাম', en: 'Course Curriculum' },
-    freeLessons: 2,
-    video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
     modules: { bn: 'টি মডিউল', en: ' modules' },
+    freeVideo: { bn: 'টি ফ্রি ভিডিও', en: ' free video' },
     freeVideos: { bn: 'টি ফ্রি ভিডিও', en: ' free videos' },
     openAll: { bn: 'সব খুলুন', en: 'Expand all' },
     closeAll: { bn: 'সব বন্ধ করুন', en: 'Collapse all' },
@@ -136,8 +138,10 @@ export const curriculum = {
     },
 };
 
-/* extraPrice is added to the price of the course (campus facilities).
-   recorded.discount: how many percent the videos alone cost less than the online classes */
+/* A course with numbered batches (WEB-05) has its own dates, times and seats from "Batches" in the dashboard. The ones
+   of this list are for the courses without.
+   extraPrice is added to the price of the course (campus facilities).
+   recorded: the name of the way to learn of the recorded and free courses */
 export const batches = {
     title: { bn: 'আপকামিং ব্যাচ', en: 'Upcoming Batches' },
     text: {
@@ -148,13 +152,24 @@ export const batches = {
     seatsLeftText: { bn: 'আসন বাকি', en: 'seats left' },
     seatsTotalText: { bn: 'আসনের মধ্যে', en: 'seats total' },
     bookText: { bn: 'আসন নিশ্চিত করুন', en: 'Book Your Seat' },
+    batchText: { bn: 'ব্যাচ', en: 'Batch' },
+    openText: { bn: 'ভর্তি চলছে', en: 'Admission Open' },
+    upcomingText: { bn: 'শিগগির ভর্তি শুরু', en: 'Admission Opens Soon' },
+    fullText: { bn: 'আসন শেষ', en: 'All Seats Taken' },
+    closed: {
+        text: {
+            bn: 'এই কোর্সে এখন ভর্তি বন্ধ। পরের ব্যাচ কবে শুরু, জানতে যোগাযোগ করুন।',
+            en: 'The admission of this course is closed right now. Contact us to hear about the next batch.',
+        },
+        button: { bn: 'পরের ব্যাচের খবর নিন', en: 'Ask About The Next Batch' },
+    },
     list: [
         {
             id: 'online',
             type: 'live',
             name: { bn: 'অনলাইন', en: 'Online' },
             title: { bn: 'লাইভ ক্লাস', en: 'Live classes' },
-            startDate: { bn: '১৫ ডিসেম্বর ২০২৬', en: '15 December 2026' },
+            startDate: { bn: '১৬ জানুয়ারি ২০২৭', en: '16 January 2027' },
             time: { bn: 'শনি, সোম, বুধ · রাত ৮:৩০–১০:০০', en: 'Sat, Mon, Wed · 8:30–10:00 PM' },
             seatsLeft: 8,
             seats: 40,
@@ -165,7 +180,7 @@ export const batches = {
             type: 'offline',
             name: { bn: 'অফলাইন', en: 'Offline' },
             title: { bn: 'ক্যাম্পাসে ক্লাস', en: 'Classes on campus' },
-            startDate: { bn: '২০ ডিসেম্বর ২০২৬', en: '20 December 2026' },
+            startDate: { bn: '২২ জানুয়ারি ২০২৭', en: '22 January 2027' },
             time: { bn: 'শুক্র ও শনি · সকাল ১০:০০–১:০০', en: 'Fri & Sat · 10:00 AM–1:00 PM' },
             seatsLeft: 5,
             seats: 25,
@@ -174,7 +189,6 @@ export const batches = {
     ],
     recorded: {
         name: { bn: 'রেকর্ডেড', en: 'Recorded' },
-        discount: 40,
     },
     selfPaced: {
         title: { bn: 'নিজের সময়ে শিখুন', en: 'Learn at your own pace' },
@@ -222,13 +236,9 @@ export const requirements = [
 
 export const courseMentor = {
     title: { bn: 'আপনার মেন্টর', en: 'Your Mentor' },
-    about: {
-        bn: 'ইন্ডাস্ট্রিতে বহু বছরের অভিজ্ঞতাসম্পন্ন মেন্টর। দেশি-বিদেশি ক্লায়েন্টের সাথে কাজ করেছেন এবং হাজারো শিক্ষার্থীকে হাতে-কলমে শিখিয়েছেন।',
-        en: 'A mentor with many years of industry experience who has worked with local and international clients and taught thousands of students hands-on.',
-    },
     rating: { bn: 'রেটিং', en: 'rating' },
     taught: { bn: 'শিক্ষার্থী শিখিয়েছেন', en: 'students taught' },
-    experience: { bn: '৮+ বছর অভিজ্ঞতা', en: '8+ years experience' },
+    experience: { bn: 'অভিজ্ঞতা', en: 'experience' }, // after the years of the mentor
 };
 
 export const career = {
@@ -245,6 +255,7 @@ export const career = {
 export const courseReviews = {
     title: { bn: 'শিক্ষার্থীদের রিভিউ', en: 'Student Reviews' },
     basedOn: { bn: 'টি রিভিউয়ের ভিত্তিতে', en: ' reviews' },
+    empty: { bn: 'এই কোর্সে এখনো কোনো রিভিউ নেই।', en: 'This course has no reviews yet.' },
     list: [
         {
             name: { bn: 'সাদিয়া রহমান', en: 'Sadia Rahman' },
@@ -276,7 +287,7 @@ export const courseReviews = {
     ],
 };
 
-/* {months} and {classes} are replaced by the numbers of the course */
+/* {months} and {classes} are replaced by the numbers of the course. A course of 7 days shows "7 days", not months */
 export const courseFaq = {
     title: { bn: 'কোর্স নিয়ে প্রশ্নোত্তর', en: 'Course FAQ' },
     items: [

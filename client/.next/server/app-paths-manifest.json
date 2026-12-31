@@ -6,6 +6,7 @@
   "/_global-error/page": "app/_global-error/page.js",
   "/_not-found/page": "app/_not-found/page.js",
   "/about/page": "app/about/page.js",
+  "/batches/page": "app/batches/page.js",
   "/blog/[id]/page": "app/blog/[id]/page.js",
   "/blog/page": "app/blog/page.js",
   "/cart/page": "app/cart/page.js",
@@ -23,5 +24,6 @@
   "/reviews/page": "app/reviews/page.js",
   "/seminars/[id]/page": "app/seminars/[id]/page.js",
   "/sign-in/page": "app/sign-in/page.js",
-  "/success-stories/page": "app/success-stories/page.js"
+  "/success-stories/page": "app/success-stories/page.js",
+  "/verify-certificate/page": "app/verify-certificate/page.js"
 }

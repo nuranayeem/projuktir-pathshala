@@ -7,6 +7,7 @@
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
   "/about/page": "/about",
+  "/batches/page": "/batches",
   "/blog/[id]/page": "/blog/[id]",
   "/blog/page": "/blog",
   "/cart/page": "/cart",
@@ -23,5 +24,6 @@
   "/reviews/page": "/reviews",
   "/seminars/[id]/page": "/seminars/[id]",
   "/sign-in/page": "/sign-in",
-  "/success-stories/page": "/success-stories"
+  "/success-stories/page": "/success-stories",
+  "/verify-certificate/page": "/verify-certificate"
 }

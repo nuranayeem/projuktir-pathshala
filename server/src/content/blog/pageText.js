@@ -39,7 +39,7 @@ export const counselling = {
         en: 'Talk to our career counsellor and pick the right path — free of charge.',
     },
     call: { text: { bn: 'কল করুন', en: 'Call us' }, link: 'tel:+8801733662435' },
-    whatsapp: { text: { bn: 'হোয়াটসঅ্যাপ', en: 'WhatsApp' }, link: 'https://wa.me/8801800000000' },
+    whatsapp: { text: { bn: 'হোয়াটসঅ্যাপ', en: 'WhatsApp' }, link: 'https://wa.me/8801733662435' },
     hours: { bn: 'শনি – বৃহস্পতিবার, সকাল ১০টা – রাত ৮টা', en: 'Sat – Thu, 10 am – 8 pm' },
     photos: [
         '/images/mentors/hasanul-islam-khan.webp',
@@ -60,10 +60,10 @@ export const followUs = {
         en: 'Follow us to hear first about new posts, free classes and offers.',
     },
     links: [
-        { name: 'Facebook', icon: 'fa-brands fa-facebook-f', link: '#' },
-        { name: 'YouTube', icon: 'fa-brands fa-youtube', link: '#' },
-        { name: 'LinkedIn', icon: 'fa-brands fa-linkedin-in', link: '#' },
-        { name: 'WhatsApp', icon: 'fa-brands fa-whatsapp', link: 'https://wa.me/8801800000000' },
+        { name: 'Facebook', icon: 'fa-brands fa-facebook-f', link: 'https://www.facebook.com/projuktirpathshalabd/' },
+        { name: 'YouTube', icon: 'fa-brands fa-youtube', link: 'https://www.youtube.com/@projuktirpathshalabd' },
+        { name: 'LinkedIn', icon: 'fa-brands fa-linkedin-in', link: 'https://www.linkedin.com/company/projuktir-pathshala-institute/' },
+        { name: 'WhatsApp', icon: 'fa-brands fa-whatsapp', link: 'https://wa.me/8801733662435' },
     ],
 };
 

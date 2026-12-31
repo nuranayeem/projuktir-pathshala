@@ -3,7 +3,7 @@ import net from 'node:net';
 import { app, setWebsite } from './app.js';
 import { config } from './config/env.js';
 import { connectDatabase } from './config/database.js';
-import { watchPayments } from './utils/epsOrders.js';
+import { watchPayments } from './utils/paymentOrders.js';
 import { chooseStoriesForHome } from './utils/storiesOnHome.js';
 import { startWebsite } from './website.js';
 

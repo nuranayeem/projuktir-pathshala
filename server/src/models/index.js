@@ -6,6 +6,7 @@ export { Mentor } from './Mentor.js';
 export { Message } from './Message.js';
 export { Offer } from './Offer.js';
 export { Order } from './Order.js';
+export { PaymentToken } from './PaymentToken.js';
 export { Place } from './Place.js';
 export { Post } from './Post.js';
 export { Registration } from './Registration.js';

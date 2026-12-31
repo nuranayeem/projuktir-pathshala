@@ -11,14 +11,14 @@ export const contactPage = {
 
 export const contactForm = {
     label: { bn: 'মেসেজ পাঠান', en: 'Send a message' },
-    title: { bn: 'আপনার প্রশ্নটি লিখে পাঠান', en: 'Write to us with your question' },
+    title: { bn: 'আপনার প্রশ্নটি লিখে পাঠান', en: 'Write To Us With Your Question' },
     text: {
         bn: 'নিচের ফর্মটি পূরণ করুন, আমাদের একজন কাউন্সেলর শীঘ্রই আপনাকে কল করবেন।',
         en: 'Fill in the form below and one of our counsellors will call you soon.',
     },
-    name: { bn: 'আপনার নাম', en: 'Your name' },
+    name: { bn: 'আপনার নাম', en: 'Your Name' },
     namePlaceholder: { bn: 'পূর্ণ নাম লিখুন', en: 'Enter your full name' },
-    phone: { bn: 'মোবাইল নম্বর', en: 'Mobile number' },
+    phone: { bn: 'মোবাইল নম্বর', en: 'Mobile Number' },
     phonePlaceholder: { bn: '০১XXXXXXXXX', en: '01XXXXXXXXX' },
     email: { bn: 'ইমেইল', en: 'Email' },
     subject: { bn: 'বিষয়', en: 'Subject' },
@@ -30,7 +30,7 @@ export const contactForm = {
         { bn: 'কর্পোরেট ট্রেনিং', en: 'Corporate training' },
         { bn: 'অন্যান্য', en: 'Other' },
     ],
-    message: { bn: 'আপনার মেসেজ', en: 'Your message' },
+    message: { bn: 'আপনার মেসেজ', en: 'Your Message' },
     messagePlaceholder: {
         bn: 'কোন কোর্স বা বিষয়ে জানতে চান, লিখুন...',
         en: 'Tell us which course or topic you want to know about...',
@@ -61,7 +61,7 @@ export const quickContact = {
         {
             color: 'blue',
             icon: 'fa-solid fa-square-phone',
-            title: { bn: 'কল করুন', en: 'Call us' },
+            title: { bn: 'কল করুন', en: 'Call' },
             value: { bn: '০১৭৩৩-৬৬২৪৩৫', en: '01733-662435' },
             link: 'tel:+8801733662435',
             morePhones: [
@@ -73,23 +73,23 @@ export const quickContact = {
             color: 'green',
             icon: 'fa-brands fa-square-whatsapp',
             title: { bn: 'হোয়াটসঅ্যাপ', en: 'WhatsApp' },
-            value: { bn: '০১৮০০-০০০০০০', en: '01800-000000' },
-            link: 'https://wa.me/8801800000000',
+            value: { bn: '০১৭৩৩-৬৬২৪৩৫', en: '01733-662435' },
+            link: 'https://wa.me/8801733662435',
             text: { bn: 'মেসেজ দিন, দ্রুত উত্তর পাবেন', en: 'Message us for a quick reply' },
         },
         {
             color: 'red',
             icon: 'fa-solid fa-envelope-open-text',
-            title: { bn: 'ইমেইল করুন', en: 'Email us' },
-            value: 'enroll@projuktirpathshalabd.com',
+            title: { bn: 'ইমেইল করুন', en: 'Email' },
+            value: 'info@projuktirpathshala.com',
             isLong: true,
-            link: 'mailto:enroll@projuktirpathshalabd.com',
+            link: 'mailto:info@projuktirpathshala.com',
             text: { bn: '২৪ ঘণ্টার মধ্যে উত্তর দেওয়া হয়', en: 'We reply within 24 hours' },
         },
         {
             color: 'orange',
             icon: 'fa-solid fa-map-location-dot',
-            title: { bn: 'ক্যাম্পাসে আসুন', en: 'Visit our campus' },
+            title: { bn: 'ক্যাম্পাসে আসুন', en: 'Visit' },
             value: { bn: 'উত্তরা, ঢাকা', en: 'Uttara, Dhaka' },
             link: '/contact#map',
             text: {

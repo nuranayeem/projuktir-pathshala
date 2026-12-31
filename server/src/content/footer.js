@@ -100,8 +100,8 @@ export const footer = {
         },
         {
             icon: 'fa-regular fa-envelope',
-            text: 'enroll@projuktirpathshalabd.com',
-            link: 'mailto:enroll@projuktirpathshalabd.com',
+            text: 'info@projuktirpathshala.com',
+            link: 'mailto:info@projuktirpathshala.com',
         },
     ],
     policyLinks: [

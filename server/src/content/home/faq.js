@@ -10,8 +10,8 @@ export const faq = {
         {
             question: { bn: 'কোর্সগুলো অনলাইন না অফলাইন?', en: 'Are the courses online or offline?' },
             answer: {
-                bn: 'তিনভাবেই কোর্স করা যায় — অফলাইনে আমাদের ক্যাম্পাসে, অনলাইনে লাইভ ক্লাসে, আর রেকর্ডেড ভিডিওতে। সব মোডেই কারিকুলাম ও সাপোর্ট একই।',
-                en: 'All three ways — offline at our campus, online in live classes, and as recorded videos. The curriculum and support are the same in every mode.',
+                bn: 'দুইভাবেই। ব্যাচের কোর্স করা যায় অনলাইনে লাইভ ক্লাসে অথবা অফলাইনে আমাদের ক্যাম্পাসে। আর রেকর্ডেড কোর্সগুলো আলাদা — ভিডিও দেখে নিজের সময়ে শেখার জন্য।',
+                en: 'Both. You can join a batch online in live classes, or offline at our campus. Recorded courses are separate: you learn from videos at your own pace.',
             },
         },
         {
@@ -65,8 +65,8 @@ export const faq = {
         {
             question: { bn: 'রেকর্ডেড কোর্স কীভাবে কাজ করে?', en: 'How do recorded courses work?' },
             answer: {
-                bn: 'রেকর্ডেড মোডে ভিডিও ক্লাস দেখে নিজের সুবিধামতো সময়ে শিখতে পারবেন। কোনো প্রশ্ন থাকলে মেন্টর সাপোর্ট পাবেন।',
-                en: 'In recorded mode you learn from video classes at your own pace, with mentor support whenever you have a question.',
+                bn: 'রেকর্ডেড কোর্সে ভিডিও ক্লাস দেখে নিজের সুবিধামতো সময়ে শিখতে পারবেন। কোনো প্রশ্ন থাকলে মেন্টর সাপোর্ট পাবেন।',
+                en: 'In a recorded course you learn from video classes at your own pace, with mentor support whenever you have a question.',
             },
         },
         {

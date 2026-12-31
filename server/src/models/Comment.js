@@ -17,6 +17,7 @@ const commentSchema = new Schema({
 
     visitor: String, // who wrote it. Never sent to the browser
     email: String, // never sent to the browser
+    isRead: { type: Boolean, default: false }, // in the dashboard
 });
 
 export const Comment = model('Comment', commentSchema);

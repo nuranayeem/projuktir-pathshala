@@ -21,14 +21,14 @@ use Illuminate\View\View;
 class WebsiteController
 {
     /* A page to look at, for the pages that have many addresses */
-    private const EXAMPLES = ['/courses/…' => '/courses/1', '/seminars/…' => '/#seminar', '/legal/…' => '/legal/terms'];
+    private const EXAMPLES = ['/courses/…' => '/courses/1', '/legal/…' => '/legal/terms'];
 
     /* The lists besides the sections. "title" is the field that names an item */
     private const LISTS = [
         'reviews' => ['name' => ['bn' => 'শিক্ষার্থীদের রিভিউ', 'en' => 'Student reviews'], 'title' => 'name', 'image' => 'image', 'address' => '/reviews'],
         'stories' => ['name' => ['bn' => 'সফলতার গল্প', 'en' => 'Success stories'], 'title' => 'title', 'image' => 'image', 'address' => '/success-stories'],
         'offers' => ['name' => ['bn' => 'অফার ও কুপন', 'en' => 'Offers and coupons'], 'title' => 'name', 'image' => 'photo', 'address' => '/offers'],
-        'seminars' => ['name' => ['bn' => 'ফ্রি সেমিনার', 'en' => 'Free seminars'], 'title' => 'title', 'image' => null, 'address' => '/#seminar'],
+        'seminars' => ['name' => ['bn' => 'ফ্রি সেমিনার', 'en' => 'Free seminars'], 'title' => 'title', 'image' => null, 'address' => '/seminars'],
     ];
 
     /* The dashboard has its own pages for these */
@@ -262,9 +262,23 @@ class WebsiteController
         ];
     }
 
-    /* A list with its own forms: courses, reviews … */
+    /* A list with its own forms: courses, reviews, batches … */
     private function listPart(string $list): array
     {
+        if ($list === 'batches') {
+            return [
+                'id' => null,
+                'name' => ['bn' => 'সব ব্যাচ', 'en' => 'All batches'],
+                'place' => 'list-batches',
+                'link' => route('admin.website.batches'),
+                'date' => '',
+                'note' => AdminLanguage::pick('যোগ, এডিট ও মুছুন', 'Add, edit and delete'),
+                'canHide' => false,
+                'isList' => true,
+                'status' => 'live',
+            ];
+        }
+
         return [
             'id' => null,
             'name' => self::LISTS[$list]['name'] ?? array_combine(['bn', 'en'], config("site.$list.name")),

@@ -42,7 +42,11 @@ class MailTest extends TestCase
                 $email = new SiteMail($kind, ['language' => $language] + $this->form());
                 $html = $email->render();
                 preg_match_all('#http://website\.test(/images/[\w/-]+\.png)#', $html, $pictures);
-                $this->assertGreaterThan(2, count($pictures[1]), $kind);
+                $this->assertGreaterThanOrEqual(2, count($pictures[1]), $kind);
+                $email->assertDontSeeInHtml('/images/email/signed-in.png');
+                $email->assertDontSeeInHtml('/images/email/welcome.png');
+                $email->assertDontSeeInHtml('/images/email/new-order.png');
+                $email->assertDontSeeInHtml('/images/email/password.png');
                 foreach (is_dir(base_path('../client/public')) ? $pictures[1] : [] as $picture) {
                     $this->assertFileExists(base_path('../client/public'.$picture));
                 }

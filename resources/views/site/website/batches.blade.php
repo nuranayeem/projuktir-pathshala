@@ -13,6 +13,7 @@
             </label>
             <button class="site-button">{{ AdminLanguage::pick('খুঁজুন', 'Search') }}</button>
         </form>
+        <a href="{{ config('website.url') }}/batches" target="_blank" class="site-button"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> {{ AdminLanguage::pick('ওয়েবসাইটে দেখুন', 'See on the website') }}</a>
         <a href="{{ route('admin.website.batches.students') }}" class="site-button"><i class="fa-solid fa-user-graduate"></i> {{ AdminLanguage::pick('শিক্ষার্থী ও রোল', 'Students and rolls') }}</a>
         @if ($canAdd)
             <a href="{{ route('admin.website.batches.create') }}" class="site-button main"><i class="fa-solid fa-plus"></i> {{ AdminLanguage::pick('নতুন ব্যাচ', 'New batch') }}</a>
